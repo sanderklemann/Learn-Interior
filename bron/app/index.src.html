@@ -249,8 +249,19 @@ function renderHome(){
    const pct=Math.round(100*dp.reduce((t,x)=>t+x.g,0)/D.length);
    const whole=`<div class="all"><div class="bl"><span>Hele opleiding, ${D.length} domeinen</span><b>${pct}% geleerd</b></div><div class="dsegs">${D.map((d,i)=>`<span title="${esc(d.n)}"><i style="width:${100*dp[i].g}%"></i><u style="width:${100*dp[i].b}%"></u></span>`).join('')}</div></div>`;
    $('tot').innerHTML=whole+`<p class="sub" style="margin:16px 0 6px">Alle lessen, ${n} in totaal</p>`+rows.map(([t,v,m,c])=>`<div class="bar"><div class="bl"><span>${t}</span><b>${v} van ${m}</b></div><div class="bt"><i style="width:${m?100*v/m:0}%;background:${c}"></i></div></div>`).join('');}
-  const M=[['Eerste les geleerd',Object.values(S.les).some(l=>l.learned!=null)],['Eerste les beheerst',ALL.some(([k])=>level(k)==='b')],['Eerste domein geleerd',D.some(d=>domLevel(d.id).learned)],...D.filter(d=>S.domB[d.id]).map(d=>['Domein '+d.n+' beheerst',true])];
-  $('mile').innerHTML=M.map(([m,g])=>`<span class="${g?'got':''}">${g?'✓ ':''}${esc(m)}</span>`).join('');
+  /* mijlpalen: per reeks de gehaalde plus de eerstvolgende; geen tijd of reeksen van dagen */
+  {const nL=ALL.filter(([k])=>isL(level(k))).length,nT=ALL.length,nQ=Object.values(Q).flat().length,
+     nB=Object.values(S.items).filter(it=>it.ok.length>=3).length;
+   const reeks=(stappen,v,txt)=>{const r=[];for(const s of stappen){r.push([txt(s),v>=s]);if(v<s)break}return r};
+   const M=[
+     ...reeks([1,5,10,25,50],nL,s=>s===1?'Eerste toets gehaald':s+' toetsen gehaald'),
+     ...reeks([25,50,75,100],Math.floor(100*nL/nT),p=>p+'% van alle lessen geleerd'),
+     ...reeks([10,50,100,200,nQ],nB,s=>s===nQ?'Alle '+nQ+' begrippen geleerd':s+' begrippen geleerd'),
+     ['Eerste les beheerst',ALL.some(([k])=>level(k)==='b')],
+     ['Eerste domein geleerd',D.some(d=>domLevel(d.id).learned)],
+     ...D.filter(d=>S.domB[d.id]).map(d=>['Domein '+d.n+' beheerst',true])];
+   $('mile').innerHTML=M.map(([m,g])=>`<span class="${g?'got':''}">${g?'✓ ':''}${esc(m)}</span>`).join('')+
+     '<p class="note" style="margin:6px 0 0;width:100%">Een toets is gehaald als je de les hebt afgerond. Een begrip is geleerd als je de vraag erover in de herhaling drie keer goed hebt.</p>';}
   const rec=recDom();
   $('map').innerHTML=D.map(d=>{
     const o=open(d),dl=domLevel(d.id),n=dl.lv.length;
