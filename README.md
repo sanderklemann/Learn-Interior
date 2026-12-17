@@ -1,4 +1,4 @@
-# Interieur leren
+# Learn Interior
 
 Leerapp (Nederlands) over de vakkennis van interieurontwerp: theorie en best practices, met speelse toetsen voor de tablet. Versie 1.
 
