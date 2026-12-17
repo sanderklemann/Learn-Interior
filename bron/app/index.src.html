@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interieur leren</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font:500 clamp(37px,5.8vw,55px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0}
+h2{font:500 clamp(26px,3.4vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 23px/1.2 'Cormorant Garamond',Georgia,serif;margin:0}
+p{margin:.45em 0}
+.sub{color:var(--mute)}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+.inv{background:var(--on);color:var(--acc);border-color:var(--on)}
+button:disabled{opacity:.45;cursor:default}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.week{display:flex;gap:8px;align-items:center}
+.week span{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--mute)}
+.week span.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.week span.now{border-color:var(--ink);color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:20px}
+.left{display:flex;flex-direction:column;gap:16px}
+.due,.nxt{border-radius:22px;padding:20px 24px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}
+.due{background:var(--acc);color:var(--on)}.due h3{color:inherit}
+.feat{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 24px;flex:1}.feat button{min-height:46px;font-size:15px;padding:0 16px}.lab2{font-size:13px;font-weight:600;border-radius:8px;padding:2px 9px;background:var(--line);color:var(--ink)}.lab2.g{background:var(--acc);color:var(--on)}.lab2.w{background:var(--terra);color:#1E1E1C}
+.nxt{background:var(--card);border:2px solid var(--line);grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:560px){.due,.nxt{grid-template-columns:minmax(0,1fr)}.due .n{text-align:left}}
+.due .n{font:500 58px/1 'Cormorant Garamond',Georgia,serif;min-width:1.2em;text-align:center}
+.due p{color:inherit;opacity:.9;margin:2px 0 0;font-size:15px}
+.side{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 22px}
+.mile{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.mile span{border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;color:var(--mute)}
+.mile span.got{border-color:var(--ok);color:var(--ok)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.dom{text-align:left;min-height:150px;padding:18px 20px;border-radius:20px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-weight:400}
+.dom h3{font-size:19px}
+.dom .st{font-size:14px;color:var(--mute)}
+.dom.lock{background:transparent;border-style:dashed}
+.dom.lock h3{color:var(--mute)}
+.dom.rec{border-color:var(--acc)}
+.segs{display:flex;gap:3px}
+.segs i{flex:1;height:10px;border-radius:3px;background:var(--line)}
+.segs i.g{background:var(--half)}.segs i.l{background:var(--acc)}.segs i.b{background:var(--ok)}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:8px;padding:2px 9px;background:var(--terra);color:#1E1E1C;align-self:flex-start}
+.path{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.les{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:12px 18px;border-radius:18px;font-weight:400;min-height:76px}
+.les .k{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:600;border:3px solid var(--line);font-size:15px}
+.les.g .k{background:var(--half);border-color:var(--half)}
+.les.l .k{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.les.b .k{background:var(--ok);border-color:var(--ok);color:var(--bg);box-shadow:0 0 0 4px var(--card),0 0 0 7px var(--ok)}
+.les b{display:block}
+.les .lv{font-size:14px;font-weight:600;color:var(--mute);text-align:right}
+.les:disabled{opacity:1;cursor:default}
+.les.lockd{border-style:dashed;background:transparent}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:2px solid var(--line)}
+.back{min-height:48px;padding:0 16px;font-size:16px}
+.frame{width:100%;height:calc(100vh - 90px);min-height:600px;border:0;border-radius:18px;background:var(--bg)}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px 24px;margin-top:14px}
+.qcard .from{font-size:14px;font-weight:600;color:var(--mute)}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb b.big{font:500 28px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin:12px 0 4px}
+.bar{margin:8px 0}.bl{display:flex;justify-content:space-between;font-size:15px}.bl b{font-weight:600}.bt{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin-top:4px}.bt i{display:block;height:100%;border-radius:7px;transition:width .6s}
+@media(prefers-reduced-motion:reduce){.bt i{transition:none}}
+.dsegs{display:flex;gap:4px;margin-top:6px}.dsegs span{flex:1;height:22px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}.dsegs i,.dsegs u{position:absolute;left:0;top:0;bottom:0}.dsegs i{background:var(--acc)}.dsegs u{background:var(--ok)}
+.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;background:var(--acc)}
+.demo{display:grid;grid-template-columns:minmax(0,1fr);border-radius:16px;overflow:hidden;margin:10px 0;max-width:340px}
+.demo div{aspect-ratio:3/2;display:grid;place-items:center}.demo i{display:block;width:28%;aspect-ratio:1;border-radius:4px}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.lab{border:2px dashed var(--line);border-radius:20px;padding:18px 20px;margin-top:28px}
+.lab .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.lab button{min-height:46px;font-size:15px;padding:0 16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.view{display:none}.view.show{display:block}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.week span{width:30px;height:30px}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+
+<section class="view show" id="vHome">
+<div class="top">
+<div style="display:flex;gap:16px;align-items:center"><svg width="56" height="56" viewBox="0 0 60 60" aria-hidden="true" style="flex:none"><rect width="60" height="60" rx="14" fill="#5C6F62"/><path d="M16 44V16h28v28H31" fill="none" stroke="#F8F7F4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 44a13 13 0 0 0-13-13" fill="none" stroke="#F8F7F4" stroke-width="2.5" stroke-linecap="round"/><path d="M18 44h0" stroke="#F8F7F4" stroke-width="2.5" stroke-linecap="round"/><circle cx="37" cy="23" r="2.6" fill="#C86D51"/></svg><div><p class="sub" style="margin:0">Interieurontwerp</p><h1>Interieur leren</h1></div></div>
+</div>
+<div class="hero">
+<div class="left">
+<div class="due"><span class="n" id="dueN">0</span><div><h3>Herhalen</h3><p id="dueTxt"></p></div><button id="startRev" class="inv">Herhaal</button></div>
+<div class="nxt"><div><p class="sub" style="margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.07em" id="nxtK"></p><h3 id="nxtT"></h3><p class="sub" id="nxtS" style="margin:2px 0 0"></p></div><button class="go" id="nxtB">Open les</button></div>
+<div class="feat" id="feat"></div>
+</div>
+<div class="side"><h3>Voortgang</h3><div id="tot"></div><h3 style="margin-top:18px">Mijlpalen</h3><div class="mile" id="mile"></div></div>
+</div>
+<h2 style="margin-top:30px">Kaart</h2>
+<p class="sub" style="margin-top:-4px">Kies zelf. Een domein gaat open als de voorkennis geleerd is. De omrande tegel is de aanbevolen volgende stap.</p>
+<div class="map" id="map"></div>
+
+<div class="lab">
+<h3>Over deze app</h3>
+<p class="note">Je voortgang wordt alleen in deze browser bewaard. Alle lessen hebben bronnen; foto's komen van Wikimedia Commons met bronvermelding.</p>
+<div class="row"><button id="dReset">Voortgang wissen</button></div>
+</div>
+</section>
+
+<section class="view" id="vDom">
+<div class="row"><button class="back" data-home>← Kaart</button></div>
+<h1 style="margin-top:14px" id="domName">Kleur</h1>
+<p class="sub" id="domSub"></p>
+<div class="legend"><span><i></i>Niet begonnen</span><span><i style="background:var(--half);border-color:var(--half)"></i>Gezien</span><span><i style="background:var(--acc);border-color:var(--acc)"></i>Geleerd</span><span><i style="background:var(--ok);border-color:var(--ok)"></i>Beheerst</span></div>
+<div class="path" id="path"></div>
+</section>
+
+<section class="view" id="vLes">
+<div class="row" style="margin-bottom:10px"><button class="back" id="lesBack">← Kleur</button><span class="sub" id="lesInfo"></span></div>
+<iframe class="frame" id="frame" title="Les"></iframe>
+</section>
+
+<section class="view" id="vRev">
+<div class="row"><button class="back" data-home>← Stoppen</button></div>
+<h1 style="margin-top:14px" id="revTitle">Herhaalronde</h1>
+<div class="prog"><i id="revBar" style="width:0"></i></div>
+<div id="revBody"></div>
+</section>
+
+</div></main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const DAY=864e5,IV=[1,3,7,21,60,150],MAXR=15;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+/* ---------- domeinen (lessen en vragen komen uit tools/maak_app.py) ---------- */
+const D=[
+ {id:'EP',n:'Ontwerpelementen en -principes',req:[]},
+ {id:'OT',n:'Ontwerpproces en tekeningen',req:[]},
+ {id:'ST',n:'Stijl- en designgeschiedenis',req:[]},
+ {id:'K',n:'Kleur',req:[]},
+ {id:'LI',n:'Licht',req:['K']},
+ {id:'MR',n:'Mens en ruimte',req:['OT']},
+ {id:'RP',n:'Ruimtelijke planning en meubilair',req:['OT','MR']},
+ {id:'MA',n:'Materialen en afwerkingen',req:[]},
+ {id:'BK',n:'Binnenklimaat',req:[]},
+ {id:'BW',n:'Bouwkunde',req:['OT']}
+];
+const ROUTE=['EP','OT','MR','RP','K','LI','MA','ST','BK','BW'];
+/*DATA*/
+const ALL=D.flatMap(d=>LL[d.id]);
+const domOf=k=>D.find(d=>LL[d.id].some(l=>l[0]===k));
+const lesName=k=>(ALL.find(l=>l[0]===k)||[k,k])[1];
+const domName=id=>D.find(d=>d.id===id).n;
+Object.entries(Q).forEach(([k,a])=>a.forEach((x,i)=>{x.id=k+'-'+(i+1);x.les=k}));
+
+/* ---------- toestand ---------- */
+const KEY='leerapp-v1';
+const fresh=()=>({off:0,les:{},items:{},rec:null,active:[],miles:[],domB:{}});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY)+S.off;
+
+function addItems(k,day){(Q[k]||[]).forEach(x=>{if(!S.items[x.id])S.items[x.id]={les:k,box:0,due:day+1,ok:[],learned:day}})}
+function level(k){
+  const l=S.les[k]||{};
+  if(l.learned==null)return l.seen?'g':'';
+  const its=(Q[k]||[]).map(x=>S.items[x.id]).filter(Boolean);
+  if(l.forceB)return 'b';
+  if(its.length&&its.every(it=>it.ok.length>=3&&Math.max(...it.ok)>=l.learned+21))return 'b';
+  return 'l';
+}
+const LV={'':'Niet begonnen',g:'Gezien',l:'Geleerd',b:'Beheerst'};
+const isL=v=>v==='l'||v==='b';
+function domLevel(id){
+  const lv=LL[id].map(([k])=>level(k));
+  return {learned:lv.every(isL),allB:lv.every(v=>v==='b'),lv};
+}
+const open=d=>d.req.every(r=>domLevel(r).learned);
+const recDom=()=>{const r=ROUTE.map(id=>D.find(d=>d.id===id)).find(d=>open(d)&&!domLevel(d.id).learned);return r?r.id:null};
+function dueList(){const t=today();return Object.entries(S.items).filter(([,it])=>it.due<=t).sort((a,b)=>a[1].due-b[1].due)}
+
+const C=[
+ ['K1','Kleur zit in de waarnemer','Licht zelf heeft geen kleur. Kleur ontstaat in oog en brein, via drie soorten kegeltjes die licht van ongeveer 400 tot 700 nanometer opvangen.',''],
+ ['K1','Optellend en aftrekkend mengen','Licht mengt optellend: rood plus groen licht geeft geel. Verf mengt aftrekkend: meer verf geeft minder licht.',''],
+ ['K2','Helderheid','Hoe licht of donker een kleur is. Geel is van nature licht, blauw en violet donker. Het verschil in helderheid bepaalt vooral of een combinatie rustig of uitgesproken oogt.',''],
+ ['K3','NCS-code','S 2030-Y90R betekent 20% zwartheid, 30% kleurigheid en een kleurtoon geel met 90% rood. De rest, 50%, is witheid.',''],
+ ['K4','Harmonie volgens onderzoek','Mensen vinden verwante kleurtonen met verschil in helderheid het meest harmonieus (Schloss en Palmer, 2011).','Beperkt onderzoek'],
+ ['K5','Kwantiteitscontrast','Contrast door vlakverhouding: laat felle kleuren klein blijven tegenover rustige grote vlakken.','Ontwerpregel'],
+ ['K6','Simultaancontrast','Een kleur oogt anders door zijn buren: lichter op donker, donkerder op licht, en richting de tegenkleur van de omgeving. Het effect staat vast; hoe het in oog en brein ontstaat, is nog niet beslecht.','Niet beslecht'],
+ ['K7','Ondertoon','Bijna geen wit, grijs of beige is zuiver neutraal. Warme neutralen neigen naar rood, oranje of geel, koele naar groen, blauw of violet. Je ziet het pas door te vergelijken.',''],
+ ['K8','Metamerie','Twee kleuren kunnen onder het ene licht gelijk zijn en onder het andere verschillen.',''],
+ ['K8','LRV','Lichtreflectiewaarde: hoeveel licht een verf terugkaatst, van 0 (zwart) tot bijna 100 (wit).',''],
+ ['K9','Een licht plafond maakt de kamer hoger','Lichte oppervlakken laten een ruimte groter lijken; contrast tussen plafond en wand doet dat niet. Het effect is bescheiden: enkele centimeters.','Beperkt onderzoek'],
+ ['K9','"Warme kleuren komen naar voren"','In kamerproeven deed kleurtoon weinig voor de ervaren maat; lichtheid wel.','Zwak onderbouwd'],
+ ['K10','De regel 60-30-10','Geen aanwijsbare herkomst of onderzoek. Ontwerpers gebruiken hem als startpunt, niet als wet.','Vuistregel'],
+ ['K10','"Donkere wanden maken een wit plafond hoger"','Klopt niet: lichte wanden maken de kamer juist hoger.','Weerlegd'],
+ ['K11','Kleurassociaties','Mensen over de hele wereld verbinden kleuren op vergelijkbare manieren met emoties, zoals rood met liefde en woede. Een associatie is wel iets anders dan een effect op gedrag.','Onderbouwd'],
+ ['K11','Roze cellen','Baker-Miller pink zou agressie dempen. In een gecontroleerde proef met 59 gedetineerden maakte de celkleur geen verschil (Genschow e.a., 2014).','Weerlegd']
+];
+let ci=0;
+function renderCard(){
+  const done=C.filter(([k])=>level(k)),pool=done.length?done:C.filter(([k])=>k==='K1'),c=pool.at(ci%pool.length),[k,t,x,lab]=c;
+  const warn=['Weerlegd','Omstreden','Zwak onderbouwd'].includes(lab);
+  $('feat').innerHTML=`<p class="sub" style="margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.07em">Uitgelicht begrip${done.length?'':' · voorproefje'}</p><h3 style="margin:4px 0">${esc(t)}</h3><p style="margin:0 0 10px">${esc(x)}</p><div class="row">${lab?`<span class="lab2 ${warn?'warn':''}">${esc(lab)}</span>`:''}<span class="sub" style="font-size:14px">${k} · ${esc(lesName(k))}</span><span style="flex:1"></span><button id="featN">Volgend begrip</button></div>`;
+  $('featN').onclick=()=>{ci++;renderCard()};
+}
+
+/* ---------- views ---------- */
+let curDom=null;
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('show',x.id===v));scrollTo({top:0})}
+function goHome(){renderHome();show('vHome');if(location.hash)history.replaceState(null,'',location.pathname)}
+document.querySelectorAll('[data-home]').forEach(b=>b.onclick=goHome);
+
+function nextLes(){
+  const order=[recDom(),...ROUTE].filter(Boolean);
+  for(const id of order){const d=D.find(x=>x.id===id);if(!open(d))continue;const i=LL[id].findIndex(([k])=>!isL(level(k)));if(i>=0)return [id,i]}
+  return null;
+}
+function renderHome(){
+  const t=today();
+  const due=dueList(),k=Math.min(due.length,MAXR);
+  $('dueN').textContent=k;
+  const later=Object.values(S.items).filter(it=>it.due>t).map(it=>it.due);
+  $('dueTxt').textContent=due.length?`Vragen uit ${new Set(due.slice(0,MAXR).map(([,it])=>it.les)).size} lessen, door elkaar.${due.length>MAXR?` Daarna nog ${due.length-MAXR}.`:''}`:later.length?'Niets te herhalen. Nieuwe vragen verschijnen hier vanzelf.':'Nog niets. Na een les komen de vragen hier terug, met steeds langere tussenpozen.';
+  $('startRev').disabled=!due.length;renderCard();
+  {const nx=nextLes();
+   if(!nx){$('nxtK').textContent='Alles geleerd';$('nxtT').textContent='Alle open lessen zijn geleerd';$('nxtS').textContent='Herhaal om lessen te beheersen.';$('nxtB').hidden=true}
+   else{const [id,i]=nx,[k,n]=LL[id][i],v=level(k);$('nxtK').textContent=`Verder leren · ${domName(id)} · les ${k}`;$('nxtT').textContent=n;$('nxtS').textContent=v==='g'?'Theorie gezien, de toets staat nog open.':'Theorie en toets, ongeveer 15 minuten.';$('nxtB').hidden=false;$('nxtB').textContent=v==='g'?'Ga verder':'Open les';$('nxtB').onclick=()=>{curDom=id;openLes(k)}}}
+  {const lv=ALL.map(([k])=>level(k)),its=Object.values(S.items),n=ALL.length;
+   const rows=[['Gezien',lv.filter(v=>v).length,n,'var(--half)'],['Geleerd',lv.filter(isL).length,n,'var(--acc)'],['Beheerst',lv.filter(v=>v==='b').length,n,'var(--ok)'],['Vragen 3× goed herhaald',its.filter(it=>it.ok.length>=3).length,its.length,'var(--ok)']];
+   const dp=D.map(d=>{const l=domLevel(d.id).lv,m=l.length;return {g:l.filter(isL).length/m,b:l.filter(v=>v==='b').length/m}});
+   const pct=Math.round(100*dp.reduce((t,x)=>t+x.g,0)/D.length);
+   const whole=`<div class="all"><div class="bl"><span>Hele opleiding, ${D.length} domeinen</span><b>${pct}% geleerd</b></div><div class="dsegs">${D.map((d,i)=>`<span title="${esc(d.n)}"><i style="width:${100*dp[i].g}%"></i><u style="width:${100*dp[i].b}%"></u></span>`).join('')}</div></div>`;
+   $('tot').innerHTML=whole+`<p class="sub" style="margin:16px 0 6px">Alle lessen, ${n} in totaal</p>`+rows.map(([t,v,m,c])=>`<div class="bar"><div class="bl"><span>${t}</span><b>${v} van ${m}</b></div><div class="bt"><i style="width:${m?100*v/m:0}%;background:${c}"></i></div></div>`).join('');}
+  const M=[['Eerste les geleerd',Object.values(S.les).some(l=>l.learned!=null)],['Eerste les beheerst',ALL.some(([k])=>level(k)==='b')],['Eerste domein geleerd',D.some(d=>domLevel(d.id).learned)],...D.filter(d=>S.domB[d.id]).map(d=>['Domein '+d.n+' beheerst',true])];
+  $('mile').innerHTML=M.map(([m,g])=>`<span class="${g?'got':''}">${g?'✓ ':''}${esc(m)}</span>`).join('');
+  const rec=recDom();
+  $('map').innerHTML=D.map(d=>{
+    const o=open(d),dl=domLevel(d.id),n=dl.lv.length;
+    let st,segs='';
+    if(!o)st='Gaat open na: '+d.req.map(domName).join(', ');
+    else{segs=`<div class="segs">${dl.lv.map(v=>`<i class="${v}"></i>`).join('')}</div>`;const c=dl.lv.filter(v=>v==='b').length,g=dl.lv.filter(isL).length;st=S.domB[d.id]?'Domein beheerst':`${g} van ${n} geleerd · ${c} beheerst`}
+    return `<button class="dom ${o?'':'lock'} ${d.id===rec?'rec':''}" data-d="${d.id}" ${o?'':'aria-disabled="true"'}>${d.id===rec?`<span class="tag">${dl.lv.some(v=>v)?'Aanbevolen':'Hier begin je'}</span>`:''}<h3>${esc(d.n)}</h3>${segs}<span class="st">${esc(st)}</span></button>`;
+  }).join('');
+  document.querySelectorAll('.dom').forEach(b=>b.onclick=()=>{const d=D.find(x=>x.id===b.dataset.d);if(open(d))openDom(d.id)});
+}
+function openDom(id){curDom=id;renderDom();show('vDom')}
+
+function renderDom(){
+  const id=curDom,L=LL[id],dl=domLevel(id),n=L.length;
+  $('domName').textContent=domName(id);
+  $('domSub').textContent=`${n} lessen in vaste volgorde. Een les gaat open als de vorige geleerd is.`;
+  let html=L.map(([k,nm],i)=>{
+    const v=level(k),unlocked=!i||isL(level(L[i-1][0]));
+    return `<button class="les ${v} ${unlocked?'':'lockd'}" data-k="${k}" ${unlocked?'':'disabled'}><span class="k">${k}</span><span><b>${esc(nm)}</b><span class="sub" style="font-size:14px">${unlocked?'Theorie en toets':'Gaat open na '+L[i-1][0]}</span></span><span class="lv">${LV[v]}${v==='l'?'<br>'+beh(k):''}</span></button>`;
+  }).join('');
+  if(EXTRA[id])html+=EXTRA[id].map(([f,t,s])=>`<button class="les" data-f="${f}"><span class="k">≡</span><span><b>${esc(t)}</b><span class="sub" style="font-size:14px">${esc(s)}</span></span><span class="lv"></span></button>`).join('');
+  const canRound=dl.allB&&!S.domB[id];
+  html+=`<div class="qcard"><h3>Domeinronde ${esc(domName(id))}</h3><p class="sub">Een gemengde ronde met vragen uit alle lessen. Bij 80% of meer goed is het domein beheerst. Gaat open als alle ${n} lessen beheerst zijn.</p><div class="row"><button class="go" id="domRound" ${canRound?'':'disabled'}>${S.domB[id]?'Domein beheerst':'Start domeinronde'}</button></div></div>`;
+  $('path').innerHTML=html;
+  document.querySelectorAll('.les[data-k]').forEach(b=>{if(!b.disabled)b.onclick=()=>openLes(b.dataset.k)});
+  document.querySelectorAll('.les[data-f]').forEach(b=>b.onclick=()=>openFile(b.dataset.f,b.querySelector('b').textContent));
+  const r=$('domRound');if(r&&canRound)r.onclick=()=>startRound(id);
+}
+function beh(k){const its=(Q[k]||[]).map(x=>S.items[x.id]).filter(Boolean);if(!its.length)return '';const done=its.filter(it=>it.ok.length>=3).length;return `<span style="font-weight:400">${done} van ${its.length} vragen 3× goed herhaald</span>`}
+
+function openFile(f,info){
+  $('lesBack').textContent='← '+domName(curDom);
+  $('frame').src=f;$('lesInfo').textContent=info;show('vLes');
+}
+function openLes(k){if(!curDom)curDom=domOf(k).id;openFile(k.toLowerCase()+'.html',`Les ${k} · na de toets ga je terug met de knop hiernaast`)}
+const lesBack=()=>{$('frame').src='about:blank';renderDom();show('vDom')};
+$('lesBack').onclick=lesBack;
+/* links in een les: terugknop naar het overzicht gaat terug naar het domein; links naar andere lessen blijven in het kader */
+$('frame').addEventListener('load',()=>{
+  let doc;try{doc=$('frame').contentDocument}catch(e){return}
+  if(!doc)return;
+  doc.querySelectorAll('a[href^="index.html"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lesBack()}));
+});
+
+addEventListener('message',e=>{
+  const m=e.data;if(!m||m.app!=='leerapp'||e.source!==$('frame').contentWindow)return;
+  const l=S.les[m.les]=S.les[m.les]||{};
+  if(m.type==='seen')l.seen=true;
+  if(m.type==='learned'){l.seen=true;if(l.learned==null){l.learned=today();addItems(m.les,today())}}
+  save();
+});
+
+/* ---------- herhaalronde ---------- */
+let R=[],ri=0,rok=0,domRound=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const qById=id=>{const k=id.slice(0,id.lastIndexOf('-'));return Q[k].find(x=>x.id===id)};
+function startRound(dom){
+  domRound=dom||null;
+  R=dom?shuffle(LL[dom].flatMap(([k])=>(Q[k]||[]).map(x=>x.id))).slice(0,MAXR):shuffle(dueList().slice(0,MAXR).map(([id])=>id));
+  ri=0;rok=0;$('revTitle').textContent=dom?'Domeinronde '+domName(dom):'Herhaalronde';show('vRev');nextQ();
+}
+function nextQ(){
+  $('revBar').style.width=(100*ri/R.length)+'%';
+  if(ri>=R.length)return endRound();
+  const x=qById(R[ri]),k=x.les;
+  $('revBody').innerHTML=`<div class="qcard"><span class="from">${k} · ${esc(lesName(k))} · vraag ${ri+1} van ${R.length}</span>${x.vis||''}<p style="font-size:19px;margin:.5em 0 0"><b>${x.q}</b></p><div class="opts">${x.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" id="fb"></div></div>`;
+  const bs=document.querySelectorAll('#revBody .opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const ok=+b.dataset.i===x.a;bs.forEach(y=>{y.disabled=true;y.style.opacity=1});bs[x.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    let msg='';const t=today();
+    if(!domRound){const it=S.items[x.id];
+      if(ok){if(!it.ok.includes(t))it.ok.push(t);it.box=Math.min(it.box+1,IV.length-1);it.due=t+IV[it.box];msg='Je ziet deze vraag over een tijdje weer.'}
+      else{it.box=0;it.due=t+1;msg='Deze vraag komt snel terug. Je niveau blijft staan.'}
+      save();}
+    if(domRound&&!ok){const it=S.items[x.id]||(S.items[x.id]={les:k,box:0,due:t+1,ok:[],learned:t});it.box=0;it.due=t+1;msg='Deze vraag komt terug in je herhaling.';save()}
+    if(ok)rok++;
+    const w=!ok&&x.w&&x.w[+b.dataset.i];
+    $('fb').innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${w?`<p>${w}</p>`:''}<p>${x.e}</p><p class="note">${msg}</p><div class="row" style="margin-top:10px"><button class="go" id="nx">${ri<R.length-1?'Volgende':'Afronden'}</button></div>`;
+    $('nx').onclick=()=>{ri++;nextQ()};
+  });
+}
+function endRound(){
+  const pct=Math.round(100*rok/R.length);let extra='';
+  if(domRound){if(pct>=80){S.domB[domRound]=true;extra=`<p><b>Domein ${esc(domName(domRound))} beheerst.</b> De mijlpaal staat op de kaart.</p>`}else extra='<p>Onder de 80%. De vragen die fout gingen, komen terug in je herhaling; probeer de domeinronde later opnieuw.</p>'}
+  else{const up=ALL.filter(([k])=>level(k)==='b').map(([k])=>k);extra=up.length?`<p>Beheerst: ${up.join(', ')}.</p>`:''}
+  save();
+  $('revBody').innerHTML=`<div class="qcard"><span style="font:500 60px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)">${rok} / ${R.length}</span><p>goed (${pct}%).</p>${extra}<div class="row" style="margin-top:12px"><button class="go" id="toMap">Naar de kaart</button></div></div>`;
+  $('toMap').onclick=goHome;
+}
+$('startRev').onclick=()=>startRound(null);
+
+/* ---------- voortgang wissen ---------- */
+$('dReset').onclick=()=>{if($('dReset').dataset.sure){S=fresh();save();delete $('dReset').dataset.sure;$('dReset').textContent='Voortgang wissen';renderHome()}else{$('dReset').dataset.sure=1;$('dReset').textContent='Tik nog een keer om alles te wissen'}};
+
+/* index.html#LI opent direct het domein (terugknop van een los geopende les) */
+renderHome();
+const fromHash=()=>{const h=location.hash.slice(1).toUpperCase();if(h&&LL[h])openDom(h)};
+fromHash();addEventListener('hashchange',fromHash);
+}
+</script>
+</body>
+</html>

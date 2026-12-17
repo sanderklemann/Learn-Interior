@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les LI3: Lichtlagen</title>
+<meta name="claude:search" content="Les uit een leerapp over interieurontwerp: lichtlagen in huis. Algemene verlichting, taakverlichting, accentverlichting en decoratief of sfeerlicht, contrastverhoudingen voor accentlicht en schakelen per laag. Theorie in blokken met bronnen, daarna de spellen Lagenschakelaar (zet in een getekende woonkamer de juiste lagen aan) en Welke laag is dit. Gemaakt voor de tablet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul,ol{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small,.strip small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.3}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* toegevoegd voor K1-K11: stalen, rijen, kaarten */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;margin:14px 0 6px}
+.strip div{aspect-ratio:1;border-radius:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin:12px 0}
+.chip{aspect-ratio:1;border-radius:16px;border:4px solid var(--line);padding:0;min-height:0;position:relative}
+.chip.sel{border-color:var(--ink)}
+.chip.ok{border-color:var(--acc)}.chip.no{border-color:var(--terra)}
+.chip b{position:absolute;left:8px;top:6px;font-size:15px;color:#000a;background:#fffc;border-radius:8px;padding:0 7px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0;min-height:70px}
+.ladder div{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line)}
+.lamps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lamps button{flex:1 1 120px}
+.stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.stage svg,.room{width:100%;height:100%;display:block}
+.room{border-radius:20px;background:var(--card);height:auto}
+.room [data-o]{cursor:pointer}
+.room .hit{stroke:var(--acc);stroke-width:6;fill:none;opacity:0;transition:opacity .2s}
+.room .hit.show{opacity:1}
+.target{display:flex;gap:14px;align-items:center;margin:8px 0}
+.target i{width:64px;height:64px;border-radius:14px;display:block;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 24px;min-height:190px;display:grid;align-content:center;font:500 25px/1.35 'Cormorant Garamond',Georgia,serif;touch-action:pan-y;user-select:none;transition:transform .25s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three button{padding:0 8px;line-height:1.2}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}
+.bars div{height:100%}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab figure{margin:0}.ab figcaption{text-align:center;font-weight:600;margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}.ladder{gap:4px}.three button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div,.card{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+/* toegevoegd voor LI/MA/ST: tegels, volgorde, foto's */
+.three{display:flex}.three button{flex:1 1 0}
+.tiles{display:grid;grid-template-columns:repeat(var(--c,2),minmax(0,1fr));gap:12px;margin-top:12px}
+.tile{display:flex;flex-direction:column;align-items:stretch;justify-content:center;text-align:left;padding:12px 16px;font-weight:500;line-height:1.3;min-height:60px}
+.tile.pic{padding:8px;gap:8px;text-align:center}
+.tile img,.tile svg,.tile i{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--line)}
+.tile.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.tile.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.seq{counter-reset:s;list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.seq li{counter-increment:s;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:0}
+.seq li::before{content:counter(s) ". ";font-weight:700;color:var(--mute)}
+.seq li.empty{border-style:dashed;color:var(--mute)}
+.seq li.ok{border-color:var(--acc)}.seq li.no{border-color:var(--terra)}
+figure.ph{margin:14px 0 8px}figure.ph img{width:100%;border-radius:14px;display:block;background:var(--line)}
+figure.ph figcaption{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.duo figure.ph{margin:10px 0 4px}
+.kaart{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
+.kaart dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+.kaart dt{color:var(--mute)}.kaart dd{margin:0}
+@media(max-width:600px){.kaart{grid-template-columns:minmax(0,1fr)}}
+
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug:active{transform:scale(.97)}
+figure.ph figcaption a{color:inherit}
+.priv{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--warn);color:var(--card)}
+figure.ph img{width:auto;max-width:100%;max-height:min(70vh,560px);margin:0 auto}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#LI">&larr; Overzicht Licht</a>
+<p class="sub">Licht · les LI3 · ongeveer 15 minuten</p>
+<h1>Lichtlagen</h1>
+<p class="sub">Algemeen licht, taaklicht, accentlicht en sfeerlicht: waarom één plafondlamp bijna nooit genoeg is.</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<section class="part show" id="p1">
+
+<div class="sum">
+<h2>In het kort</h2>
+<ol>
+<li>Goede verlichting bestaat uit lagen: <b>algemeen licht</b> voor de hele ruimte, <b>taaklicht</b> waar je iets doet, <b>accentlicht</b> op wat moet opvallen en <b>decoratief licht</b> voor de sfeer.</li>
+<li>Accent werkt door contrast: een object moet minstens enkele keren zo helder zijn als zijn omgeving om op te vallen.</li>
+<li>In huis: geef elke laag een eigen schakelaar of dimmer, zodat je per moment kiest welk licht aan is.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 5</span>
+<h3>Waarom lagen?</h3>
+<p>Eén lamp midden op het plafond moet alles tegelijk doen: de kamer verlichten, de leesplek, het schilderij en de sfeer. Dat lukt slecht. licht.de raadt in de woonkamer daarom af om op één plafondlamp te vertrouwen en adviseert verlichting die over de kamer verspreid is, met licht per zone, indirect licht voor de ruimte en sfeerlicht als aanvulling.</p>
+<p>Natural Resources Canada (het Canadese ministerie dat Energy Star uitvoert) onderscheidt vier lagen:</p>
+<table class="t">
+<tr><th>Laag</th><th>Doel</th><th>Voorbeeld</th></tr>
+<tr><td><b>Algemeen</b> (ambient)</td><td>zacht, verspreid licht dat de ruimte vult en schaduwen verzacht</td><td>indirect licht tegen het plafond, wandlampen</td></tr>
+<tr><td><b>Taak</b></td><td>extra licht voor een bepaalde bezigheid</td><td>leeslamp, licht onder keukenkastjes</td></tr>
+<tr><td><b>Accent</b></td><td>aandacht op kunst, foto's of bouwkundige details</td><td>richtbare spot op een schilderij</td></tr>
+<tr><td><b>Decoratief</b></td><td>armaturen die vooral mooi zijn om te zien</td><td>kroonluchter, sierlijke wandlamp</td></tr>
+</table>
+<p>licht.de noemt de laatste laag <b>sfeerlicht</b>: dat moet vooral gloeien in plaats van schijnen, en is het mooist 's avonds.</p>
+<p class="cite">licht.de, licht.wissen 14: Ideas for Good Home Lighting (2009), p. 12-19 · Natural Resources Canada, Home Lighting Design Guide (2014)</p>
+<a class="more" href="https://natural-resources.canada.ca/energy-efficiency/energy-star/home-lighting-design-guide-pocket-book" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>Design Expert&#x27;s Guide to Lighting Your Interior</b>
+<span class="meta">kanaal House &amp; Garden · 8:36</span><br>
+<span class="chk">Lichtontwerper laat lagen in een echt huis zien.</span><br>
+<a href="https://www.youtube.com/watch?v=rKX383X8lGU" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">2 van 5</span>
+<h3>Algemeen en taak: samen, niet los</h3>
+<p>Taaklicht alleen, in een verder donkere kamer, geeft een fel eiland in het donker. Je ogen moeten dan steeds wisselen tussen heel licht en heel donker. Voor werkplekken geeft licht.de als richtlijn dat het werkvlak niet meer dan <b>3 keer</b> zo helder mag zijn als de directe omgeving, en niet meer dan <b>10 keer</b> zo helder als verder weg gelegen vlakken.</p>
+<div class="bars" style="height:40px"><div style="flex:1;background:#5b5446"></div><div style="flex:3;background:#a89a7c"></div><div style="flex:3;background:#f4e7c2"></div><div style="flex:3;background:#a89a7c"></div><div style="flex:1;background:#5b5446"></div></div>
+<p class="cite" style="text-align:center">verre omgeving · directe omgeving · werkvlak</p>
+<p>Daarnaast: leeslicht komt volgens licht.de het best van opzij of van achter de lezer, niet van voren, om verblinding te voorkomen.</p>
+<p><span class="flag">Ontwerpregel</span> De verhoudingen 3:1 en 10:1 komen uit de richtlijnen voor werkplekken. Thuis zijn ze een nuttige richtlijn, geen eis.</p>
+<p class="cite">licht.de, licht.wissen 01 (2016), p. 14 en 22 · licht.wissen 14 (2009), p. 19</p>
+<a class="more" href="https://www.licht.de/fileadmin/Publications/licht-wissen/1608_lw01_E_Artificial_Light_web.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq1"></div>
+
+<article class="blk">
+<span class="n">3 van 5</span>
+<h3>Accent: het werkt door contrast</h3>
+<p>Een schilderij valt op omdat het helderder is dan zijn omgeving, niet omdat er veel licht op valt. Het Lighting Design Lab in Seattle geeft deze verhoudingen tussen object en omgeving:</p>
+<div id="d3"></div>
+<p>Het Lighting Research Center (Rensselaer) voegt toe: zet accentlampen dicht bij het object, kies armaturen waarbij je de lamp zelf niet ziet, en maak het algemene licht rond het object lager in plaats van het accent feller. Een achtergrond die sterk contrasteert met het object vraagt minder licht. En: te veel accenten maken een ruimte onrustig.</p>
+<p><span class="flag">Vuistregel</span> De verhoudingen zijn praktijkregels uit de lichtontwerppraktijk.</p>
+<p class="cite">Lighting Design Lab, Accent lighting ratios · Lighting Research Center en NYSERDA, Lighting Patterns for Homes: Accent Lighting</p>
+<a class="more" href="https://www.lrc.rpi.edu/patternbook/techniques/accent.asp" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">4 van 5</span>
+<h3>Schakelen per laag</h3>
+<p>Lagen hebben pas zin als je ze los kunt bedienen. Natural Resources Canada adviseert een schakelaar of dimmer per laag. licht.de gaat verder: geef waar het kan elke lamp in een kamer een eigen groep, en maak lampen naast de bank en leeslampen dimbaar. Het LRC wijst nog op een voordeel: accentlampen op een eigen schakelaar branden alleen als je ze nodig hebt, wat ook lichtgevoelige foto's en kunst spaart.</p>
+<p class="cite">Natural Resources Canada (2014) · licht.de, licht.wissen 14 (2009), p. 15, 19 en 29 · LRC, Accent Lighting</p>
+<a class="more" href="https://www.licht.de/fileadmin/Publications/licht-wissen/0908_lw14_E_Home_Lighting_web.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<article class="blk">
+<span class="n">5 van 5</span>
+<h3>Wat betekent dit in huis?</h3>
+<ul>
+<li><b>Begin bij wat er in de kamer gebeurt:</b> lezen, koken, eten, televisie, praten. Elke bezigheid krijgt zijn eigen licht.</li>
+<li><b>Zorg altijd voor wat algemeen licht</b> naast een taaklamp, zodat het contrast niet te groot wordt.</li>
+<li><b>Kies weinig accenten,</b> en maak ze sterker door het licht eromheen lager te houden.</li>
+<li><b>Laat decoratieve lampen gloeien</b> en geef ze een dimmer.</li>
+<li><b>Eén groep per laag</b>, liefst dimbaar.</li>
+</ul>
+<p class="cite">Toepassing van de bronnen hierboven</p>
+</article>
+
+<details>
+<summary>Verdieping: lagen per ruimte</summary>
+<div>
+<ul>
+<li><b>Keuken:</b> taaklicht onder de voorkant van de bovenkastjes (Natural Resources Canada); plafondlampen niet midden in de keuken maar dichter bij de kastjes, zodat je niet in je eigen schaduw staat (licht.de: 50-80 cm uit de kasten bij een plafond van 2,5-3 m).</li>
+<li><b>Eetkamer:</b> een kroonluchter niet het werk van alle lagen laten doen; houd hem gedimd en vul aan met licht op de wanden (Natural Resources Canada). licht.de: hanglamp ongeveer 60 cm boven het tafelblad.</li>
+<li><b>Badkamer:</b> sterk licht op het gezicht bij de spiegel, liefst links en rechts ervan (zie les LI6).</li>
+<li><b>Slaapkamer:</b> per kant van het bed een eigen dimbare leeslamp, en het algemene licht ook vanuit bed te bedienen (licht.de).</li>
+</ul>
+<p class="cite">Natural Resources Canada (2014) · licht.de, licht.wissen 14 (2009), p. 26-33 en 48-51</p>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>licht.de (2009). <a href="https://www.licht.de/fileadmin/Publications/licht-wissen/0908_lw14_E_Home_Lighting_web.pdf" target="_blank" rel="noopener">licht.wissen 14: Ideas for Good Home Lighting</a>.</li>
+<li>licht.de (2016). <a href="https://www.licht.de/fileadmin/Publications/licht-wissen/1608_lw01_E_Artificial_Light_web.pdf" target="_blank" rel="noopener">licht.wissen 01: Lighting with Artificial Light</a>.</li>
+<li>Natural Resources Canada (2014). <a href="https://natural-resources.canada.ca/energy-efficiency/energy-star/home-lighting-design-guide-pocket-book" target="_blank" rel="noopener">Home Lighting Design Guide (pocket book)</a>.</li>
+<li>Lighting Design Lab. <a href="https://www.lightingdesignlab.com/node/820" target="_blank" rel="noopener">Accent lighting ratios</a>.</li>
+<li>Lighting Research Center en NYSERDA. <a href="https://www.lrc.rpi.edu/patternbook/techniques/accent.asp" target="_blank" rel="noopener">Lighting Patterns for Homes: Accent Lighting</a>.</li>
+<li>House &amp; Garden. <a href="https://www.youtube.com/watch?v=rKX383X8lGU" target="_blank" rel="noopener">Design Expert&#x27;s Guide to Lighting Your Interior</a> (video).</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+<section class="part" id="p2">
+<section id="g1">
+<div class="head"><h2 id="gt"></h2><span class="step" id="s1"></span></div>
+<p id="q1" style="font-size:19px;margin:0 0 10px"></p>
+<div id="ga"></div>
+<div class="res" id="r1" hidden></div>
+</section>
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+</section>
+<p class="foot">De woonkamer in het spel is een vereenvoudigde tekening; echte lichtniveaus hangen af van lampen, afstanden en kleuren.</p>
+</div></main>
+
+<script>
+{
+const LES='LI3';
+const $=id=>document.getElementById(id);
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
+
+/* ---------- vraag-component (zelfde als K6) ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+/* ---------- kleurrekenen ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const gam=c=>{c=Math.max(0,Math.min(1,c));return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function fromLab([L,a,b]){
+  const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,ft=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);
+  const x=ft(fx)*.95047,y=ft(fy),z=ft(fz)*1.08883;
+  return [3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(gam);
+}
+const lch=(L,C,h)=>fromLab([L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)]);
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const Y=rgb=>{const [r,g,b]=rgb.map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`;
+const grey=rgb=>{const v=gam(Y(rgb)/100);return [v,v,v]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---------- kaartspel: tikken of vegen ---------- */
+function cards(el,items,labels,onDone){
+  let i=0,good=0;
+  function show(){
+    const it=items[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 8px">Kaart ${i+1} van ${items.length} · veeg naar links of rechts, of tik</p><div class="card" id="cd">${it.t}</div><div class="three">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><div class="res" id="cr" hidden></div>`;
+    const cd=el.querySelector('#cd');let x0=null;
+    cd.onpointerdown=e=>{x0=e.clientX};
+    cd.onpointermove=e=>{if(x0!==null)cd.style.transform=`translateX(${(e.clientX-x0)/3}px) rotate(${(e.clientX-x0)/40}deg)`};
+    cd.onpointerup=cd.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;cd.style.transform='';if(Math.abs(dx)>70)pick(dx<0?0:labels.length-1)};
+    el.querySelectorAll('.three button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  }
+  function pick(k){
+    const it=items[i],ok=k==it.a;if(ok)good++;
+    el.querySelectorAll('.three button').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j==it.a)b.classList.add('on')});
+    const r=el.querySelector('#cr');
+    r.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Het is: '+labels[it.a].toLowerCase()}</b><p>${it.e}</p><div class="row" style="margin-top:10px"><button class="go" id="cn">${i<items.length-1?'Volgende kaart':'Verder'}</button></div>`;
+    r.hidden=false;
+    el.querySelector('#cn').onclick=()=>{if(i<items.length-1){i++;show()}else onDone(good,items.length)};
+  }
+  show();
+}
+
+/* ---------- begripsvragen en eindscherm ---------- */
+let iq=0,score=0,order=[],seen=new Set();
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  tell({type:'learned',firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+
+/* ---------- spellenreeks (LI/MA/ST) ---------- */
+/* Elke les definieert GAMES=[{t:'Titel',run:done=>{}}] en Q (begripsvragen). */
+let GI=0,GS=[];
+function runGames(){GI=0;GS=[];$('g2').hidden=true;$('g1').hidden=false;nextGame()}
+function nextGame(){
+  if(GI>=GAMES.length){startQ();return}
+  const g=GAMES[GI];$('gt').textContent=g.t;$('r1').hidden=true;$('q1').innerHTML='';
+  g.run((good,total)=>{GS.push([g.t,good,total]);GI++;nextGame();scrollTo({top:0})});
+}
+function stepTxt(r,n){$('s1').textContent=`Spel ${GI+1} van ${GAMES.length} · ronde ${r+1} van ${n}`}
+function feedback(ok,head,html,label,cb){
+  const col=ok===null?'var(--acc)':ok?'var(--acc)':'var(--terra)';
+  $('r1').innerHTML=`<b class="big" style="color:${col}">${head}</b><p>${html}</p><div class="row" style="margin-top:12px"><button class="go" id="nx">${label}</button></div>`;
+  $('r1').hidden=false;$('nx').onclick=cb;
+  $('r1').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+const nextLbl=(i,n)=>i<n-1?'Volgende ronde':(GI<GAMES.length-1?'Naar het volgende spel':'Naar de begripsvragen');
+const fig=o=>o.img?`<img src="${o.img}" alt="${o.alt||o.t||''}" loading="lazy">`:o.svg?o.svg:o.sw?`<i style="display:block;aspect-ratio:4/3;background:${o.sw}"></i>`:'';
+
+/* Kies-spel: tik de juiste tegel (beeld of tekst) */
+function pickGame(R,opt={}){return done=>{
+  let i=0,good=0;const R2=opt.shuffle===false?R:R;
+  function load(){
+    const r=R2[i];stepTxt(i,R2.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    const cols=r.cols||opt.cols||Math.min(r.opts.length,r.opts.some(o=>o.img||o.svg||o.sw)?2:1);
+    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${r.opts.map((o,k)=>`<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${o.t||''}</span></button>`).join('')}</div>`;
+    $('ga').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
+      const k=+b.dataset.a,ok=k==r.a;if(ok)good++;
+      $('ga').querySelectorAll('.tile').forEach((x,j)=>{x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
+      feedback(ok,ok?'Goed':'Niet helemaal',((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
+    });
+  }
+  load();
+}}
+
+/* Schuif-spel: schat een waarde met één grote schuif */
+function sliderGame(R){return done=>{
+  let i=0,good=0;
+  function load(){
+    const r=R[i];stepTxt(i,R.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    const f=r.fmt||(v=>v+(r.unit?' '+r.unit:''));
+    $('ga').innerHTML=`<div id="sv">${r.vis?r.vis(r.start):''}</div><div class="slide"><label for="sl" class="sub">${r.lab||'Jouw schatting'}: <b id="slv">${f(r.start)}</b></label><input type="range" id="sl" min="${r.min}" max="${r.max}" step="${r.step||1}" value="${r.start}"></div><div class="row"><button class="go" id="sld">${r.btn||'Dit is mijn antwoord'}</button></div>`;
+    $('sl').oninput=()=>{const v=+$('sl').value;$('slv').textContent=f(v);if(r.vis)$('sv').innerHTML=r.vis(v)};
+    $('sld').onclick=()=>{
+      const v=+$('sl').value,d=Math.abs(v-r.ans),t=r.tol||[0,0];let ok=d<=t[0],half=d<=t[1];if(r.range){const[lo,hi]=r.range;ok=v>=lo&&v<=hi;half=v>=lo*.7&&v<=hi*1.3}if(ok)good++;
+      $('sl').disabled=true;$('sld').hidden=true;
+      feedback(ok,ok?'Goed':half?'Dichtbij':'Een flink verschil',`Jij koos ${f(v)}; ${r.ansTxt||'het antwoord is '+f(r.ans)}. ${r.why}`,nextLbl(i,R.length),()=>{if(i<R.length-1){i++;load()}else done(good,R.length)});
+    };
+  }
+  load();
+}}
+
+/* Volgorde-spel: tik de items in de goede volgorde (bv. oud naar nieuw) */
+function orderGame(R){return done=>{
+  let i=0,good=0,tot=0;
+  function load(){
+    const r=R[i];stepTxt(i,R.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    const items=shuf(r.items.map((x,k)=>Object.assign({k},x)));let seq=[];
+    function draw(){
+      $('ga').innerHTML=`<ol class="seq">${seq.map(k=>`<li>${r.items[k].t}</li>`).join('')}${seq.length<items.length?'<li class="empty">tik hieronder</li>':''}</ol><div class="tiles" style="--c:${r.cols||2}">${items.map(o=>`<button class="tile${o.img?' pic':''}" data-a="${o.k}" ${seq.includes(o.k)?'disabled':''}>${fig(o)}<span>${o.t}</span></button>`).join('')}</div><div class="row" style="margin-top:10px">${seq.length&&seq.length<items.length?'<button id="undo">Laatste terug</button>':''}</div>`;
+      $('ga').querySelectorAll('.tile:not([disabled])').forEach(b=>b.onclick=()=>{seq.push(+b.dataset.a);if(seq.length==items.length)check();else draw()});
+      if($('undo'))$('undo').onclick=()=>{seq.pop();draw()};
+    }
+    function check(){
+      const right=r.items.map((x,k)=>k).sort((a,b)=>r.items[a].y-r.items[b].y);
+      let n=0;seq.forEach((k,j)=>{if(k==right[j])n++});good+=n;tot+=seq.length;
+      $('ga').innerHTML=`<ol class="seq done">${right.map((k,j)=>`<li class="${seq[j]==k?'ok':'no'}"><b>${r.items[k].yt||r.items[k].y}</b> ${r.items[k].t}${seq[j]==k?'':` <span class="sub">(jij: ${r.items[seq[j]].t})</span>`}</li>`).join('')}</ol>`;
+      feedback(n==seq.length,`${n} van ${seq.length} op de goede plek`,r.why,nextLbl(i,R.length),()=>{if(i<R.length-1){i++;load()}else done(good,tot)});
+    }
+    draw();
+  }
+  load();
+}}
+
+/* Veegspel: kaarten met 2 of 3 bakjes (gebruikt cards() uit common.js) */
+function swipeGame(items,labels){return done=>{
+  $('s1').textContent=`Spel ${GI+1} van ${GAMES.length}`;$('q1').innerHTML=labels.q||'';$('r1').hidden=true;
+  cards($('ga'),items,labels.l,(g,n)=>done(g,n));
+}}
+
+/* Scènespel: getekende ruimte (SVG) met knoppen die de toestand veranderen; tik een voorwerp of kies een antwoord */
+function sceneGame(R){return done=>{
+  let i=0,good=0,st={},fin=false;
+  function draw(){const r=R[i];$('scn').innerHTML=r.draw(st);if(r.tap&&!fin)$('scn').querySelectorAll('[data-o]').forEach(g=>g.onclick=()=>answer(g.dataset.o))}
+  function load(){
+    const r=R[i];fin=false;st=Object.assign({},r.init||{});stepTxt(i,R.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    $('ga').innerHTML=(r.ctrls||[]).map((c,ci)=>`<div class="lamps" data-c="${ci}">${c.label?`<span class="sub" style="flex-basis:100%">${c.label}</span>`:''}${c.opts.map(([v,l])=>`<button data-v="${v}" class="${(c.multi?st[c.k]&&st[c.k].includes(v):st[c.k]==v)?'on':''}">${l}</button>`).join('')}</div>`).join('')+`<svg class="room" id="scn" viewBox="${r.view||'0 0 800 470'}" role="img" aria-label="${r.aria||'Getekende ruimte'}"></svg><div class="row" style="margin-top:14px" id="sca">${r.tap?`<span class="sub">${r.hint||'Tik op de plek in de tekening.'}</span>`:r.choices.map(([v,l])=>`<button data-a="${v}"${r.choices.length==1?' class="go"':''}>${l}</button>`).join('')}</div>`;
+    (r.ctrls||[]).forEach((c,ci)=>$('ga').querySelectorAll(`[data-c="${ci}"] button`).forEach(b=>b.onclick=()=>{
+      const v=b.dataset.v;
+      if(c.multi){const a=st[c.k]||[];st[c.k]=a.includes(v)?a.filter(x=>x!=v):a.concat(v);b.classList.toggle('on')}
+      else{st[c.k]=v;$('ga').querySelectorAll(`[data-c="${ci}"] button`).forEach(x=>x.classList.toggle('on',x==b))}
+      draw()}));
+    $('sca').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>answer(b.dataset.a));
+    draw();
+  }
+  function answer(a){
+    if(fin)return;const r=R[i];
+    const good1=typeof r.ans=='function'?r.ans(st):r.ans,ok=Array.isArray(good1)?good1.includes(a):a==good1;fin=true;if(ok)good++;st._done=1;draw();
+    const g=Array.isArray(good1)?good1[0]:good1,h=$('h-'+g);if(h)h.classList.add('show');
+    $('sca').querySelectorAll('button').forEach(b=>{b.disabled=true;b.style.opacity=1;if(b.dataset.a==g)b.classList.add('on')});
+    feedback(ok,ok?'Goed gezien':'Net niet',(r.why(st,a,ok)),nextLbl(i,R.length),()=>{if(i<R.length-1){i++;load()}else done(good,R.length)});
+  }
+  load();
+}}
+
+const SUMMARY=()=>GS.map(([t,g,n])=>`Bij ${t} had je <b>${g} van ${n}</b> goed.`).join(' ');
+const RESET=()=>runGames();
+
+/* Tijdlijn voor stijlgeschiedenis: tijdlijn(['Rococo']) markeert die stijl */
+const TLS=[['Renaissance',1450,1600,0],['Barok',1600,1710,1],['Régence',1710,1735,0],['Rococo',1730,1760,1],['Neoclassicisme',1760,1830,2],['Historisme',1840,1876,0],['Art nouveau',1880,1914,1],['Wiener Werkstätte',1903,1932,2],['De Stijl',1917,1931,3],['Bauhaus',1919,1933,0],['Art deco',1920,1940,4],['Midcentury',1945,1970,1],['Memphis',1980,1987,0]];
+function tijdlijn(hl=[]){
+  const x=y=>40+(y-1450)/(2000-1450)*680;
+  return `<svg viewBox="0 0 760 215" style="width:100%;display:block;margin:10px 0" role="img" aria-label="Tijdlijn van interieurstijlen, 1450 tot 2000"><rect width="760" height="215" rx="14" fill="var(--bg)"/><line x1="40" y1="182" x2="720" y2="182" stroke="var(--mute)" stroke-width="2"/>${[1500,1600,1700,1800,1900,2000].map(y=>`<line x1="${x(y)}" y1="178" x2="${x(y)}" y2="186" stroke="var(--mute)"/><text x="${x(y)}" y="203" text-anchor="middle" font-family="Outfit" font-size="13" fill="var(--mute)">${y}</text>`).join('')}${TLS.map(([n,a,b,r])=>{const on=hl.includes(n),yy=36+r*30;return `<rect x="${x(a)}" y="${yy}" width="${Math.max(4,x(b)-x(a))}" height="14" rx="5" fill="${on?'var(--terra)':'var(--acc)'}" opacity="${on?1:.35}"/><text x="${x(a)}" y="${yy-3}" font-family="Outfit" font-size="${on?13:11}" font-weight="${on?700:400}" fill="var(--ink)" opacity="${on?1:.6}">${n}</text>`}).join('')}<text x="40" y="16" text-anchor="start" font-family="Outfit" font-size="11" fill="var(--mute)">bloeitijd bij benadering</text></svg>`;
+}
+
+/* ================= les LI3 ================= */
+$('d3').innerHTML=[['2 : 1','zichtbaar, maar vlak',2],['5 : 1','duidelijk middelpunt',5],['10 : 1','minimum voor een sterk accent',10],['15 : 1','dramatisch',15]].map(([r,t,v])=>`<div style="display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center;margin:6px 0"><b>${r}</b><div style="display:flex;height:30px;border-radius:8px;overflow:hidden;background:#3b362e"><div style="margin:4px auto;width:30%;border-radius:4px;background:hsl(42 70% ${Math.min(92,22+v*4.6)}%)"></div></div><span>${t}</span></div>`).join('');
+
+quiz($('mq1'),{lab:'Even testen',q:'Iemand leest met een felle leeslamp in een verder pikdonkere kamer. Wat is het probleem?',
+ o:['Te weinig licht op het boek','Te groot contrast tussen boek en omgeving','Verkeerde kleurtemperatuur'],a:1,
+ w:['Op het boek is genoeg licht; het gaat om wat eromheen gebeurt.',,'De kleur van het licht is hier niet het probleem.'],
+ e:'Werkvlak en directe omgeving mogen niet te veel verschillen (richtlijn 3:1). Een beetje algemeen licht maakt lezen rustiger voor de ogen.'});
+quiz($('mq2'),{lab:'Even testen',q:'Een schilderij valt niet op, hoewel er een spot op staat. Wat helpt volgens het LRC het meest?',
+ o:['Een fellere spot','Het algemene licht rond het schilderij lager maken','Een tweede plafondlamp'],a:1,
+ w:['Kan ook, maar kost meer energie en geeft sneller verblinding.',,'Meer algemeen licht verkleint juist het contrast.'],
+ e:'Accent werkt door contrast. Minder licht in de omgeving verhoogt de verhouding object : omgeving.'});
+
+/* spel 1: lagenschakelaar */
+const LAY=[['alg','Algemeen'],['taak','Taak'],['acc','Accent'],['dec','Sfeer']];
+function liv(st){
+  const on=k=>(st.l||[]).includes(k),A=on('alg'),T=on('taak'),C=on('acc'),D=on('dec');
+  const lv=(A?.55:0)+(D?.12:0)+(T?.08:0)+(C?.05:0);
+  const wall=`hsl(36 25% ${12+lv*75}%)`,floor=`hsl(28 30% ${8+lv*45}%)`;
+  return `<rect width="800" height="470" fill="${wall}"/><rect y="360" width="800" height="110" fill="${floor}"/>
+  ${A?'<rect x="0" y="0" width="800" height="40" fill="#fff3d0" opacity=".7"/><rect x="0" y="40" width="800" height="90" fill="url(#gl)"/>':''}
+  <defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d0" stop-opacity=".45"/><stop offset="1" stop-color="#fff3d0" stop-opacity="0"/></linearGradient><radialGradient id="rg"><stop offset="0" stop-color="#fff1c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff1c4" stop-opacity="0"/></radialGradient></defs>
+  ${C?'<path d="M470 20 L380 70 L560 70Z" fill="#fff1c4" opacity=".0"/><polygon points="470,24 400,80 600,210 640,170" fill="#fff1c4" opacity=".25"/>':''}
+  <rect x="420" y="80" width="200" height="130" rx="3" fill="${C?'#2f5fb0':'hsl(220 30% '+(10+lv*40)+'%)'}" stroke="#2a2420" stroke-width="8"/>${C?'<rect x="420" y="80" width="200" height="130" fill="#fff8" opacity=".25"/>':''}
+  <circle cx="470" cy="22" r="10" fill="${C?'#fff1c4':'#555'}"/>
+  <rect x="80" y="250" width="200" height="110" rx="24" fill="hsl(150 18% ${10+lv*40+(T?12:0)}%)"/><rect x="60" y="280" width="50" height="90" rx="18" fill="hsl(150 18% ${9+lv*38+(T?10:0)}%)"/><rect x="250" y="280" width="50" height="90" rx="18" fill="hsl(150 18% ${9+lv*38+(T?10:0)}%)"/>
+  <line x1="330" y1="360" x2="330" y2="200" stroke="#2a2420" stroke-width="6"/><path d="M300 200 h60 l-12 -34 h-36z" fill="${T?'#fff1c4':'#6b6256'}"/>${T?'<polygon points="306,200 354,200 300,330 150,330" fill="#fff1c4" opacity=".35"/>':''}
+  <rect x="690" y="300" width="60" height="60" rx="6" fill="hsl(30 20% ${10+lv*40}%)"/><circle cx="720" cy="280" r="${D?60:22}" fill="${D?'url(#rg)':'#6b6256'}"/><circle cx="720" cy="280" r="16" fill="${D?'#ffd98a':'#6b6256'}"/>
+  <text x="400" y="450" text-anchor="middle" font-size="18" fill="${lv>.3?'#1e1e1c':'#eee'}" font-family="Outfit">${(st.l||[]).length?'aan: '+LAY.filter(([k])=>on(k)).map(x=>x[1].toLowerCase()).join(', '):'alle lampen uit'}</text>`;
+}
+const eq=(a,b)=>a.length==b.length&&a.every(x=>b.includes(x));
+const ctr=[{k:'l',multi:true,label:'Tik op een laag om hem aan of uit te zetten.',opts:LAY}];
+const G1=sceneGame([
+ {q:'Je wilt in de stoel een boek lezen, rustig voor de ogen. Zet de juiste lagen aan en tik op <b>Klaar</b>.',init:{l:[]},ctrls:ctr,draw:liv,choices:[['ok','Klaar']],ans:st=>eq(st.l,['alg','taak'])?'ok':'x',why:(st,a,ok)=>(ok?'':'Het antwoord is algemeen licht plus taaklicht. ')+'De leeslamp geeft licht op het boek; wat algemeen licht houdt het contrast met de rest van de kamer klein (richtlijn 3:1).'},
+ {q:'Je wilt het schilderij zo sterk mogelijk laten opvallen. Zet de lagen zo dat het contrast het grootst is.',init:{l:['alg','acc']},ctrls:ctr,draw:liv,choices:[['ok','Klaar']],ans:st=>(st.l.includes('acc')&&!st.l.includes('alg'))?'ok':'x',why:(st,a,ok)=>(ok?'':'Het accent moet aan en het algemene licht uit. ')+'Minder licht rondom verhoogt de verhouding tussen object en omgeving; dat werkt beter dan een fellere spot.'},
+ {q:'Je stofzuigt de kamer. Welke laag heb je in elk geval nodig?',init:{l:['dec']},ctrls:ctr,draw:liv,choices:[['ok','Klaar']],ans:st=>st.l.includes('alg')?'ok':'x',why:(st,a,ok)=>(ok?'':'Algemeen licht moet aan. ')+'Voor schoonmaken wil je de hele ruimte gelijkmatig zien. Dat is de taak van het algemene licht.'},
+ {q:'Een rustige avond met een gesprek. Licht dat vooral gloeit, niet schijnt. Welke lagen?',init:{l:['alg','taak']},ctrls:ctr,draw:liv,choices:[['ok','Klaar']],ans:st=>(st.l.includes('dec')&&!st.l.includes('alg')&&!st.l.includes('taak'))?'ok':'x',why:(st,a,ok)=>(ok?'':'Het antwoord is sfeerlicht, eventueel met het accent. ')+'licht.de: sfeerlicht moet gloeien in plaats van schijnen en is het mooist \'s avonds. Taaklicht en fel algemeen licht horen daar niet bij.'}
+]);
+/* spel 2: welke laag */
+const lo=LAY.map(([,t])=>({t:t=='Sfeer'?'Decoratief / sfeer':t}));
+const G2=pickGame(shuf([
+ {q:'Lichtlijn onder de keukenkastjes, boven het aanrecht.',opts:lo,a:1,why:'Dat is taaklicht: extra licht op het werkvlak voor het koken.'},
+ {q:'Richtbare spot op een beeld in de vensterbank.',opts:lo,a:2,why:'Accentlicht trekt de aandacht naar een object.'},
+ {q:'Verborgen lichtlijn die het plafond aanstraalt.',opts:lo,a:0,why:'Indirect licht tegen het plafond verspreidt zich zacht door de ruimte: algemeen licht.'},
+ {q:'Gedimde glazen kroonluchter boven de eettafel, vooral om naar te kijken.',opts:lo,a:3,why:'Natural Resources Canada noemt kroonluchters als voorbeeld van decoratief licht; laat hem niet al het licht leveren.'},
+ {q:'Leeslamp met verstelbare kop naast het bed.',opts:lo,a:1,why:'Licht voor één bezigheid (lezen) is taaklicht.'},
+ {q:'Grondspot die een grote plant van onderen aanlicht.',opts:lo,a:2,why:'Een object laten opvallen is accentlicht.'}
+]),{cols:2});
+const GAMES=[{t:'Lagenschakelaar',run:G1},{t:'Welke laag?',run:G2}];
+
+const Q=[
+ {q:'Welke vier lagen onderscheidt Natural Resources Canada?',o:['Algemeen, taak, accent en decoratief','Warm, neutraal, koel en daglicht','Plafond, wand, vloer en tafel'],a:0,w:[,'Dat zijn lichtkleuren (les K8).','Dat zijn plekken, geen functies.'],e:'Lagen zijn functies van licht: de ruimte vullen, een bezigheid ondersteunen, iets laten opvallen en sfeer geven.'},
+ {q:'Waarom raadt licht.de af om in de woonkamer op één plafondlamp te vertrouwen?',o:['Die verbruikt te veel stroom','Die kan niet alle functies tegelijk goed vervullen','Plafondlampen zijn verboden in woonkamers'],a:1,w:['Het gaat om lichtkwaliteit, niet om verbruik.',,'Daar bestaat geen regel voor.'],e:'licht.de adviseert verspreide verlichting met licht per zone, indirect licht en sfeerlicht.'},
+ {q:'Wat is volgens het Lighting Design Lab ongeveer het minimum voor een sterk accent?',o:['2 : 1','10 : 1','100 : 1'],a:1,w:['2:1 is zichtbaar, maar vlak.',,'Dat is ver boven de genoemde verhoudingen.'],e:'5:1 geeft een duidelijk middelpunt, 10:1 een sterk accent en 15:1 een dramatisch effect.'},
+ {q:'Waar komt leeslicht volgens licht.de het best vandaan?',o:['Van voren','Van opzij of van achter de lezer','Recht van boven, hoog aan het plafond'],a:1,w:['Licht van voren verblindt.',,'Dan zit je met je hoofd in je eigen licht.'],e:'Licht van opzij of achter voorkomt verblinding en valt op het boek.'},
+ {q:'Wat is het verschil tussen accentlicht en decoratief licht?',o:['Accent belicht iets anders; decoratief licht is zelf het mooie object','Er is geen verschil','Decoratief licht is altijd feller'],a:0,w:[,'Ze hebben een andere functie.','Decoratief licht moet juist gloeien.'],e:'Een spot op een schilderij is accent; een kroonluchter die je bekijkt is decoratief.'},
+ {q:'Waarom zet je accentlampen op een eigen schakelaar?',o:['Zodat ze alleen branden als je ze nodig hebt','Omdat het verplicht is','Omdat ze anders flikkeren'],a:0,w:[,'Het is advies, geen verplichting.','Schakelen heeft daar niets mee te maken.'],e:'Het LRC noemt het voordeel: minder energie en minder licht op lichtgevoelige foto\'s en kunst.'}
+];
+const TIP='Onthoud: per bezigheid een laag, per laag een schakelaar. Accent ontstaat door contrast, niet door veel licht.';
+runGames();
+}
+</script>
+</body>
+</html>

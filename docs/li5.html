@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les LI5: Verblinding en contrast</title>
+<meta name="claude:search" content="Les uit een leerapp over interieurontwerp: verblinding en contrast. Fysiologische en psychologische verblinding, directe en gereflecteerde verblinding, afschermhoeken, spiegelingen in beeldschermen en glanzende vlakken, helderheidsverhoudingen en reflectie van plafond, wanden en vloer. Theorie met bronnen, daarna de spellen Waar zit de verblinding (tik de lamp aan) en Direct of gereflecteerd (kaarten vegen). Gemaakt voor de tablet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul,ol{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small,.strip small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.3}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* toegevoegd voor K1-K11: stalen, rijen, kaarten */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;margin:14px 0 6px}
+.strip div{aspect-ratio:1;border-radius:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin:12px 0}
+.chip{aspect-ratio:1;border-radius:16px;border:4px solid var(--line);padding:0;min-height:0;position:relative}
+.chip.sel{border-color:var(--ink)}
+.chip.ok{border-color:var(--acc)}.chip.no{border-color:var(--terra)}
+.chip b{position:absolute;left:8px;top:6px;font-size:15px;color:#000a;background:#fffc;border-radius:8px;padding:0 7px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0;min-height:70px}
+.ladder div{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line)}
+.lamps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lamps button{flex:1 1 120px}
+.stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.stage svg,.room{width:100%;height:100%;display:block}
+.room{border-radius:20px;background:var(--card);height:auto}
+.room [data-o]{cursor:pointer}
+.room .hit{stroke:var(--acc);stroke-width:6;fill:none;opacity:0;transition:opacity .2s}
+.room .hit.show{opacity:1}
+.target{display:flex;gap:14px;align-items:center;margin:8px 0}
+.target i{width:64px;height:64px;border-radius:14px;display:block;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 24px;min-height:190px;display:grid;align-content:center;font:500 25px/1.35 'Cormorant Garamond',Georgia,serif;touch-action:pan-y;user-select:none;transition:transform .25s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three button{padding:0 8px;line-height:1.2}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}
+.bars div{height:100%}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab figure{margin:0}.ab figcaption{text-align:center;font-weight:600;margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}.ladder{gap:4px}.three button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div,.card{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+/* toegevoegd voor LI/MA/ST: tegels, volgorde, foto's */
+.three{display:flex}.three button{flex:1 1 0}
+.tiles{display:grid;grid-template-columns:repeat(var(--c,2),minmax(0,1fr));gap:12px;margin-top:12px}
+.tile{display:flex;flex-direction:column;align-items:stretch;justify-content:center;text-align:left;padding:12px 16px;font-weight:500;line-height:1.3;min-height:60px}
+.tile.pic{padding:8px;gap:8px;text-align:center}
+.tile img,.tile svg,.tile i{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--line)}
+.tile.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.tile.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.seq{counter-reset:s;list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.seq li{counter-increment:s;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:0}
+.seq li::before{content:counter(s) ". ";font-weight:700;color:var(--mute)}
+.seq li.empty{border-style:dashed;color:var(--mute)}
+.seq li.ok{border-color:var(--acc)}.seq li.no{border-color:var(--terra)}
+figure.ph{margin:14px 0 8px}figure.ph img{width:100%;border-radius:14px;display:block;background:var(--line)}
+figure.ph figcaption{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.duo figure.ph{margin:10px 0 4px}
+.kaart{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
+.kaart dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+.kaart dt{color:var(--mute)}.kaart dd{margin:0}
+@media(max-width:600px){.kaart{grid-template-columns:minmax(0,1fr)}}
+
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug:active{transform:scale(.97)}
+figure.ph figcaption a{color:inherit}
+.priv{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--warn);color:var(--card)}
+figure.ph img{width:auto;max-width:100%;max-height:min(70vh,560px);margin:0 auto}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#LI">&larr; Overzicht Licht</a>
+<p class="sub">Licht · les LI5 · ongeveer 15 minuten</p>
+<h1>Verblinding en contrast</h1>
+<p class="sub">Waarom een lamp kan hinderen terwijl er genoeg licht is, en hoe je dat voorkomt.</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<section class="part show" id="p1">
+
+<div class="sum">
+<h2>In het kort</h2>
+<ol>
+<li><b>Verblinding</b> ontstaat door te grote helderheidsverschillen in je gezichtsveld: een kale lamp, de zon, of een spiegeling ervan.</li>
+<li>Je onderscheidt <b>directe</b> verblinding (je kijkt in de bron) en <b>gereflecteerde</b> verblinding (je ziet de bron weerspiegeld in een glad oppervlak).</li>
+<li>In huis: scherm lampen af, zet licht van opzij in plaats van recht voor of boven je, kies matte oppervlakken en houd plafond en wanden licht.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 5</span>
+<h3>Twee soorten verblinding</h3>
+<p>licht.de onderscheidt:</p>
+<ul>
+<li><b>Fysiologische verblinding</b> (disability glare): je ziet daadwerkelijk minder. Denk aan een tegenligger in het donker.</li>
+<li><b>Psychologische verblinding</b> (discomfort glare): je ziet nog alles, maar het licht is onaangenaam en maakt je op den duur moe en gespannen.</li>
+</ul>
+<p>In huis gaat het meestal om de tweede soort: hinder die je niet direct merkt, maar die een kamer ongezellig of vermoeiend maakt. Voor kantoren bestaat een rekenmaat voor deze hinder, de UGR (Unified Glare Rating). Voor woningen wordt die zelden gebruikt; daar werk je met de principes uit deze les.</p>
+<p class="cite">licht.de, licht.wissen 01: Lighting with Artificial Light (2016), p. 18</p>
+<a class="more" href="https://www.licht.de/fileadmin/Publications/licht-wissen/1608_lw01_E_Artificial_Light_web.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>Light 101, Part One: Understand Glare</b>
+<span class="meta">kanaal MINT Lighting Design · 5:30</span><br>
+<span class="chk">Lichtontwerpbureau legt verblinding in huis uit.</span><br>
+<a href="https://www.youtube.com/watch?v=4rU6K8E42rA" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">2 van 5</span>
+<h3>Directe verblinding: afschermen</h3>
+<p>Directe verblinding beperk je door de lamp af te schermen, zodat je hem vanuit de normale kijkrichting niet ziet. Hoe feller het lichtgevende deel, hoe groter de afschermhoek moet zijn. licht.de geeft voor werkplekken:</p>
+<table class="t">
+<tr><th>Luminantie van de lamp</th><th>Minimale afschermhoek</th></tr>
+<tr><td>20.000 tot 50.000 cd/m²</td><td>15°</td></tr>
+<tr><td>50.000 tot 500.000 cd/m²</td><td>20°</td></tr>
+<tr><td>500.000 cd/m² en meer</td><td>30°</td></tr>
+</table>
+<div id="d5"></div>
+<p>In huis betekent dat: kappen, diepe armaturen en indirect licht. licht.de geeft concrete voorbeelden: hang een eettafellamp ongeveer 60 cm boven het tafelblad, net boven ooghoogte, met een kap die verblinding voorkomt; scherm wandlampen bij een trap naar boven en naar beneden af; en vermijd plafondspots in het zicht van wie in bad ligt.</p>
+<p class="cite">licht.de, licht.wissen 01 (2016), p. 20 · licht.wissen 14 (2009), p. 11, 26-27 en 38</p>
+<a class="more" href="https://www.licht.de/fileadmin/Publications/licht-wissen/0908_lw14_E_Home_Lighting_web.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq1"></div>
+
+<article class="blk">
+<span class="n">3 van 5</span>
+<h3>Gereflecteerde verblinding: let op glans</h3>
+<p>Een glad oppervlak werkt als een spiegel: de hoek waaronder het licht invalt, is gelijk aan de hoek waaronder het terugkaatst. Zit jij precies in die teruggekaatste bundel, dan zie je een lichtvlek in het tv-scherm, op het glanzende tafelblad of op een glazen schilderijlijst.</p>
+<div id="d5b"></div>
+<p>licht.de noemt drie remedies: licht vooral van opzij laten komen, matte oppervlakken kiezen en geschikte armaturen gebruiken. Voor de woonkamer: houd lampen buiten de reflectie van de tv. Het Lighting Research Center waarschuwt ook om bij wandverlichting geen ramen en spiegels aan te lichten, omdat je de lampen daarin terugziet.</p>
+<p class="cite">licht.de, licht.wissen 01 (2016), p. 20-21 · licht.wissen 14 (2009), p. 17 · LRC, Lighting Patterns for Homes: Wall Washing</p>
+<a class="more" href="https://www.lrc.rpi.edu/patternbook/techniques/wall_washing.asp" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">4 van 5</span>
+<h3>Helderheid in balans</h3>
+<p>Ook zonder kale lamp kan een kamer hinderlijk ogen, als heldere en donkere vlakken te sterk verschillen. Een fel raam in een donkere wand is een bekend voorbeeld. licht.de geeft voor een evenwichtige helderheidsverdeling deze reflectiewaarden:</p>
+<div id="d5c"></div>
+<p>En de verhoudingen uit les LI3: het werkvlak hoogstens 3 keer zo helder als de directe omgeving, en 10 keer zo helder als de verdere omgeving.</p>
+<p><span class="flag">Ontwerpregel</span> Deze waarden komen uit richtlijnen voor werkplekken. Thuis gelden ze als richtlijn, geen eis.</p>
+<p class="cite">licht.de, licht.wissen 01 (2016), p. 14 en 22</p>
+<a class="more" href="https://www.licht.de/fileadmin/Publications/licht-wissen/1608_lw01_E_Artificial_Light_web.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<article class="blk">
+<span class="n">5 van 5</span>
+<h3>Wat betekent dit in huis?</h3>
+<ul>
+<li><b>Ga zitten waar je zit:</b> bekijk een ontwerp vanuit de bank, het bed, het bad en de eettafel. Zie je ergens een kale lichtbron?</li>
+<li><b>Leeslicht van opzij of achter,</b> nooit van voren.</li>
+<li><b>Houd lampen buiten de spiegeling</b> van tv, beeldscherm en glanzende tafels; kies bij twijfel mat.</li>
+<li><b>Geen spots boven bad of bed</b> waar je omhoog kijkt; kies daar indirect of opaal licht.</li>
+<li><b>Houd plafond en wanden licht,</b> zeker rond ramen, om harde contrasten te verzachten.</li>
+</ul>
+<p class="cite">Toepassing van de bronnen hierboven</p>
+</article>
+
+<details>
+<summary>Verdieping: waarom zie je minder door verblinding?</summary>
+<div>
+<p>licht.de beschrijft fysiologische verblinding als een directe aantasting van het zien, en psychologische verblinding als hinder die zich pas na verloop van tijd uit in vermoeidheid en spanning. Voor kantoren wordt de psychologische hinder berekend met de UGR; voor wegverlichting met de TI-methode (threshold increment), die meet hoeveel het contrast dat je nog kunt zien stijgt door verblinding.</p>
+<p>Voor beeldschermen geeft licht.de grenzen aan de luminantie van wat erin kan spiegelen: hoogstens 1500 cd/m² bij een gewone schermachtergrond, en 3000 cd/m² bij een heldere. Glanzende schermen noemt licht.de ongeschikt voor kantoorwerk.</p>
+<p class="cite">licht.de, licht.wissen 01 (2016), p. 18-21</p>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>licht.de (2016). <a href="https://www.licht.de/fileadmin/Publications/licht-wissen/1608_lw01_E_Artificial_Light_web.pdf" target="_blank" rel="noopener">licht.wissen 01: Lighting with Artificial Light</a>.</li>
+<li>licht.de (2009). <a href="https://www.licht.de/fileadmin/Publications/licht-wissen/0908_lw14_E_Home_Lighting_web.pdf" target="_blank" rel="noopener">licht.wissen 14: Ideas for Good Home Lighting</a>.</li>
+<li>Lighting Research Center en NYSERDA. <a href="https://www.lrc.rpi.edu/patternbook/techniques/wall_washing.asp" target="_blank" rel="noopener">Lighting Patterns for Homes: Wall Washing</a>.</li>
+<li>MINT Lighting Design. <a href="https://www.youtube.com/watch?v=4rU6K8E42rA" target="_blank" rel="noopener">Light 101, Part One: Understand Glare</a> (video).</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+<section class="part" id="p2">
+<section id="g1">
+<div class="head"><h2 id="gt"></h2><span class="step" id="s1"></span></div>
+<p id="q1" style="font-size:19px;margin:0 0 10px"></p>
+<div id="ga"></div>
+<div class="res" id="r1" hidden></div>
+</section>
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+</section>
+<p class="foot">De tekeningen zijn vereenvoudigd; in een echte kamer spelen ook glans, kijkrichting en lichtsterkte mee.</p>
+</div></main>
+
+<script>
+{
+const LES='LI5';
+const $=id=>document.getElementById(id);
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
+
+/* ---------- vraag-component (zelfde als K6) ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+/* ---------- kleurrekenen ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const gam=c=>{c=Math.max(0,Math.min(1,c));return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function fromLab([L,a,b]){
+  const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,ft=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);
+  const x=ft(fx)*.95047,y=ft(fy),z=ft(fz)*1.08883;
+  return [3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(gam);
+}
+const lch=(L,C,h)=>fromLab([L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)]);
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const Y=rgb=>{const [r,g,b]=rgb.map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`;
+const grey=rgb=>{const v=gam(Y(rgb)/100);return [v,v,v]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---------- kaartspel: tikken of vegen ---------- */
+function cards(el,items,labels,onDone){
+  let i=0,good=0;
+  function show(){
+    const it=items[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 8px">Kaart ${i+1} van ${items.length} · veeg naar links of rechts, of tik</p><div class="card" id="cd">${it.t}</div><div class="three">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><div class="res" id="cr" hidden></div>`;
+    const cd=el.querySelector('#cd');let x0=null;
+    cd.onpointerdown=e=>{x0=e.clientX};
+    cd.onpointermove=e=>{if(x0!==null)cd.style.transform=`translateX(${(e.clientX-x0)/3}px) rotate(${(e.clientX-x0)/40}deg)`};
+    cd.onpointerup=cd.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;cd.style.transform='';if(Math.abs(dx)>70)pick(dx<0?0:labels.length-1)};
+    el.querySelectorAll('.three button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  }
+  function pick(k){
+    const it=items[i],ok=k==it.a;if(ok)good++;
+    el.querySelectorAll('.three button').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j==it.a)b.classList.add('on')});
+    const r=el.querySelector('#cr');
+    r.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Het is: '+labels[it.a].toLowerCase()}</b><p>${it.e}</p><div class="row" style="margin-top:10px"><button class="go" id="cn">${i<items.length-1?'Volgende kaart':'Verder'}</button></div>`;
+    r.hidden=false;
+    el.querySelector('#cn').onclick=()=>{if(i<items.length-1){i++;show()}else onDone(good,items.length)};
+  }
+  show();
+}
+
+/* ---------- begripsvragen en eindscherm ---------- */
+let iq=0,score=0,order=[],seen=new Set();
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  tell({type:'learned',firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+
+/* ---------- spellenreeks (LI/MA/ST) ---------- */
+/* Elke les definieert GAMES=[{t:'Titel',run:done=>{}}] en Q (begripsvragen). */
+let GI=0,GS=[];
+function runGames(){GI=0;GS=[];$('g2').hidden=true;$('g1').hidden=false;nextGame()}
+function nextGame(){
+  if(GI>=GAMES.length){startQ();return}
+  const g=GAMES[GI];$('gt').textContent=g.t;$('r1').hidden=true;$('q1').innerHTML='';
+  g.run((good,total)=>{GS.push([g.t,good,total]);GI++;nextGame();scrollTo({top:0})});
+}
+function stepTxt(r,n){$('s1').textContent=`Spel ${GI+1} van ${GAMES.length} · ronde ${r+1} van ${n}`}
+function feedback(ok,head,html,label,cb){
+  const col=ok===null?'var(--acc)':ok?'var(--acc)':'var(--terra)';
+  $('r1').innerHTML=`<b class="big" style="color:${col}">${head}</b><p>${html}</p><div class="row" style="margin-top:12px"><button class="go" id="nx">${label}</button></div>`;
+  $('r1').hidden=false;$('nx').onclick=cb;
+  $('r1').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+const nextLbl=(i,n)=>i<n-1?'Volgende ronde':(GI<GAMES.length-1?'Naar het volgende spel':'Naar de begripsvragen');
+const fig=o=>o.img?`<img src="${o.img}" alt="${o.alt||o.t||''}" loading="lazy">`:o.svg?o.svg:o.sw?`<i style="display:block;aspect-ratio:4/3;background:${o.sw}"></i>`:'';
+
+/* Kies-spel: tik de juiste tegel (beeld of tekst) */
+function pickGame(R,opt={}){return done=>{
+  let i=0,good=0;const R2=opt.shuffle===false?R:R;
+  function load(){
+    const r=R2[i];stepTxt(i,R2.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    const cols=r.cols||opt.cols||Math.min(r.opts.length,r.opts.some(o=>o.img||o.svg||o.sw)?2:1);
+    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${r.opts.map((o,k)=>`<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${o.t||''}</span></button>`).join('')}</div>`;
+    $('ga').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
+      const k=+b.dataset.a,ok=k==r.a;if(ok)good++;
+      $('ga').querySelectorAll('.tile').forEach((x,j)=>{x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
+      feedback(ok,ok?'Goed':'Niet helemaal',((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
+    });
+  }
+  load();
+}}
+
+/* Schuif-spel: schat een waarde met één grote schuif */
+function sliderGame(R){return done=>{
+  let i=0,good=0;
+  function load(){
+    const r=R[i];stepTxt(i,R.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    const f=r.fmt||(v=>v+(r.unit?' '+r.unit:''));
+    $('ga').innerHTML=`<div id="sv">${r.vis?r.vis(r.start):''}</div><div class="slide"><label for="sl" class="sub">${r.lab||'Jouw schatting'}: <b id="slv">${f(r.start)}</b></label><input type="range" id="sl" min="${r.min}" max="${r.max}" step="${r.step||1}" value="${r.start}"></div><div class="row"><button class="go" id="sld">${r.btn||'Dit is mijn antwoord'}</button></div>`;
+    $('sl').oninput=()=>{const v=+$('sl').value;$('slv').textContent=f(v);if(r.vis)$('sv').innerHTML=r.vis(v)};
+    $('sld').onclick=()=>{
+      const v=+$('sl').value,d=Math.abs(v-r.ans),t=r.tol||[0,0];let ok=d<=t[0],half=d<=t[1];if(r.range){const[lo,hi]=r.range;ok=v>=lo&&v<=hi;half=v>=lo*.7&&v<=hi*1.3}if(ok)good++;
+      $('sl').disabled=true;$('sld').hidden=true;
+      feedback(ok,ok?'Goed':half?'Dichtbij':'Een flink verschil',`Jij koos ${f(v)}; ${r.ansTxt||'het antwoord is '+f(r.ans)}. ${r.why}`,nextLbl(i,R.length),()=>{if(i<R.length-1){i++;load()}else done(good,R.length)});
+    };
+  }
+  load();
+}}
+
+/* Volgorde-spel: tik de items in de goede volgorde (bv. oud naar nieuw) */
+function orderGame(R){return done=>{
+  let i=0,good=0,tot=0;
+  function load(){
+    const r=R[i];stepTxt(i,R.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    const items=shuf(r.items.map((x,k)=>Object.assign({k},x)));let seq=[];
+    function draw(){
+      $('ga').innerHTML=`<ol class="seq">${seq.map(k=>`<li>${r.items[k].t}</li>`).join('')}${seq.length<items.length?'<li class="empty">tik hieronder</li>':''}</ol><div class="tiles" style="--c:${r.cols||2}">${items.map(o=>`<button class="tile${o.img?' pic':''}" data-a="${o.k}" ${seq.includes(o.k)?'disabled':''}>${fig(o)}<span>${o.t}</span></button>`).join('')}</div><div class="row" style="margin-top:10px">${seq.length&&seq.length<items.length?'<button id="undo">Laatste terug</button>':''}</div>`;
+      $('ga').querySelectorAll('.tile:not([disabled])').forEach(b=>b.onclick=()=>{seq.push(+b.dataset.a);if(seq.length==items.length)check();else draw()});
+      if($('undo'))$('undo').onclick=()=>{seq.pop();draw()};
+    }
+    function check(){
+      const right=r.items.map((x,k)=>k).sort((a,b)=>r.items[a].y-r.items[b].y);
+      let n=0;seq.forEach((k,j)=>{if(k==right[j])n++});good+=n;tot+=seq.length;
+      $('ga').innerHTML=`<ol class="seq done">${right.map((k,j)=>`<li class="${seq[j]==k?'ok':'no'}"><b>${r.items[k].yt||r.items[k].y}</b> ${r.items[k].t}${seq[j]==k?'':` <span class="sub">(jij: ${r.items[seq[j]].t})</span>`}</li>`).join('')}</ol>`;
+      feedback(n==seq.length,`${n} van ${seq.length} op de goede plek`,r.why,nextLbl(i,R.length),()=>{if(i<R.length-1){i++;load()}else done(good,tot)});
+    }
+    draw();
+  }
+  load();
+}}
+
+/* Veegspel: kaarten met 2 of 3 bakjes (gebruikt cards() uit common.js) */
+function swipeGame(items,labels){return done=>{
+  $('s1').textContent=`Spel ${GI+1} van ${GAMES.length}`;$('q1').innerHTML=labels.q||'';$('r1').hidden=true;
+  cards($('ga'),items,labels.l,(g,n)=>done(g,n));
+}}
+
+/* Scènespel: getekende ruimte (SVG) met knoppen die de toestand veranderen; tik een voorwerp of kies een antwoord */
+function sceneGame(R){return done=>{
+  let i=0,good=0,st={},fin=false;
+  function draw(){const r=R[i];$('scn').innerHTML=r.draw(st);if(r.tap&&!fin)$('scn').querySelectorAll('[data-o]').forEach(g=>g.onclick=()=>answer(g.dataset.o))}
+  function load(){
+    const r=R[i];fin=false;st=Object.assign({},r.init||{});stepTxt(i,R.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    $('ga').innerHTML=(r.ctrls||[]).map((c,ci)=>`<div class="lamps" data-c="${ci}">${c.label?`<span class="sub" style="flex-basis:100%">${c.label}</span>`:''}${c.opts.map(([v,l])=>`<button data-v="${v}" class="${(c.multi?st[c.k]&&st[c.k].includes(v):st[c.k]==v)?'on':''}">${l}</button>`).join('')}</div>`).join('')+`<svg class="room" id="scn" viewBox="${r.view||'0 0 800 470'}" role="img" aria-label="${r.aria||'Getekende ruimte'}"></svg><div class="row" style="margin-top:14px" id="sca">${r.tap?`<span class="sub">${r.hint||'Tik op de plek in de tekening.'}</span>`:r.choices.map(([v,l])=>`<button data-a="${v}"${r.choices.length==1?' class="go"':''}>${l}</button>`).join('')}</div>`;
+    (r.ctrls||[]).forEach((c,ci)=>$('ga').querySelectorAll(`[data-c="${ci}"] button`).forEach(b=>b.onclick=()=>{
+      const v=b.dataset.v;
+      if(c.multi){const a=st[c.k]||[];st[c.k]=a.includes(v)?a.filter(x=>x!=v):a.concat(v);b.classList.toggle('on')}
+      else{st[c.k]=v;$('ga').querySelectorAll(`[data-c="${ci}"] button`).forEach(x=>x.classList.toggle('on',x==b))}
+      draw()}));
+    $('sca').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>answer(b.dataset.a));
+    draw();
+  }
+  function answer(a){
+    if(fin)return;const r=R[i];
+    const good1=typeof r.ans=='function'?r.ans(st):r.ans,ok=Array.isArray(good1)?good1.includes(a):a==good1;fin=true;if(ok)good++;st._done=1;draw();
+    const g=Array.isArray(good1)?good1[0]:good1,h=$('h-'+g);if(h)h.classList.add('show');
+    $('sca').querySelectorAll('button').forEach(b=>{b.disabled=true;b.style.opacity=1;if(b.dataset.a==g)b.classList.add('on')});
+    feedback(ok,ok?'Goed gezien':'Net niet',(r.why(st,a,ok)),nextLbl(i,R.length),()=>{if(i<R.length-1){i++;load()}else done(good,R.length)});
+  }
+  load();
+}}
+
+const SUMMARY=()=>GS.map(([t,g,n])=>`Bij ${t} had je <b>${g} van ${n}</b> goed.`).join(' ');
+const RESET=()=>runGames();
+
+/* Tijdlijn voor stijlgeschiedenis: tijdlijn(['Rococo']) markeert die stijl */
+const TLS=[['Renaissance',1450,1600,0],['Barok',1600,1710,1],['Régence',1710,1735,0],['Rococo',1730,1760,1],['Neoclassicisme',1760,1830,2],['Historisme',1840,1876,0],['Art nouveau',1880,1914,1],['Wiener Werkstätte',1903,1932,2],['De Stijl',1917,1931,3],['Bauhaus',1919,1933,0],['Art deco',1920,1940,4],['Midcentury',1945,1970,1],['Memphis',1980,1987,0]];
+function tijdlijn(hl=[]){
+  const x=y=>40+(y-1450)/(2000-1450)*680;
+  return `<svg viewBox="0 0 760 215" style="width:100%;display:block;margin:10px 0" role="img" aria-label="Tijdlijn van interieurstijlen, 1450 tot 2000"><rect width="760" height="215" rx="14" fill="var(--bg)"/><line x1="40" y1="182" x2="720" y2="182" stroke="var(--mute)" stroke-width="2"/>${[1500,1600,1700,1800,1900,2000].map(y=>`<line x1="${x(y)}" y1="178" x2="${x(y)}" y2="186" stroke="var(--mute)"/><text x="${x(y)}" y="203" text-anchor="middle" font-family="Outfit" font-size="13" fill="var(--mute)">${y}</text>`).join('')}${TLS.map(([n,a,b,r])=>{const on=hl.includes(n),yy=36+r*30;return `<rect x="${x(a)}" y="${yy}" width="${Math.max(4,x(b)-x(a))}" height="14" rx="5" fill="${on?'var(--terra)':'var(--acc)'}" opacity="${on?1:.35}"/><text x="${x(a)}" y="${yy-3}" font-family="Outfit" font-size="${on?13:11}" font-weight="${on?700:400}" fill="var(--ink)" opacity="${on?1:.6}">${n}</text>`}).join('')}<text x="40" y="16" text-anchor="start" font-family="Outfit" font-size="11" fill="var(--mute)">bloeitijd bij benadering</text></svg>`;
+}
+
+/* ================= les LI5 ================= */
+const T='font-family="Outfit" font-size="17" fill="var(--ink)"';
+$('d5').innerHTML=`<svg viewBox="0 0 760 200" style="width:100%;display:block;margin:10px 0" role="img" aria-label="Afschermhoek van een armatuur"><rect width="760" height="200" rx="14" fill="var(--bg)"/><path d="M300 40 h160 l30 50 h-220z" fill="var(--ink)"/><ellipse cx="380" cy="80" rx="40" ry="10" fill="#fff1c4"/><line x1="270" y1="90" x2="60" y2="150" stroke="var(--terra)" stroke-width="3" stroke-dasharray="7 6"/><line x1="270" y1="90" x2="60" y2="90" stroke="var(--mute)" stroke-width="2"/><path d="M150 90 A120 120 0 0 0 155 120" fill="none" stroke="var(--terra)" stroke-width="3"/><text x="160" y="80" ${T}>afschermhoek</text><circle cx="50" cy="152" r="12" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="70" y="185" ${T}>hieronder zie je de lamp niet</text></svg>`;
+$('d5b').innerHTML=`<svg viewBox="0 0 760 220" style="width:100%;display:block;margin:10px 0" role="img" aria-label="Spiegelwet: licht kaatst onder dezelfde hoek terug"><rect width="760" height="220" rx="14" fill="var(--bg)"/><rect x="80" y="170" width="600" height="14" fill="#555"/><text x="380" y="208" text-anchor="middle" ${T}>glanzend tafelblad of scherm</text><circle cx="160" cy="40" r="16" fill="#f3c25b"/><line x1="160" y1="40" x2="380" y2="170" stroke="#f3c25b" stroke-width="4"/><line x1="380" y1="170" x2="600" y2="40" stroke="#f3c25b" stroke-width="4" stroke-dasharray="8 6"/><circle cx="600" cy="40" r="14" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="596" cy="40" r="5" fill="var(--ink)"/><text x="160" y="20" text-anchor="middle" ${T}>lamp</text><text x="640" y="30" ${T}>oog</text><text x="300" y="150" ${T}>hoek in</text><text x="400" y="150" ${T}>= hoek uit</text></svg>`;
+$('d5c').innerHTML=[['Plafond','0,7 - 0,9',70,90],['Wanden','0,5 - 0,8',50,80],['Vloer','0,2 - 0,4',20,40]].map(([n,t,a,b])=>`<div style="display:grid;grid-template-columns:90px minmax(0,1fr) 90px;gap:10px;align-items:center;margin:6px 0"><span>${n}</span><div style="position:relative;height:18px;background:var(--line);border-radius:9px"><div style="position:absolute;left:${a}%;width:${b-a}%;top:0;bottom:0;background:var(--acc);border-radius:9px"></div></div><b>${t}</b></div>`).join('');
+
+quiz($('mq1'),{lab:'Even testen',q:'Waarom hangt licht.de de eettafellamp net boven ooghoogte, met een kap?',o:['Zodat de lamp meer lux geeft','Zodat je vanaf je stoel niet in de lamp kijkt','Omdat hij anders te warm wordt'],a:1,w:['Hoogte verandert de lux, maar dat is hier niet de reden.',,'Warmte speelt bij led nauwelijks.'],e:'De kap schermt de lamp af: vanaf je stoel zie je het lichtgevende deel niet, het licht valt wel op tafel.'});
+quiz($('mq2'),{lab:'Even testen',q:'Je ziet een lamp weerspiegeld in de tv. Wat helpt het meest?',o:['De lamp feller zetten','De lamp verplaatsen zodat hij buiten de spiegeling valt','Een warmere lamp kiezen'],a:1,w:['Dan wordt de spiegeling erger.',,'De kleur van het licht verandert de spiegeling niet.'],e:'Invalshoek is uitvalshoek: verplaats de lamp of je zitplek, of kies een armatuur dat van opzij licht geeft.'});
+
+/* spel 1: waar zit de verblinding */
+const tv=st=>`<rect width="800" height="470" fill="var(--card)"/><rect x="300" y="40" width="200" height="16" fill="#222"/><text x="400" y="30" text-anchor="middle" ${T}>tv aan de wand</text>
+<rect x="230" y="370" width="180" height="60" rx="14" fill="#7c8a80"/><text x="320" y="455" text-anchor="middle" ${T}>bank</text><circle cx="320" cy="360" r="14" fill="var(--ink)"/>
+${[['a',620,370],['b',110,200],['c',690,160]].map(([k,x,y])=>`<g data-o="${k}"><circle cx="${x}" cy="${y}" r="26" fill="#f3c25b"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="Outfit" font-size="18" font-weight="700" fill="#1e1e1c">${k.toUpperCase()}</text><rect class="hit" id="h-${k}" x="${x-38}" y="${y-38}" width="76" height="76" rx="38"/></g>`).join('')}
+${st._done?'<path d="M320 360 L400 56 L620 370" fill="none" stroke="var(--terra)" stroke-width="3" stroke-dasharray="8 6"/>':''}<text x="20" y="460" font-family="Outfit" font-size="15" fill="var(--mute)">bovenaanzicht</text>`;
+const bath=st=>`<rect width="800" height="470" fill="var(--card)"/><rect x="0" y="40" width="800" height="10" fill="var(--line)"/><rect x="80" y="330" width="420" height="90" rx="30" fill="#e8eef2" stroke="#9fb3c0" stroke-width="4"/><path d="M140 330 q30 -40 70 -30" stroke="var(--ink)" stroke-width="0" fill="none"/><circle cx="160" cy="315" r="20" fill="#d9b99b"/><rect x="175" y="305" width="200" height="26" rx="12" fill="#d9b99b"/><text x="290" y="450" text-anchor="middle" ${T}>bad (doorsnede)</text>
+<rect x="620" y="150" width="120" height="160" rx="6" fill="#cfdde6"/><text x="680" y="335" text-anchor="middle" ${T}>spiegel</text>
+${[['a',160,58,'spot'],['b',600,230,'wand'],['c',760,230,'wand'],['d',420,58,'spot']].map(([k,x,y,t])=>`<g data-o="${k}">${t=='spot'?`<rect x="${x-22}" y="${y-8}" width="44" height="16" rx="4" fill="#f3c25b"/>`:`<rect x="${x-10}" y="${y-40}" width="20" height="80" rx="6" fill="#f3c25b"/>`}<text x="${x}" y="${t=='spot'?y+34:y+64}" text-anchor="middle" font-family="Outfit" font-size="18" font-weight="700" fill="var(--ink)">${k.toUpperCase()}</text><rect class="hit" id="h-${k}" x="${x-40}" y="${y-46}" width="80" height="${t=='spot'?96:120}" rx="14"/></g>`).join('')}`;
+const G1=sceneGame([
+ {q:'Je zit op de bank en ziet een lichtvlek in het tv-scherm. Welke lamp veroorzaakt die? Denk aan de spiegelwet.',init:{},draw:tv,tap:true,ans:'a',aria:'Bovenaanzicht met tv, bank en drie lampen',why:()=>'Lamp A staat zo dat het licht via het scherm precies naar de bank kaatst: invalshoek is uitvalshoek. Verplaats hem, of draai de bank of tv iets.'},
+ {q:'Je ligt in bad en kijkt omhoog. Welke lamp verblindt je?',init:{},draw:bath,tap:true,ans:['a','d'],aria:'Doorsnede van een badkamer met bad, spiegel en lampen',why:()=>'De plafondspots A en D hangen boven het bad, recht in je zicht als je omhoog kijkt. licht.de raadt plafondspots in het zicht vanuit het bad af; kies daar indirect of opaal licht. De lampen links en rechts van de spiegel (B en C) zijn juist goed voor het gezicht.'},
+ {q:'Hoe hoog hang je een eettafellamp volgens licht.de?',init:{},draw:()=>`<rect width="800" height="470" fill="var(--card)"/><rect x="200" y="330" width="400" height="16" rx="5" fill="#a5794f"/><rect x="230" y="346" width="14" height="110" fill="#a5794f"/><rect x="556" y="346" width="14" height="110" fill="#a5794f"/><line x1="400" y1="0" x2="400" y2="150" stroke="var(--mute)" stroke-width="3"/><path d="M340 150 h120 l-20 -40 h-80z" fill="var(--ink)"/><circle cx="130" cy="250" r="18" fill="none" stroke="var(--ink)" stroke-width="3"/><line x1="130" y1="250" x2="400" y2="150" stroke="var(--mute)" stroke-dasharray="6 6"/><text x="100" y="290" ${T}>ooghoogte</text>`,choices:[['30','30 cm boven tafel'],['60','60 cm boven tafel'],['120','120 cm boven tafel']],ans:'60',why:()=>'Ongeveer 60 cm boven het tafelblad (gemeten tot de onderkant), net boven ooghoogte, met een kap die verblinding voorkomt. Lager zit in de weg, hoger kijk je in de lamp.'}
+]);
+/* spel 2: direct of gereflecteerd */
+const G2=swipeGame(shuf([
+ {t:'Een kale gloeilamp boven de trap, recht in je gezichtsveld.',a:0,e:'Je kijkt direct in de bron: directe verblinding. licht.de: scherm wandlampen bij trappen af naar boven en beneden.'},
+ {t:'Een felle vlek in het glanzende eettafelblad.',a:1,e:'Het licht kaatst via het gladde blad naar je oog: gereflecteerde verblinding. Mat tafelblad of lamp verplaatsen helpt.'},
+ {t:'De lage winterzon die door het westraam recht in je ogen schijnt.',a:0,e:'Directe verblinding door de zon. Zonwering of gordijnen helpen.'},
+ {t:'Je ziet de plafondlampen terug in het glas van een ingelijste foto.',a:1,e:'Glas spiegelt: gereflecteerde verblinding. Ontspiegeld glas of een andere lamppositie helpt.'},
+ {t:'Een spot boven de bank die schijnt in de ogen van wie zit.',a:0,e:'Direct in de bron kijken: directe verblinding. Kies een diepere armatuur of richt anders.'},
+ {t:'Zon die op een hoogglans gelakte vloer weerkaatst.',a:1,e:'Hoogglans werkt als spiegel: gereflecteerde verblinding.'}
+]),{q:'Is dit directe of gereflecteerde verblinding? Veeg naar links of rechts, of tik.',l:['Direct','Gereflecteerd']});
+const GAMES=[{t:'Waar zit de verblinding?',run:G1},{t:'Direct of gereflecteerd?',run:G2}];
+
+const Q=[
+ {q:'Wat is psychologische verblinding (discomfort glare)?',o:['Je ziet minder','Je ziet nog alles, maar het licht is onaangenaam en vermoeiend','Je ziet kleuren verkeerd'],a:1,w:['Dat is fysiologische verblinding.',,'Dat is een kwestie van kleurweergave.'],e:'In huis gaat het meestal om deze sluipende hinder.'},
+ {q:'Wat doet een afschermhoek?',o:['Hij voorkomt dat je vanuit de normale kijkrichting in de lamp kijkt','Hij maakt het licht warmer','Hij verhoogt het aantal lumen'],a:0,w:[,'Afscherming verandert de kleur niet.','Afscherming kost eerder wat licht.'],e:'Hoe feller het lichtgevende deel, hoe groter de afschermhoek moet zijn: 15° tot 30° volgens licht.de.'},
+ {q:'Welke drie remedies noemt licht.de tegen gereflecteerde verblinding?',o:['Licht van opzij, matte oppervlakken, geschikte armaturen','Meer lampen, fellere lampen, hoogglans','Koeler licht, minder ramen, donkere wanden'],a:0,w:[,'Dat maakt spiegelingen erger.','Die hebben geen of een averechts effect.'],e:'Licht van opzij valt niet in je spiegelbeeld, mat verstrooit het licht.'},
+ {q:'Welke reflectie raadt licht.de aan voor plafonds?',o:['0,2 - 0,4','0,5 - 0,8','0,7 - 0,9'],a:2,w:['Dat is voor vloeren.','Dat is voor wanden.',],e:'Een licht plafond verzacht contrasten en verdeelt het licht.'},
+ {q:'Waarom zijn spots in het plafond boven het bad een slecht idee?',o:['Ze zijn te duur','Wie in bad ligt, kijkt er recht in','Ze geven te weinig licht'],a:1,w:['Het gaat om verblinding, niet om kosten.',,'Het probleem is juist het felle punt in je zicht.'],e:'licht.de: vermijd spots in het zicht vanuit het bad; kies indirect of opaal licht.'},
+ {q:'Een raam in een donkere wand voelt verblindend, ook zonder zon. Waarom?',o:['Het helderheidsverschil met de wand is te groot','Glas geeft UV-licht','Het raam is te klein'],a:0,w:[,'Daar gaat het niet om.','Grootte is niet de oorzaak.'],e:'Te sterke contrasten in het gezichtsveld geven hinder. Een lichtere wand rond het raam verkleint het verschil.'}
+];
+const TIP='Onthoud: kijk vanaf elke zit- en ligplek. Zie je een kale lamp of zijn spiegelbeeld, dan is er werk te doen.';
+runGames();
+}
+</script>
+</body>
+</html>

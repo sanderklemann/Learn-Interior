@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les RP4: Woonkamer en zitgroep</title>
+<meta name="claude:search" content="Les uit een leerapp over interieurontwerp: de woonkamer en zitgroep. Casus met een tv die te ver weg staat. Afstanden van Edward T. Hall (proxemiek), salontafel op 35 tot 46 cm van de bank, ruimte tussen meubels, tv-afstand uit kijkhoeken van 30 en 40 graden (SMPTE en THX), met een naslagkaart van standaardmaten. Toets met één schuif en aantikken. Gemaakt voor bediening op een tablet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul,ol{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small,.strip small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.3}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* toegevoegd voor K1-K11: stalen, rijen, kaarten */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;margin:14px 0 6px}
+.strip div{aspect-ratio:1;border-radius:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin:12px 0}
+.chip{aspect-ratio:1;border-radius:16px;border:4px solid var(--line);padding:0;min-height:0;position:relative}
+.chip.sel{border-color:var(--ink)}
+.chip.ok{border-color:var(--acc)}.chip.no{border-color:var(--terra)}
+.chip b{position:absolute;left:8px;top:6px;font-size:15px;color:#000a;background:#fffc;border-radius:8px;padding:0 7px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0;min-height:70px}
+.ladder div{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line)}
+.lamps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lamps button{flex:1 1 120px}
+.stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.stage svg,.room{width:100%;height:100%;display:block}
+.room{border-radius:20px;background:var(--card);height:auto}
+.room [data-o]{cursor:pointer}
+.room .hit{stroke:var(--acc);stroke-width:6;fill:none;opacity:0;transition:opacity .2s}
+.room .hit.show{opacity:1}
+.target{display:flex;gap:14px;align-items:center;margin:8px 0}
+.target i{width:64px;height:64px;border-radius:14px;display:block;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 24px;min-height:190px;display:grid;align-content:center;font:500 25px/1.35 'Cormorant Garamond',Georgia,serif;touch-action:pan-y;user-select:none;transition:transform .25s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three button{padding:0 8px;line-height:1.2}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}
+.bars div{height:100%}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab figure{margin:0}.ab figcaption{text-align:center;font-weight:600;margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}.ladder{gap:4px}.three button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div,.card{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug:active{transform:scale(.97)}
+/* foto met bron */
+figure.ph{margin:14px 0 8px}figure.ph img{width:100%;border-radius:14px;display:block;background:var(--line)}
+figure.ph figcaption{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+figure.ph figcaption a{color:inherit}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo figure.ph{margin:10px 0 4px}
+.priv{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--warn);color:var(--card)}
+figure.ph img{width:auto;max-width:100%;max-height:min(70vh,560px);margin:0 auto}
+
+/* ---------- lessen-rbb: plattegronden, casus, naslag ---------- */
+.plan{background:var(--card);border:2px solid var(--line);margin:12px 0 6px}
+.plan .rm{fill:var(--card);stroke:var(--ink);stroke-width:3;vector-effect:non-scaling-stroke}
+.plan .rm.z1{fill:color-mix(in srgb,var(--acc) 28%,var(--card))}
+.plan .gap{fill:var(--card)}
+.plan .rm.z2{fill:color-mix(in srgb,var(--terra) 16%,var(--card))}
+.plan .rm.z3{fill:color-mix(in srgb,var(--warn) 14%,var(--card))}
+.plan .wl{fill:var(--ink)}
+.plan .wd{fill:var(--mute)}
+.plan .wh{fill:url(#hatch)}
+.plan .fu{fill:color-mix(in srgb,var(--mute) 18%,var(--card));stroke:var(--mute);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .fu.hot{fill:color-mix(in srgb,var(--terra) 30%,var(--card));stroke:var(--terra)}
+.plan .fu.good{fill:color-mix(in srgb,var(--acc) 30%,var(--card));stroke:var(--acc)}
+.plan text{fill:var(--ink);font-family:Outfit,system-ui,sans-serif;font-weight:500;font-size:1em;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.plan .ft{font-size:.77em;fill:var(--ink)}
+.plan .sm{font-size:.7em;fill:var(--mute)}
+.plan .dr{fill:none;stroke:var(--mute);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .dm line{stroke:var(--terra);stroke-width:2;vector-effect:non-scaling-stroke}
+.plan .dm text{fill:var(--terra);font-size:.77em;font-weight:600}
+.plan .rt2{stroke:var(--terra);stroke-width:5;fill:none;stroke-dasharray:14 10;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.plan .rt3{stroke:var(--acc);stroke-width:5;fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.plan .zone{fill:color-mix(in srgb,var(--terra) 14%,transparent);stroke:var(--terra);stroke-dasharray:8 6;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .clr{fill:color-mix(in srgb,var(--acc) 14%,transparent);stroke:var(--acc);stroke-dasharray:8 6;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .ar{stroke:var(--terra);stroke-width:3;fill:none;vector-effect:non-scaling-stroke}
+.plan .ho{cursor:pointer}
+.plan .ho .hz{fill:transparent;stroke:transparent;stroke-width:4;vector-effect:non-scaling-stroke}
+.plan .ho:hover .hz{stroke:var(--acc);stroke-dasharray:6 5}
+.plan .ho.isok .hz{fill:color-mix(in srgb,var(--acc) 28%,transparent);stroke:var(--acc)}
+.plan .ho.isno .hz{fill:color-mix(in srgb,var(--terra) 28%,transparent);stroke:var(--terra)}
+.plan .ho.off{cursor:default}
+.qq{font-size:19px;margin:0 0 6px}
+.val{font:500 30px/1.2 'Cormorant Garamond',Georgia,serif;margin:6px 0 0;text-align:center}
+.casus{border:2px solid var(--terra);border-radius:20px;padding:20px 22px;background:color-mix(in srgb,var(--terra) 7%,var(--card))}
+.casus .lab{color:var(--terra);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.ref{background:var(--card);border:2px solid var(--acc);border-radius:20px;padding:20px 22px;margin-top:18px}
+.ref h3{margin-bottom:4px}
+.ref .lab{color:var(--acc);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+table.t td:last-child,table.t th:last-child{white-space:nowrap}
+.lamps button.play{flex:1 1 160px}
+.lamps button.play.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.meter{height:16px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lc{display:flex;flex-direction:column;gap:2px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--ink);min-height:120px}
+.lc b{color:var(--terra);font-size:14px;letter-spacing:.05em}
+.lc span{font:500 23px/1.2 'Cormorant Garamond',Georgia,serif}
+.lc small{color:var(--mute);font-size:14px;line-height:1.35}
+.sec{margin:20px 0 4px;font:500 26px/1.2 'Cormorant Garamond',Georgia,serif}
+.plan{max-height:78vh}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#RP">&larr; Overzicht Ruimtelijke planning</a>
+<p class="sub">Ruimtelijke planning · les RP4 · ongeveer 15 minuten</p>
+<h1>Woonkamer en zitgroep</h1>
+<p class="sub">Hoe ver zitten mensen uit elkaar, waar staat de salontafel, en hoe ver zit je van de tv?</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<section class="part show" id="p1">
+
+<div class="casus">
+<span class="lab">Casus · probeer eerst zelf</span>
+<p>In deze lange woonkamer hangt een tv van 55 inch (140 cm schermdiagonaal) aan de korte wand. De bank staat aan de andere kant, 4,5 meter verderop. De bewoners kijken vaak films en vinden het beeld “klein”.</p>
+<div id="cplan"></div>
+<div id="mq1"></div>
+</div>
+
+<div class="sum" style="margin-top:18px">
+<h2>In het kort</h2>
+<ol>
+<li>Een zitgroep werkt als de zitplekken op <b>gespreksafstand</b> staan: volgens Hall is 0,5 tot 1,2 meter de afstand voor vrienden en familie, 1,2 tot 3,7 meter voor een gesprek met bekenden.</li>
+<li>De salontafel staat op <b>35 tot 46 cm</b> van de bank: dichtbij genoeg om iets te pakken, ver genoeg voor je knieën.</li>
+<li>Voor een tv bepaalt de <b>kijkhoek</b> de afstand: 30 graden geeft ongeveer 1,6 keer de schermdiagonaal, 40 graden ongeveer 1,2 keer.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 5</span>
+<h3>Gespreksafstand <span class="flag">Beperkt onderzoek</span></h3>
+<p>Antropoloog Edward T. Hall beschreef in <i>The Hidden Dimension</i> (1966) vier afstandszones die mensen tussen elkaar houden. Hij noemde dat <b>proxemiek</b>.</p>
+<div id="hall"></div>
+<ul>
+<li><b>Intiem</b>: tot 46 cm. Omhelzen, fluisteren.</li>
+<li><b>Persoonlijk</b>: 46 cm tot 1,2 m. Goede vrienden en familie.</li>
+<li><b>Sociaal</b>: 1,2 tot 3,7 m. Kennissen, zakelijk.</li>
+<li><b>Publiek</b>: vanaf 3,7 m. Spreken voor een groep.</li>
+</ul>
+<p>Hall bedoelde dit niet als harde regels. De afstanden verschillen per cultuur en situatie; Amerikanen houden in een gesprek ongeveer 1,2 m aan, Europeanen vaak 60 tot 90 cm. Een studie uit 2017 vond grote verschillen tussen landen.</p>
+<p>Voor een zitgroep volgt eruit: zitplaatsen die verder dan zo'n 3,7 m uit elkaar staan, zitten in de “publieke” zone. Daar voer je geen gewoon gesprek meer.</p>
+<p class="cite">Wikipedia, Proxemics · Hall, The Hidden Dimension (1966)</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Proxemics" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">2 van 5</span>
+<h3>Salontafel en bijzettafel <span class="flag">Vuistregel</span></h3>
+<div id="sal"></div>
+<ul>
+<li><b>Bank tot salontafel: 35 tot 46 cm</b> (14 tot 18 inch), volgens ontwerper Izabela Tokarski. Woonspecialist Gina Peek (Oklahoma State University) noemt 46 cm (18 inch).</li>
+<li><b>Bijzettafel</b>: 5 tot 10 cm naast de bank, en ongeveer even hoog als de armleuning (binnen 5 cm).</li>
+<li><b>Bank tot wand</b>: minstens 8 tot 13 cm, zodat de bank de muur niet raakt.</li>
+<li><b>Vloerkleed</b>: ongeveer 30 tot 45 cm vrije vloer tussen kleed en wand.</li>
+</ul>
+<p>Dit zijn vuistregels uit de praktijk van ontwerpers, geen onderzoeksuitkomsten.</p>
+<p class="cite">Homes &amp; Gardens (2025), met Tokarski, Clabots, Trenary · OSU Extension (2026)</p>
+<a class="more" href="https://www.homesandgardens.com/interior-design/living-rooms/a-guide-to-living-room-clearances-measurements-and-spacing" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<article class="blk">
+<span class="n">3 van 5</span>
+<h3>Hoe ver van de tv?</h3>
+<p>De afstand hangt af van hoe groot het scherm in je blikveld moet zijn: de <b>kijkhoek</b>.</p>
+<div id="tvd"></div>
+<ul>
+<li><b>30 graden</b>: vaak aangehaald als de SMPTE-aanbeveling. Dat geeft ongeveer <b>1,6 keer de schermdiagonaal</b>. Wikipedia merkt op dat er geen directe SMPTE-publicatie over lijkt te bestaan.</li>
+<li><b>40 graden</b>: de THX-aanbeveling voor een bioscoopgevoel, ongeveer <b>1,2 keer de diagonaal</b>.</li>
+<li><b>Scherpte</b>: met normaal zicht onderscheid je details tot 1 boogminuut. Om bij een 1080p-scherm alle details te zien, moet het scherm ongeveer 31 graden of meer van je blikveld vullen.</li>
+</ul>
+<p>Ontwerpers rekenen vaak ruimer: Evan Clabots van meubelmerk Cozey noemt 1,5 tot 2,5 keer de diagonaal. Hoe dichter bij 1,2, hoe meer het beeld je blikveld vult.</p>
+<p class="cite">Wikipedia, Optimum HDTV viewing distance · Homes &amp; Gardens (2025)</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Optimum_HDTV_viewing_distance" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">4 van 5</span>
+<h3>Ruimte tussen meubels</h3>
+<p>Tussen grote meubels, waar je langs moet, rekent Tokarski <b>76 tot 91 cm</b> (30 tot 36 inch), en in krappe kamers minimaal 61 cm. Dat is dezelfde reeks als de looproutes uit les RP3.</p>
+<p>Twee fauteuils naast elkaar met een bijzettafel ertussen: 61 tot 107 cm uit elkaar (Kristin Farnan). Dan pak je allebei iets van de tafel zonder op te staan.</p>
+<p>Een zitgroep heeft dus een binnenmaat (gespreksafstand, tafel binnen bereik) en een buitenmaat (looproute eromheen). Een kamer die te klein is voor beide, kiest: kleinere bank, of de route via een andere kant.</p>
+<p class="cite">Homes &amp; Gardens (2025) · les RP3</p>
+<a class="more" href="https://www.homesandgardens.com/interior-design/living-rooms/a-guide-to-living-room-clearances-measurements-and-spacing" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="ref">
+<span class="lab">Naslagkaart</span>
+<h3>Woonkamer in maten</h3>
+<table class="t">
+<tr><th>Wat</th><th>Maat</th></tr>
+<tr><td>Bank tot salontafel</td><td>35 – 46 cm</td></tr>
+<tr><td>Bijzettafel naast bank</td><td>5 – 10 cm</td></tr>
+<tr><td>Bank tot wand</td><td>≥ 8 cm</td></tr>
+<tr><td>Doorgang tussen meubels</td><td>76 – 91 cm (krap 61)</td></tr>
+<tr><td>Twee fauteuils met tafeltje ertussen</td><td>61 – 107 cm</td></tr>
+<tr><td>Zitplekken in één gesprek</td><td>≤ 3,7 m</td></tr>
+<tr><td>Tv-afstand, 40° (THX)</td><td>1,2 × diagonaal</td></tr>
+<tr><td>Tv-afstand, 30° (SMPTE)</td><td>1,6 × diagonaal</td></tr>
+<tr><td>Midden van het scherm, zittend</td><td>107 – 122 cm hoog</td></tr>
+<tr><td>Vloerkleed tot wand</td><td>30 – 45 cm</td></tr>
+</table>
+<p class="cite">Bronnen: zie blokken hierboven</p>
+</div>
+
+<article class="blk">
+<span class="n">5 van 5</span>
+<h3>Wat betekent dit in huis?</h3>
+<ul>
+<li><b>Lange woonkamer?</b> Maak twee zones in plaats van één zitgroep aan het eind: een zithoek op gespreksafstand, en een lees- of eetplek.</li>
+<li><b>Tv kiezen</b>: meet eerst de afstand. Bij 2,5 m bank-tot-scherm geeft 1,2 tot 1,6 keer de diagonaal een scherm van 156 tot 208 cm, ofwel ongeveer 60 tot 80 inch.</li>
+<li><b>Salontafel</b>: kies hem bij de bank, niet bij de kamer. Een tafel op 35 tot 46 cm die je niet kunt bereiken, is versiering.</li>
+</ul>
+<p class="cite">Toepassing van de bronnen hierboven</p>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>How To Arrange Your Living Room &amp; 10+ Layout Configurations</b>
+<span class="meta">kanaal Reynard Lowell · 13:34</span><br>
+<span class="chk">Woonkamerindelingen. Maten in inches.</span><br>
+<a href="https://www.youtube.com/watch?v=XE_Jj_aVPtk" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<div class="mq" id="mq3"></div>
+
+<details>
+<summary>Verdieping: waarom kijkhoek en niet afstand?</summary>
+<div>
+<p>Een scherm “past” niet bij een kamer, maar bij een oog. Wat je ervaart, is hoe groot het beeld in je blikveld is. Dat hangt af van de verhouding tussen schermgrootte en afstand. Daarom geven SMPTE en THX een <b>hoek</b>, en volgt de afstand uit de diagonaal.</p>
+<p>Voor een 16:9-scherm is de breedte ongeveer 0,87 keer de diagonaal. Bij 30 graden kijkhoek is de afstand de halve breedte gedeeld door tan(15°): 0,87 × d / 2 / 0,268 ≈ 1,63 × d. Bij 40 graden: 0,87 × d / 2 / 0,364 ≈ 1,2 × d.</p>
+<p class="cite">Wikipedia, Optimum HDTV viewing distance</p>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Proxemics" target="_blank" rel="noopener">Proxemics</a>. Met Hall, E.T. (1966), The Hidden Dimension.</li>
+<li>Warwick, S. (2025). <a href="https://www.homesandgardens.com/interior-design/living-rooms/a-guide-to-living-room-clearances-measurements-and-spacing" target="_blank" rel="noopener">The ultimate guide to living room clearances, measurements, and spacing</a>. Homes &amp; Gardens.</li>
+<li>Oklahoma State University Extension (2026). <a href="https://extension.okstate.edu/programs/spring-resources/springtime-and-your-home/clean-up-the-clutter-with-the-help-of-a-tape-measure.html" target="_blank" rel="noopener">Clean up the clutter with the help of a tape measure</a>.</li>
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Optimum_HDTV_viewing_distance" target="_blank" rel="noopener">Optimum HDTV viewing distance</a>.</li>
+<li>Reynard Lowell. <a href="https://www.youtube.com/watch?v=XE_Jj_aVPtk" target="_blank" rel="noopener">How To Arrange Your Living Room &amp; 10+ Layout Configurations</a> (video).</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+
+<section class="part" id="p2">
+<section id="g1">
+<div class="head"><h2>Zitgroep op maat</h2><span class="step" id="s1"></span></div>
+<div id="game"></div>
+</section>
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+</section>
+<p class="foot">Maten zijn vuistregels en richtlijnen uit de vakpraktijk, geen wettelijke eisen. Plattegronden zijn schematisch.</p>
+</div></main>
+
+<script>
+{
+const LES='RP4';
+const $=id=>document.getElementById(id);
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
+
+/* ---------- vraag-component (zelfde als K6) ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+/* ---------- kleurrekenen ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const gam=c=>{c=Math.max(0,Math.min(1,c));return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function fromLab([L,a,b]){
+  const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,ft=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);
+  const x=ft(fx)*.95047,y=ft(fy),z=ft(fz)*1.08883;
+  return [3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(gam);
+}
+const lch=(L,C,h)=>fromLab([L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)]);
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const Y=rgb=>{const [r,g,b]=rgb.map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`;
+const grey=rgb=>{const v=gam(Y(rgb)/100);return [v,v,v]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---------- kaartspel: tikken of vegen ---------- */
+function cards(el,items,labels,onDone){
+  let i=0,good=0;
+  function show(){
+    const it=items[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 8px">Kaart ${i+1} van ${items.length} · veeg naar links of rechts, of tik</p><div class="card" id="cd">${it.t}</div><div class="three">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><div class="res" id="cr" hidden></div>`;
+    const cd=el.querySelector('#cd');let x0=null;
+    cd.onpointerdown=e=>{x0=e.clientX};
+    cd.onpointermove=e=>{if(x0!==null)cd.style.transform=`translateX(${(e.clientX-x0)/3}px) rotate(${(e.clientX-x0)/40}deg)`};
+    cd.onpointerup=cd.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;cd.style.transform='';if(Math.abs(dx)>70)pick(dx<0?0:labels.length-1)};
+    el.querySelectorAll('.three button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  }
+  function pick(k){
+    const it=items[i],ok=k==it.a;if(ok)good++;
+    el.querySelectorAll('.three button').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j==it.a)b.classList.add('on')});
+    const r=el.querySelector('#cr');
+    r.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Het is: '+labels[it.a].toLowerCase()}</b><p>${it.e}</p><div class="row" style="margin-top:10px"><button class="go" id="cn">${i<items.length-1?'Volgende kaart':'Verder'}</button></div>`;
+    r.hidden=false;
+    el.querySelector('#cn').onclick=()=>{if(i<items.length-1){i++;show()}else onDone(good,items.length)};
+  }
+  show();
+}
+
+/* ---------- begripsvragen en eindscherm ---------- */
+let iq=0,score=0,order=[],seen=new Set();
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  tell({type:'learned',firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+
+/* ---------- plattegrond-tekenhulp (eenheden: cm) ---------- */
+const PL={
+  room:(x,y,w,h,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="rm${c?' '+c:''}"/>`+(t?`<text x="${x+w/2}" y="${y+h/2}" class="rt">${t}</text>`:''),
+  f:(x,y,w,h,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="fu${c?' '+c:''}"/>`+(t?`<text x="${x+w/2}" y="${y+h/2}" class="ft">${t}</text>`:''),
+  wall:(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c||'wl'}"/>`,
+  door:(x,y,r,a)=>`<g transform="translate(${x} ${y}) rotate(${a||0})"><rect x="2" y="-6" width="${r-4}" height="12" class="gap"/><path d="M0 0 L0 ${-r} M${r} 0 A${r} ${r} 0 0 0 0 ${-r}" class="dr"/></g>`,
+  dim:(x1,y1,x2,y2,t)=>{const mx=(x1+x2)/2,my=(y1+y2)/2,v=x1==x2;return `<g class="dm"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line x1="${x1-(v?12:0)}" y1="${y1-(v?0:12)}" x2="${x1+(v?12:0)}" y2="${y1+(v?0:12)}"/><line x1="${x2-(v?12:0)}" y1="${y2-(v?0:12)}" x2="${x2+(v?12:0)}" y2="${y2+(v?0:12)}"/><text x="${mx+(v?14:0)}" y="${my-(v?0:10)}" ${v?'text-anchor="start"':''}>${t}</text></g>`},
+  txt:(x,y,t,c)=>`<text x="${x}" y="${y}" class="${c||'rt'}">${t}</text>`,
+  hit:(id,inner)=>`<g data-o="${id}" class="ho">${inner}</g>`,
+  svg:(vb,inner,c)=>`<svg class="room plan${c?' '+c:''}" viewBox="${vb}" style="font-size:${(26*(+vb.split(/\s+/)[2])/860).toFixed(1)}px">${inner}</svg>`
+};
+
+/* ---------- spel 1: tik aan op een tekening ---------- */
+function tapRounds(el,R,done){
+  let i=0,good=0;
+  function load(){
+    const r=R[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 6px">Ronde ${i+1} van ${R.length} · tik aan</p><p class="qq">${r.q}</p>${PL.svg(r.vb,r.svg)}<div class="res" hidden></div>`;
+    el.querySelectorAll('[data-o]').forEach(g=>g.onclick=()=>pick(g.dataset.o));
+  }
+  function pick(o){
+    const r=R[i],ok=[].concat(r.a).includes(o);if(ok)good++;
+    el.querySelectorAll('[data-o]').forEach(g=>{g.onclick=null;g.classList.add('off');if([].concat(r.a).includes(g.dataset.o))g.classList.add('isok');else if(g.dataset.o==o)g.classList.add('isno')});
+    const res=el.querySelector('.res');
+    res.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Net niet'}</b>${!ok&&r.w&&r.w[o]?`<p>${r.w[o]}</p>`:''}<p>${r.why}</p><div class="row" style="margin-top:10px"><button class="go" id="next1">${i<R.length-1?'Volgende ronde':'Verder'}</button></div>`;
+    res.hidden=false;
+    el.querySelector('#next1').onclick=()=>{if(i<R.length-1){i++;load();scrollTo({top:el.offsetTop-10})}else done(good,R.length)};
+  }
+  load();
+}
+
+/* ---------- spel 2: één grote schuif ---------- */
+function slideRounds(el,R,done){
+  let i=0,good=0;
+  function load(){
+    const r=R[i],f=r.fmt||(v=>v+' cm');
+    el.innerHTML=`<p class="step" style="margin:0 0 6px">Ronde ${i+1} van ${R.length} · schuif en controleer</p><p class="qq">${r.q}</p><div class="sv"></div><p class="val"></p><div class="slide"><input type="range" min="${r.min}" max="${r.max}" step="${r.step||1}" value="${r.v0}" aria-label="${r.lab||'waarde'}"></div><div class="row"><button class="go" id="chk">Controleer</button></div><div class="res" hidden></div>`;
+    const s=el.querySelector('input'),sv=el.querySelector('.sv'),val=el.querySelector('.val');
+    const draw=()=>{sv.innerHTML=PL.svg(r.vb,r.draw(+s.value));val.textContent=(r.lab?r.lab+': ':'')+f(+s.value)};
+    s.oninput=draw;draw();
+    el.querySelector('#chk').onclick=()=>{
+      const v=+s.value,ok=v>=r.ok[0]&&v<=r.ok[1];if(ok)good++;
+      s.disabled=true;el.querySelector('#chk').disabled=true;
+      const res=el.querySelector('.res');
+      res.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':(v<r.ok[0]?(r.lo||'Te krap'):(r.hi||'Te ruim'))}</b><p>Jouw keuze: ${f(v)}. Goed is ${f(r.ok[0])}${r.ok[1]!=r.ok[0]?' tot '+f(r.ok[1]):''}.</p><p>${r.why}</p><div class="row" style="margin-top:10px"><button class="go" id="next1">${i<R.length-1?'Volgende ronde':'Verder'}</button></div>`;
+      res.hidden=false;
+      el.querySelector('#next1').onclick=()=>{if(i<R.length-1){i++;load()}else done(good,R.length)};
+    };
+  }
+  load();
+}
+
+/* ---------- spel 3: kaarten vegen, dan verder ---------- */
+function cardRounds(el,items,labels,done){cards(el,items,labels,done)}
+
+/* ---------- reeks spellen achter elkaar ---------- */
+function chain(el,parts,onEnd){
+  let k=0,good=0,tot=0;
+  function next(){
+    if(k>=parts.length){onEnd(good,tot);return}
+    const p=parts[k++];
+    $('s1').textContent=p.title||'';
+    p.run(el,(g,t)=>{good+=g;tot+=t;next()});
+  }
+  next();
+}
+
+
+/* ================= les RP4 ================= */
+$('cplan').innerHTML=PL.svg('-30 -30 860 420',PL.room(0,0,800,360,'')+PL.f(5,100,15,160,'')+PL.txt(60,180,'tv','sm')+PL.f(620,110,90,140,'bank')+PL.f(500,130,80,100,'tafel')+PL.dim(20,320,620,320,'4,5 m'));
+quiz($('mq1'),{
+  q:'Hoe ver zou de bank volgens de kijkhoek-regels ongeveer van deze tv moeten staan?',
+  o:['Ongeveer 1,7 tot 2,3 meter','Ongeveer 4,5 meter, zoals nu','Minstens 6 meter'],a:0,
+  w:[,'Op 4,5 m is de kijkhoek maar zo\'n 15 graden: half zo groot als aanbevolen.','Dan wordt het beeld nog kleiner.'],
+  e:'140 cm diagonaal × 1,2 = 1,7 m (THX, 40°) en × 1,6 = 2,3 m (30°). Lees verder: de afstand volgt uit de kijkhoek.'});
+
+$('hall').innerHTML=PL.svg('0 0 800 170',(()=>{const k=180,x0=30,B=[[0,.46,'intiem','z2'],[.46,1.22,'persoonlijk','z1'],[1.22,3.7,'sociaal',''],[3.7,4.2,'publiek','z3']];
+ return B.map(([a,b,t,c])=>`<rect x="${x0+a*k}" y="30" width="${(b-a)*k}" height="70" class="rm ${c}"/><text x="${x0+(a+b)/2*k}" y="65" class="ft" style="font-size:${b-a<.6?15:20}px">${t}</text>`).join('')+
+ `<circle cx="${x0}" cy="65" r="12" style="fill:var(--ink)"/>`+[0,.46,1.22,3.7].map(v=>`<text x="${x0+v*k}" y="130" class="sm">${String(v).replace('.',',')} m</text>`).join('')})());
+
+$('sal').innerHTML=PL.svg('0 0 760 300',PL.f(180,190,400,90,'bank')+PL.f(260,60,240,80,'salontafel')+PL.f(590,200,60,70,'')+PL.dim(520,140,520,190,'35–46 cm')+PL.dim(580,290,590,290,'')+PL.txt(680,240,'5–10 cm','sm'));
+
+$('tvd').innerHTML=PL.svg('0 0 760 330',`<rect x="40" y="20" width="16" height="290" class="fu"/><text x="48" y="12" class="sm">scherm</text>
+ <path d="M56 20 L 440 165 L 56 310" style="fill:color-mix(in srgb,var(--acc) 18%,transparent);stroke:var(--acc);stroke-width:2"/>
+ <path d="M56 20 L 640 165 L 56 310" style="fill:none;stroke:var(--terra);stroke-width:2;stroke-dasharray:8 6"/>
+ <circle cx="440" cy="165" r="10" style="fill:var(--acc)"/><circle cx="640" cy="165" r="10" style="fill:var(--terra)"/>
+ <text x="440" y="205" class="ft">40° · 1,2 × diag.</text><text x="640" y="125" class="ft">30° · 1,6 × diag.</text>`);
+
+quiz($('mq2'),{lab:'Even testen',
+  q:'De salontafel staat 70 cm van de bank. Wat is daarmee?',
+  o:['Prima, dan heb je beenruimte','Te ver: je kunt je kopje niet pakken zonder op te staan','Te dichtbij'],a:1,
+  w:['Beenruimte heb je al bij 35 cm.',,'Juist te ver.'],
+  e:'De vuistregel is 35 tot 46 cm: dichtbij genoeg om iets te pakken, ver genoeg voor je knieën.'});
+
+quiz($('mq3'),{lab:'Variant op de casus',
+  q:'De bewoners willen de bank laten staan. Welke tv-diagonaal past bij 4,5 m afstand, met 30 graden kijkhoek?',
+  o:['Ongeveer 140 cm (55 inch), wat ze al hebben','Ongeveer 280 cm (110 inch)','Ongeveer 70 cm (28 inch)'],a:1,
+  w:['Dat geeft op 4,5 m maar zo\'n 15 graden.',,'Dan wordt het nog kleiner.'],
+  e:'4,5 m / 1,6 ≈ 2,8 m diagonaal. Dat is een projectiescherm, geen gewone tv. Meestal is de bank verplaatsen of een tweede zithoek de praktischer oplossing.'});
+
+/* ---------- spel ---------- */
+function sofaTable(v){return PL.f(150,250,460,100,'bank')+PL.f(230,250-v*1.8-80,300,80,'salontafel')+`<line x1="560" y1="250" x2="560" y2="${250-v*1.8}" class="ar"/><text x="580" y="${250-v*0.9}" style="text-anchor:start;fill:var(--terra);font-weight:600">${v} cm</text>`}
+function tvDist(v){const d=165,w=v/3;return `<rect x="20" y="70" width="12" height="160" class="fu"/>`+PL.f(30+w,95,60,110,'')+`<path d="M32 70 L ${30+w} 150 L 32 230" style="fill:color-mix(in srgb,var(--acc) 15%,transparent);stroke:var(--acc);stroke-width:2"/><text x="${30+w+70}" y="150" style="text-anchor:start" class="ft">bank</text><text x="380" y="285" class="ft">${(v/100).toFixed(2).replace('.',',')} m · kijkhoek ${Math.round(2*Math.atan(.87*d/2/v)*180/Math.PI)}°</text>`}
+function pass(v){return PL.f(60,60,180,200,'fauteuil')+PL.f(240+v*2,60,300,200,'kast')+`<line x1="240" y1="160" x2="${240+v*2}" y2="160" class="ar"/><text x="${240+v}" y="140" style="fill:var(--terra);font-weight:600">${v} cm</text>`}
+const S=[
+ {q:'Schuif de salontafel naar de juiste afstand van de bank.',min:10,max:90,v0:75,vb:'0 0 760 380',draw:sofaTable,ok:[35,46],
+  why:'35 tot 46 cm: knieën vrij, kopje binnen bereik.'},
+ {q:'Een tv van 65 inch (165 cm diagonaal). Schuif de bank naar een afstand met 30 tot 40 graden kijkhoek.',min:120,max:500,step:5,v0:420,vb:'0 0 760 300',draw:tvDist,ok:[195,270],fmt:v=>(v/100).toFixed(2).replace('.',',')+' m',
+  why:'1,2 × 165 = 1,98 m (40°, THX) tot 1,6 × 165 ≈ 2,7 m (30°).'},
+ {q:'Achter deze fauteuil moet je langs naar de kast. Schuif de kast.',min:30,max:130,v0:40,vb:'0 0 860 320',draw:pass,ok:[76,130],
+  why:'Tussen grote meubels waar je langs moet: 76 tot 91 cm, krap 61 cm.'}
+];
+const T=[
+ {q:'Welke stoel staat buiten gespreksafstand van de bank?',vb:'-30 -30 1060 480',
+  svg:PL.room(0,0,1000,420,'')+PL.f(320,280,260,90,'bank')+PL.f(380,170,140,60,'tafel')+
+   PL.hit('a',PL.f(140,150,90,90,'A')+`<rect class="hz" x="130" y="140" width="110" height="110"/>`)+
+   PL.hit('b',PL.f(660,150,90,90,'B')+`<rect class="hz" x="650" y="140" width="110" height="110"/>`)+
+   PL.hit('c',PL.f(400,10,90,70,'C')+`<rect class="hz" x="390" y="0" width="110" height="90"/>`)+
+   PL.hit('d',PL.f(920,10,70,70,'D')+`<rect class="hz" x="910" y="0" width="90" height="90"/>`),
+  a:'d',w:{a:'Stoel A staat binnen 3 m van de bank: sociale afstand, prima voor een gesprek.',b:'Stoel B staat even dichtbij als A.',c:'Stoel C staat tegenover de bank, binnen 3 m.'},
+  why:'Stoel D staat ruim 4 m van de bank: buiten de 3,7 m van Hall. Daar zit je niet meer in hetzelfde gesprek.'}
+];
+let good1=0,tot1=0;
+function startGame(){chain($('game'),[
+  {title:'Schuiven',run:(el,d)=>slideRounds(el,S,d)},
+  {title:'Gesprek',run:(el,d)=>tapRounds(el,T,d)}],(g,t)=>{good1=g;tot1=t;startQ()})}
+
+const Q=[
+ {q:'Wat beschreef Edward T. Hall?',o:['Afstandszones die mensen tussen elkaar houden','De ideale grootte van een woonkamer','Kijkhoeken voor tv'],a:0,
+  w:[,'Hall ging over mensen, niet over kamers.','Kijkhoeken komen van SMPTE en THX.'],
+  e:'Proxemiek: intiem, persoonlijk, sociaal, publiek.'},
+ {q:'Waarom krijgt Hall hier het label “Beperkt onderzoek”?',o:['De zones zijn beschrijvend en verschillen per cultuur','Hall is weerlegd','Het is een wettelijke norm'],a:0,
+  w:[,'Hij is niet weerlegd; de afstanden variëren alleen sterk.','Het is geen regelgeving.'],
+  e:'Hall bedoelde ze niet als harde regels; Amerikanen en Europeanen houden andere gespreksafstanden aan.'},
+ {q:'Hoe ver staat de salontafel van de bank?',o:['15 cm','35 tot 46 cm','80 cm'],a:1,
+  w:['Dan stoot je je knieën.',,'Dan moet je opstaan om iets te pakken.'],
+  e:'Een vuistregel van ontwerpers: knieën vrij, kopje binnen bereik.'},
+ {q:'Een tv met 100 cm diagonaal. Welke afstand hoort bij 30 graden kijkhoek?',o:['Ongeveer 1,6 m','Ongeveer 3,5 m','Ongeveer 0,8 m'],a:0,
+  w:[,'Dat is ruim twee keer zo ver.','Dat is dichter dan 40 graden.'],
+  e:'1,6 × de diagonaal. Voor 40 graden (THX) is het 1,2 ×.'},
+ {q:'Waarom geven SMPTE en THX een hoek in plaats van een afstand?',o:['Omdat wat je ervaart afhangt van hoe groot het beeld in je blikveld is','Omdat kamers verschillen in hoogte','Omdat hoeken makkelijker te meten zijn'],a:0,
+  w:[,'Hoogte speelt geen rol in deze regel.','Het gaat om de ervaring, niet om meetgemak.'],
+  e:'Een groot scherm ver weg en een klein scherm dichtbij kunnen even groot lijken.'}
+];
+const TIP='Onthoud: zitgroep binnen 3,7 m, salontafel 35 tot 46 cm, tv 1,2 tot 1,6 keer de diagonaal.';
+const SUMMARY=()=>`In het zitgroepspel had je <b>${good1} van ${tot1}</b> goed.`;
+const RESET=()=>{startGame()};
+startGame();
+}
+</script>
+</body>
+</html>

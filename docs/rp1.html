@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les RP1: Zones in een woning</title>
+<meta name="claude:search" content="Les uit een leerapp over interieurontwerp: zonering van een woning. Casus met een plattegrond waarin een slaapkamer alleen via de woonkamer bereikbaar is. Dag-, nacht- en werkzone (House Planning, 1959), de intimiteitsgradiënt uit A Pattern Language van Christopher Alexander (1977), gasten en privacy. Toets: tik op plattegronden de kamer aan die op de verkeerde plek ligt. Gemaakt voor bediening op een tablet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul,ol{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small,.strip small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.3}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* toegevoegd voor K1-K11: stalen, rijen, kaarten */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;margin:14px 0 6px}
+.strip div{aspect-ratio:1;border-radius:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin:12px 0}
+.chip{aspect-ratio:1;border-radius:16px;border:4px solid var(--line);padding:0;min-height:0;position:relative}
+.chip.sel{border-color:var(--ink)}
+.chip.ok{border-color:var(--acc)}.chip.no{border-color:var(--terra)}
+.chip b{position:absolute;left:8px;top:6px;font-size:15px;color:#000a;background:#fffc;border-radius:8px;padding:0 7px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0;min-height:70px}
+.ladder div{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line)}
+.lamps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lamps button{flex:1 1 120px}
+.stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.stage svg,.room{width:100%;height:100%;display:block}
+.room{border-radius:20px;background:var(--card);height:auto}
+.room [data-o]{cursor:pointer}
+.room .hit{stroke:var(--acc);stroke-width:6;fill:none;opacity:0;transition:opacity .2s}
+.room .hit.show{opacity:1}
+.target{display:flex;gap:14px;align-items:center;margin:8px 0}
+.target i{width:64px;height:64px;border-radius:14px;display:block;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 24px;min-height:190px;display:grid;align-content:center;font:500 25px/1.35 'Cormorant Garamond',Georgia,serif;touch-action:pan-y;user-select:none;transition:transform .25s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three button{padding:0 8px;line-height:1.2}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}
+.bars div{height:100%}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab figure{margin:0}.ab figcaption{text-align:center;font-weight:600;margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}.ladder{gap:4px}.three button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div,.card{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug:active{transform:scale(.97)}
+/* foto met bron */
+figure.ph{margin:14px 0 8px}figure.ph img{width:100%;border-radius:14px;display:block;background:var(--line)}
+figure.ph figcaption{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+figure.ph figcaption a{color:inherit}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo figure.ph{margin:10px 0 4px}
+.priv{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--warn);color:var(--card)}
+figure.ph img{width:auto;max-width:100%;max-height:min(70vh,560px);margin:0 auto}
+
+/* ---------- lessen-rbb: plattegronden, casus, naslag ---------- */
+.plan{background:var(--card);border:2px solid var(--line);margin:12px 0 6px}
+.plan .rm{fill:var(--card);stroke:var(--ink);stroke-width:3;vector-effect:non-scaling-stroke}
+.plan .rm.z1{fill:color-mix(in srgb,var(--acc) 28%,var(--card))}
+.plan .gap{fill:var(--card)}
+.plan .rm.z2{fill:color-mix(in srgb,var(--terra) 16%,var(--card))}
+.plan .rm.z3{fill:color-mix(in srgb,var(--warn) 14%,var(--card))}
+.plan .wl{fill:var(--ink)}
+.plan .wd{fill:var(--mute)}
+.plan .wh{fill:url(#hatch)}
+.plan .fu{fill:color-mix(in srgb,var(--mute) 18%,var(--card));stroke:var(--mute);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .fu.hot{fill:color-mix(in srgb,var(--terra) 30%,var(--card));stroke:var(--terra)}
+.plan .fu.good{fill:color-mix(in srgb,var(--acc) 30%,var(--card));stroke:var(--acc)}
+.plan text{fill:var(--ink);font-family:Outfit,system-ui,sans-serif;font-weight:500;font-size:1em;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.plan .ft{font-size:.77em;fill:var(--ink)}
+.plan .sm{font-size:.7em;fill:var(--mute)}
+.plan .dr{fill:none;stroke:var(--mute);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .dm line{stroke:var(--terra);stroke-width:2;vector-effect:non-scaling-stroke}
+.plan .dm text{fill:var(--terra);font-size:.77em;font-weight:600}
+.plan .rt2{stroke:var(--terra);stroke-width:5;fill:none;stroke-dasharray:14 10;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.plan .rt3{stroke:var(--acc);stroke-width:5;fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.plan .zone{fill:color-mix(in srgb,var(--terra) 14%,transparent);stroke:var(--terra);stroke-dasharray:8 6;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .clr{fill:color-mix(in srgb,var(--acc) 14%,transparent);stroke:var(--acc);stroke-dasharray:8 6;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .ar{stroke:var(--terra);stroke-width:3;fill:none;vector-effect:non-scaling-stroke}
+.plan .ho{cursor:pointer}
+.plan .ho .hz{fill:transparent;stroke:transparent;stroke-width:4;vector-effect:non-scaling-stroke}
+.plan .ho:hover .hz{stroke:var(--acc);stroke-dasharray:6 5}
+.plan .ho.isok .hz{fill:color-mix(in srgb,var(--acc) 28%,transparent);stroke:var(--acc)}
+.plan .ho.isno .hz{fill:color-mix(in srgb,var(--terra) 28%,transparent);stroke:var(--terra)}
+.plan .ho.off{cursor:default}
+.qq{font-size:19px;margin:0 0 6px}
+.val{font:500 30px/1.2 'Cormorant Garamond',Georgia,serif;margin:6px 0 0;text-align:center}
+.casus{border:2px solid var(--terra);border-radius:20px;padding:20px 22px;background:color-mix(in srgb,var(--terra) 7%,var(--card))}
+.casus .lab{color:var(--terra);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.ref{background:var(--card);border:2px solid var(--acc);border-radius:20px;padding:20px 22px;margin-top:18px}
+.ref h3{margin-bottom:4px}
+.ref .lab{color:var(--acc);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+table.t td:last-child,table.t th:last-child{white-space:nowrap}
+.lamps button.play{flex:1 1 160px}
+.lamps button.play.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.meter{height:16px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lc{display:flex;flex-direction:column;gap:2px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--ink);min-height:120px}
+.lc b{color:var(--terra);font-size:14px;letter-spacing:.05em}
+.lc span{font:500 23px/1.2 'Cormorant Garamond',Georgia,serif}
+.lc small{color:var(--mute);font-size:14px;line-height:1.35}
+.sec{margin:20px 0 4px;font:500 26px/1.2 'Cormorant Garamond',Georgia,serif}
+.plan{max-height:78vh}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#RP">&larr; Overzicht Ruimtelijke planning</a>
+<p class="sub">Ruimtelijke planning · les RP1 · ongeveer 15 minuten</p>
+<h1>Zones in een woning</h1>
+<p class="sub">Waarom de slaapkamer niet aan de woonkamer hoort te hangen: dag- en nachtzone en de weg van openbaar naar privé.</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<section class="part show" id="p1">
+
+<div class="casus">
+<span class="lab">Casus · probeer eerst zelf</span>
+<p>Een stel koopt dit appartement van 75 m². Ze willen een logeerkamer en werken soms thuis. Bekijk de plattegrond.</p>
+<div id="cplan"></div>
+<div id="mq1"></div>
+</div>
+
+<div class="sum" style="margin-top:18px">
+<h2>In het kort</h2>
+<ol>
+<li>Een woning valt uiteen in zones: een <b>dagzone</b> (wonen, eten, koken), een <b>nachtzone</b> (slapen, baden) en een werk- of dienstzone. Je hoort de nachtzone te bereiken zonder door de dagzone te lopen.</li>
+<li>Ruimtes liggen het best in een reeks van <b>openbaar naar privé</b>: voordeur, gemeenschappelijke ruimtes, dan de slaapplekken. Alexander noemt dat de intimiteitsgradiënt.</li>
+<li>Controle op een plattegrond: loop met je vinger van de voordeur naar elke kamer. Kom je door een privéruimte om bij een gemeenschappelijke te komen, of andersom, dan klopt de zonering niet.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 5</span>
+<h3>Drie zones</h3>
+<p>Een klassiek leerboek over woningontwerp, <i>House Planning</i> van architect William T. Jones (1959), deelt een woning in drie gebieden:</p>
+<ul>
+<li><b>Wonen</b>: woonkamer, eetplek, ruimte voor gasten.</li>
+<li><b>Slapen</b>: slaapkamers, badkamer.</li>
+<li><b>Werk en dienst</b>: keuken, berging, was.</li>
+</ul>
+<p>De regel die daaruit volgt: het slaapgebied moet bereikbaar zijn <b>zonder door de woonkamer, de eetplek of de keuken</b> te gaan. En de woonkamer moet bereikbaar zijn zonder door het werk- of slaapgebied te lopen. Elke zone heeft dus een eigen toegang vanuit de hal of gang.</p>
+<p>In de Nederlandse praktijk heet dit vaak <b>dagzone en nachtzone</b>. Het idee is hetzelfde: overdag gebruikte, gedeelde ruimtes bij elkaar, en de rustige, private ruimtes apart.</p>
+<p class="cite">Jones, House Planning Part 1, International Correspondence Schools (1959)</p>
+<a class="more" href="https://www.huduser.gov/portal/sites/default/files/pdf/House-Planning-Part-1.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>How To Think Like An Architect: The Design Process</b>
+<span class="meta">kanaal Barry Berkus · 3:55</span><br>
+<span class="chk">Architect over hoe een plattegrond ontstaat. Raakt zonering zijdelings.</span><br>
+<a href="https://www.youtube.com/watch?v=vmHoGicPQQQ" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">2 van 5</span>
+<h3>Van openbaar naar privé <span class="flag">Ontwerpregel</span></h3>
+<p>Architect Christopher Alexander beschreef in <i>A Pattern Language</i> (1977) 253 ontwerppatronen. Patroon 127 heet <b>Intimacy Gradient</b>, intimiteitsgradiënt. Zijn oplossing:</p>
+<p><q>Lay out the spaces of a building so that they create a sequence which begins with the entrance</q> en die daarna steeds privater wordt, tot de meest private ruimtes.</p>
+<p>Voor een huis geeft hij zelf de reeks: tuinpoort, veranda, entree, zitplek, gemeenschappelijke ruimte en keuken, privétuin, slaapplekken. Wie binnenkomt, loopt dus eerst door het openbare deel en pas daarna, als het mag, verder naar binnen.</p>
+<div id="grad"></div>
+<p>Dit is een <b>ontwerpregel</b>: kennis uit observatie van gebouwen en hoe mensen ze gebruiken, geen gecontroleerd experiment.</p>
+<p class="cite">Alexander e.a., A Pattern Language, patroon 127 (1977)</p>
+<a class="more" href="https://patterns-dev.github.io/patterns/clean2/apl127/apl127.htm" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<article class="blk">
+<span class="n">3 van 5</span>
+<h3>Waarom het ertoe doet</h3>
+<p>Alexander stelt het probleem zo: als ruimtes niet op volgorde van privacy liggen, worden bezoeken van vreemden, vrienden en familie altijd <q>a little awkward</q>, een beetje ongemakkelijk. Een loodgieter die door je slaapkamer moet, een gast die langs je bed naar het toilet loopt: dat voelt verkeerd.</p>
+<p>Hij geeft een voorbeeld uit Peru. Traditionele huizen hadden een formele <i>sala</i> voor bezoek en een aparte familiekamer. In nieuwe huizen en flats werden die samengevoegd om ruimte te sparen. De bewoners vonden dat geen verbetering. De gradiënt was weg: er was geen plek meer om bezoek te ontvangen zonder het gezinsleven erbij.</p>
+<p>Voor de woning betekent het: denk niet alleen aan hoe groot een kamer is, maar ook aan <b>wie erdoor moet lopen</b> om ergens anders te komen.</p>
+<p class="cite">Alexander e.a., A Pattern Language, patroon 127 (1977)</p>
+<a class="more" href="https://patterns-dev.github.io/patterns/clean2/apl127/apl127.htm" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">4 van 5</span>
+<h3>De vingerproef</h3>
+<p>Zo controleer je een plattegrond op zonering:</p>
+<ol>
+<li>Zet je vinger op de voordeur.</li>
+<li>Loop naar elke kamer via de deuren. Let op welke kamers je onderweg passeert.</li>
+<li>Passeer je een <b>slaapkamer of badkamer</b> om in een gedeelde ruimte te komen? Dan is het privédeel een doorloop geworden.</li>
+<li>Passeer je de <b>woonkamer</b> om in een slaapkamer te komen? Dan ligt de nachtzone achter de dagzone, zonder eigen toegang.</li>
+<li>Kan een gast het toilet bereiken zonder het privédeel in te gaan?</li>
+</ol>
+<p>Stap 3 en 4 zijn de regels van Jones; stap 5 volgt uit Alexanders reeks, waarin gasten in het openbare deel blijven.</p>
+<p class="cite">Toepassing van Jones (1959) en Alexander (1977)</p>
+</article>
+
+<article class="blk">
+<span class="n">5 van 5</span>
+<h3>Wat betekent dit in huis?</h3>
+<ul>
+<li><b>Logeer- of werkkamer</b> bij voorkeur aan de hal of gang, niet achter de woonkamer.</li>
+<li><b>Toilet voor bezoek</b> in of bij de entree, zodat gasten niet door het slaapgedeelte hoeven.</li>
+<li><b>Een kamer die alleen via de woonkamer bereikbaar is</b> werkt het best als iets gedeelds: eetkamer, studeerhoek, speelkamer. Als slaapkamer is het een compromis.</li>
+<li><b>Open keuken en woonkamer</b> passen in de regel: ze horen allebei bij de dagzone. Het gaat om de grens tussen dag en nacht, niet om elke muur.</li>
+</ul>
+<p class="cite">Toepassing van de bronnen hierboven</p>
+</article>
+
+<div class="mq" id="mq3"></div>
+
+<details>
+<summary>Verdieping: waar komt zonering vandaan?</summary>
+<div>
+<p>Het indelen van een woning in functies is ouder dan de twintigste eeuw, maar werd in het midden van die eeuw systematisch onderwezen. <i>House Planning</i> van Jones verscheen bij de International Correspondence Schools, een schriftelijke opleiding uit Scranton (VS), met edities uit 1902 en 1959.</p>
+<p>Alexander en zijn collega's kozen een andere aanpak: geen functies, maar patronen die steeds terugkomen in plekken waar mensen zich prettig voelen. Hun intimiteitsgradiënt geldt voor huizen, kantoren, winkels en kerken. Als voorbeelden noemen ze het traditionele Japanse huis en vroege Amerikaanse koloniale huizen.</p>
+<p>Beide bronnen komen op hetzelfde uit: gedeeld vooraan, privé achteraan, en elke zone met een eigen toegang.</p>
+<p class="cite">Jones (1959) · Alexander e.a. (1977)</p>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Jones, W.T. (1959). <a href="https://www.huduser.gov/portal/sites/default/files/pdf/House-Planning-Part-1.pdf" target="_blank" rel="noopener">House Planning, Part 1</a>. International Correspondence Schools, Scranton. Gearchiveerd door HUD User.</li>
+<li>Alexander, C., Ishikawa, S. &amp; Silverstein, M. (1977). A Pattern Language. Oxford University Press. <a href="https://patterns-dev.github.io/patterns/clean2/apl127/apl127.htm" target="_blank" rel="noopener">Patroon 127: Intimacy Gradient</a>.</li>
+<li>Barry Berkus. <a href="https://www.youtube.com/watch?v=vmHoGicPQQQ" target="_blank" rel="noopener">How To Think Like An Architect: The Design Process</a> (video).</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+
+<section class="part" id="p2">
+<section id="g1">
+<div class="head"><h2>Waar hoort deze kamer?</h2><span class="step" id="s1"></span></div>
+<div id="game"></div>
+</section>
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+</section>
+<p class="foot">Maten zijn vuistregels en richtlijnen uit de vakpraktijk, geen wettelijke eisen. Plattegronden zijn schematisch.</p>
+</div></main>
+
+<script>
+{
+const LES='RP1';
+const $=id=>document.getElementById(id);
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
+
+/* ---------- vraag-component (zelfde als K6) ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+/* ---------- kleurrekenen ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const gam=c=>{c=Math.max(0,Math.min(1,c));return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function fromLab([L,a,b]){
+  const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,ft=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);
+  const x=ft(fx)*.95047,y=ft(fy),z=ft(fz)*1.08883;
+  return [3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(gam);
+}
+const lch=(L,C,h)=>fromLab([L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)]);
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const Y=rgb=>{const [r,g,b]=rgb.map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`;
+const grey=rgb=>{const v=gam(Y(rgb)/100);return [v,v,v]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---------- kaartspel: tikken of vegen ---------- */
+function cards(el,items,labels,onDone){
+  let i=0,good=0;
+  function show(){
+    const it=items[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 8px">Kaart ${i+1} van ${items.length} · veeg naar links of rechts, of tik</p><div class="card" id="cd">${it.t}</div><div class="three">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><div class="res" id="cr" hidden></div>`;
+    const cd=el.querySelector('#cd');let x0=null;
+    cd.onpointerdown=e=>{x0=e.clientX};
+    cd.onpointermove=e=>{if(x0!==null)cd.style.transform=`translateX(${(e.clientX-x0)/3}px) rotate(${(e.clientX-x0)/40}deg)`};
+    cd.onpointerup=cd.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;cd.style.transform='';if(Math.abs(dx)>70)pick(dx<0?0:labels.length-1)};
+    el.querySelectorAll('.three button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  }
+  function pick(k){
+    const it=items[i],ok=k==it.a;if(ok)good++;
+    el.querySelectorAll('.three button').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j==it.a)b.classList.add('on')});
+    const r=el.querySelector('#cr');
+    r.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Het is: '+labels[it.a].toLowerCase()}</b><p>${it.e}</p><div class="row" style="margin-top:10px"><button class="go" id="cn">${i<items.length-1?'Volgende kaart':'Verder'}</button></div>`;
+    r.hidden=false;
+    el.querySelector('#cn').onclick=()=>{if(i<items.length-1){i++;show()}else onDone(good,items.length)};
+  }
+  show();
+}
+
+/* ---------- begripsvragen en eindscherm ---------- */
+let iq=0,score=0,order=[],seen=new Set();
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  tell({type:'learned',firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+
+/* ---------- plattegrond-tekenhulp (eenheden: cm) ---------- */
+const PL={
+  room:(x,y,w,h,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="rm${c?' '+c:''}"/>`+(t?`<text x="${x+w/2}" y="${y+h/2}" class="rt">${t}</text>`:''),
+  f:(x,y,w,h,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="fu${c?' '+c:''}"/>`+(t?`<text x="${x+w/2}" y="${y+h/2}" class="ft">${t}</text>`:''),
+  wall:(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c||'wl'}"/>`,
+  door:(x,y,r,a)=>`<g transform="translate(${x} ${y}) rotate(${a||0})"><rect x="2" y="-6" width="${r-4}" height="12" class="gap"/><path d="M0 0 L0 ${-r} M${r} 0 A${r} ${r} 0 0 0 0 ${-r}" class="dr"/></g>`,
+  dim:(x1,y1,x2,y2,t)=>{const mx=(x1+x2)/2,my=(y1+y2)/2,v=x1==x2;return `<g class="dm"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line x1="${x1-(v?12:0)}" y1="${y1-(v?0:12)}" x2="${x1+(v?12:0)}" y2="${y1+(v?0:12)}"/><line x1="${x2-(v?12:0)}" y1="${y2-(v?0:12)}" x2="${x2+(v?12:0)}" y2="${y2+(v?0:12)}"/><text x="${mx+(v?14:0)}" y="${my-(v?0:10)}" ${v?'text-anchor="start"':''}>${t}</text></g>`},
+  txt:(x,y,t,c)=>`<text x="${x}" y="${y}" class="${c||'rt'}">${t}</text>`,
+  hit:(id,inner)=>`<g data-o="${id}" class="ho">${inner}</g>`,
+  svg:(vb,inner,c)=>`<svg class="room plan${c?' '+c:''}" viewBox="${vb}" style="font-size:${(26*(+vb.split(/\s+/)[2])/860).toFixed(1)}px">${inner}</svg>`
+};
+
+/* ---------- spel 1: tik aan op een tekening ---------- */
+function tapRounds(el,R,done){
+  let i=0,good=0;
+  function load(){
+    const r=R[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 6px">Ronde ${i+1} van ${R.length} · tik aan</p><p class="qq">${r.q}</p>${PL.svg(r.vb,r.svg)}<div class="res" hidden></div>`;
+    el.querySelectorAll('[data-o]').forEach(g=>g.onclick=()=>pick(g.dataset.o));
+  }
+  function pick(o){
+    const r=R[i],ok=[].concat(r.a).includes(o);if(ok)good++;
+    el.querySelectorAll('[data-o]').forEach(g=>{g.onclick=null;g.classList.add('off');if([].concat(r.a).includes(g.dataset.o))g.classList.add('isok');else if(g.dataset.o==o)g.classList.add('isno')});
+    const res=el.querySelector('.res');
+    res.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Net niet'}</b>${!ok&&r.w&&r.w[o]?`<p>${r.w[o]}</p>`:''}<p>${r.why}</p><div class="row" style="margin-top:10px"><button class="go" id="next1">${i<R.length-1?'Volgende ronde':'Verder'}</button></div>`;
+    res.hidden=false;
+    el.querySelector('#next1').onclick=()=>{if(i<R.length-1){i++;load();scrollTo({top:el.offsetTop-10})}else done(good,R.length)};
+  }
+  load();
+}
+
+/* ---------- spel 2: één grote schuif ---------- */
+function slideRounds(el,R,done){
+  let i=0,good=0;
+  function load(){
+    const r=R[i],f=r.fmt||(v=>v+' cm');
+    el.innerHTML=`<p class="step" style="margin:0 0 6px">Ronde ${i+1} van ${R.length} · schuif en controleer</p><p class="qq">${r.q}</p><div class="sv"></div><p class="val"></p><div class="slide"><input type="range" min="${r.min}" max="${r.max}" step="${r.step||1}" value="${r.v0}" aria-label="${r.lab||'waarde'}"></div><div class="row"><button class="go" id="chk">Controleer</button></div><div class="res" hidden></div>`;
+    const s=el.querySelector('input'),sv=el.querySelector('.sv'),val=el.querySelector('.val');
+    const draw=()=>{sv.innerHTML=PL.svg(r.vb,r.draw(+s.value));val.textContent=(r.lab?r.lab+': ':'')+f(+s.value)};
+    s.oninput=draw;draw();
+    el.querySelector('#chk').onclick=()=>{
+      const v=+s.value,ok=v>=r.ok[0]&&v<=r.ok[1];if(ok)good++;
+      s.disabled=true;el.querySelector('#chk').disabled=true;
+      const res=el.querySelector('.res');
+      res.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':(v<r.ok[0]?(r.lo||'Te krap'):(r.hi||'Te ruim'))}</b><p>Jouw keuze: ${f(v)}. Goed is ${f(r.ok[0])}${r.ok[1]!=r.ok[0]?' tot '+f(r.ok[1]):''}.</p><p>${r.why}</p><div class="row" style="margin-top:10px"><button class="go" id="next1">${i<R.length-1?'Volgende ronde':'Verder'}</button></div>`;
+      res.hidden=false;
+      el.querySelector('#next1').onclick=()=>{if(i<R.length-1){i++;load()}else done(good,R.length)};
+    };
+  }
+  load();
+}
+
+/* ---------- spel 3: kaarten vegen, dan verder ---------- */
+function cardRounds(el,items,labels,done){cards(el,items,labels,done)}
+
+/* ---------- reeks spellen achter elkaar ---------- */
+function chain(el,parts,onEnd){
+  let k=0,good=0,tot=0;
+  function next(){
+    if(k>=parts.length){onEnd(good,tot);return}
+    const p=parts[k++];
+    $('s1').textContent=p.title||'';
+    p.run(el,(g,t)=>{good+=g;tot+=t;next()});
+  }
+  next();
+}
+
+
+/* ================= les RP1 ================= */
+/* plattegrond: kamers als [x,y,w,h,naam,zone] ; deuren als [x,y,hoek] */
+function flat(rooms,doors,hits,extra){
+  let s=rooms.map(r=>PL.room(r[0],r[1],r[2],r[3],r[4],r[5])).join('');
+  s+=doors.map(d=>PL.door(d[0],d[1],70,d[2])).join('');
+  s+=(extra||'');
+  s+=(hits||[]).map(h=>PL.hit(h[0],`<rect class="hz" x="${h[1]}" y="${h[2]}" width="${h[3]}" height="${h[4]}"/>`)).join('');
+  return s;
+}
+/* casusplattegrond 1000 x 750 cm */
+const CASUS=[[0,0,250,420,'Keuken','z1'],[250,0,450,420,'Woonkamer','z1'],[700,0,300,420,'Slaapkamer 2','z2'],[0,420,250,330,'Slaapkamer 1','z2'],[250,420,300,330,'Hal',''],[550,420,200,330,'Entree',''],[750,420,250,200,'Badkamer','z2'],[750,620,250,130,'Toilet','z2']];
+const CDOORS=[[250,100,90],[700,250,90],[380,420,0],[250,600,-90],[550,520,90],[750,450,90],[750,650,90]];
+$('cplan').innerHTML=PL.svg('-20 -20 1040 790',flat(CASUS,CDOORS)+PL.txt(650,715,'voordeur ↓','sm'))+'<p class="sub" style="font-size:14px">Groen: dagzone · terracotta: nachtzone. Bogen zijn deuren.</p>';
+quiz($('mq1'),{
+  q:'Wat is het grootste planningsprobleem in deze plattegrond?',
+  o:['De woonkamer is te klein','Slaapkamer 2 is alleen bereikbaar via de woonkamer','De keuken ligt niet aan de entree'],a:1,
+  w:['Met 4,5 bij 4,2 meter is hij niet klein; het probleem zit in de route.',,'Keuken en woonkamer horen allebei bij de dagzone; dat is geen zoneringsprobleem.'],
+  e:'Wie in slaapkamer 2 slaapt of werkt, loopt altijd door de woonkamer, en wie in de woonkamer zit, hoort de deur. Lees verder: dit is precies de regel van de dag- en nachtzone.'});
+
+$('grad').innerHTML=PL.svg('0 0 1000 170',['Entree','Zitplek','Woonkamer en keuken','Privétuin','Slaapplek'].map((t,i)=>`<rect x="${i*200+4}" y="30" width="192" height="90" rx="14" class="rm" style="fill:color-mix(in srgb,var(--terra) ${8+i*16}%,var(--card))"/><text x="${i*200+100}" y="75" class="ft">${t}</text>`).join('')+'<text x="20" y="150" class="sm" style="text-anchor:start">openbaar</text><text x="980" y="150" class="sm" style="text-anchor:end">privé</text>');
+
+quiz($('mq2'),{lab:'Even testen',
+  q:'Volgens de intimiteitsgradiënt: welke ruimte ligt het dichtst bij de voordeur?',
+  o:['De slaapkamer','De gemeenschappelijke ruimte (zitplek, woonkamer)','De badkamer'],a:1,
+  w:['Slaapplekken staan juist aan het einde van de reeks.',,'De badkamer hoort bij het private deel.'],
+  e:'Alexanders reeks voor een huis: entree, zitplek, gemeenschappelijke ruimte en keuken, privétuin, slaapplekken.'});
+
+quiz($('mq3'),{lab:'Variant op de casus',
+  q:'Het stel maakt van slaapkamer 2 een eetkamer en van slaapkamer 1 de logeerkamer. Beter?',
+  o:['Ja: de kamer achter de woonkamer wordt een gedeelde ruimte, en beide slaapkamers liggen aan de hal','Nee: een eetkamer hoort nooit naast een woonkamer','Het maakt niets uit'],a:0,
+  w:[,'Eten hoort juist bij de dagzone.','Het verandert wie door welke ruimte moet lopen.'],
+  e:'Een kamer die alleen via de woonkamer bereikbaar is, werkt het best als iets gedeelds. Het eigen bed van het stel moet dan nog een plek krijgen: hier zou dat slaapkamer 1 zijn, en wordt de logeerkamer de compromiskamer. Zonering is kiezen.'});
+
+/* ---------- spel ---------- */
+const R=[
+ {q:'Welke kamer ligt op de verkeerde plek voor zijn functie?',vb:'-20 -20 1040 640',
+  svg:flat([[0,0,500,400,'Woonkamer','z1'],[500,0,300,400,'Slaapkamer','z2'],[800,0,200,400,'Keuken','z1'],[0,400,300,200,'Badkamer','z2'],[300,400,700,200,'Hal','']],[[500,300,90],[300,530,-90],[380,400,0],[850,400,0]],[['sk',500,0,300,400],['bk',0,400,300,200],['ke',800,0,200,400]]),
+  a:'sk',w:{bk:'De badkamer ligt aan de hal; dat is prima.',ke:'De keuken ligt aan de woonkamer en hoort bij de dagzone.'},
+  why:'De slaapkamer is alleen bereikbaar via de woonkamer. Jones: het slaapgebied moet bereikbaar zijn zonder door de woonkamer te gaan.'},
+ {q:'Een gast wil naar het toilet. Welke ruimte is het probleem?',vb:'-20 -20 1040 640',
+  svg:flat([[0,0,450,350,'Woonkamer','z1'],[450,0,350,350,'Slaapkamer','z2'],[800,0,200,350,'Toilet','z2'],[0,350,1000,250,'Hal en entree','']],[[200,350,0],[550,350,0],[800,100,90]],[['wk',0,0,450,350],['sk',450,0,350,350],['to',800,0,200,350]]),
+  a:'to',w:{wk:'De woonkamer is bereikbaar vanuit de hal. Prima.',sk:'De slaapkamer zelf ligt goed aan de hal; het probleem is wat erachter ligt.'},
+  why:'Het toilet is alleen via de slaapkamer bereikbaar. Gasten moeten zo door het private deel; in Alexanders reeks blijven ze in het openbare deel.'},
+ {q:'Tik de ruimte die volgens de intimiteitsgradiënt het verst van de voordeur hoort.',vb:'-20 -20 1040 440',
+  svg:flat([[0,0,250,400,'Entree',''],[250,0,250,400,'Woonkamer','z1'],[500,0,250,400,'Keuken','z1'],[750,0,250,400,'Slaapkamer','z2']],[],[['en',0,0,250,400],['wk',250,0,250,400],['ke',500,0,250,400],['sk',750,0,250,400]])+PL.txt(125,360,'voordeur','sm'),
+  a:'sk',w:{en:'De entree is het meest openbaar.',wk:'De woonkamer is gemeenschappelijk: midden in de reeks.',ke:'De keuken hoort bij de gemeenschappelijke ruimte.'},
+  why:'De slaapplek is het meest privé en hoort aan het einde van de reeks.'},
+ {q:'Twee slaapkamers. Welke ligt goed?',vb:'-20 -20 1040 640',
+  svg:flat([[0,0,400,600,'Woonkamer','z1'],[400,0,300,300,'Slaapkamer A','z2'],[700,0,300,300,'Keuken','z1'],[400,300,250,300,'Gang',''],[650,300,350,300,'Slaapkamer B','z2']],[[400,120,90],[700,120,90],[400,380,90],[650,380,90]],[['a',400,0,300,300],['b',650,300,350,300]]),
+  a:'b',w:{a:'Slaapkamer A heeft alleen een deur naar de woonkamer en een naar de keuken: hij hangt aan de dagzone.'},
+  why:'Slaapkamer B heeft een eigen deur aan de gang. A is alleen via woonkamer of keuken bereikbaar.'},
+ {q:'Waar leg je hier het best een werkkamer waar je ongestoord wilt bellen?',vb:'-20 -20 1040 640',
+  svg:flat([[0,0,500,350,'Woonkeuken','z1'],[500,0,250,350,'Kamer X',''],[750,0,250,350,'Kamer Y',''],[0,350,350,250,'Slaapkamer','z2'],[350,350,650,250,'Hal','']],[[500,120,90],[830,350,0],[350,520,-90],[380,350,0]],[['x',500,0,250,350],['y',750,0,250,350]]),
+  a:'y',w:{x:'Kamer X heeft alleen een deur naar de woonkeuken: wie belt, hoort alles en iedereen loopt erlangs.'},
+  why:'Kamer Y heeft een eigen deur aan de hal, los van de dagzone.'}
+];
+function startGame(){chain($('game'),[{title:'',run:(el,d)=>tapRounds(el,R,d)}],(g,t)=>{good1=g;tot1=t;startQ()})}
+let good1=0,tot1=R.length;
+
+const Q=[
+ {q:'Welke drie gebieden onderscheidt Jones in een woning?',o:['Wonen, slapen, werk en dienst','Boven, beneden, kelder','Binnen, buiten, overdekt'],a:0,
+  w:[,'Dat zijn verdiepingen, geen functiezones.','Dat gaat over klimaat, niet over functies.'],
+  e:'Wonen (woonkamer, eten), slapen (slaapkamers, bad) en werk en dienst (keuken, berging).'},
+ {q:'Wat is de kernregel van de zonering?',o:['Elke kamer moet minstens 10 m² zijn','Het slaapgebied is bereikbaar zonder door woonkamer, eetplek of keuken te gaan','De keuken moet op het zuiden liggen'],a:1,
+  w:['Dat gaat over grootte, niet over zonering.',,'Dat gaat over oriëntatie.'],
+  e:'Elke zone heeft een eigen toegang vanuit hal of gang.'},
+ {q:'Wat beschrijft de intimiteitsgradiënt van Alexander?',o:['Een reeks ruimtes van openbaar bij de entree naar privé achterin','Een kleurverloop op de wanden','Hoe dicht mensen bij elkaar willen staan'],a:0,
+  w:[,'Gradiënt betekent hier een verloop in privacy, niet in kleur.','Dat is proxemiek (Hall), een ander onderwerp.'],
+  e:'Patroon 127: begin bij de entree, eindig bij de meest private ruimtes.'},
+ {q:'Wat voor kennis is de intimiteitsgradiënt?',o:['Een ontwerpregel uit observatie','Een wettelijke eis','Een gemeten natuurwet'],a:0,
+  w:[,'Het is geen regelgeving.','Er is geen experiment dat het bewijst.'],
+  e:'Alexander baseert de patronen op waarnemingen van gebouwen en gebruik. Daarom het label Ontwerpregel.'},
+ {q:'Een kamer is alleen via de woonkamer bereikbaar. Welke functie past daar het best?',o:['Logeerkamer','Eetkamer of speelkamer','Badkamer'],a:1,
+  w:['Dan hangt de nachtzone aan de dagzone.',,'Een badkamer is privé; die hoort niet achter de woonkamer.'],
+  e:'Een doorloopkamer werkt het best als iets gedeelds, dat bij de dagzone hoort.'},
+ {q:'Wat lieten de Peruaanse bewoners in Alexanders voorbeeld zien?',o:['Dat ze het samenvoegen van sala en familiekamer geen verbetering vonden','Dat ze liever open keukens wilden','Dat ze geen bezoek ontvingen'],a:0,
+  w:[,'Daar ging het voorbeeld niet over.','Juist bezoek ontvangen was het punt.'],
+  e:'Met het samenvoegen verdween de plek om bezoek te ontvangen zonder het gezinsleven erbij.'}
+];
+const TIP='Onthoud de vingerproef: van de voordeur naar elke kamer, en let op welke kamers je moet doorkruisen.';
+const SUMMARY=()=>`Op de plattegronden had je <b>${good1} van ${tot1}</b> goed.`;
+const RESET=()=>{startGame()};
+startGame();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+/* toegevoegd voor EP, OT, MR */
+.fig{margin:10px 0}
+.fig svg,.ill svg{width:100%;height:auto;display:block;background:var(--card);border-radius:16px;border:2px solid var(--line)}
+.ab svg{width:100%;height:auto;display:block;background:var(--card);border-radius:16px;border:2px solid var(--line)}
+.ill{margin:12px 0 6px}.ill figcaption{color:var(--mute);font-size:14px;text-align:center;margin-top:4px}
+.val{font:500 34px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);text-align:center;margin:8px 0 0}
+.num{display:inline-block;min-width:1.8em;font-weight:700;color:var(--terra)}
+.opts button.on2{border-color:var(--terra)}
+.tapfig [data-o]{transition:opacity .2s}
+.tapfig .isok{stroke:#2f7d4a!important;stroke-width:6!important}
+.tapfig .isno{stroke:#c0392b!important;stroke-width:6!important}
+.tapfig .hint{pointer-events:none}
+svg text{font-family:Outfit,system-ui,sans-serif}
+.dark-ok{color:var(--ink)}
+.opts.three button{text-align:center}
+.tapfig g.isok>rect:first-child{stroke:#2f7d4a!important;stroke-width:5!important;fill:#2f7d4a26!important;rx:8}
+.tapfig g.isno>rect:first-child{stroke:#c0392b!important;stroke-width:5!important;fill:#c0392b1f!important;rx:8}

@@ -1,1 +1,36 @@
-# Learn-Interior
+# Interieur leren
+
+Leerapp (Nederlands) over de vakkennis van interieurontwerp: theorie en best practices, met speelse toetsen voor de tablet. Versie 1.
+
+## Inhoud
+
+73 lessen in 10 domeinen. Elke les heeft een theoriedeel met bronnen en een toets.
+
+| Code | Domein | Lessen |
+|---|---|---|
+| EP | Ontwerpelementen en -principes | 8 |
+| OT | Ontwerpproces en tekeningen | 6 |
+| ST | Stijl- en designgeschiedenis | 9 |
+| K | Kleur | 11 |
+| LI | Licht | 8 |
+| MR | Mens en ruimte | 6 |
+| RP | Ruimtelijke planning en meubilair (met naslagkaart standaardmaten) | 7 |
+| MA | Materialen en afwerkingen | 8 |
+| BK | Binnenklimaat | 5 |
+| BW | Bouwkunde | 5 |
+
+De startpagina (`docs/index.html`) toont een kaart met de domeinen. Een domein gaat open als de voorkennis geleerd is, lessen gaan op volgorde open. Na een les komen de begripsvragen terug in een herhaalronde met oplopende tussenpozen (1, 3, 7, 21, 60, 150 dagen). Voortgang staat alleen in de browser (localStorage).
+
+## Openen
+
+De app is statische HTML zonder buildstap in de browser. Open `docs/index.html`, of zet GitHub Pages aan met bron `main` / map `/docs`.
+
+## Mappen
+
+- `docs/`: de app zoals hij draait (startpagina, lessen, `img/`).
+- `bron/`: bronbestanden per lessenreeks (`src/`, `build.py`, gedeelde CSS/JS, klikproeven), de videokeuzes en de sjabloon van de startpagina (`bron/app/index.src.html`).
+- `tools/maak_app.py`: zet de gebouwde lessen (de `out/`-mappen van elke reeks) en de startpagina samen in `docs/`.
+
+## Beeldmateriaal
+
+Alle foto's komen van Wikimedia Commons; de licentie en maker staan in het onderschrift bij elke foto. Beelden zonder vrije licentie worden gemarkeerd met "alleen privégebruik" (`span.priv`, `figure[data-priv]`); in deze versie zijn dat er nul.

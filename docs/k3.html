@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les K3: Kleursystemen</title>
+<meta name="claude:search" content="Les uit een leerapp over interieurontwerp: kleursystemen. Het Natural Colour System (NCS) met zwartheid, kleurigheid en kleurtoon, de RAL-kleurenverzameling, en RGB, hex en CIELAB voor schermen en metingen. Theorie in korte blokken met een tikbare NCS-driehoek, bronnen en een Nederlandse video, daarna de toets Code naar kleur: lees een NCS-code en tik het juiste staal aan. Gemaakt voor bediening op een tablet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul,ol{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small,.strip small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.3}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* toegevoegd voor K1-K11: stalen, rijen, kaarten */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;margin:14px 0 6px}
+.strip div{aspect-ratio:1;border-radius:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin:12px 0}
+.chip{aspect-ratio:1;border-radius:16px;border:4px solid var(--line);padding:0;min-height:0;position:relative}
+.chip.sel{border-color:var(--ink)}
+.chip.ok{border-color:var(--acc)}.chip.no{border-color:var(--terra)}
+.chip b{position:absolute;left:8px;top:6px;font-size:15px;color:#000a;background:#fffc;border-radius:8px;padding:0 7px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0;min-height:70px}
+.ladder div{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line)}
+.lamps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lamps button{flex:1 1 120px}
+.stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.stage svg,.room{width:100%;height:100%;display:block}
+.room{border-radius:20px;background:var(--card);height:auto}
+.room [data-o]{cursor:pointer}
+.room .hit{stroke:var(--acc);stroke-width:6;fill:none;opacity:0;transition:opacity .2s}
+.room .hit.show{opacity:1}
+.target{display:flex;gap:14px;align-items:center;margin:8px 0}
+.target i{width:64px;height:64px;border-radius:14px;display:block;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 24px;min-height:190px;display:grid;align-content:center;font:500 25px/1.35 'Cormorant Garamond',Georgia,serif;touch-action:pan-y;user-select:none;transition:transform .25s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three button{padding:0 8px;line-height:1.2}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}
+.bars div{height:100%}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab figure{margin:0}.ab figcaption{text-align:center;font-weight:600;margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}.ladder{gap:4px}.three button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div,.card{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug:active{transform:scale(.97)}
+/* foto met bron */
+figure.ph{margin:14px 0 8px}figure.ph img{width:100%;border-radius:14px;display:block;background:var(--line)}
+figure.ph figcaption{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+figure.ph figcaption a{color:inherit}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo figure.ph{margin:10px 0 4px}
+.priv{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--warn);color:var(--card)}
+figure.ph img{width:auto;max-width:100%;max-height:min(70vh,560px);margin:0 auto}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#K">&larr; Overzicht Kleur</a>
+<p class="sub">Kleur · les K3 · ongeveer 15 minuten</p>
+<h1>Kleursystemen</h1>
+<p class="sub">NCS, RAL en RGB: hoe je een kleur eenduidig doorgeeft.</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<!-- ================= DEEL 1 THEORIE ================= -->
+<section class="part show" id="p1">
+
+<div class="sum">
+<h2>In het kort</h2>
+<ol>
+<li>Kleurnamen zijn onbetrouwbaar; een kleursysteem geeft elke kleur een vaste code. Er zijn waarnemingssystemen (NCS, Munsell), verzamelingen (RAL) en schermrecepten (RGB, hex).</li>
+<li>Een NCS-code beschrijft hoe een kleur eruitziet: <b>S 2030-Y90R</b> = 20% zwartheid, 30% kleurigheid, kleurtoon geel met 90% rood. De rest, 50%, is witheid.</li>
+<li>In huis: geef een kleur door met systeem, code en verfmerk, en kies nooit op basis van een schermkleur alleen.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 6</span>
+<h3>Vier soorten kleurcodes</h3>
+<p>Wie "zandkleur" bestelt, kan van alles krijgen. Daarom zijn er kleursystemen. Ze werken op verschillende manieren:</p>
+<table class="t">
+<tr><th>Soort</th><th>Voorbeeld</th><th>Wat de code zegt</th></tr>
+<tr><td>Waarnemingssysteem</td><td>NCS, Munsell</td><td>Hoe de kleur eruitziet, in vaste stappen</td></tr>
+<tr><td>Verzameling</td><td>RAL Classic</td><td>Welk staal uit een genummerde reeks</td></tr>
+<tr><td>Apparaatrecept</td><td>RGB, hex</td><td>Hoeveel rood, groen en blauw licht een scherm geeft</td></tr>
+<tr><td>Meetruimte</td><td>CIELAB</td><td>Gemeten kleur, los van een apparaat</td></tr>
+</table>
+<p>Munsell kende je al uit les K2. In deze les komen de andere drie aan bod, te beginnen met NCS.</p>
+<p class="cite">Wikipedia, Natural Color System en RAL colour standard · MDN, Color models for humans and devices</p>
+<a class="more" href="https://developer.mozilla.org/en-US/blog/color-models-humans-devices" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">2 van 6</span>
+<h3>NCS: zes oerkleuren</h3>
+<p>Het <b>Natural Colour System</b> komt uit Zweden. Het is gebaseerd op de tegenkleurentheorie van Ewald Hering (les K1): we zien kleur in de tegenstellingen wit-zwart, geel-blauw en rood-groen. De huidige versie werd vanaf 1964 ontwikkeld door de Zweedse Stichting Kleurcentrum, met onderzoekers Anders Hård, Lars Sivik en Gunnar Tonnquist.</p>
+<p>NCS gaat uit van zes <b>elementaire kleuren</b>: <q>white, black, yellow, red, blue and green</q>. Die zie je als "zuiver": een zuiver geel heeft geen spoor van rood of groen. Elke andere kleur beschrijf je als een mengverhouding van deze zes, zoals je hem ziet.</p>
+<p>NCS werd in 1979 de nationale kleurnorm van Zweden, later ook van Noorwegen (1984), Spanje (1994) en Zuid-Afrika (2004). De standaardwaaier telt 1950 kleuren.</p>
+<figure class="ph"><img src="img/k3-f1.jpg" alt="Een NCS-kleurwaaier van het Skandinaviska Färginstitutet, de organisatie achter het systeem" loading="lazy"><figcaption>Een NCS-kleurwaaier van het Skandinaviska Färginstitutet, de organisatie achter het systeem. Foto: Albert Schäferle from Italia, CC BY-SA 2.0, via <a href="https://commons.wikimedia.org/wiki/File:Color_Index,_Natural_Color_System,_Skandinaviska_F%C3%A4rginstitutet_AB.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+<p class="cite">Wikipedia, Natural Color System · NCS Colour, The system</p>
+<a class="more" href="https://ncscolour.com/pages/the-system" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">3 van 6</span>
+<h3>Een NCS-code lezen</h3>
+<p>Neem <b>S 2030-Y90R</b>:</p>
+<table class="t">
+<tr><td><b>S</b></td><td>De kleur is gespecificeerd volgens de huidige standaardeditie.</td></tr>
+<tr><td><b>20</b></td><td>Zwartheid: 20% gelijkenis met zwart.</td></tr>
+<tr><td><b>30</b></td><td>Kleurigheid: 30% gelijkenis met de zuiverste kleur van deze kleurtoon.</td></tr>
+<tr><td><b>Y90R</b></td><td>Kleurtoon: geel (Y) met 90% rood (R). Dus bijna rood, met een vleugje geel.</td></tr>
+</table>
+<p>Witheid staat niet in de code, maar reken je uit: 100 − 20 − 30 = <b>50%</b>. Grijzen, wit en zwart hebben geen kleurtoon en eindigen op <b>-N</b>, zoals S 2000-N, een lichtgrijs.</p>
+<p>De eerste vier cijfers heten samen de <b>nuance</b>. Alle kleuren van één kleurtoon passen in een driehoek met wit (W), zwart (S) en de zuiverste kleur (C) op de hoeken. Tik hieronder een punt aan.</p>
+<svg id="tri" viewBox="0 0 300 250" style="width:100%;max-width:420px;display:block;margin:10px 0" role="img" aria-label="NCS-driehoek voor kleurtoon Y90R"></svg>
+<p id="trio" class="sub" style="min-height:3em">Tik een kleur in de driehoek.</p>
+<figure class="ph"><img src="img/k3-f2.jpg" alt="Een kleurstaal met code NCS S 1075-G90Y" loading="lazy"><figcaption>Een kleurstaal met code NCS S 1075-G90Y: 10% zwartheid, 75% kleurigheid, groen met 90% geel. Foto: Mangan02, CC BY-SA 3.0, via <a href="https://commons.wikimedia.org/wiki/File:Natural_Color_System_NCS_S_1075-G90Y.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+<p class="cite">Wikipedia, Natural Color System · NCS Colour, Colour harmonies</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Natural_Color_System" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq1"></div>
+
+<article class="blk">
+<span class="n">4 van 6</span>
+<h3>Wat de NCS-code niet zegt</h3>
+<p>Twee kleuren met dezelfde nuance, bijvoorbeeld S 2030-Y en S 2030-B, liggen op dezelfde plek in hun driehoek. Toch is het blauw veel donkerder dan het geel. NCS zegt het zelf: <q>A yellow colour has an inherent lightness, while a blue colour has an inherent darkness.</q></p>
+<div class="strip" id="d3n"></div>
+<p class="cite" style="text-align:center">Vijf kleurtonen, allemaal nuance 2030</p>
+<p>Zwartheid is dus niet hetzelfde als donkerheid. Wil je weten hoe licht een verf is, kijk dan naar de lichtreflectiewaarde (LRV, les K8) of naar een grijsfoto.</p>
+<p>Ook bruikbaar: NCS beschrijft kleurharmonieën in zijn eigen termen, zoals kleuren met <b>dezelfde nuance</b> (verschillende kleurtoon, zelfde "gewicht") of met <b>dezelfde kleurtoon</b> (één familie, van licht tot donker). Daarover meer in les K4.</p>
+<p class="cite">NCS Colour, Colour harmonies</p>
+<a class="more" href="https://ncscolour.com/en-int/pages/colour-harmonies" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>Uitleg NCS Natural Colour System</b>
+<span class="meta">Kanaal hetNLkleurinsituut (Nederlands Kleurinstituut)</span><br>
+<span class="chk">Nederlandstalig</span><br>
+<a href="https://www.youtube.com/watch?v=UOX2arKzX8M" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">5 van 6</span>
+<h3>RAL en het scherm</h3>
+<p><b>RAL</b> werd in 1925 in Duitsland opgericht als Reichsausschuss für Lieferbedingungen, een comité voor leveringsvoorwaarden. In 1927 kwam de eerste kleurenkaart uit met 40 kleuren; daaruit groeide RAL Classic. Elke Classic-kleur heeft vier cijfers. Het eerste cijfer is de kleurgroep:</p>
+<div class="strip" style="grid-template-columns:repeat(9,minmax(0,1fr));gap:6px">
+<div style="background:#e5be01"></div><div style="background:#e2531d"></div><div style="background:#a52019"></div><div style="background:#6d3f5b"></div><div style="background:#1e2460"></div><div style="background:#2f4538"></div><div style="background:#8a9597"></div><div style="background:#6f4f28"></div><div style="background:#f4f4f4;border:1px solid var(--line)"></div>
+</div>
+<p class="cite" style="text-align:center">1 geel · 2 oranje · 3 rood · 4 violet · 5 blauw · 6 groen · 7 grijs · 8 bruin · 9 wit en zwart</p>
+<p>RAL Classic is een <b>verzameling</b>, geen systeem: de nummers zeggen niets over hoe licht of sterk een kleur is. Het nieuwere RAL Design System (1993) is wel systematisch. Een code als RAL 210 50 15 betekent kleurtoonhoek 210, lichtheid 50 en chroma 15, gemeten in CIELAB.</p>
+<p><b>RGB en hex</b> (zoals #C2410C) zijn recepten voor een scherm: hoeveel rood, groen en blauw licht. MDN waarschuwt: <q>sRGB is device-dependent</q>. Dezelfde waarde oogt op elk scherm iets anders. <b>CIELAB</b> is wel onafhankelijk van een apparaat: <q>The distance between two colors in Lab space is designed to map to perceptual distance.</q> Daarom rekende les K6 kleurverschillen uit in ΔE, een afstand in CIELAB.</p>
+<p class="cite">RAL Farben, History · Wikipedia, RAL colour standard · Gurtovaia, MDN (2025)</p>
+<a class="more" href="https://www.ral-farben.de/en/history" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">6 van 6</span>
+<h3>Wat betekent dit in huis?</h3>
+<ul>
+<li><b>Geef een kleur door als code, met systeem en merk.</b> Bijvoorbeeld "NCS S 1005-Y20R, merk X, mat". Een naam als "zand" verschilt per fabrikant.</li>
+<li><b>Lees de nuance.</b> Een lage zwartheid en lage kleurigheid (zoals 0502 of 1005) is een gebroken wit of zeer lichte tint. Een hoge kleurigheid (40 of meer) is een uitgesproken kleur.</li>
+<li><b>Gebruik nuance om te combineren.</b> Kleuren met dezelfde nuance maar een andere kleurtoon hebben een vergelijkbaar "gewicht" (NCS-harmonie).</li>
+<li><b>Vertrouw geen hexcode.</b> Een kleur op je telefoon is een benadering. Vraag altijd een fysiek staal of een proefpotje (les K6).</li>
+<li><b>Krijg je een RAL-nummer,</b> bijvoorbeeld voor kozijnen of een radiator, vergelijk het dan met een echt staal naast je verf. Het nummer zelf zegt niets over hoe licht de kleur is.</li>
+</ul>
+<p class="cite">Toepassing van de bronnen hierboven</p>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<details>
+<summary>Verdieping: NCS en Munsell, twee filosofieën</summary>
+<div>
+<p>Munsell verdeelt kleuren in stappen die er even groot uitzien: elke stap in helderheid voelt even groot. NCS beschrijft hoe sterk een kleur lijkt op de zes elementaire kleuren, zoals waarnemers dat beoordelen.</p>
+<p>Daardoor zijn de systemen niet één op één om te rekenen. In NCS staat helderheid niet in de code; in Munsell wel. NCS sluit aan bij hoe mensen spontaan over kleur praten ("een gelig rood", "iets grijzig"); Munsell bij het idee van gelijke stappen.</p>
+<p>NCS noemt ook <b>verzadiging</b> als afgeleide maat: m = kleurigheid / (kleurigheid + witheid). S 4030-Y90R en S 6020-Y90R hebben allebei m = 0,5 en liggen dus op één lijn vanuit zwart.</p>
+<p class="cite">NCS Colour, Colour harmonies · Wikipedia, Munsell color system</p>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Natural_Color_System" target="_blank" rel="noopener">Natural Color System</a>.</li>
+<li>NCS Colour. <a href="https://ncscolour.com/pages/the-system" target="_blank" rel="noopener">The system</a>.</li>
+<li>NCS Colour. <a href="https://ncscolour.com/en-int/pages/colour-harmonies" target="_blank" rel="noopener">Colour harmonies</a>.</li>
+<li>RAL Farben. <a href="https://www.ral-farben.de/en/history" target="_blank" rel="noopener">History</a>.</li>
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/RAL_colour_standard" target="_blank" rel="noopener">RAL colour standard</a>.</li>
+<li>Gurtovaia, P. (2025). <a href="https://developer.mozilla.org/en-US/blog/color-models-humans-devices" target="_blank" rel="noopener">Color models for humans and devices</a>. MDN Blog.</li>
+<li>Nederlands Kleurinstituut. <a href="https://www.youtube.com/watch?v=UOX2arKzX8M" target="_blank" rel="noopener">Uitleg NCS Natural Colour System</a>. YouTube.</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+
+<!-- ================= DEEL 2 TOETS ================= -->
+<section class="part" id="p2">
+
+<section id="g1">
+<div class="head"><h2>Code naar kleur</h2><span class="step" id="s1"></span></div>
+<p id="q1" style="font-size:19px;margin:0 0 10px"></p>
+<div id="ga"></div>
+<div class="res" id="r1" hidden></div>
+</section>
+
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+
+</section>
+<p class="foot">De NCS-kleuren in deze les zijn op het scherm nagebootst en daarom een benadering; voor een echte kleurkeuze heb je een fysiek NCS-staal nodig. Video's openen op YouTube.</p>
+</div></main>
+
+<script>
+{
+const LES='K3';
+const $=id=>document.getElementById(id);
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
+
+/* ---------- vraag-component (zelfde als K6) ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+/* ---------- kleurrekenen ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const gam=c=>{c=Math.max(0,Math.min(1,c));return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function fromLab([L,a,b]){
+  const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,ft=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);
+  const x=ft(fx)*.95047,y=ft(fy),z=ft(fz)*1.08883;
+  return [3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(gam);
+}
+const lch=(L,C,h)=>fromLab([L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)]);
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const Y=rgb=>{const [r,g,b]=rgb.map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`;
+const grey=rgb=>{const v=gam(Y(rgb)/100);return [v,v,v]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---------- kaartspel: tikken of vegen ---------- */
+function cards(el,items,labels,onDone){
+  let i=0,good=0;
+  function show(){
+    const it=items[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 8px">Kaart ${i+1} van ${items.length} · veeg naar links of rechts, of tik</p><div class="card" id="cd">${it.t}</div><div class="three">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><div class="res" id="cr" hidden></div>`;
+    const cd=el.querySelector('#cd');let x0=null;
+    cd.onpointerdown=e=>{x0=e.clientX};
+    cd.onpointermove=e=>{if(x0!==null)cd.style.transform=`translateX(${(e.clientX-x0)/3}px) rotate(${(e.clientX-x0)/40}deg)`};
+    cd.onpointerup=cd.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;cd.style.transform='';if(Math.abs(dx)>70)pick(dx<0?0:labels.length-1)};
+    el.querySelectorAll('.three button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  }
+  function pick(k){
+    const it=items[i],ok=k==it.a;if(ok)good++;
+    el.querySelectorAll('.three button').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j==it.a)b.classList.add('on')});
+    const r=el.querySelector('#cr');
+    r.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Het is: '+labels[it.a].toLowerCase()}</b><p>${it.e}</p><div class="row" style="margin-top:10px"><button class="go" id="cn">${i<items.length-1?'Volgende kaart':'Verder'}</button></div>`;
+    r.hidden=false;
+    el.querySelector('#cn').onclick=()=>{if(i<items.length-1){i++;show()}else onDone(good,items.length)};
+  }
+  show();
+}
+
+/* ---------- begripsvragen en eindscherm ---------- */
+let iq=0,score=0,order=[],seen=new Set();
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  tell({type:'learned',firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+
+/* ================= les K3 ================= */
+/* ---------- NCS benaderen op het scherm ---------- */
+const EL={Y:lab(hex('#ffd300')),R:lab(hex('#c40233')),B:lab(hex('#0087bd')),G:lab(hex('#009f6b'))};
+const NEXT={Y:'R',R:'B',B:'G',G:'Y'};
+function hueLab(h){ // 'Y90R' of 'Y'
+  const m=h.match(/^([YRBG])(?:(\d+)([YRBG]))?$/);const a=EL[m[1]];if(!m[2])return a;
+  const b=EL[m[3]],t=+m[2]/100;return a.map((v,i)=>v+(b[i]-v)*t);
+}
+function ncs(s,c,h){
+  const w=Math.max(0,100-s-c)/100;
+  if(h=='N'){const v=gam(w*.92+.0);return [v,v,v]}
+  const full=fromLab(hueLab(h)).map(lin);
+  return full.map(v=>gam(w*.92+c/100*v*.95));
+}
+const code=(s,c,h)=>`S ${String(s).padStart(2,'0')}${String(c).padStart(2,'0')}-${h}`;
+
+/* ---------- driehoek ---------- */
+(function(){
+  let dots='';
+  for(let s=0;s<=90;s+=10)for(let c=0;c<=100-s;c+=10){
+    if(s+c>100)continue;const x=30+c*2.3,y=20+(s+c/2)*2.1;
+    dots+=`<circle cx="${x}" cy="${y}" r="10" fill="${css(ncs(s,c,'Y90R'))}" stroke="#8884" data-s="${s}" data-c="${c}" style="cursor:pointer"/>`;
+  }
+  $('tri').innerHTML=`<text x="6" y="24" font-size="15" fill="currentColor">W</text><text x="6" y="236" font-size="15" fill="currentColor">S</text><text x="270" y="130" font-size="15" fill="currentColor">C</text>${dots}`;
+  $('tri').querySelectorAll('circle').forEach(d=>d.onclick=()=>{
+    const s=+d.dataset.s,c=+d.dataset.c;
+    $('tri').querySelectorAll('circle').forEach(x=>x.setAttribute('stroke-width',x==d?4:1));
+    $('trio').innerHTML=`<b>${code(s,c,'Y90R')}</b>: zwartheid ${s}, kleurigheid ${c}, witheid ${100-s-c}.`;
+  });
+})();
+$('d3n').innerHTML=['Y','Y50R','R','B','G'].map(h=>`<div style="background:${css(ncs(20,30,h))}"></div>`).join('');
+
+quiz($('mq1'),{lab:'Even testen',
+  q:'Hoeveel witheid heeft NCS S 1050-B?',
+  o:['10%','40%','50%'],a:1,
+  w:['10 is de zwartheid.',,'50 is de kleurigheid.'],
+  e:'Witheid = 100 − zwartheid − kleurigheid = 100 − 10 − 50 = 40%.'});
+
+quiz($('mq2'),{lab:'Even testen',
+  q:'Een aannemer schrijft "RAL 9010" op de offerte voor de kozijnen. Wat weet je daarmee?',
+  o:['Dat het een witte kleur uit de RAL Classic-reeks is','Hoe licht de kleur precies is','Dat het dezelfde kleur is als NCS S 0500-N'],a:0,
+  w:[,'Een RAL Classic-nummer zegt niets over lichtheid; daarvoor heb je het staal of een meting nodig.','RAL en NCS zijn verschillende systemen; een code is niet zomaar om te zetten.'],
+  e:'Het eerste cijfer 9 betekent de groep wit en zwart. Verder is het een nummer in een verzameling: vergelijk het met een echt staal.'});
+
+/* ---------- spel: code naar kleur ---------- */
+const R1=[
+ {t:[10,20,'Y'],d:[[20,10,'Y'],[10,20,'B'],[40,20,'Y']],why:'Weinig zwart (10), weinig kleur (20), dus veel wit (70): een lichte, zachte geel.'},
+ {t:[20,30,'Y90R'],d:[[20,30,'Y10R'],[30,20,'Y90R'],[50,30,'Y90R']],why:'Y90R is geel met 90% rood: bijna rood. Y10R zou juist bijna geel zijn.'},
+ {t:[50,10,'B'],d:[[10,50,'B'],[50,10,'Y'],[20,10,'B']],why:'Zwartheid 50 met weinig kleurigheid: een donker, grijzig blauw. 1050 zou juist een heldere blauw zijn.'},
+ {t:[5,60,'G10Y'],d:[[5,60,'B10G'],[60,5,'G10Y'],[30,60,'G10Y']],why:'Bijna geen zwart, veel kleurigheid: een helder, fris groen met een vleugje geel.'},
+ {t:[30,0,'N'],d:[[0,30,'Y'],[70,0,'N'],[10,0,'N']],why:'-N betekent zonder kleurtoon. Zwartheid 30 en geen kleur: een middelgrijs.'},
+ {t:[40,40,'R10B'],d:[[40,40,'G10Y'],[10,40,'R10B'],[40,10,'R10B']],why:'Even veel zwart als kleur, met kleurtoon rood met 10% blauw: een diep, iets koel rood.'}
+];
+let i1=0,good1=0;
+function load1(){
+  const r=R1[i1],opts=shuf([r.t,...r.d]);
+  $('s1').textContent=`Ronde ${i1+1} van ${R1.length}`;
+  $('q1').innerHTML=`Welk staal is <b>NCS ${code(...r.t)}</b>?`;$('r1').hidden=true;
+  $('ga').innerHTML=`<div class="chips" style="grid-template-columns:repeat(2,minmax(0,1fr))">${opts.map((o,j)=>`<button class="chip" data-j="${j}" style="background:${css(ncs(...o))};aspect-ratio:3/2"></button>`).join('')}</div>`;
+  $('ga').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+    const j=+b.dataset.j,ok=opts[j]==r.t;if(ok)good1++;
+    $('ga').querySelectorAll('.chip').forEach((x,m)=>{x.disabled=true;x.style.opacity=1;if(opts[m]==r.t)x.classList.add('ok');else if(m==j)x.classList.add('no');x.innerHTML=`<b>${code(...opts[m])}</b>`});
+    const [s,c]=r.t;
+    $('r1').innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed gelezen':'Net niet'}</b><p>${r.why} Witheid: 100 − ${s} − ${c} = ${100-s-c}.</p><div class="row" style="margin-top:10px"><button class="go" id="n1">${i1<R1.length-1?'Volgende ronde':'Naar de begripsvragen'}</button></div>`;
+    $('r1').hidden=false;$('n1').onclick=()=>{if(i1<R1.length-1){i1++;load1()}else startQ()};
+  });
+}
+
+/* ---------- begripsvragen ---------- */
+const Q=[
+ {q:'Op welke theorie is NCS gebaseerd?',
+  o:['De driekleurentheorie van Young en Helmholtz','De tegenkleurentheorie van Hering','De kleurcirkel van Itten'],a:1,
+  w:['Die gaat over de drie kegeltjes; NCS gaat uit van zes elementaire kleuren.',,'Itten komt in les K5 aan bod; NCS is gebaseerd op Hering.'],
+  e:'Hering beschreef de tegenstellingen wit-zwart, geel-blauw en rood-groen. Die zes zijn de elementaire kleuren van NCS.'},
+ {q:'Wat is het verschil tussen S 1040-Y10R en S 1040-Y90R?',
+  o:['De zwartheid','De kleurtoon: de ene is bijna geel, de andere bijna rood','De kleurigheid'],a:1,
+  w:['De zwartheid is bij beide 10.',,'De kleurigheid is bij beide 40.'],
+  e:'Y10R is geel met 10% rood (geeloranje); Y90R is geel met 90% rood (bijna rood).'},
+ {q:'S 2030-Y en S 2030-B hebben dezelfde nuance. Zijn ze even licht?',
+  o:['Ja, want de zwartheid is gelijk','Nee, het blauw is donkerder','Nee, het geel is donkerder'],a:1,
+  w:['Zwartheid is niet hetzelfde als helderheid.',,'Geel heeft juist een hoge natuurlijke helderheid.'],
+  e:'Blauw heeft van nature een lage helderheid. Daarom is het blauw bij gelijke nuance donkerder.'},
+ {q:'Wat zegt het nummer van een RAL Classic-kleur?',
+  o:['De kleurgroep, via het eerste cijfer','Lichtheid en chroma','De plek in de NCS-driehoek'],a:0,
+  w:[,'Dat doet het RAL Design System, niet RAL Classic.','RAL en NCS zijn aparte systemen.'],
+  e:'RAL Classic is een genummerde verzameling. Alleen het eerste cijfer zegt iets: 1 is geel, 5 blauw, 9 wit en zwart.'},
+ {q:'Je stuurt een vriend de hexcode #D8C9B2 van een verf die je online zag. Wat is het risico?',
+  o:['Geen, een hexcode is een exacte kleur','De kleur oogt op elk scherm anders en is geen verfrecept','Hexcodes bestaan alleen voor wit'],a:1,
+  w:['Een hexcode is een recept voor een scherm, en schermen verschillen.',,'Elke schermkleur heeft een hexcode.'],
+  e:'RGB en hex zijn apparaatafhankelijk. Gebruik voor verf een NCS-code met merk, en bekijk een echt staal.'},
+ {q:'Waarom rekenen kleurmeters met CIELAB?',
+  o:['Omdat afstanden in CIELAB ongeveer overeenkomen met hoe groot we een verschil zien','Omdat het de standaard voor verf is','Omdat schermen in CIELAB werken'],a:0,
+  w:[,'Verf wordt doorgegeven in NCS, RAL of merkcodes; CIELAB is de meetruimte erachter.','Schermen werken in RGB.'],
+  e:'CIELAB is onafhankelijk van apparaten en zo opgezet dat afstanden (ΔE) passen bij waargenomen verschillen.'}
+];
+const TIP='Onthoud: S 2030-Y90R lees je als zwartheid 20, kleurigheid 30, kleurtoon geel met 90% rood. Witheid reken je zelf uit.';
+const SUMMARY=()=>`In Code naar kleur las je <b>${good1} van ${R1.length}</b> codes goed.`;
+const RESET=()=>{i1=0;good1=0;load1()};
+load1();
+}
+</script>
+</body>
+</html>

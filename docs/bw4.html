@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les BW4: Wanden: zwaar en licht</title>
+<meta name="claude:search" content="Les uit een leerapp over interieurontwerp: opbouw van wanden in woningen. Spouwmuur met buitenblad, spouw, binnenblad en spouwankers; kalkzandsteen; lichte scheidingswanden van metalen stijlen met gipsplaat en minerale wol (massa-veer-massa), geluidsisolatie Rw per wandtype. Bronnen: Wikipedia Cavity wall en Calcium silicate brick, Technisch Bureau Afbouw Handboek droge afbouw. Toets: lagen aantikken in doorsneden en kaarten vegen. Gemaakt voor bediening op een tablet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul,ol{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small,.strip small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.3}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* toegevoegd voor K1-K11: stalen, rijen, kaarten */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;margin:14px 0 6px}
+.strip div{aspect-ratio:1;border-radius:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin:12px 0}
+.chip{aspect-ratio:1;border-radius:16px;border:4px solid var(--line);padding:0;min-height:0;position:relative}
+.chip.sel{border-color:var(--ink)}
+.chip.ok{border-color:var(--acc)}.chip.no{border-color:var(--terra)}
+.chip b{position:absolute;left:8px;top:6px;font-size:15px;color:#000a;background:#fffc;border-radius:8px;padding:0 7px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0;min-height:70px}
+.ladder div{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line)}
+.lamps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lamps button{flex:1 1 120px}
+.stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.stage svg,.room{width:100%;height:100%;display:block}
+.room{border-radius:20px;background:var(--card);height:auto}
+.room [data-o]{cursor:pointer}
+.room .hit{stroke:var(--acc);stroke-width:6;fill:none;opacity:0;transition:opacity .2s}
+.room .hit.show{opacity:1}
+.target{display:flex;gap:14px;align-items:center;margin:8px 0}
+.target i{width:64px;height:64px;border-radius:14px;display:block;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 24px;min-height:190px;display:grid;align-content:center;font:500 25px/1.35 'Cormorant Garamond',Georgia,serif;touch-action:pan-y;user-select:none;transition:transform .25s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three button{padding:0 8px;line-height:1.2}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}
+.bars div{height:100%}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab figure{margin:0}.ab figcaption{text-align:center;font-weight:600;margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}.ladder{gap:4px}.three button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div,.card{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug:active{transform:scale(.97)}
+/* foto met bron */
+figure.ph{margin:14px 0 8px}figure.ph img{width:100%;border-radius:14px;display:block;background:var(--line)}
+figure.ph figcaption{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+figure.ph figcaption a{color:inherit}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo figure.ph{margin:10px 0 4px}
+.priv{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--warn);color:var(--card)}
+figure.ph img{width:auto;max-width:100%;max-height:min(70vh,560px);margin:0 auto}
+
+/* ---------- lessen-rbb: plattegronden, casus, naslag ---------- */
+.plan{background:var(--card);border:2px solid var(--line);margin:12px 0 6px}
+.plan .rm{fill:var(--card);stroke:var(--ink);stroke-width:3;vector-effect:non-scaling-stroke}
+.plan .rm.z1{fill:color-mix(in srgb,var(--acc) 28%,var(--card))}
+.plan .gap{fill:var(--card)}
+.plan .rm.z2{fill:color-mix(in srgb,var(--terra) 16%,var(--card))}
+.plan .rm.z3{fill:color-mix(in srgb,var(--warn) 14%,var(--card))}
+.plan .wl{fill:var(--ink)}
+.plan .wd{fill:var(--mute)}
+.plan .wh{fill:url(#hatch)}
+.plan .fu{fill:color-mix(in srgb,var(--mute) 18%,var(--card));stroke:var(--mute);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .fu.hot{fill:color-mix(in srgb,var(--terra) 30%,var(--card));stroke:var(--terra)}
+.plan .fu.good{fill:color-mix(in srgb,var(--acc) 30%,var(--card));stroke:var(--acc)}
+.plan text{fill:var(--ink);font-family:Outfit,system-ui,sans-serif;font-weight:500;font-size:1em;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.plan .ft{font-size:.77em;fill:var(--ink)}
+.plan .sm{font-size:.7em;fill:var(--mute)}
+.plan .dr{fill:none;stroke:var(--mute);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .dm line{stroke:var(--terra);stroke-width:2;vector-effect:non-scaling-stroke}
+.plan .dm text{fill:var(--terra);font-size:.77em;font-weight:600}
+.plan .rt2{stroke:var(--terra);stroke-width:5;fill:none;stroke-dasharray:14 10;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.plan .rt3{stroke:var(--acc);stroke-width:5;fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.plan .zone{fill:color-mix(in srgb,var(--terra) 14%,transparent);stroke:var(--terra);stroke-dasharray:8 6;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .clr{fill:color-mix(in srgb,var(--acc) 14%,transparent);stroke:var(--acc);stroke-dasharray:8 6;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .ar{stroke:var(--terra);stroke-width:3;fill:none;vector-effect:non-scaling-stroke}
+.plan .ho{cursor:pointer}
+.plan .ho .hz{fill:transparent;stroke:transparent;stroke-width:4;vector-effect:non-scaling-stroke}
+.plan .ho:hover .hz{stroke:var(--acc);stroke-dasharray:6 5}
+.plan .ho.isok .hz{fill:color-mix(in srgb,var(--acc) 28%,transparent);stroke:var(--acc)}
+.plan .ho.isno .hz{fill:color-mix(in srgb,var(--terra) 28%,transparent);stroke:var(--terra)}
+.plan .ho.off{cursor:default}
+.qq{font-size:19px;margin:0 0 6px}
+.val{font:500 30px/1.2 'Cormorant Garamond',Georgia,serif;margin:6px 0 0;text-align:center}
+.casus{border:2px solid var(--terra);border-radius:20px;padding:20px 22px;background:color-mix(in srgb,var(--terra) 7%,var(--card))}
+.casus .lab{color:var(--terra);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.ref{background:var(--card);border:2px solid var(--acc);border-radius:20px;padding:20px 22px;margin-top:18px}
+.ref h3{margin-bottom:4px}
+.ref .lab{color:var(--acc);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+table.t td:last-child,table.t th:last-child{white-space:nowrap}
+.lamps button.play{flex:1 1 160px}
+.lamps button.play.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.meter{height:16px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lc{display:flex;flex-direction:column;gap:2px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--ink);min-height:120px}
+.lc b{color:var(--terra);font-size:14px;letter-spacing:.05em}
+.lc span{font:500 23px/1.2 'Cormorant Garamond',Georgia,serif}
+.lc small{color:var(--mute);font-size:14px;line-height:1.35}
+.sec{margin:20px 0 4px;font:500 26px/1.2 'Cormorant Garamond',Georgia,serif}
+.plan{max-height:78vh}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#BW">&larr; Overzicht Bouwkunde</a>
+<p class="sub">Bouwkunde · les BW4 · ongeveer 13 minuten</p>
+<h1>Wanden: zwaar en licht</h1>
+<p class="sub">Wat er in een spouwmuur, een kalkzandsteenwand en een metal-stud-wand zit, en waarom dat uitmaakt voor geluid en verbouwen.</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<section class="part show" id="p1">
+
+<div class="sum">
+<h2>In het kort</h2>
+<ol>
+<li>Woningwanden zijn grofweg <b>zwaar</b> (steen of beton, gemetseld of gestort) of <b>licht</b> (stijlen met platen). Zware wanden kunnen dragen; lichte scheidingswanden dragen niet.</li>
+<li>Een <b>spouwmuur</b> is een gevel uit twee bladen met een spouw ertussen. Het binnenblad draagt meestal; ankers verbinden de bladen.</li>
+<li>Een lichte <b>metal-stud-wand</b> werkt als <b>massa-veer-massa</b>: twee plaatlagen met een verende, gevulde spouw. Dubbele platen en losse stijlen isoleren beter.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 5</span>
+<h3>De spouwmuur</h3>
+<div id="cav"></div>
+<p>Een spouwmuur bestaat uit twee lagen, <b>bladen</b>, met een holle ruimte ertussen: de <b>spouw</b>. Metalen <b>spouwankers</b> koppelen de bladen.</p>
+<p>Het <b>binnenblad</b> is meestal het dragende deel: daar liggen de vloeren op. Het <b>buitenblad</b> houdt regen tegen. Water dat door het buitenblad dringt, loopt in de spouw naar beneden in plaats van naar binnen; dat was het oorspronkelijke doel. Later werd de spouw ook gevuld met isolatie.</p>
+<p>Volgens RVO werden spouwmuren tot circa 1930 niet toegepast (les BW3).</p>
+<figure class="ph"><img src="img/bw4-f1.jpg" alt="Een spouwmuur in aanbouw" loading="lazy"><figcaption>Een spouwmuur in aanbouw: binnenblad van blokken, buitenblad van baksteen, met de spouw ertussen. Foto: Kolforn (Kolforn) I&#x27;d appreciate if you could mail me (Ko…, CC BY-SA 4.0, via <a href="https://commons.wikimedia.org/wiki/File:-2021-01-22_Cavity_wall_construction,_Trimingham,_Norfolk_(5).JPG" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+<p class="cite">Wikipedia, Cavity wall · RVO (2022)</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Cavity_wall" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>Cavity Wall Explained</b>
+<span class="meta">kanaal Engineering Motive · 3:24</span><br>
+<span class="chk">Korte uitleg van de spouwmuur.</span><br>
+<a href="https://www.youtube.com/watch?v=aNcL9XuuJSs" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">2 van 5</span>
+<h3>Kalkzandsteen en beton</h3>
+<p>Binnenwanden die dragen, zijn in Nederland vaak van <b>kalkzandsteen</b> of <b>beton</b>. RVO noemt <q>kalkzandsteen dragende wanden en beton vloeren</q> als gangbare bouwwijze in meerdere periodes.</p>
+<p>Kalkzandsteen wordt gemaakt van zand en kalk, ongeveer 1 deel kalk op 10 delen zand, met water. Het mengsel wordt in vorm geperst en daarna onder stoomdruk uitgehard in een autoclaaf, enkele uren tot ruim een halve dag. Het wordt niet gebakken zoals baksteen.</p>
+<p>Beton kan gestort zijn op de bouwplaats (gietbouw) of als prefab element geplaatst (les BW3).</p>
+<p class="cite">Wikipedia, Calcium silicate brick · RVO (2022)</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Calcium_silicate_brick" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq1"></div>
+
+<article class="blk">
+<span class="n">3 van 5</span>
+<h3>De lichte scheidingswand</h3>
+<div id="ms"></div>
+<p>Een <b>metal-stud-wand</b> is opgebouwd uit dunne profielen van <q>koudgewalst dunwandig verzinkt staal</q>, meestal 0,6 mm dik. U-profielen liggen op de vloer en tegen het plafond; C-profielen staan rechtop, met <q>maximale hart-op-hart-afstand</q> van 600 mm. Daarop komen gipsplaten.</p>
+<p>De spouw tussen de platen wordt gevuld met minerale wol. Het handboek adviseert: <q>Vul voor een optimale geluidsisolatie de spouw voor ca. 75%.</q></p>
+<p>Zo'n wand draagt niets van boven. Hij is daarmee de typische wand die een interieurontwerper kan plaatsen of verplaatsen (les BW1).</p>
+<p class="cite">Technisch Bureau Afbouw, Handboek droge afbouw</p>
+<a class="more" href="https://www.noa.nl/media/6801/handboek-droge-afbouw-v162814.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>How to build a metal stud wall</b>
+<span class="meta">kanaal Siniat UK · 16:35</span><br>
+<span class="chk">Instructievideo van een fabrikant: zo wordt een lichte scheidingswand opgebouwd.</span><br>
+<a href="https://www.youtube.com/watch?v=ABGd6B0v9go" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">4 van 5</span>
+<h3>Massa, veer, massa <span class="flag">Onderbouwd</span></h3>
+<p>Een lichte wand isoleert geluid niet door gewicht, maar door een principe: twee plaatlagen (de massa's) met daartussen een verende laag. In het handboek heeft <q>de isolatie de functie van veer in het massa-veer-massasysteem</q>.</p>
+<p>Wat het oplevert, volgens de tabellen in het handboek (laboratoriumwaarden, Rw):</p>
+<table class="t"><tr><th>Opbouw</th><th>Rw</th></tr>
+<tr><td>Eén rij stijlen, enkele plaat per kant</td><td>34-46 dB</td></tr>
+<tr><td>Eén rij stijlen, dubbele plaat per kant</td><td>42-52 dB</td></tr>
+<tr><td>Twee losse rijen stijlen</td><td>52-63 dB</td></tr></table>
+<p>In een huis haal je minder: praktijkwaarden liggen <q>zo'n 5 dB lager</q>, onder meer door geluid dat via vloer en plafond om de wand heen loopt. Naden zijn cruciaal: bij dubbele beplating kan de waarde <q>met wel 20dB afnemen als er niet wordt afgedicht</q>. Meer over waarom: les BK3.</p>
+<p class="cite">Technisch Bureau Afbouw, Handboek droge afbouw</p>
+<a class="more" href="https://www.noa.nl/media/6801/handboek-droge-afbouw-v162814.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<article class="blk">
+<span class="n">5 van 5</span>
+<h3>Wat betekent dit voor een interieur?</h3>
+<ul>
+<li><b>Nieuwe kamer maken</b>, bijvoorbeeld een werkplek in een grote slaapkamer: dat gaat meestal met een lichte wand, omdat die niets hoeft te dragen.</li>
+<li><b>Stil moet het zijn?</b> Kies dubbele platen of twee losse rijen stijlen, vul de spouw en dicht alle naden. Een enkele plaat met een lege spouw scoort het laagst.</li>
+<li><b>Bestaande zware wand</b>: ga ervan uit dat hij kan dragen of stabiliseren, tot een constructeur anders zegt (les BW1, BW2).</li>
+</ul>
+<p class="cite">Toepassing op basis van het Handboek droge afbouw en les BW1</p>
+<a class="more" href="https://www.noa.nl/media/6801/handboek-droge-afbouw-v162814.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Cavity_wall" target="_blank" rel="noopener">Cavity wall</a>.</li>
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Calcium_silicate_brick" target="_blank" rel="noopener">Calcium silicate brick</a>.</li>
+<li>Technisch Bureau Afbouw. <a href="https://www.noa.nl/media/6801/handboek-droge-afbouw-v162814.pdf" target="_blank" rel="noopener">Handboek droge afbouw</a> (via NOA).</li>
+<li>RVO (2022). <a href="https://www.rvo.nl/sites/default/files/2023-01/brochure-voorbeeldwoningen-bestaande-bouw-2022.pdf" target="_blank" rel="noopener">Voorbeeldwoningen bestaande bouw 2022</a>.</li>
+<li>Engineering Motive. <a href="https://www.youtube.com/watch?v=aNcL9XuuJSs" target="_blank" rel="noopener">Cavity Wall Explained</a> (video).</li>
+<li>Siniat UK. <a href="https://www.youtube.com/watch?v=ABGd6B0v9go" target="_blank" rel="noopener">How to build a metal stud wall</a> (video).</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+
+<section class="part" id="p2">
+<section id="g1">
+<div class="head"><h2>Kijk in de wand</h2><span class="step" id="s1"></span></div>
+<div id="game"></div>
+</section>
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+</section>
+<p class="foot">Deze les leert herkennen en begrijpen. Of een wand dragend is en wat eraan mag veranderen, beoordeelt altijd een constructeur.</p>
+</div></main>
+
+<script>
+{
+const LES='BW4';
+const $=id=>document.getElementById(id);
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
+
+/* ---------- vraag-component (zelfde als K6) ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+/* ---------- kleurrekenen ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const gam=c=>{c=Math.max(0,Math.min(1,c));return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function fromLab([L,a,b]){
+  const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,ft=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);
+  const x=ft(fx)*.95047,y=ft(fy),z=ft(fz)*1.08883;
+  return [3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(gam);
+}
+const lch=(L,C,h)=>fromLab([L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)]);
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const Y=rgb=>{const [r,g,b]=rgb.map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`;
+const grey=rgb=>{const v=gam(Y(rgb)/100);return [v,v,v]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---------- kaartspel: tikken of vegen ---------- */
+function cards(el,items,labels,onDone){
+  let i=0,good=0;
+  function show(){
+    const it=items[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 8px">Kaart ${i+1} van ${items.length} · veeg naar links of rechts, of tik</p><div class="card" id="cd">${it.t}</div><div class="three">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><div class="res" id="cr" hidden></div>`;
+    const cd=el.querySelector('#cd');let x0=null;
+    cd.onpointerdown=e=>{x0=e.clientX};
+    cd.onpointermove=e=>{if(x0!==null)cd.style.transform=`translateX(${(e.clientX-x0)/3}px) rotate(${(e.clientX-x0)/40}deg)`};
+    cd.onpointerup=cd.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;cd.style.transform='';if(Math.abs(dx)>70)pick(dx<0?0:labels.length-1)};
+    el.querySelectorAll('.three button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  }
+  function pick(k){
+    const it=items[i],ok=k==it.a;if(ok)good++;
+    el.querySelectorAll('.three button').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j==it.a)b.classList.add('on')});
+    const r=el.querySelector('#cr');
+    r.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Het is: '+labels[it.a].toLowerCase()}</b><p>${it.e}</p><div class="row" style="margin-top:10px"><button class="go" id="cn">${i<items.length-1?'Volgende kaart':'Verder'}</button></div>`;
+    r.hidden=false;
+    el.querySelector('#cn').onclick=()=>{if(i<items.length-1){i++;show()}else onDone(good,items.length)};
+  }
+  show();
+}
+
+/* ---------- begripsvragen en eindscherm ---------- */
+let iq=0,score=0,order=[],seen=new Set();
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  tell({type:'learned',firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+
+/* ---------- plattegrond-tekenhulp (eenheden: cm) ---------- */
+const PL={
+  room:(x,y,w,h,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="rm${c?' '+c:''}"/>`+(t?`<text x="${x+w/2}" y="${y+h/2}" class="rt">${t}</text>`:''),
+  f:(x,y,w,h,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="fu${c?' '+c:''}"/>`+(t?`<text x="${x+w/2}" y="${y+h/2}" class="ft">${t}</text>`:''),
+  wall:(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c||'wl'}"/>`,
+  door:(x,y,r,a)=>`<g transform="translate(${x} ${y}) rotate(${a||0})"><rect x="2" y="-6" width="${r-4}" height="12" class="gap"/><path d="M0 0 L0 ${-r} M${r} 0 A${r} ${r} 0 0 0 0 ${-r}" class="dr"/></g>`,
+  dim:(x1,y1,x2,y2,t)=>{const mx=(x1+x2)/2,my=(y1+y2)/2,v=x1==x2;return `<g class="dm"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line x1="${x1-(v?12:0)}" y1="${y1-(v?0:12)}" x2="${x1+(v?12:0)}" y2="${y1+(v?0:12)}"/><line x1="${x2-(v?12:0)}" y1="${y2-(v?0:12)}" x2="${x2+(v?12:0)}" y2="${y2+(v?0:12)}"/><text x="${mx+(v?14:0)}" y="${my-(v?0:10)}" ${v?'text-anchor="start"':''}>${t}</text></g>`},
+  txt:(x,y,t,c)=>`<text x="${x}" y="${y}" class="${c||'rt'}">${t}</text>`,
+  hit:(id,inner)=>`<g data-o="${id}" class="ho">${inner}</g>`,
+  svg:(vb,inner,c)=>`<svg class="room plan${c?' '+c:''}" viewBox="${vb}" style="font-size:${(26*(+vb.split(/\s+/)[2])/860).toFixed(1)}px">${inner}</svg>`
+};
+
+/* ---------- spel 1: tik aan op een tekening ---------- */
+function tapRounds(el,R,done){
+  let i=0,good=0;
+  function load(){
+    const r=R[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 6px">Ronde ${i+1} van ${R.length} · tik aan</p><p class="qq">${r.q}</p>${PL.svg(r.vb,r.svg)}<div class="res" hidden></div>`;
+    el.querySelectorAll('[data-o]').forEach(g=>g.onclick=()=>pick(g.dataset.o));
+  }
+  function pick(o){
+    const r=R[i],ok=[].concat(r.a).includes(o);if(ok)good++;
+    el.querySelectorAll('[data-o]').forEach(g=>{g.onclick=null;g.classList.add('off');if([].concat(r.a).includes(g.dataset.o))g.classList.add('isok');else if(g.dataset.o==o)g.classList.add('isno')});
+    const res=el.querySelector('.res');
+    res.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Net niet'}</b>${!ok&&r.w&&r.w[o]?`<p>${r.w[o]}</p>`:''}<p>${r.why}</p><div class="row" style="margin-top:10px"><button class="go" id="next1">${i<R.length-1?'Volgende ronde':'Verder'}</button></div>`;
+    res.hidden=false;
+    el.querySelector('#next1').onclick=()=>{if(i<R.length-1){i++;load();scrollTo({top:el.offsetTop-10})}else done(good,R.length)};
+  }
+  load();
+}
+
+/* ---------- spel 2: één grote schuif ---------- */
+function slideRounds(el,R,done){
+  let i=0,good=0;
+  function load(){
+    const r=R[i],f=r.fmt||(v=>v+' cm');
+    el.innerHTML=`<p class="step" style="margin:0 0 6px">Ronde ${i+1} van ${R.length} · schuif en controleer</p><p class="qq">${r.q}</p><div class="sv"></div><p class="val"></p><div class="slide"><input type="range" min="${r.min}" max="${r.max}" step="${r.step||1}" value="${r.v0}" aria-label="${r.lab||'waarde'}"></div><div class="row"><button class="go" id="chk">Controleer</button></div><div class="res" hidden></div>`;
+    const s=el.querySelector('input'),sv=el.querySelector('.sv'),val=el.querySelector('.val');
+    const draw=()=>{sv.innerHTML=PL.svg(r.vb,r.draw(+s.value));val.textContent=(r.lab?r.lab+': ':'')+f(+s.value)};
+    s.oninput=draw;draw();
+    el.querySelector('#chk').onclick=()=>{
+      const v=+s.value,ok=v>=r.ok[0]&&v<=r.ok[1];if(ok)good++;
+      s.disabled=true;el.querySelector('#chk').disabled=true;
+      const res=el.querySelector('.res');
+      res.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':(v<r.ok[0]?(r.lo||'Te krap'):(r.hi||'Te ruim'))}</b><p>Jouw keuze: ${f(v)}. Goed is ${f(r.ok[0])}${r.ok[1]!=r.ok[0]?' tot '+f(r.ok[1]):''}.</p><p>${r.why}</p><div class="row" style="margin-top:10px"><button class="go" id="next1">${i<R.length-1?'Volgende ronde':'Verder'}</button></div>`;
+      res.hidden=false;
+      el.querySelector('#next1').onclick=()=>{if(i<R.length-1){i++;load()}else done(good,R.length)};
+    };
+  }
+  load();
+}
+
+/* ---------- spel 3: kaarten vegen, dan verder ---------- */
+function cardRounds(el,items,labels,done){cards(el,items,labels,done)}
+
+/* ---------- reeks spellen achter elkaar ---------- */
+function chain(el,parts,onEnd){
+  let k=0,good=0,tot=0;
+  function next(){
+    if(k>=parts.length){onEnd(good,tot);return}
+    const p=parts[k++];
+    $('s1').textContent=p.title||'';
+    p.run(el,(g,t)=>{good+=g;tot+=t;next()});
+  }
+  next();
+}
+
+
+/* ================= les BW4 ================= */
+/* horizontale doorsnede spouwmuur, 800 x 300 */
+const BR='fill:color-mix(in srgb,var(--terra) 55%,var(--card));stroke:var(--ink);stroke-width:2';
+const KZ='fill:color-mix(in srgb,var(--mute) 35%,var(--card));stroke:var(--ink);stroke-width:2';
+const WO='fill:color-mix(in srgb,#e8d27a 60%,var(--card));stroke:var(--ink);stroke-width:1';
+const GP='fill:#fff;stroke:var(--ink);stroke-width:2';
+function cavity(lab,hit){const s=`<rect x="100" y="40" width="100" height="220" style="${BR}"/><rect x="200" y="40" width="80" height="220" style="${WO}"/><rect x="280" y="40" width="40" height="220" style="fill:var(--card);stroke:none"/><rect x="320" y="40" width="100" height="220" style="${KZ}"/>`+
+ [90,150,210].map(y=>`<line x1="150" y1="${y}" x2="370" y2="${y}" style="stroke:var(--ink);stroke-width:3"/>`).join('')+
+ (lab?`<text x="150" y="285" class="sm">buitenblad</text><text x="260" y="25" class="sm">spouw + isolatie</text><text x="370" y="285" class="sm">binnenblad</text><text x="560" y="94" class="sm" style="text-anchor:start">spouwanker</text><line x1="555" y1="90" x2="375" y2="90" style="stroke:var(--mute);stroke-dasharray:4 4"/><text x="40" y="150" class="sm">buiten</text><text x="500" y="150" class="sm" style="text-anchor:start">binnen</text>`:'');return s+(hit||'')}
+$('cav').innerHTML=PL.svg('0 0 800 300',cavity(1));
+/* metal stud doorsnede */
+function stud(n,dbl,fill,x0){x0=x0||0;let s='';const p=dbl?2:1;
+ for(let i=0;i<p;i++)s+=`<rect x="${x0+60+i*14}" y="40" width="14" height="220" style="${GP}"/><rect x="${x0+226-i*14}" y="40" width="14" height="220" style="${GP}"/>`;
+ const a=x0+60+p*14,b=x0+240-p*14;if(fill)s+=`<rect x="${a}" y="60" width="${(b-a)*.75}" height="180" style="${WO}"/>`;
+ if(n==1)[80,180].forEach(y=>s+=`<path d="M${a} ${y} h50 v20 h-50" style="fill:none;stroke:var(--acc);stroke-width:3"/>`);
+ else{[80,180].forEach(y=>s+=`<path d="M${a} ${y} h30 v20 h-30" style="fill:none;stroke:var(--acc);stroke-width:3"/><path d="M${b} ${y+40} h-30 v20 h30" style="fill:none;stroke:var(--acc);stroke-width:3"/>`)}
+ return s}
+$('ms').innerHTML=PL.svg('0 0 800 300',stud(1,0,1,250)+`<text x="400" y="25" class="sm">C-stijl, minerale wol, gipsplaat</text><text x="270" y="285" class="sm">plaat</text><text x="480" y="285" class="sm">plaat</text><text x="380" y="285" class="sm">wol</text>`);
+
+quiz($('mq1'),{lab:'Even testen',
+  q:'Op welk blad van een spouwmuur liggen meestal de vloeren?',
+  o:['Het binnenblad','Het buitenblad','Op de spouwankers'],a:0,
+  w:[,'Het buitenblad houdt vooral regen tegen.','Ankers verbinden de bladen; ze dragen geen vloer.'],
+  e:'Het binnenblad is meestal het dragende deel.'});
+quiz($('mq2'),{lab:'Even testen',
+  q:'Een lichte wand haalt in het laboratorium 47 dB. Wat verwacht je in de woning?',
+  o:['Ongeveer 5 dB minder, en veel minder als naden niet zijn gedicht','Precies 47 dB','Meer, door de meubels'],a:0,
+  w:[,'Geluid loopt in een huis ook om de wand heen, via vloer en plafond.','Meubels veranderen de isolatie van de wand niet.'],
+  e:'Praktijk zo\'n 5 dB lager; zonder afdichting tot 20 dB minder bij dubbele beplating.'});
+
+/* ---------- spel ---------- */
+const T=[
+ {q:'Tik het blad dat de vloeren draagt.',vb:'0 0 800 300',
+  svg:cavity(0,PL.hit('bu',`<rect class="hz" x="100" y="40" width="100" height="220"/>`)+PL.hit('sp',`<rect class="hz" x="200" y="40" width="120" height="220"/>`)+PL.hit('bi',`<rect class="hz" x="320" y="40" width="100" height="220"/>`)+`<text x="40" y="150" class="sm">buiten</text><text x="500" y="150" class="sm" style="text-anchor:start">binnen</text>`),
+  a:'bi',w:{bu:'Het buitenblad houdt regen tegen.',sp:'De spouw is hol of gevuld met isolatie; hij draagt niets.'},
+  why:'Het binnenblad, hier kalkzandsteen, is meestal het dragende blad.'},
+ {q:'Tik de veer in het massa-veer-massa-systeem.',vb:'0 0 800 300',
+  svg:stud(1,0,1,250)+PL.hit('pl',`<rect class="hz" x="300" y="40" width="20" height="220"/>`)+PL.hit('wol',`<rect class="hz" x="330" y="60" width="110" height="180"/>`)+PL.hit('pr',`<rect class="hz" x="462" y="40" width="30" height="220"/>`),
+  a:'wol',w:{pl:'De platen zijn de massa\'s.',pr:'Dat is de andere plaat: ook een massa.'},
+  why:'De minerale wol in de spouw werkt als veer tussen de twee plaatlagen.'},
+ {q:'Welke wand isoleert het best tegen geluid?',vb:'0 0 860 300',
+  svg:stud(1,0,0,-40)+stud(1,1,1,250)+stud(2,1,1,540)+`<text x="110" y="285" class="sm">A</text><text x="400" y="285" class="sm">B</text><text x="690" y="285" class="sm">C</text>`+PL.hit('A',`<rect class="hz" x="10" y="30" width="200" height="240"/>`)+PL.hit('B',`<rect class="hz" x="300" y="30" width="200" height="240"/>`)+PL.hit('C',`<rect class="hz" x="590" y="30" width="200" height="240"/>`),
+  a:'C',w:{A:'Enkele plaat en lege spouw: het laagst.',B:'Goed (42-52 dB), maar de stijlen koppelen beide kanten nog.'},
+  why:'C heeft dubbele platen en twee losse rijen stijlen: 52-63 dB in het laboratorium.'}
+];
+const LAB=['Zwaar','Licht'];
+const K=[
+ {t:'Kalkzandsteen binnenwand',a:0,e:'Steenachtig en gemetseld of gelijmd.'},
+ {t:'Metalen stijlen met gipsplaat',a:1,e:'Een lichte scheidingswand.'},
+ {t:'Betonwand uit gietbouw',a:0,e:'Gestort beton: zwaar en massief.'},
+ {t:'Binnenblad van een spouwmuur',a:0,e:'Meestal steen of beton, en dragend.'}
+];
+let good1=0,tot1=0;
+function startGame(){chain($('game'),[
+  {title:'Doorsneden',run:(el,d)=>tapRounds(el,T,d)},
+  {title:'Kaarten',run:(el,d)=>cards(el,K,LAB,d)}],(g,t)=>{good1=g;tot1=t;startQ()})}
+
+const Q=[
+ {q:'Waarvoor diende de spouw oorspronkelijk?',o:['Om vocht buiten te houden','Om de wand lichter te maken','Om leidingen te verbergen'],a:0,
+  w:[,'Dat was niet het doel.','Dat is niet de functie.'],
+  e:'Water dat door het buitenblad komt, loopt in de spouw naar beneden. Later kwam er isolatie in.'},
+ {q:'Hoe wordt kalkzandsteen hard?',o:['Onder stoomdruk in een autoclaaf','Door bakken in een oven','Door drogen aan de lucht'],a:0,
+  w:[,'Dat is baksteen.','Dat is niet genoeg.'],
+  e:'Zand en kalk (ongeveer 10:1) met water, geperst en in de autoclaaf uitgehard.'},
+ {q:'Wat is de maximale hart-op-hartafstand van de C-stijlen in een metal-stud-wand?',o:['600 mm','300 mm','1200 mm'],a:0,
+  w:[,'Kan, maar is niet het maximum.','Dat is te ver; zo breed is een hele plaat.'],
+  e:'Volgens het Handboek droge afbouw maximaal 600 mm.'},
+ {q:'Waarom isoleert een wand met twee losse rijen stijlen beter?',o:['Beide kanten trillen minder met elkaar mee','Hij is dikker en dus zwaarder','Er past meer behang op'],a:0,
+  w:[,'Het gewicht stijgt nauwelijks; de ontkoppeling doet het werk.','Niet relevant.'],
+  e:'Ontkoppelen versterkt de werking van massa-veer-massa.'},
+ {q:'Wat gebeurt er als je de naden van een dubbel beplate wand niet dicht?',o:['Rw kan met wel 20 dB dalen','Er verandert niets','De wand wordt sterker'],a:0,
+  w:[,'Geluid zoekt de kieren.','Naden hebben niets met sterkte te maken.'],
+  e:'Afdichten is essentieel; het handboek noemt tot 20 dB verlies.'}
+];
+const TIP='Onthoud: binnenblad draagt; lichte wand = massa-veer-massa; dubbele platen, losse stijlen, dichte naden.';
+const SUMMARY=()=>`In het spel had je <b>${good1} van ${tot1}</b> goed.`;
+const RESET=()=>{startGame()};
+startGame();
+}
+</script>
+</body>
+</html>

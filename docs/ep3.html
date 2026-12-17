@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les EP3: Textuur en patroon</title>
+<meta name="claude:search" content="Les uit een leerapp over interieurontwerp: textuur en patroon. Tastbare en visuele textuur, mat en glanzend (diffuse en spiegelende reflectie), textuur en visueel gewicht, patronen combineren via schaal en kleur, met bronnen. Toets Oppervlakken voor de tablet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul,ol{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small,.strip small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.3}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* toegevoegd voor K1-K11: stalen, rijen, kaarten */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;margin:14px 0 6px}
+.strip div{aspect-ratio:1;border-radius:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin:12px 0}
+.chip{aspect-ratio:1;border-radius:16px;border:4px solid var(--line);padding:0;min-height:0;position:relative}
+.chip.sel{border-color:var(--ink)}
+.chip.ok{border-color:var(--acc)}.chip.no{border-color:var(--terra)}
+.chip b{position:absolute;left:8px;top:6px;font-size:15px;color:#000a;background:#fffc;border-radius:8px;padding:0 7px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0;min-height:70px}
+.ladder div{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line)}
+.lamps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lamps button{flex:1 1 120px}
+.stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.stage svg,.room{width:100%;height:100%;display:block}
+.room{border-radius:20px;background:var(--card);height:auto}
+.room [data-o]{cursor:pointer}
+.room .hit{stroke:var(--acc);stroke-width:6;fill:none;opacity:0;transition:opacity .2s}
+.room .hit.show{opacity:1}
+.target{display:flex;gap:14px;align-items:center;margin:8px 0}
+.target i{width:64px;height:64px;border-radius:14px;display:block;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 24px;min-height:190px;display:grid;align-content:center;font:500 25px/1.35 'Cormorant Garamond',Georgia,serif;touch-action:pan-y;user-select:none;transition:transform .25s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three button{padding:0 8px;line-height:1.2}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}
+.bars div{height:100%}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab figure{margin:0}.ab figcaption{text-align:center;font-weight:600;margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}.ladder{gap:4px}.three button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div,.card{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug:active{transform:scale(.97)}
+/* foto met bron */
+figure.ph{margin:14px 0 8px}figure.ph img{width:100%;border-radius:14px;display:block;background:var(--line)}
+figure.ph figcaption{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+figure.ph figcaption a{color:inherit}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo figure.ph{margin:10px 0 4px}
+.priv{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--warn);color:var(--card)}
+figure.ph img{width:auto;max-width:100%;max-height:min(70vh,560px);margin:0 auto}
+/* toegevoegd voor EP, OT, MR */
+.fig{margin:10px 0}
+.fig svg,.ill svg{width:100%;height:auto;display:block;background:var(--card);border-radius:16px;border:2px solid var(--line)}
+.ab svg{width:100%;height:auto;display:block;background:var(--card);border-radius:16px;border:2px solid var(--line)}
+.ill{margin:12px 0 6px}.ill figcaption{color:var(--mute);font-size:14px;text-align:center;margin-top:4px}
+.val{font:500 34px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);text-align:center;margin:8px 0 0}
+.num{display:inline-block;min-width:1.8em;font-weight:700;color:var(--terra)}
+.opts button.on2{border-color:var(--terra)}
+.tapfig [data-o]{transition:opacity .2s}
+.tapfig .isok{stroke:#2f7d4a!important;stroke-width:6!important}
+.tapfig .isno{stroke:#c0392b!important;stroke-width:6!important}
+.tapfig .hint{pointer-events:none}
+svg text{font-family:Outfit,system-ui,sans-serif}
+.dark-ok{color:var(--ink)}
+.opts.three button{text-align:center}
+.tapfig g.isok>rect:first-child{stroke:#2f7d4a!important;stroke-width:5!important;fill:#2f7d4a26!important;rx:8}
+.tapfig g.isno>rect:first-child{stroke:#c0392b!important;stroke-width:5!important;fill:#c0392b1f!important;rx:8}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#EP">&larr; Overzicht Ontwerpelementen en -principes</a>
+<p class="sub">Ontwerpelementen en -principes · les EP3 · ongeveer 15 minuten</p>
+<h1>Textuur en patroon</h1>
+<p class="sub">Hoe een oppervlak voelt, hoe het licht terugkaatst, en hoe je patronen combineert zonder dat ze vechten.</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<section class="part show" id="p1">
+
+<div class="sum">
+<h2>In het kort</h2>
+<ol>
+<li>Textuur is de oppervlaktekwaliteit van iets: hoe het voelt, of hoe het eruitziet alsof het zou voelen. Een houtprint op vinyl is visuele textuur, een grof gebreid plaid tastbare.</li>
+<li>Glans verandert wat je ziet: een mat oppervlak verstrooit licht in alle richtingen, een glanzend oppervlak geeft daarnaast spiegelbeelden van lampen en ramen.</li>
+<li>Patronen combineren lukt volgens de stylingpraktijk het best met verschillende schalen, een gedeelde kleur en genoeg effen vlakken ertussen.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 6</span>
+<h3>Tastbaar en visueel</h3>
+<div class="ab"><figure><svg viewBox="0 0 200 150" id="d3a"></svg><figcaption>Tastbaar: grof weefsel</figcaption></figure><figure><svg viewBox="0 0 200 150" id="d3b"></svg><figcaption>Visueel: houtprint</figcaption></figure></div>
+<p>Textuur is <q>the surface quality of an item</q>: hoe iets voelt, of hoe het eruitziet alsof het zou voelen als je het aanraakt. Daarin zitten twee soorten:</p>
+<ul>
+<li><b>Tastbare textuur</b>: echt reliëf dat je met je hand voelt. Bouclé, ruw stucwerk, gezaagd hout, natuursteen met kloofvlak.</li>
+<li><b>Visuele textuur</b>: een beeld van textuur op een glad oppervlak. Een tegel met marmerprint, laminaat met houtnerf, behang met een linnenmotief.</li>
+</ul>
+<p>Visuele textuur imiteert hoe iets eruitziet, niet hoe het voelt. Kijkend kan een print overtuigen; zodra je het aanraakt, merk je dat het glad is. Bij plekken die je vaak aanraakt, zoals armleuningen en grepen, telt de tastbare textuur dus mee.</p>
+<p class="cite">Oklahoma State University 4-H, Elements and principles of design · Utah State University Extension, Elements of Design (2010)</p>
+<a class="more" href="https://4h.okstate.edu/projects/design-and-construction/site-files/files/project-guide-sheets/elements-and-principles-of-design/elements-principles-of-design-pulling-it-together.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">2 van 6</span>
+<h3>Mat en glanzend <span class="flag">Onderbouwd</span></h3>
+<div class="ab"><figure><svg viewBox="0 0 200 150" id="d3c"></svg><figcaption>Mat</figcaption></figure><figure><svg viewBox="0 0 200 150" id="d3d"></svg><figcaption>Glanzend</figcaption></figure></div>
+<p>Een oppervlak kaatst licht op twee manieren terug:</p>
+<ul>
+<li><b>Diffuse reflectie</b>: het licht wordt in alle richtingen verstrooid. Het oppervlak ziet er vanuit elke hoek ongeveer even licht uit.</li>
+<li><b>Spiegelende reflectie</b>: het licht verlaat het oppervlak onder één hoek, zoals bij een spiegel. Je ziet dan een helder lichtvlekje of een spiegelbeeld van een lamp of raam.</li>
+</ul>
+<p>Matte verf geeft bijna alleen diffuse reflectie. Glanzende verf geeft daarnaast een deel spiegelende reflectie. Interessant: diffuse reflectie komt vooral door verstrooiing <i>onder</i> het oppervlak, niet door ruwheid. Gepolijst wit marmer blijft daarom wit, het krijgt alleen glanslichtjes erbij.</p>
+<p>Gevolg in huis: in glanzende vlakken zie je lampen en ramen terug, en dat beeld verschuift als je beweegt. Matte vlakken tonen dat niet.</p>
+<p class="cite">Wikipedia, Diffuse reflection</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Diffuse_reflection" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">3 van 6</span>
+<h3>Textuur en visueel gewicht <span class="flag">Beperkt onderzoek</span></h3>
+<p>In de ontwerpleer geldt dat grove, zware texturen een voorwerp <b>groter en zwaarder</b> laten lijken. De lesbrief van Utah State University geeft het voorbeeld van een dikke wollen trui die <q>the illusion of an increased body size</q> geeft. Dezelfde gedachte passen ontwerpers toe op een bank in grof bouclé tegenover dezelfde bank in glad leer.</p>
+<p>In waarnemingsonderzoek naar beeldbalans wordt grove textuur genoemd als mogelijke factor in visueel gewicht, naast grootte, kleur en contrast. Gershoni en Hochstein (2011) noemen het met het woord "mogelijk": hard gemeten is het niet.</p>
+<p>Textuur speelt dus mee in balans (les EP5): een kleine, grof getextureerde stoel kan een groter, glad meubel aan de andere kant in evenwicht houden. Dat is een ontwerpregel met een plausibele basis, geen vastgesteld effect.</p>
+<p class="cite">Utah State University Extension, Elements of Design (2010) · Gershoni &amp; Hochstein, i-Perception 2(6), 508-527 (2011)</p>
+<a class="more" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3485800" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>How To Elevate Your Home Through Texture</b>
+<span class="meta">kanaal Reynard Lowell · 10:36</span><br>
+<span class="chk">Interieurontwerper over textuur in huis.</span><br>
+<a href="https://www.youtube.com/watch?v=7Kz3LguRHCI" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<div class="mq" id="mq1"></div>
+
+<article class="blk">
+<span class="n">4 van 6</span>
+<h3>Patroon</h3>
+<figure class="ill"><svg viewBox="0 0 400 130" id="d3e"></svg><figcaption>Groot, middel en klein patroon</figcaption></figure>
+<p>Een patroon is een motief dat zich herhaalt: strepen, ruiten, bloemen, geometrische figuren. Een patroon heeft altijd een <b>schaal</b> (hoe groot is het motief) en een <b>contrast</b> (hoe sterk verschillen de kleuren erin).</p>
+<ul>
+<li>Een patroon met <b>laag contrast</b> en kleine schaal leest van een afstand bijna als effen vlak.</li>
+<li>Een patroon met <b>hoog contrast</b>, zoals zwart-witte strepen, springt eruit en trekt de aandacht.</li>
+<li>Een groot motief op een klein vlak (een kussen) verlies je: je ziet maar een stukje ervan.</li>
+</ul>
+<p>Patroon is herhaling, en herhaling is een vorm van ritme (les EP6).</p>
+<p class="cite">Homes &amp; Gardens, Using scale to mix patterns (Richardson, 2026), met adviezen van interieurontwerpers</p>
+<a class="more" href="https://www.homesandgardens.com/decor/using-scale-to-mix-patterns" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">5 van 6</span>
+<h3>Patronen combineren <span class="flag">Vuistregel</span></h3>
+<p>Interieurontwerpers gebruiken bij het combineren van patronen een paar vaste regels:</p>
+<ul>
+<li><b>Varieer de schaal.</b> Begin met één groot patroon en voeg een kleiner patroon en eventueel een streep toe. Patronen van ongeveer dezelfde grootte concurreren met elkaar.</li>
+<li><b>Groot patroon op groot vlak.</b> Grote motieven op gordijnen of een grote bank, fijne motieven op kussens en kleine meubels.</li>
+<li><b>Verbind via kleur.</b> Een gedeelde kleur is wat patronen bij elkaar laat horen. Kies de kleinere patronen in kleuren uit het grote patroon.</li>
+<li><b>Laat effen vlakken over.</b> Een flink effen vlak in de hoofdkleur, bijvoorbeeld een bank of kleed, geeft de patronen ruimte.</li>
+<li><b>Luide patronen spaarzaam.</b> Strepen en patronen met hoog contrast gebruik je minder vaak dan zachte, vervaagde patronen.</li>
+</ul>
+<p>De bekende formule "één klein, één middel, één groot" is volgens ontwerper Ainsley Stewart <q>not wrong</q>, maar garandeert nog geen goed resultaat. Dit zijn ervaringsregels uit de stylingpraktijk; er is geen onderzoek naar.</p>
+<p class="cite">Homes &amp; Gardens, Using scale to mix patterns (2026): Anna Haines, Tara McCauley, Ainsley Stewart</p>
+<a class="more" href="https://www.homesandgardens.com/decor/using-scale-to-mix-patterns" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>The Ultimate Guide To Mixing Patterns In Your Home</b>
+<span class="meta">kanaal Reynard Lowell · 11:54</span><br>
+<span class="chk">Vuistregels voor patronen combineren.</span><br>
+<a href="https://www.youtube.com/watch?v=IE6EVoWuf0Q" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">6 van 6</span>
+<h3>Wat betekent dit in huis?</h3>
+<ul>
+<li><b>Een effen kamer oogt vlak?</b> Voeg textuur toe in plaats van kleur: linnen, wol, hout met zichtbare nerf, een ruw keramiek. Zo blijft het rustig maar niet saai.</li>
+<li><b>Hoogglans met beleid.</b> Een glanzende keuken of wand weerspiegelt lampen en ramen. Wil je dat niet, kies dan mat.</li>
+<li><b>Aanraakplekken.</b> Bij wat je vaak aanraakt, voel je het verschil tussen een print en echt materiaal; visuele textuur werkt vooral op afstand.</li>
+<li><b>Patronen:</b> één groot patroon als basis, kleinere patronen in dezelfde kleuren, en effen vlakken ertussen.</li>
+</ul>
+<p class="cite">Toepassing van de bronnen hierboven</p>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<details>
+<summary>Verdieping: waarom marmer wit blijft als je het polijst</summary>
+<div>
+<p>Je zou denken dat een oppervlak mat is omdat het ruw is. Voor de meeste materialen klopt dat maar half. Licht dringt een klein stukje in het materiaal door, botst daar op deeltjes en vezels en komt in willekeurige richtingen weer naar buiten. Dat is de diffuse reflectie die de kleur van het materiaal toont.</p>
+<p>Polijsten maakt alleen de buitenste laag glad, waardoor er een beetje spiegelende reflectie bij komt. Behalve gepolijste metalen geven de meeste materialen maar een paar procent spiegelende reflectie, ook als ze glimmen.</p>
+<p class="cite">Wikipedia, Diffuse reflection</p>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Oklahoma State University 4-H. <a href="https://4h.okstate.edu/projects/design-and-construction/site-files/files/project-guide-sheets/elements-and-principles-of-design/elements-principles-of-design-pulling-it-together.pdf" target="_blank" rel="noopener">Elements and principles of design: pulling it together</a>.</li>
+<li>Roueche, J. &amp; Shirley, L. (2010). <a href="https://extension.usu.edu/research/elements-of-design" target="_blank" rel="noopener">Elements of Design</a>. Utah State University Extension.</li>
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Diffuse_reflection" target="_blank" rel="noopener">Diffuse reflection</a>.</li>
+<li>Gershoni, S. &amp; Hochstein, S. (2011). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3485800" target="_blank" rel="noopener">Measuring pictorial balance perception at first glance using Japanese calligraphy</a>. i-Perception 2(6), 508-527.</li>
+<li>Richardson, E. (2026). <a href="https://www.homesandgardens.com/decor/using-scale-to-mix-patterns" target="_blank" rel="noopener">Using scale to mix patterns</a>. Homes &amp; Gardens.</li>
+<li>Reynard Lowell. <a href="https://www.youtube.com/watch?v=7Kz3LguRHCI" target="_blank" rel="noopener">How To Elevate Your Home Through Texture</a> (video).</li>
+<li>Reynard Lowell. <a href="https://www.youtube.com/watch?v=IE6EVoWuf0Q" target="_blank" rel="noopener">The Ultimate Guide To Mixing Patterns In Your Home</a> (video).</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+<!-- ================= DEEL 2 TOETS ================= -->
+<section class="part" id="p2">
+<section id="g1">
+<div class="head"><h2>Oppervlakken</h2><span class="step" id="s1"></span></div>
+<p id="q1" style="font-size:19px;margin:0 0 10px"></p>
+<div id="gb"></div>
+<div class="res" id="r1" hidden></div>
+</section>
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+</section>
+<p class="foot">Tekeningen in deze les zijn schematisch. Links openen de bron in een nieuw venster.</p>
+</div></main>
+
+<script>
+{
+const LES='EP3';
+const $=id=>document.getElementById(id);
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
+
+/* ---------- vraag-component (zelfde als K6) ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+/* ---------- kleurrekenen ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const gam=c=>{c=Math.max(0,Math.min(1,c));return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function fromLab([L,a,b]){
+  const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,ft=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);
+  const x=ft(fx)*.95047,y=ft(fy),z=ft(fz)*1.08883;
+  return [3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(gam);
+}
+const lch=(L,C,h)=>fromLab([L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)]);
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const Y=rgb=>{const [r,g,b]=rgb.map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`;
+const grey=rgb=>{const v=gam(Y(rgb)/100);return [v,v,v]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---------- kaartspel: tikken of vegen ---------- */
+function cards(el,items,labels,onDone){
+  let i=0,good=0;
+  function show(){
+    const it=items[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 8px">Kaart ${i+1} van ${items.length} · veeg naar links of rechts, of tik</p><div class="card" id="cd">${it.t}</div><div class="three">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><div class="res" id="cr" hidden></div>`;
+    const cd=el.querySelector('#cd');let x0=null;
+    cd.onpointerdown=e=>{x0=e.clientX};
+    cd.onpointermove=e=>{if(x0!==null)cd.style.transform=`translateX(${(e.clientX-x0)/3}px) rotate(${(e.clientX-x0)/40}deg)`};
+    cd.onpointerup=cd.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;cd.style.transform='';if(Math.abs(dx)>70)pick(dx<0?0:labels.length-1)};
+    el.querySelectorAll('.three button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  }
+  function pick(k){
+    const it=items[i],ok=k==it.a;if(ok)good++;
+    el.querySelectorAll('.three button').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j==it.a)b.classList.add('on')});
+    const r=el.querySelector('#cr');
+    r.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Het is: '+labels[it.a].toLowerCase()}</b><p>${it.e}</p><div class="row" style="margin-top:10px"><button class="go" id="cn">${i<items.length-1?'Volgende kaart':'Verder'}</button></div>`;
+    r.hidden=false;
+    el.querySelector('#cn').onclick=()=>{if(i<items.length-1){i++;show()}else onDone(good,items.length)};
+  }
+  show();
+}
+
+/* ---------- begripsvragen en eindscherm ---------- */
+let iq=0,score=0,order=[],seen=new Set();
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  tell({type:'learned',firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+
+/* ---------- spelmotor voor de basisdomeinen (EP, OT, MR) ----------
+   Elke ronde heeft een type t:
+   opts  : vis (svg/html) + knoppen o[], juiste index a
+   ab    : twee figuren A en B (svg-strings), ans 'a'|'b'|'n', optioneel n (label derde knop)
+   slide : draw(v) geeft svg, min,max,step,start, target, tol, unit, fmt(v)
+   tap   : svg met elementen data-o="id", ok = id of [ids]
+   order : items[] in juiste volgorde; worden geschud getoond, tik in volgorde
+   Alle rondes hebben q (vraag) en why (uitleg). */
+let GR=[],gi=0,ggood=0;
+function game(R){GR=R;gi=0;ggood=0;gload()}
+function gload(){
+  const r=GR[gi];
+  $('s1').textContent=`Ronde ${gi+1} van ${GR.length}`;
+  $('q1').innerHTML=r.q;$('r1').hidden=true;
+  const b=$('gb');b.innerHTML='';
+  GT[r.t||'opts'](b,r,gdone);
+}
+function gdone(ok,extra){
+  const r=GR[gi];if(ok)ggood++;
+  $('r1').innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Net niet'}</b>${extra||''}<p>${r.why}</p><div class="row" style="margin-top:10px"><button class="go" id="n1">${gi<GR.length-1?'Volgende ronde':'Naar de begripsvragen'}</button></div>`;
+  $('r1').hidden=false;
+  $('n1').onclick=()=>{if(gi<GR.length-1){gi++;gload();scrollTo({top:0})}else startQ()};
+}
+function lock(bs,right,picked){bs.forEach((y,j)=>{y.disabled=true;y.style.opacity=1;if(j==right)y.classList.add('right');else if(y==picked)y.classList.add('wrong')})}
+const GT={
+  opts(b,r,cb){
+    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${r.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div>`;
+    const bs=[...b.querySelectorAll('.opts button')];
+    bs.forEach(x=>x.onclick=()=>{lock(bs,r.a,x);cb(+x.dataset.i==r.a)});
+  },
+  ab(b,r,cb){
+    const sw=Math.random()<.5,A=sw?r.B:r.A,B=sw?r.A:r.B,right=r.ans=='n'?'n':((r.ans=='a')!=sw?'a':'b');
+    const ks=[['a','A'],['b','B']];if(r.n)ks.push(['n',r.n]);
+    b.innerHTML=`<div class="ab"><figure>${A}<figcaption>A</figcaption></figure><figure>${B}<figcaption>B</figcaption></figure></div><div class="opts three">${ks.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')}</div>`;
+    const bs=[...b.querySelectorAll('.opts button')];
+    bs.forEach(x=>x.onclick=()=>{lock(bs,ks.findIndex(k=>k[0]==right),x);cb(x.dataset.k==right)});
+  },
+  slide(b,r,cb){
+    const f=r.fmt||(v=>v+' '+(r.unit||''));
+    b.innerHTML=`<div class="fig" id="sv">${r.draw(r.start)}</div><p class="val" id="sval">${f(r.start)}</p><input type="range" id="sr" min="${r.min}" max="${r.max}" step="${r.step}" value="${r.start}" aria-label="schuif"><div class="row" style="justify-content:flex-end"><button class="go" id="sok">Kies deze waarde</button></div>`;
+    const s=$('sr');
+    s.oninput=()=>{const v=+s.value;$('sv').innerHTML=r.draw(v);$('sval').textContent=f(v)};
+    $('sok').onclick=()=>{const v=+s.value,ok=Math.abs(v-r.target)<=r.tol;s.disabled=true;$('sok').disabled=true;
+      $('sv').innerHTML=r.draw(v,r.target);
+      cb(ok,`<p>Jouw keuze: <b>${f(v)}</b> · richtwaarde: <b>${r.show||f(r.target)}</b></p>`)};
+  },
+  tap(b,r,cb){
+    b.innerHTML=`<div class="fig tapfig">${r.svg}</div>`;
+    const ok=[].concat(r.ok),els=[...b.querySelectorAll('[data-o]')];let done=false;
+    els.forEach(e=>{e.style.cursor='pointer';e.onclick=()=>{if(done)return;done=true;
+      const good=ok.includes(e.dataset.o);
+      els.forEach(x=>{if(ok.includes(x.dataset.o))x.classList.add('isok');else if(x==e)x.classList.add('isno')});
+      cb(good)}});
+  },
+  order(b,r,cb){
+    const idx=shuf(r.items.map((_,i)=>i));let seq=[];
+    b.innerHTML=`<p class="sub" style="margin:0 0 8px">Tik de stappen aan in de goede volgorde. Tik nog een keer om terug te nemen.</p><div class="opts" id="ol">${idx.map(i=>`<button data-i="${i}"><span class="num"></span>${r.items[i]}</button>`).join('')}</div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="go" id="ook" disabled>Controleer</button></div>`;
+    const bs=[...b.querySelectorAll('#ol button')];
+    const paint=()=>{bs.forEach(x=>{const p=seq.indexOf(+x.dataset.i);x.querySelector('.num').textContent=p<0?'':(p+1)+'.';x.classList.toggle('on2',p>=0)});$('ook').disabled=seq.length<r.items.length};
+    bs.forEach(x=>x.onclick=()=>{const i=+x.dataset.i,p=seq.indexOf(i);if(p<0)seq.push(i);else seq.splice(p,1);paint()});
+    $('ook').onclick=()=>{bs.forEach(x=>x.disabled=true);$('ook').disabled=true;
+      const good=seq.every((v,k)=>v==k);
+      bs.forEach(x=>{const i=+x.dataset.i;x.style.opacity=1;x.classList.add(seq.indexOf(i)==i?'right':'wrong')});
+      cb(good,good?'':`<p>De goede volgorde:</p><ol>${r.items.map(t=>`<li>${t}</li>`).join('')}</ol>`)};
+  }
+};
+
+/* ================= les EP3 ================= */
+const INK='#3b3a36',W='#efe9df',WOOD='#8a7259',SAGE='#7f9283',TERRA='#c86d51';
+const svg=(vb,s)=>`<svg viewBox="${vb}">${s}</svg>`;
+function weave(){let s=`<rect width="200" height="150" fill="#cdbfa8"/>`;for(let y=6;y<150;y+=12)for(let x=(y/12%2)*8;x<200;x+=16)s+=`<ellipse cx="${x}" cy="${y}" rx="7" ry="5" fill="#b9a98f" stroke="#0002"/>`;return s}
+function grain(){let s=`<rect width="200" height="150" fill="#b48e66"/>`;for(let i=0;i<14;i++){const y=8+i*10;s+=`<path d="M0 ${y}C50 ${y-6} 120 ${y+6} 200 ${y-2}" stroke="#8a6a49" stroke-width="2" fill="none"/>`}return s}
+const surf=gloss=>`<defs><radialGradient id="hl${gloss}" cx=".62" cy=".3" r=".35"><stop offset="0" stop-color="#fff" stop-opacity="${gloss?'.95':'0'}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="200" height="150" fill="${SAGE}"/><rect width="200" height="150" fill="url(#hl${gloss})"/>${gloss?'<ellipse cx="124" cy="45" rx="16" ry="7" fill="#fff"/>':''}<circle cx="124" cy="-6" r="14" fill="#e8c77a"/>`;
+function pat(kind,x,y,w,h,col){let s=`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${W}"/>`;
+  if(kind=='L')for(let i=0;i<3;i++)s+=`<circle cx="${x+w/2+(i-1)*w/3}" cy="${y+h/2}" r="${w/7}" fill="${col}"/>`;
+  if(kind=='M')for(let i=0;i<4;i++)for(let j=0;j<4;j++)s+=`<rect x="${x+8+i*w/4}" y="${y+8+j*h/4}" width="${w/9}" height="${w/9}" transform="rotate(45 ${x+8+i*w/4+w/18} ${y+8+j*h/4+w/18})" fill="${col}"/>`;
+  if(kind=='S')for(let i=0;i<9;i++)for(let j=0;j<9;j++)s+=`<circle cx="${x+5+i*w/9}" cy="${y+5+j*h/9}" r="2" fill="${col}"/>`;
+  if(kind=='T')for(let i=0;i<6;i++)s+=`<rect x="${x}" y="${y+i*h/6}" width="${w}" height="${h/12}" fill="${col}"/>`;
+  return s+`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#0002" stroke-width="2"/></g>`}
+$('d3a').innerHTML=weave();$('d3b').innerHTML=grain();
+$('d3c').innerHTML=surf(0);$('d3d').innerHTML=surf(1);
+$('d3e').innerHTML=pat('L',10,10,120,110,TERRA)+pat('M',140,10,120,110,SAGE)+pat('S',270,10,120,110,TERRA);
+
+quiz($('mq1'),{lab:'Even testen',
+  q:'Waarom zie je een lamp weerspiegeld in een hoogglanskeuken en niet in een matte?',
+  o:['Glanzende oppervlakken geven ook spiegelende reflectie','Matte oppervlakken absorberen al het licht','Hoogglans is altijd lichter van kleur'],a:0,
+  w:[,'Matte oppervlakken kaatsen licht ook terug, maar verstrooid in alle richtingen.','Kleur en glans zijn los van elkaar.'],
+  e:'Spiegelende reflectie verlaat het oppervlak onder één hoek: daardoor zie je een spiegelbeeld.'});
+
+quiz($('mq2'),{lab:'Even testen',
+  q:'Je hebt een groot bloemenpatroon op de gordijnen. Welk kussen past volgens de vuistregel het best?',
+  o:['Een klein patroon in een kleur uit de gordijnen','Nog een groot bloemenpatroon in andere kleuren','Een groot patroon in contrasterende kleuren'],a:0,
+  w:[,'Twee patronen van dezelfde schaal concurreren.','Groot en contrasterend gaat met de gordijnen vechten.'],
+  e:'Varieer de schaal en verbind via kleur.'});
+
+const card=(s)=>svg('0 0 200 150',s);
+const ROUNDS=[
+ {t:'opts',q:'Een vinylvloer met een print van eikenhout. Wat voor textuur is dat?',vis:card(grain()),o:['Tastbaar','Visueel'],a:1,
+  why:'De nerf is gedrukt op een glad oppervlak: je ziet hem wel, maar je voelt hem niet. Visuele textuur.'},
+ {t:'opts',q:'Een grof gebreid wollen plaid. Wat voor textuur is dat?',vis:card(weave()),o:['Tastbaar','Visueel'],a:0,
+  why:'Het reliëf van de steken voel je met je hand: tastbare textuur.'},
+ {t:'ab',q:'In welk oppervlak zie je de lamp weerspiegeld?',A:card(surf(1)),B:card(surf(0)),ans:'a',n:'In beide',
+  why:'Het glanzende oppervlak geeft naast diffuse ook spiegelende reflectie. Daarin verschijnt een helder beeld van de lamp.'},
+ {t:'ab',q:'Volgens de vuistregel: welke kussencombinatie concurreert minder?',A:svg('0 0 200 80',pat('L',5,5,60,70,TERRA)+pat('M',70,5,60,70,TERRA)+pat('S',135,5,60,70,TERRA)),B:svg('0 0 200 80',pat('M',5,5,60,70,TERRA)+pat('M',70,5,60,70,SAGE)+pat('M',135,5,60,70,'#5a6b8a')),ans:'a',n:'Even rustig',
+  why:'Verschillende schalen (groot, middel, klein) in één kleur. Patronen van gelijke grootte in verschillende kleuren vechten om aandacht.'},
+ {t:'opts',q:'Waar plaats je volgens de vuistregel het grootste patroon?',o:['Op het grootste vlak, zoals gordijnen of een grote bank','Op de kleinste kussens','Op de plafondrand'],a:0,
+  why:'Een groot motief heeft een groot vlak nodig; op een kussen zie je er maar een stukje van.'},
+ {t:'opts',q:'Wat houdt verschillende patronen volgens interieurontwerpers het best bij elkaar?',o:['Een gedeelde kleur','Dezelfde motiefgrootte','Zo veel mogelijk contrast'],a:0,
+  why:'Een gedeelde kleur is de gemeenschappelijke grond. Dezelfde grootte laat ze juist concurreren.'}
+];
+
+const Q=[
+ {q:'Wat is textuur volgens de ontwerpleer?',
+  o:['De oppervlaktekwaliteit: hoe iets voelt of eruitziet alsof het zou voelen','De kleur van een materiaal','De vorm van een meubel'],a:0,
+  w:[,'Kleur is een ander element.','Vorm is een ander element.'],
+  e:'Textuur gaat over het oppervlak: tastbaar of visueel.'},
+ {q:'Een tegel met marmerprint is een voorbeeld van:',
+  o:['Visuele textuur','Tastbare textuur','Spiegelende reflectie'],a:0,
+  w:[,'De tegel is glad; het marmer is alleen afgebeeld.','Reflectie gaat over glans, niet over het motief.'],
+  e:'Een beeld van een materiaal op een glad oppervlak is visuele textuur.'},
+ {q:'Wat is diffuse reflectie?',
+  o:['Licht dat in alle richtingen wordt verstrooid','Licht dat onder één hoek terugkaatst, als bij een spiegel','Licht dat volledig wordt opgenomen'],a:0,
+  w:[,'Dat is spiegelende reflectie.','Dat is absorptie.'],
+  e:'Diffuse reflectie maakt dat een mat oppervlak vanuit elke hoek ongeveer even licht oogt.'},
+ {q:'Hoe hard is de regel "grove textuur geeft meer visueel gewicht"?',
+  o:['Een ontwerpregel met plausibele basis, niet hard gemeten','Herhaaldelijk aangetoond','Weerlegd'],a:0,
+  w:[,'Onderzoekers noemen textuur alleen als mogelijke factor.','Er is geen onderzoek dat het tegenspreekt.'],
+  e:'Gershoni en Hochstein (2011) noemen grove textuur "mogelijk" een factor. Beperkt onderzoek.'},
+ {q:'Welke patrooncombinatie volgt de vuistregel?',
+  o:['Eén groot patroon, een kleiner patroon en een streep in dezelfde kleuren','Drie grote patronen naast elkaar','Alleen patronen met hoog contrast'],a:0,
+  w:[,'Gelijke schalen concurreren.','Luide patronen gebruik je juist spaarzaam.'],
+  e:'Varieer de schaal, verbind via kleur, laat effen vlakken over.'},
+ {q:'Wanneer merk je het verschil tussen visuele en tastbare textuur het duidelijkst?',
+  o:['Als je het oppervlak aanraakt','Als je er van ver naar kijkt','Nooit, ze zijn gelijk'],a:0,
+  w:[,'Op afstand kan een print juist overtuigen.','Visuele textuur heeft geen reliëf.'],
+  e:'Visuele textuur imiteert de look; bij aanraking voel je dat het glad is.'}
+];
+const TIP='Onthoud: textuur maakt een rustige kamer rijk; patronen combineer je met verschillende schalen en een gedeelde kleur.';
+const SUMMARY=()=>`In het spel had je <b>${ggood} van ${GR.length}</b> goed.`;
+const RESET=()=>game(ROUNDS);
+game(ROUNDS);
+}
+</script>
+</body>
+</html>

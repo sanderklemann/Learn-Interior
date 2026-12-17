@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les MA1: Hout</title>
+<meta name="claude:search" content="Les uit een leerapp over interieurontwerp: hout. Loofhout en naaldhout, hardheid (Janka), vochtgehalte en evenwichtsvocht, krimpen en zwellen in drie richtingen, dosse en kwartiers gezaagd hout, olie en lak. Theorie met bronnen en materiaalkaarten met close-ups, daarna de spellen Loofhout of naaldhout (kaarten vegen) en Hoeveel werkt de plank (schuif). Gemaakt voor de tablet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul,ol{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small,.strip small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.3}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* toegevoegd voor K1-K11: stalen, rijen, kaarten */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;margin:14px 0 6px}
+.strip div{aspect-ratio:1;border-radius:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin:12px 0}
+.chip{aspect-ratio:1;border-radius:16px;border:4px solid var(--line);padding:0;min-height:0;position:relative}
+.chip.sel{border-color:var(--ink)}
+.chip.ok{border-color:var(--acc)}.chip.no{border-color:var(--terra)}
+.chip b{position:absolute;left:8px;top:6px;font-size:15px;color:#000a;background:#fffc;border-radius:8px;padding:0 7px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0;min-height:70px}
+.ladder div{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line)}
+.lamps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lamps button{flex:1 1 120px}
+.stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.stage svg,.room{width:100%;height:100%;display:block}
+.room{border-radius:20px;background:var(--card);height:auto}
+.room [data-o]{cursor:pointer}
+.room .hit{stroke:var(--acc);stroke-width:6;fill:none;opacity:0;transition:opacity .2s}
+.room .hit.show{opacity:1}
+.target{display:flex;gap:14px;align-items:center;margin:8px 0}
+.target i{width:64px;height:64px;border-radius:14px;display:block;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 24px;min-height:190px;display:grid;align-content:center;font:500 25px/1.35 'Cormorant Garamond',Georgia,serif;touch-action:pan-y;user-select:none;transition:transform .25s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three button{padding:0 8px;line-height:1.2}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}
+.bars div{height:100%}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab figure{margin:0}.ab figcaption{text-align:center;font-weight:600;margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}.ladder{gap:4px}.three button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div,.card{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+/* toegevoegd voor LI/MA/ST: tegels, volgorde, foto's */
+.three{display:flex}.three button{flex:1 1 0}
+.tiles{display:grid;grid-template-columns:repeat(var(--c,2),minmax(0,1fr));gap:12px;margin-top:12px}
+.tile{display:flex;flex-direction:column;align-items:stretch;justify-content:center;text-align:left;padding:12px 16px;font-weight:500;line-height:1.3;min-height:60px}
+.tile.pic{padding:8px;gap:8px;text-align:center}
+.tile img,.tile svg,.tile i{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--line)}
+.tile.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.tile.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.seq{counter-reset:s;list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.seq li{counter-increment:s;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:0}
+.seq li::before{content:counter(s) ". ";font-weight:700;color:var(--mute)}
+.seq li.empty{border-style:dashed;color:var(--mute)}
+.seq li.ok{border-color:var(--acc)}.seq li.no{border-color:var(--terra)}
+figure.ph{margin:14px 0 8px}figure.ph img{width:100%;border-radius:14px;display:block;background:var(--line)}
+figure.ph figcaption{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.duo figure.ph{margin:10px 0 4px}
+.kaart{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
+.kaart dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+.kaart dt{color:var(--mute)}.kaart dd{margin:0}
+@media(max-width:600px){.kaart{grid-template-columns:minmax(0,1fr)}}
+
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug:active{transform:scale(.97)}
+figure.ph figcaption a{color:inherit}
+.priv{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--warn);color:var(--card)}
+figure.ph img{width:auto;max-width:100%;max-height:min(70vh,560px);margin:0 auto}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#MA">&larr; Overzicht Materialen en afwerkingen</a>
+<p class="sub">Materialen en afwerkingen · les MA1 · ongeveer 15 minuten</p>
+<h1>Hout</h1>
+<p class="sub">Loofhout en naaldhout, hardheid, en waarom hout krimpt en zwelt.</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<section class="part show" id="p1">
+
+<div class="sum">
+<h2>In het kort</h2>
+<ol>
+<li><b>Loofhout</b> (hardwood) komt van loofbomen, <b>naaldhout</b> (softwood) van naaldbomen. De namen zeggen niets over hoe hard het hout echt is.</li>
+<li>Hout neemt vocht op uit de lucht en geeft het weer af. Daardoor <b>krimpt en zwelt</b> het, vooral in de breedte en bijna niet in de lengte.</li>
+<li>Hoe een plank uit de stam is gezaagd (<b>dosse of kwartiers</b>) bepaalt hoeveel hij werkt en hoe hij eruitziet.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 5</span>
+<h3>Loofhout en naaldhout</h3>
+<p>Penn State Extension legt uit dat de Engelse termen hardwood en softwood een botanische indeling zijn. Hardwood komt van bedektzadigen (angiospermen): bomen met bloemen en zaden in een vrucht, bij ons de loofbomen zoals eik, beuk, es en kers. Softwood komt van naaktzadigen (gymnospermen): de naaldbomen, zoals den (grenen), spar (vuren), lariks en douglas.</p>
+<div class="duo">
+<figure class="ph"><img src="img/hout-eiken.jpg" alt="Close-up van eikenhout"><figcaption>Eiken, loofhout. Foto: Anonimski, CC0 (uitsnede)</figcaption></figure>
+<figure class="ph"><img src="img/hout-grenen.jpg" alt="Close-up van grenenhout met een kwast"><figcaption>Grenen, naaldhout, met kwast. Foto: Anonimski, CC0 (uitsnede)</figcaption></figure>
+</div>
+<p>De indeling gaat dus over de boom, niet over het hout. Er is zacht loofhout (populier, linde) en vrij hard naaldhout (douglas).</p>
+<p class="cite">Penn State Extension, Hardwood or Hard Wood?</p>
+<a class="more" href="https://extension.psu.edu/hardwood-or-hard-wood" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">2 van 5</span>
+<h3>Hoe hard is hard?</h3>
+<p>Hardheid meet men met de Janka-test: de kracht die nodig is om een stalen kogel van 11,28 mm tot de helft in het hout te drukken. Hoe hoger, hoe beter het hout deuken weerstaat, bijvoorbeeld van stoelpoten of vallende voorwerpen. Penn State geeft deze waarden voor Amerikaanse soorten:</p>
+<div id="d1"></div>
+<p>Amerikaanse ratelpopulier (aspen) is als loofhout zachter dan de meeste naaldhoutsoorten in het lijstje. Voor een vloer of tafelblad is de hardheid van de soort belangrijker dan de vraag of het loof- of naaldhout is.</p>
+<p class="cite">Penn State Extension, Hardwood or Hard Wood? (Janka-waarden in newton)</p>
+<a class="more" href="https://extension.psu.edu/hardwood-or-hard-wood" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq1"></div>
+
+<article class="blk">
+<span class="n">3 van 5</span>
+<h3>Hout werkt: vocht uit de lucht</h3>
+<p>Hout is hygroscopisch: het neemt vocht op en geeft het af tot het in evenwicht is met de lucht eromheen, het <b>evenwichtsvochtgehalte</b>. Het Forest Products Laboratory (USDA) geeft bij 21 °C:</p>
+<table class="t">
+<tr><th>Relatieve luchtvochtigheid</th><th>Evenwichtsvocht van hout</th></tr>
+<tr><td>30% (droge winterlucht, verwarmd huis)</td><td>6,2%</td></tr>
+<tr><td>50%</td><td>9,2%</td></tr>
+<tr><td>60% (vochtige zomer)</td><td>11%</td></tr>
+</table>
+<p>Onder ongeveer 25-30% vocht (het vezelverzadigingspunt) krimpt hout als het droogt en zwelt het als het vocht opneemt. Oregon State geeft de krimp van nat tot ovendroog: <b>ongeveer 8% langs de jaarringen</b> (tangentiaal), <b>4% dwars op de jaarringen</b> (radiaal) en <b>0,1% in de lengte</b>.</p>
+<div id="d2"></div>
+<p>Daarom adviseert het FPL om binnenhout te verwerken op het vochtgehalte dat het in huis zal hebben, rond 8% in verwarmde woningen. Een lak of olie remt de vochtuitwisseling, maar houdt haar niet tegen.</p>
+<p class="cite">Carll en Wiedenhoeft, FPL (2009) · Oregon State University Extension, EM 8600</p>
+<a class="more" href="https://extension.oregonstate.edu/catalog/pub/em-8600-wood-moisture-relationships" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>The Way Wood Works</b>
+<span class="meta">kanaal Workshop Companion · 11:20</span><br>
+<span class="chk">Over vocht en werken van hout, voor houtbewerkers.</span><br>
+<a href="https://www.youtube.com/watch?v=oZkYLVrTYe4" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">4 van 5</span>
+<h3>Dosse en kwartiers</h3>
+<p>Een plank kan op twee manieren uit de stam komen. <b>Dosse</b> (flat sawn): de brede kant loopt langs de jaarringen. Die plank werkt het meest in de breedte en kan hol trekken. <b>Kwartiers</b> (quarter sawn): de brede kant staat haaks op de jaarringen. Die plank werkt ongeveer half zoveel in de breedte en blijft vlakker, maar kwartiers zagen levert smallere planken en meer afval op, en is daardoor duurder.</p>
+<div id="d3"></div>
+<p>Bij eiken zie je op kwartiers gezaagd hout de houtstralen als glanzende vlekken en linten, de zogeheten spiegels. Op de kopse kant zijn het de fijne lijnen die van het hart naar buiten lopen.</p>
+<figure class="ph"><img src="img/hout-eiken-kopse.jpg" alt="Kopse kant van een eikenstam met houtstralen"><figcaption>Kopse kant van eiken: de houtstralen lopen van binnen naar buiten. Foto: Friedrich Böhringer, CC BY-SA 3.0 AT (verkleind)</figcaption></figure>
+<p class="cite">Wikipedia, Quarter sawing · Oregon State University Extension, EM 8600</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Quarter_sawing" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>Quartersawing Animation</b>
+<span class="meta">kanaal Frank Miller Lumber · 3:22</span><br>
+<span class="chk">Animatie: zo zaag je kwartiers.</span><br>
+<a href="https://www.youtube.com/watch?v=VvUPJPFg4wM" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<div class="mq" id="mq2"></div>
+
+<article class="blk">
+<span class="n">5 van 5</span>
+<h3>Wat betekent dit in huis?</h3>
+<ul>
+<li><b>Laat ruimte:</b> een houten vloer of tafelblad zet in de breedte uit. Dat is geen fout van het hout, het hoort erbij.</li>
+<li><b>Kies kwartiers</b> waar vlakheid telt, zoals brede tafelbladen en deuren.</li>
+<li><b>Kies op hardheid</b> voor vloeren en bladen die veel te verduren krijgen, niet op het woord hardwood.</li>
+<li><b>Olie of lak:</b> olie trekt in het hout en vormt geen laag; een kras is plaatselijk bij te werken. Lak vormt een beschermende film, maar een beschadiging herstel je meestal over het hele vlak. <span class="flag">Vuistregel</span></li>
+</ul>
+<p class="cite">Toepassing van de bronnen hierboven · Purser, Journal of Light Construction (2022), over hardende oliën en lakken</p>
+<a class="more" href="https://extension.oregonstate.edu/catalog/pub/em-8600-wood-moisture-relationships" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<details>
+<summary>Verdieping: reken zelf hoeveel een plank werkt</summary>
+<div>
+<p>Een ruwe vuistregel volgt uit de cijfers van Oregon State: als hout van ongeveer 28% tot 0% vocht 8% krimpt in tangentiale richting, is dat zo'n 0,3% per procentpunt vocht. Een dosse plank van 20 cm breed die van 11% (zomer) naar 6% (winter) gaat, verliest 5 procentpunt × 0,3% = 1,5% breedte: ongeveer 3 mm. Kwartiers (radiaal, 4%) is het de helft. In de lengte (0,1%) is het verwaarloosbaar.</p>
+<p>Werkelijke krimpcijfers verschillen per soort. Oregon State heeft een rekenhulp met waarden per houtsoort.</p>
+<p class="cite">Afgeleid van Oregon State University Extension, EM 8600; Carll en Wiedenhoeft (2009)</p>
+<a class="more" href="https://wood.oregonstate.edu/wood-shrinkswell-estimator/mobile" target="_blank" rel="noopener">Rekenhulp krimpen en zwellen</a>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Penn State Extension. <a href="https://extension.psu.edu/hardwood-or-hard-wood" target="_blank" rel="noopener">Hardwood or Hard Wood?</a></li>
+<li>Oregon State University Extension. <a href="https://extension.oregonstate.edu/catalog/pub/em-8600-wood-moisture-relationships" target="_blank" rel="noopener">EM 8600: Understanding Wood and Moisture Relationships</a>.</li>
+<li>Carll, C. en Wiedenhoeft, A. (2009). <a href="https://www.fpl.fs.usda.gov/documnts/pdf2009/fpl_2009_carll001.pdf" target="_blank" rel="noopener">Moisture-related properties of wood and the effects of moisture on wood and wood products</a>. USDA Forest Products Laboratory.</li>
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Quarter_sawing" target="_blank" rel="noopener">Quarter sawing</a>.</li>
+<li>Foto's: <a href="https://commons.wikimedia.org/wiki/File:16_wood_samples.jpg" target="_blank" rel="noopener">16 wood samples</a> (Anonimski, CC0); <a href="https://commons.wikimedia.org/wiki/File:Eiche_Querschnitt_oder_auch_Hirnschnitt.jpg" target="_blank" rel="noopener">Eiche Querschnitt</a> (Friedrich Böhringer, CC BY-SA 3.0 AT).</li>
+<li>Workshop Companion. <a href="https://www.youtube.com/watch?v=oZkYLVrTYe4" target="_blank" rel="noopener">The Way Wood Works</a> (video).</li>
+<li>Frank Miller Lumber. <a href="https://www.youtube.com/watch?v=VvUPJPFg4wM" target="_blank" rel="noopener">Quartersawing Animation</a> (video).</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+<section class="part" id="p2">
+<section id="g1">
+<div class="head"><h2 id="gt"></h2><span class="step" id="s1"></span></div>
+<p id="q1" style="font-size:19px;margin:0 0 10px"></p>
+<div id="ga"></div>
+<div class="res" id="r1" hidden></div>
+</section>
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+</section>
+<p class="foot">Foto's van houtstalen: Wikimedia Commons, licenties bij de foto's.</p>
+</div></main>
+
+<script>
+{
+const LES='MA1';
+const $=id=>document.getElementById(id);
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
+
+/* ---------- vraag-component (zelfde als K6) ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+/* ---------- kleurrekenen ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const gam=c=>{c=Math.max(0,Math.min(1,c));return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function fromLab([L,a,b]){
+  const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,ft=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);
+  const x=ft(fx)*.95047,y=ft(fy),z=ft(fz)*1.08883;
+  return [3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(gam);
+}
+const lch=(L,C,h)=>fromLab([L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)]);
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const Y=rgb=>{const [r,g,b]=rgb.map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`;
+const grey=rgb=>{const v=gam(Y(rgb)/100);return [v,v,v]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---------- kaartspel: tikken of vegen ---------- */
+function cards(el,items,labels,onDone){
+  let i=0,good=0;
+  function show(){
+    const it=items[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 8px">Kaart ${i+1} van ${items.length} · veeg naar links of rechts, of tik</p><div class="card" id="cd">${it.t}</div><div class="three">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><div class="res" id="cr" hidden></div>`;
+    const cd=el.querySelector('#cd');let x0=null;
+    cd.onpointerdown=e=>{x0=e.clientX};
+    cd.onpointermove=e=>{if(x0!==null)cd.style.transform=`translateX(${(e.clientX-x0)/3}px) rotate(${(e.clientX-x0)/40}deg)`};
+    cd.onpointerup=cd.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;cd.style.transform='';if(Math.abs(dx)>70)pick(dx<0?0:labels.length-1)};
+    el.querySelectorAll('.three button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  }
+  function pick(k){
+    const it=items[i],ok=k==it.a;if(ok)good++;
+    el.querySelectorAll('.three button').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j==it.a)b.classList.add('on')});
+    const r=el.querySelector('#cr');
+    r.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Het is: '+labels[it.a].toLowerCase()}</b><p>${it.e}</p><div class="row" style="margin-top:10px"><button class="go" id="cn">${i<items.length-1?'Volgende kaart':'Verder'}</button></div>`;
+    r.hidden=false;
+    el.querySelector('#cn').onclick=()=>{if(i<items.length-1){i++;show()}else onDone(good,items.length)};
+  }
+  show();
+}
+
+/* ---------- begripsvragen en eindscherm ---------- */
+let iq=0,score=0,order=[],seen=new Set();
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  tell({type:'learned',firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+
+/* ---------- spellenreeks (LI/MA/ST) ---------- */
+/* Elke les definieert GAMES=[{t:'Titel',run:done=>{}}] en Q (begripsvragen). */
+let GI=0,GS=[];
+function runGames(){GI=0;GS=[];$('g2').hidden=true;$('g1').hidden=false;nextGame()}
+function nextGame(){
+  if(GI>=GAMES.length){startQ();return}
+  const g=GAMES[GI];$('gt').textContent=g.t;$('r1').hidden=true;$('q1').innerHTML='';
+  g.run((good,total)=>{GS.push([g.t,good,total]);GI++;nextGame();scrollTo({top:0})});
+}
+function stepTxt(r,n){$('s1').textContent=`Spel ${GI+1} van ${GAMES.length} · ronde ${r+1} van ${n}`}
+function feedback(ok,head,html,label,cb){
+  const col=ok===null?'var(--acc)':ok?'var(--acc)':'var(--terra)';
+  $('r1').innerHTML=`<b class="big" style="color:${col}">${head}</b><p>${html}</p><div class="row" style="margin-top:12px"><button class="go" id="nx">${label}</button></div>`;
+  $('r1').hidden=false;$('nx').onclick=cb;
+  $('r1').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+const nextLbl=(i,n)=>i<n-1?'Volgende ronde':(GI<GAMES.length-1?'Naar het volgende spel':'Naar de begripsvragen');
+const fig=o=>o.img?`<img src="${o.img}" alt="${o.alt||o.t||''}" loading="lazy">`:o.svg?o.svg:o.sw?`<i style="display:block;aspect-ratio:4/3;background:${o.sw}"></i>`:'';
+
+/* Kies-spel: tik de juiste tegel (beeld of tekst) */
+function pickGame(R,opt={}){return done=>{
+  let i=0,good=0;const R2=opt.shuffle===false?R:R;
+  function load(){
+    const r=R2[i];stepTxt(i,R2.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    const cols=r.cols||opt.cols||Math.min(r.opts.length,r.opts.some(o=>o.img||o.svg||o.sw)?2:1);
+    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${r.opts.map((o,k)=>`<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${o.t||''}</span></button>`).join('')}</div>`;
+    $('ga').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
+      const k=+b.dataset.a,ok=k==r.a;if(ok)good++;
+      $('ga').querySelectorAll('.tile').forEach((x,j)=>{x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
+      feedback(ok,ok?'Goed':'Niet helemaal',((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
+    });
+  }
+  load();
+}}
+
+/* Schuif-spel: schat een waarde met één grote schuif */
+function sliderGame(R){return done=>{
+  let i=0,good=0;
+  function load(){
+    const r=R[i];stepTxt(i,R.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    const f=r.fmt||(v=>v+(r.unit?' '+r.unit:''));
+    $('ga').innerHTML=`<div id="sv">${r.vis?r.vis(r.start):''}</div><div class="slide"><label for="sl" class="sub">${r.lab||'Jouw schatting'}: <b id="slv">${f(r.start)}</b></label><input type="range" id="sl" min="${r.min}" max="${r.max}" step="${r.step||1}" value="${r.start}"></div><div class="row"><button class="go" id="sld">${r.btn||'Dit is mijn antwoord'}</button></div>`;
+    $('sl').oninput=()=>{const v=+$('sl').value;$('slv').textContent=f(v);if(r.vis)$('sv').innerHTML=r.vis(v)};
+    $('sld').onclick=()=>{
+      const v=+$('sl').value,d=Math.abs(v-r.ans),t=r.tol||[0,0];let ok=d<=t[0],half=d<=t[1];if(r.range){const[lo,hi]=r.range;ok=v>=lo&&v<=hi;half=v>=lo*.7&&v<=hi*1.3}if(ok)good++;
+      $('sl').disabled=true;$('sld').hidden=true;
+      feedback(ok,ok?'Goed':half?'Dichtbij':'Een flink verschil',`Jij koos ${f(v)}; ${r.ansTxt||'het antwoord is '+f(r.ans)}. ${r.why}`,nextLbl(i,R.length),()=>{if(i<R.length-1){i++;load()}else done(good,R.length)});
+    };
+  }
+  load();
+}}
+
+/* Volgorde-spel: tik de items in de goede volgorde (bv. oud naar nieuw) */
+function orderGame(R){return done=>{
+  let i=0,good=0,tot=0;
+  function load(){
+    const r=R[i];stepTxt(i,R.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    const items=shuf(r.items.map((x,k)=>Object.assign({k},x)));let seq=[];
+    function draw(){
+      $('ga').innerHTML=`<ol class="seq">${seq.map(k=>`<li>${r.items[k].t}</li>`).join('')}${seq.length<items.length?'<li class="empty">tik hieronder</li>':''}</ol><div class="tiles" style="--c:${r.cols||2}">${items.map(o=>`<button class="tile${o.img?' pic':''}" data-a="${o.k}" ${seq.includes(o.k)?'disabled':''}>${fig(o)}<span>${o.t}</span></button>`).join('')}</div><div class="row" style="margin-top:10px">${seq.length&&seq.length<items.length?'<button id="undo">Laatste terug</button>':''}</div>`;
+      $('ga').querySelectorAll('.tile:not([disabled])').forEach(b=>b.onclick=()=>{seq.push(+b.dataset.a);if(seq.length==items.length)check();else draw()});
+      if($('undo'))$('undo').onclick=()=>{seq.pop();draw()};
+    }
+    function check(){
+      const right=r.items.map((x,k)=>k).sort((a,b)=>r.items[a].y-r.items[b].y);
+      let n=0;seq.forEach((k,j)=>{if(k==right[j])n++});good+=n;tot+=seq.length;
+      $('ga').innerHTML=`<ol class="seq done">${right.map((k,j)=>`<li class="${seq[j]==k?'ok':'no'}"><b>${r.items[k].yt||r.items[k].y}</b> ${r.items[k].t}${seq[j]==k?'':` <span class="sub">(jij: ${r.items[seq[j]].t})</span>`}</li>`).join('')}</ol>`;
+      feedback(n==seq.length,`${n} van ${seq.length} op de goede plek`,r.why,nextLbl(i,R.length),()=>{if(i<R.length-1){i++;load()}else done(good,tot)});
+    }
+    draw();
+  }
+  load();
+}}
+
+/* Veegspel: kaarten met 2 of 3 bakjes (gebruikt cards() uit common.js) */
+function swipeGame(items,labels){return done=>{
+  $('s1').textContent=`Spel ${GI+1} van ${GAMES.length}`;$('q1').innerHTML=labels.q||'';$('r1').hidden=true;
+  cards($('ga'),items,labels.l,(g,n)=>done(g,n));
+}}
+
+/* Scènespel: getekende ruimte (SVG) met knoppen die de toestand veranderen; tik een voorwerp of kies een antwoord */
+function sceneGame(R){return done=>{
+  let i=0,good=0,st={},fin=false;
+  function draw(){const r=R[i];$('scn').innerHTML=r.draw(st);if(r.tap&&!fin)$('scn').querySelectorAll('[data-o]').forEach(g=>g.onclick=()=>answer(g.dataset.o))}
+  function load(){
+    const r=R[i];fin=false;st=Object.assign({},r.init||{});stepTxt(i,R.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    $('ga').innerHTML=(r.ctrls||[]).map((c,ci)=>`<div class="lamps" data-c="${ci}">${c.label?`<span class="sub" style="flex-basis:100%">${c.label}</span>`:''}${c.opts.map(([v,l])=>`<button data-v="${v}" class="${(c.multi?st[c.k]&&st[c.k].includes(v):st[c.k]==v)?'on':''}">${l}</button>`).join('')}</div>`).join('')+`<svg class="room" id="scn" viewBox="${r.view||'0 0 800 470'}" role="img" aria-label="${r.aria||'Getekende ruimte'}"></svg><div class="row" style="margin-top:14px" id="sca">${r.tap?`<span class="sub">${r.hint||'Tik op de plek in de tekening.'}</span>`:r.choices.map(([v,l])=>`<button data-a="${v}"${r.choices.length==1?' class="go"':''}>${l}</button>`).join('')}</div>`;
+    (r.ctrls||[]).forEach((c,ci)=>$('ga').querySelectorAll(`[data-c="${ci}"] button`).forEach(b=>b.onclick=()=>{
+      const v=b.dataset.v;
+      if(c.multi){const a=st[c.k]||[];st[c.k]=a.includes(v)?a.filter(x=>x!=v):a.concat(v);b.classList.toggle('on')}
+      else{st[c.k]=v;$('ga').querySelectorAll(`[data-c="${ci}"] button`).forEach(x=>x.classList.toggle('on',x==b))}
+      draw()}));
+    $('sca').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>answer(b.dataset.a));
+    draw();
+  }
+  function answer(a){
+    if(fin)return;const r=R[i];
+    const good1=typeof r.ans=='function'?r.ans(st):r.ans,ok=Array.isArray(good1)?good1.includes(a):a==good1;fin=true;if(ok)good++;st._done=1;draw();
+    const g=Array.isArray(good1)?good1[0]:good1,h=$('h-'+g);if(h)h.classList.add('show');
+    $('sca').querySelectorAll('button').forEach(b=>{b.disabled=true;b.style.opacity=1;if(b.dataset.a==g)b.classList.add('on')});
+    feedback(ok,ok?'Goed gezien':'Net niet',(r.why(st,a,ok)),nextLbl(i,R.length),()=>{if(i<R.length-1){i++;load()}else done(good,R.length)});
+  }
+  load();
+}}
+
+const SUMMARY=()=>GS.map(([t,g,n])=>`Bij ${t} had je <b>${g} van ${n}</b> goed.`).join(' ');
+const RESET=()=>runGames();
+
+/* Tijdlijn voor stijlgeschiedenis: tijdlijn(['Rococo']) markeert die stijl */
+const TLS=[['Renaissance',1450,1600,0],['Barok',1600,1710,1],['Régence',1710,1735,0],['Rococo',1730,1760,1],['Neoclassicisme',1760,1830,2],['Historisme',1840,1876,0],['Art nouveau',1880,1914,1],['Wiener Werkstätte',1903,1932,2],['De Stijl',1917,1931,3],['Bauhaus',1919,1933,0],['Art deco',1920,1940,4],['Midcentury',1945,1970,1],['Memphis',1980,1987,0]];
+function tijdlijn(hl=[]){
+  const x=y=>40+(y-1450)/(2000-1450)*680;
+  return `<svg viewBox="0 0 760 215" style="width:100%;display:block;margin:10px 0" role="img" aria-label="Tijdlijn van interieurstijlen, 1450 tot 2000"><rect width="760" height="215" rx="14" fill="var(--bg)"/><line x1="40" y1="182" x2="720" y2="182" stroke="var(--mute)" stroke-width="2"/>${[1500,1600,1700,1800,1900,2000].map(y=>`<line x1="${x(y)}" y1="178" x2="${x(y)}" y2="186" stroke="var(--mute)"/><text x="${x(y)}" y="203" text-anchor="middle" font-family="Outfit" font-size="13" fill="var(--mute)">${y}</text>`).join('')}${TLS.map(([n,a,b,r])=>{const on=hl.includes(n),yy=36+r*30;return `<rect x="${x(a)}" y="${yy}" width="${Math.max(4,x(b)-x(a))}" height="14" rx="5" fill="${on?'var(--terra)':'var(--acc)'}" opacity="${on?1:.35}"/><text x="${x(a)}" y="${yy-3}" font-family="Outfit" font-size="${on?13:11}" font-weight="${on?700:400}" fill="var(--ink)" opacity="${on?1:.6}">${n}</text>`}).join('')}<text x="40" y="16" text-anchor="start" font-family="Outfit" font-size="11" fill="var(--mute)">bloeitijd bij benadering</text></svg>`;
+}
+
+/* ================= les MA1 ================= */
+const T='font-family="Outfit" font-size="16" fill="var(--ink)"';
+const JK=[['Wit-es (L)',5900],['Rode eik (L)',5700],['Kers (L)',4200],['Rode esdoorn (L)',4200],['Den, loblolly (N)',3100],['Douglas (N)',2900],['Tulpenboom (L)',2400],['Hemlock (N)',2200],['Amerikaanse linde (L)',1800],['Weymouthden (N)',1700],['Ratelpopulier (L)',1600]];
+$('d1').innerHTML=`<p class="sub">L = loofhout, N = naaldhout</p>`+JK.map(([n,v])=>`<div style="display:grid;grid-template-columns:170px minmax(0,1fr) 64px;gap:10px;align-items:center;margin:4px 0"><span>${n}</span><div style="height:16px;background:var(--line);border-radius:8px"><div style="height:16px;width:${v/60}%;background:${n.includes('(N)')?'var(--terra)':'var(--acc)'};border-radius:8px"></div></div><b>${v}</b></div>`).join('');
+$('d2').innerHTML=`<svg viewBox="0 0 760 230" style="width:100%;display:block;margin:10px 0" role="img" aria-label="Krimp in drie richtingen"><rect width="760" height="230" rx="14" fill="var(--bg)"/>
+<g transform="translate(60 40)"><path d="M0 60 L200 60 L260 20 L60 20Z" fill="#d9b48a"/><path d="M0 60 L200 60 L200 150 L0 150Z" fill="#c99a68"/><path d="M200 60 L260 20 L260 110 L200 150Z" fill="#b9875a"/>
+${[30,55,80].map(r=>`<path d="M200 ${150} q30 ${-r} 60 ${-40}" fill="none" stroke="#8a5a32" stroke-width="2"/>`).join('')}</g>
+<text x="400" y="60" ${T}>tangentiaal (langs de jaarringen): <tspan font-weight="700">ca. 8%</tspan></text>
+<text x="400" y="110" ${T}>radiaal (dwars op de jaarringen): <tspan font-weight="700">ca. 4%</tspan></text>
+<text x="400" y="160" ${T}>in de lengte: <tspan font-weight="700">ca. 0,1%</tspan></text>
+<text x="400" y="205" font-family="Outfit" font-size="14" fill="var(--mute)">krimp van nat tot ovendroog, Oregon State EM 8600</text></svg>`;
+const log=(kind)=>{let s='';for(let r=20;r<=110;r+=18)s+=`<circle cx="0" cy="0" r="${r}" fill="none" stroke="#8a5a32" stroke-width="2"/>`;
+ const b=kind=='d'?`<rect x="-100" y="-28" width="200" height="34" fill="rgba(200,109,81,.35)" stroke="var(--terra)" stroke-width="3"/>`:`<rect x="-17" y="-110" width="34" height="100" fill="rgba(92,111,98,.35)" stroke="var(--acc)" stroke-width="3"/>`;
+ return `<circle cx="0" cy="0" r="115" fill="#e2c39b"/>${s}${b}`};
+$('d3').innerHTML=`<svg viewBox="0 0 760 300" style="width:100%;display:block;margin:10px 0" role="img" aria-label="Dosse en kwartiers gezaagde plank in een doorsnede van de stam"><rect width="760" height="300" rx="14" fill="var(--bg)"/><g transform="translate(190 140)">${log('d')}</g><g transform="translate(570 140)">${log('k')}</g><text x="190" y="285" text-anchor="middle" ${T}>dosse: brede kant langs de ringen</text><text x="570" y="285" text-anchor="middle" ${T}>kwartiers: brede kant haaks op de ringen</text></svg>`;
+
+quiz($('mq1'),{lab:'Even testen',q:'Is softwood (naaldhout) altijd zachter dan hardwood (loofhout)?',o:['Ja, daar komen de namen vandaan','Nee, het is een botanische indeling','Alleen bij tropisch hout'],a:1,w:['De namen gaan over het soort boom, niet over de hardheid.',,'Het geldt ook voor Europese en Amerikaanse soorten.'],e:'Ratelpopulier (loofhout, 1600 N) is zachter dan douglas (naaldhout, 2900 N).'});
+quiz($('mq2'),{lab:'Even testen',q:'In welke richting krimpt hout het minst?',o:['Langs de jaarringen','Dwars op de jaarringen','In de lengte van de stam'],a:2,w:['Daar juist het meest, ca. 8%.','Ca. 4%, maar het kan nog minder.',],e:'In de lengte krimpt hout maar ongeveer 0,1%. Daarom verandert een vloerdeel vooral in de breedte.'});
+
+/* spel 1: loofhout of naaldhout */
+const im=(f,n)=>`<img src="img/${f}.jpg" alt="Close-up van ${n}" style="width:100%;max-height:200px;object-fit:cover;border-radius:12px;display:block;margin-bottom:8px"><b>${n}</b>`;
+const G1=swipeGame(shuf([
+ {t:im('hout-grenen','grenen (den)'),a:1,e:'Grenen komt van de grove den, een naaldboom.'},
+ {t:im('hout-eiken','eiken'),a:0,e:'Eik is een loofboom. Let op de grove nerf met houtstralen.'},
+ {t:im('hout-beuken','beuken'),a:0,e:'Beuk is een loofboom; je ziet de fijne houtstralen als kleine streepjes.'},
+ {t:im('hout-vuren','vuren (spar)'),a:1,e:'Vuren komt van de fijnspar, een naaldboom.'},
+ {t:im('hout-lariks','lariks'),a:1,e:'Lariks is een naaldboom, al verliest hij in de winter zijn naalden.'},
+ {t:im('hout-kersen','kersen'),a:0,e:'Kers is een loofboom.'},
+ {t:im('hout-linden','linden'),a:0,e:'Linde is loofhout, maar zacht: een voorbeeld dat de naam niets over hardheid zegt.'},
+ {t:im('hout-essen','essen'),a:0,e:'Es is een loofboom met een grove, duidelijke nerf.'}
+]),{q:'Loofhout of naaldhout? Veeg naar links of rechts, of tik. Foto\'s: Anonimski, CC0.',l:['Loofhout','Naaldhout']});
+
+/* spel 2: hoeveel werkt de plank */
+const plank=(w,kind)=>`<svg viewBox="0 0 760 170" style="width:100%;display:block" role="img" aria-label="Twee planken met een kier ertussen"><rect width="760" height="170" rx="14" fill="var(--bg)"/><rect x="60" y="50" width="300" height="70" fill="#c99a68"/><rect x="${360+w*14}" y="50" width="300" height="70" fill="#c99a68"/><rect x="360" y="50" width="${w*14}" height="70" fill="#3a2a1c"/><text x="380" y="150" ${T} text-anchor="middle">kier ${w.toString().replace('.',',')} mm (getekend 14× vergroot)</text></svg>`;
+const G2=sliderGame([
+ {q:'Een <b>dosse</b> eiken vloerdeel van <b>20 cm</b> breed ligt in de zomer op 11% vocht en in de stookwinter op 6%. Hoe breed wordt de kier in de winter ongeveer? Gebruik de vuistregel: ca. 0,3% krimp per procentpunt vocht.',min:0,max:8,step:.2,start:0,unit:'mm',fmt:v=>v.toFixed(1).replace('.',',')+' mm',vis:v=>plank(v),ans:3,range:[2.4,3.6],ansTxt:'het is ongeveer 3 mm',why:'5 procentpunt × 0,3% = 1,5% van 200 mm = 3 mm. Dat is de reden dat houten vloeren in de winter kieren laten zien.'},
+ {q:'Dezelfde plank, maar nu <b>kwartiers</b> gezaagd. Radiaal krimpt hout ongeveer half zo veel als tangentiaal. Hoe groot wordt de kier?',min:0,max:8,step:.2,start:0,unit:'mm',fmt:v=>v.toFixed(1).replace('.',',')+' mm',vis:v=>plank(v),ans:1.5,range:[1,2],ansTxt:'het is ongeveer 1,5 mm',why:'De helft van 3 mm. Kwartiers hout werkt minder in de breedte en trekt minder hol.'},
+ {q:'Een eiken plank van <b>2 meter lang</b> gaat van 11% naar 6% vocht. Hoeveel wordt hij korter? In de lengte krimpt hout maar ongeveer 0,1% over het hele traject van nat tot droog.',min:0,max:8,step:.2,start:4,unit:'mm',fmt:v=>v.toFixed(1).replace('.',',')+' mm',ans:.4,range:[0,1],ansTxt:'het is minder dan een halve millimeter',why:'0,1% over ongeveer 28 procentpunt is 0,0036% per punt; × 5 = 0,018% van 2000 mm ≈ 0,4 mm. In de lengte werkt hout nauwelijks.'}
+]);
+const GAMES=[{t:'Loofhout of naaldhout?',run:G1},{t:'Hoeveel werkt de plank?',run:G2}];
+
+const Q=[
+ {q:'Waar verwijst de term hardwood (loofhout) naar?',o:['Hout boven een bepaalde Janka-waarde','Hout van bedektzadige bomen (loofbomen)','Tropisch hout'],a:1,w:['Er is geen hardheidsgrens; het is een botanische indeling.',,'Ook eik en beuk zijn hardwood.'],e:'Softwood komt van naaktzadigen, de naaldbomen.'},
+ {q:'Wat meet de Janka-test?',o:['De kracht om een stalen kogel half in het hout te drukken','Het vochtgehalte','De buigsterkte van een plank'],a:0,w:[,'Daar gebruik je een vochtmeter voor.','Dat is een andere test.'],e:'Hoe hoger de waarde, hoe beter het hout deuken weerstaat.'},
+ {q:'Wat gebeurt er met een houten vloer als de lucht in huis in de winter droger wordt?',o:['Hij zwelt op','Hij krimpt, vooral in de breedte','Er gebeurt niets als hij gelakt is'],a:1,w:['Droge lucht onttrekt vocht; dan krimpt hout.',,'Lak remt de vochtuitwisseling, maar houdt haar niet tegen.'],e:'Bij 30% luchtvochtigheid zakt hout naar ongeveer 6% vocht, bij 60% stijgt het naar 11%.'},
+ {q:'Waarom is kwartiers gezaagd hout duurder dan dosse?',o:['Het is altijd hardere soort','Het levert smallere planken en meer afval op','Het moet langer drogen'],a:1,w:['De soort is dezelfde; het gaat om de zaagwijze.',,'Daar gaat het niet om.'],e:'Wel werkt het minder in de breedte en blijft het vlakker.'},
+ {q:'Wat zijn de spiegels in eikenhout?',o:['Houtstralen die op kwartiers gezaagd hout zichtbaar worden','Glanzende lak','Kwasten van zijtakken'],a:0,w:[,'Ze zitten in het hout zelf.','Kwasten zijn de donkere ronde plekken, zoals in grenen.'],e:'Op de kopse kant zie je dezelfde stralen als lijnen van het hart naar buiten.'},
+ {q:'Bij welk vochtgehalte raadt het FPL aan binnenhout te verwerken in verwarmde huizen?',o:['Ongeveer 8%','Ongeveer 15%','Ongeveer 25%'],a:0,w:[,'Dan krimpt het daarna nog flink.','Dat is bijna het vezelverzadigingspunt.'],e:'Hout dat op het vocht van de woning wordt verwerkt, werkt daarna het minst.'}
+];
+const TIP='Onthoud: hout werkt in de breedte, nauwelijks in de lengte. Kies op hardheid en zaagwijze, niet op de woorden hardwood en softwood.';
+runGames();
+}
+</script>
+</body>
+</html>
