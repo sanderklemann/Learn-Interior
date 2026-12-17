@@ -80,23 +80,3 @@ nb = (root/'naslag.html').read_text()
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>{css}</style></head><body>{nb}</body></html>''')
 
-# overzichtspagina
-cards = ''
-for pre, name in DOM.items():
-    items = [l for l in lessons if l[0] == pre]
-    if not items: continue
-    extra = '<a class="lc" href="naslag.html"><b>Naslag</b><span>Standaardmaten</span><small>Alle maten uit RP4 tot RP7 op één kaart</small></a>' if pre == 'RP' and (root/'out'/'naslag.html').exists() else ''
-    cards += f'<h2 id="{pre}" style="margin-top:28px">{name}</h2><div class="lgrid">' + ''.join(
-        f'<a class="lc" href="{st}.html"><b>{num}</b><span>{t}</span><small>{sb}</small></a>' for _, num, t, sb, st in items) + extra + '</div>'
-idx = f'''<!DOCTYPE html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lessen planning, bouwkunde en binnenklimaat</title>
-<meta name="claude:search" content="Overzicht van 17 lessen uit een leerapp voor interieurontwerp: ruimtelijke planning en meubilair (zonering, looproutes, woonkamer, eetplek, keuken, slaapkamer en badkamer, met naslagkaart standaardmaten), bouwkunde (dragende wanden, bouwmethoden, wanden, vloeren) en binnenklimaat (nagalm met geluidsdemo, absorptie, geluidsisolatie, thermisch comfort, luchtkwaliteit). Elke les heeft theorie met bronnen en een speelse toets voor de tablet.">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>{css}</style></head><body>
-<header class="band"><div class="wrap"><p class="sub">Leerapp interieurontwerp</p><h1>Planning, bouwkunde en binnenklimaat</h1>
-<p class="sub">Drie domeinen, {len(lessons)} lessen. Elke les: theorie met bronnen, daarna een toets om te tikken, te vegen of te schuiven.</p></div></header>
-<main class="band" style="padding-top:0"><div class="wrap">{cards}
-<p class="foot">Lessen ruimtelijke planning beginnen met een casus: eerst zelf proberen, dan de uitleg. De lessen BK1 tot BK3 laten geluid horen; zet het geluid aan.</p></div></main></body></html>'''
-(root/'out'/'index.html').write_text(idx)
-print('index', len(idx))
