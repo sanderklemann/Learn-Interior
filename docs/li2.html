@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les LI2: Daglicht en oriëntatie</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5C6F62">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="Les uit een leerapp over interieurontwerp: daglicht en oriëntatie. Zonnestand door het jaar in Nederland, kamers op het noorden, oosten, zuiden en westen, hoe diep daglicht een kamer in komt en hoe lichte oppervlakken helpen. Theorie in blokken met bronnen en een doorsnede-demo, daarna de spellen Zonnebaan (tik de kamer met zon) en Daglichtdiepte met één schuif. Gemaakt voor de tablet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -551,5 +559,6 @@ const TIP='Onthoud: lage winterzon gaat diep, hoge zomerzon blijft bij het raam.
 runGames();
 }
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>

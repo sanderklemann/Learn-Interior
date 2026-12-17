@@ -81,3 +81,7 @@ hub = (repo / 'bron/app/index.src.html').read_text().replace('/*DATA*/', data)
 n = sum(len(v) for v in LL.values())
 print(f'{n} lessen in {len(LL)} domeinen:', {k: len(v) for k, v in LL.items()})
 print('afbeeldingen:', len(list((out / 'img').iterdir())))
+
+# installeerbaar maken (manifest, iconen, service worker)
+import subprocess
+subprocess.run([sys.executable, str(repo / 'tools/pwa.py')], check=True)
