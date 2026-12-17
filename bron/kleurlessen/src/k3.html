@@ -1,0 +1,258 @@
+<!--meta
+num: K3
+title: Kleursystemen
+sub: NCS, RAL en RGB: hoe je een kleur eenduidig doorgeeft.
+duur: 15
+search: Les uit een leerapp over interieurontwerp: kleursystemen. Het Natural Colour System (NCS) met zwartheid, kleurigheid en kleurtoon, de RAL-kleurenverzameling, en RGB, hex en CIELAB voor schermen en metingen. Theorie in korte blokken met een tikbare NCS-driehoek, bronnen en een Nederlandse video, daarna de toets Code naar kleur: lees een NCS-code en tik het juiste staal aan. Gemaakt voor bediening op een tablet.
+foot: De NCS-kleuren in deze les zijn op het scherm nagebootst en daarom een benadering; voor een echte kleurkeuze heb je een fysiek NCS-staal nodig. Video's openen op YouTube.
+-->
+<!-- ================= DEEL 1 THEORIE ================= -->
+<section class="part show" id="p1">
+
+<div class="sum">
+<h2>In het kort</h2>
+<ol>
+<li>Kleurnamen zijn onbetrouwbaar; een kleursysteem geeft elke kleur een vaste code. Er zijn waarnemingssystemen (NCS, Munsell), verzamelingen (RAL) en schermrecepten (RGB, hex).</li>
+<li>Een NCS-code beschrijft hoe een kleur eruitziet: <b>S 2030-Y90R</b> = 20% zwartheid, 30% kleurigheid, kleurtoon geel met 90% rood. De rest, 50%, is witheid.</li>
+<li>In huis: geef een kleur door met systeem, code en verfmerk, en kies nooit op basis van een schermkleur alleen.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 6</span>
+<h3>Vier soorten kleurcodes</h3>
+<p>Wie "zandkleur" bestelt, kan van alles krijgen. Daarom zijn er kleursystemen. Ze werken op verschillende manieren:</p>
+<table class="t">
+<tr><th>Soort</th><th>Voorbeeld</th><th>Wat de code zegt</th></tr>
+<tr><td>Waarnemingssysteem</td><td>NCS, Munsell</td><td>Hoe de kleur eruitziet, in vaste stappen</td></tr>
+<tr><td>Verzameling</td><td>RAL Classic</td><td>Welk staal uit een genummerde reeks</td></tr>
+<tr><td>Apparaatrecept</td><td>RGB, hex</td><td>Hoeveel rood, groen en blauw licht een scherm geeft</td></tr>
+<tr><td>Meetruimte</td><td>CIELAB</td><td>Gemeten kleur, los van een apparaat</td></tr>
+</table>
+<p>Munsell kende je al uit les K2. In deze les komen de andere drie aan bod, te beginnen met NCS.</p>
+<p class="cite">Wikipedia, Natural Color System en RAL colour standard · MDN, Color models for humans and devices</p>
+<a class="more" href="https://developer.mozilla.org/en-US/blog/color-models-humans-devices" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">2 van 6</span>
+<h3>NCS: zes oerkleuren</h3>
+<p>Het <b>Natural Colour System</b> komt uit Zweden. Het is gebaseerd op de tegenkleurentheorie van Ewald Hering (les K1): we zien kleur in de tegenstellingen wit-zwart, geel-blauw en rood-groen. De huidige versie werd vanaf 1964 ontwikkeld door de Zweedse Stichting Kleurcentrum, met onderzoekers Anders Hård, Lars Sivik en Gunnar Tonnquist.</p>
+<p>NCS gaat uit van zes <b>elementaire kleuren</b>: <q>white, black, yellow, red, blue and green</q>. Die zie je als "zuiver": een zuiver geel heeft geen spoor van rood of groen. Elke andere kleur beschrijf je als een mengverhouding van deze zes, zoals je hem ziet.</p>
+<p>NCS werd in 1979 de nationale kleurnorm van Zweden, later ook van Noorwegen (1984), Spanje (1994) en Zuid-Afrika (2004). De standaardwaaier telt 1950 kleuren.</p>
+<figure class="ph"><img src="img/k3-f1.jpg" alt="Een NCS-kleurwaaier van het Skandinaviska Färginstitutet, de organisatie achter het systeem" loading="lazy"><figcaption>Een NCS-kleurwaaier van het Skandinaviska Färginstitutet, de organisatie achter het systeem. Foto: Albert Schäferle from Italia, CC BY-SA 2.0, via <a href="https://commons.wikimedia.org/wiki/File:Color_Index,_Natural_Color_System,_Skandinaviska_F%C3%A4rginstitutet_AB.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+<p class="cite">Wikipedia, Natural Color System · NCS Colour, The system</p>
+<a class="more" href="https://ncscolour.com/pages/the-system" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">3 van 6</span>
+<h3>Een NCS-code lezen</h3>
+<p>Neem <b>S 2030-Y90R</b>:</p>
+<table class="t">
+<tr><td><b>S</b></td><td>De kleur is gespecificeerd volgens de huidige standaardeditie.</td></tr>
+<tr><td><b>20</b></td><td>Zwartheid: 20% gelijkenis met zwart.</td></tr>
+<tr><td><b>30</b></td><td>Kleurigheid: 30% gelijkenis met de zuiverste kleur van deze kleurtoon.</td></tr>
+<tr><td><b>Y90R</b></td><td>Kleurtoon: geel (Y) met 90% rood (R). Dus bijna rood, met een vleugje geel.</td></tr>
+</table>
+<p>Witheid staat niet in de code, maar reken je uit: 100 − 20 − 30 = <b>50%</b>. Grijzen, wit en zwart hebben geen kleurtoon en eindigen op <b>-N</b>, zoals S 2000-N, een lichtgrijs.</p>
+<p>De eerste vier cijfers heten samen de <b>nuance</b>. Alle kleuren van één kleurtoon passen in een driehoek met wit (W), zwart (S) en de zuiverste kleur (C) op de hoeken. Tik hieronder een punt aan.</p>
+<svg id="tri" viewBox="0 0 300 250" style="width:100%;max-width:420px;display:block;margin:10px 0" role="img" aria-label="NCS-driehoek voor kleurtoon Y90R"></svg>
+<p id="trio" class="sub" style="min-height:3em">Tik een kleur in de driehoek.</p>
+<figure class="ph"><img src="img/k3-f2.jpg" alt="Een kleurstaal met code NCS S 1075-G90Y" loading="lazy"><figcaption>Een kleurstaal met code NCS S 1075-G90Y: 10% zwartheid, 75% kleurigheid, groen met 90% geel. Foto: Mangan02, CC BY-SA 3.0, via <a href="https://commons.wikimedia.org/wiki/File:Natural_Color_System_NCS_S_1075-G90Y.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+<p class="cite">Wikipedia, Natural Color System · NCS Colour, Colour harmonies</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Natural_Color_System" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq1"></div>
+
+<article class="blk">
+<span class="n">4 van 6</span>
+<h3>Wat de NCS-code niet zegt</h3>
+<p>Twee kleuren met dezelfde nuance, bijvoorbeeld S 2030-Y en S 2030-B, liggen op dezelfde plek in hun driehoek. Toch is het blauw veel donkerder dan het geel. NCS zegt het zelf: <q>A yellow colour has an inherent lightness, while a blue colour has an inherent darkness.</q></p>
+<div class="strip" id="d3n"></div>
+<p class="cite" style="text-align:center">Vijf kleurtonen, allemaal nuance 2030</p>
+<p>Zwartheid is dus niet hetzelfde als donkerheid. Wil je weten hoe licht een verf is, kijk dan naar de lichtreflectiewaarde (LRV, les K8) of naar een grijsfoto.</p>
+<p>Ook bruikbaar: NCS beschrijft kleurharmonieën in zijn eigen termen, zoals kleuren met <b>dezelfde nuance</b> (verschillende kleurtoon, zelfde "gewicht") of met <b>dezelfde kleurtoon</b> (één familie, van licht tot donker). Daarover meer in les K4.</p>
+<p class="cite">NCS Colour, Colour harmonies</p>
+<a class="more" href="https://ncscolour.com/en-int/pages/colour-harmonies" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>Uitleg NCS Natural Colour System</b>
+<span class="meta">Kanaal hetNLkleurinsituut (Nederlands Kleurinstituut)</span><br>
+<span class="chk">Nederlandstalig</span><br>
+<a href="https://www.youtube.com/watch?v=UOX2arKzX8M" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">5 van 6</span>
+<h3>RAL en het scherm</h3>
+<p><b>RAL</b> werd in 1925 in Duitsland opgericht als Reichsausschuss für Lieferbedingungen, een comité voor leveringsvoorwaarden. In 1927 kwam de eerste kleurenkaart uit met 40 kleuren; daaruit groeide RAL Classic. Elke Classic-kleur heeft vier cijfers. Het eerste cijfer is de kleurgroep:</p>
+<div class="strip" style="grid-template-columns:repeat(9,minmax(0,1fr));gap:6px">
+<div style="background:#e5be01"></div><div style="background:#e2531d"></div><div style="background:#a52019"></div><div style="background:#6d3f5b"></div><div style="background:#1e2460"></div><div style="background:#2f4538"></div><div style="background:#8a9597"></div><div style="background:#6f4f28"></div><div style="background:#f4f4f4;border:1px solid var(--line)"></div>
+</div>
+<p class="cite" style="text-align:center">1 geel · 2 oranje · 3 rood · 4 violet · 5 blauw · 6 groen · 7 grijs · 8 bruin · 9 wit en zwart</p>
+<p>RAL Classic is een <b>verzameling</b>, geen systeem: de nummers zeggen niets over hoe licht of sterk een kleur is. Het nieuwere RAL Design System (1993) is wel systematisch. Een code als RAL 210 50 15 betekent kleurtoonhoek 210, lichtheid 50 en chroma 15, gemeten in CIELAB.</p>
+<p><b>RGB en hex</b> (zoals #C2410C) zijn recepten voor een scherm: hoeveel rood, groen en blauw licht. MDN waarschuwt: <q>sRGB is device-dependent</q>. Dezelfde waarde oogt op elk scherm iets anders. <b>CIELAB</b> is wel onafhankelijk van een apparaat: <q>The distance between two colors in Lab space is designed to map to perceptual distance.</q> Daarom rekende les K6 kleurverschillen uit in ΔE, een afstand in CIELAB.</p>
+<p class="cite">RAL Farben, History · Wikipedia, RAL colour standard · Gurtovaia, MDN (2025)</p>
+<a class="more" href="https://www.ral-farben.de/en/history" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">6 van 6</span>
+<h3>Wat betekent dit in huis?</h3>
+<ul>
+<li><b>Geef een kleur door als code, met systeem en merk.</b> Bijvoorbeeld "NCS S 1005-Y20R, merk X, mat". Een naam als "zand" verschilt per fabrikant.</li>
+<li><b>Lees de nuance.</b> Een lage zwartheid en lage kleurigheid (zoals 0502 of 1005) is een gebroken wit of zeer lichte tint. Een hoge kleurigheid (40 of meer) is een uitgesproken kleur.</li>
+<li><b>Gebruik nuance om te combineren.</b> Kleuren met dezelfde nuance maar een andere kleurtoon hebben een vergelijkbaar "gewicht" (NCS-harmonie).</li>
+<li><b>Vertrouw geen hexcode.</b> Een kleur op je telefoon is een benadering. Vraag altijd een fysiek staal of een proefpotje (les K6).</li>
+<li><b>Krijg je een RAL-nummer,</b> bijvoorbeeld voor kozijnen of een radiator, vergelijk het dan met een echt staal naast je verf. Het nummer zelf zegt niets over hoe licht de kleur is.</li>
+</ul>
+<p class="cite">Toepassing van de bronnen hierboven</p>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<details>
+<summary>Verdieping: NCS en Munsell, twee filosofieën</summary>
+<div>
+<p>Munsell verdeelt kleuren in stappen die er even groot uitzien: elke stap in helderheid voelt even groot. NCS beschrijft hoe sterk een kleur lijkt op de zes elementaire kleuren, zoals waarnemers dat beoordelen.</p>
+<p>Daardoor zijn de systemen niet één op één om te rekenen. In NCS staat helderheid niet in de code; in Munsell wel. NCS sluit aan bij hoe mensen spontaan over kleur praten ("een gelig rood", "iets grijzig"); Munsell bij het idee van gelijke stappen.</p>
+<p>NCS noemt ook <b>verzadiging</b> als afgeleide maat: m = kleurigheid / (kleurigheid + witheid). S 4030-Y90R en S 6020-Y90R hebben allebei m = 0,5 en liggen dus op één lijn vanuit zwart.</p>
+<p class="cite">NCS Colour, Colour harmonies · Wikipedia, Munsell color system</p>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Natural_Color_System" target="_blank" rel="noopener">Natural Color System</a>.</li>
+<li>NCS Colour. <a href="https://ncscolour.com/pages/the-system" target="_blank" rel="noopener">The system</a>.</li>
+<li>NCS Colour. <a href="https://ncscolour.com/en-int/pages/colour-harmonies" target="_blank" rel="noopener">Colour harmonies</a>.</li>
+<li>RAL Farben. <a href="https://www.ral-farben.de/en/history" target="_blank" rel="noopener">History</a>.</li>
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/RAL_colour_standard" target="_blank" rel="noopener">RAL colour standard</a>.</li>
+<li>Gurtovaia, P. (2025). <a href="https://developer.mozilla.org/en-US/blog/color-models-humans-devices" target="_blank" rel="noopener">Color models for humans and devices</a>. MDN Blog.</li>
+<li>Nederlands Kleurinstituut. <a href="https://www.youtube.com/watch?v=UOX2arKzX8M" target="_blank" rel="noopener">Uitleg NCS Natural Colour System</a>. YouTube.</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+
+<!-- ================= DEEL 2 TOETS ================= -->
+<section class="part" id="p2">
+
+<section id="g1">
+<div class="head"><h2>Code naar kleur</h2><span class="step" id="s1"></span></div>
+<p id="q1" style="font-size:19px;margin:0 0 10px"></p>
+<div id="ga"></div>
+<div class="res" id="r1" hidden></div>
+</section>
+
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+
+</section>
+<script>
+/* ---------- NCS benaderen op het scherm ---------- */
+const EL={Y:lab(hex('#ffd300')),R:lab(hex('#c40233')),B:lab(hex('#0087bd')),G:lab(hex('#009f6b'))};
+const NEXT={Y:'R',R:'B',B:'G',G:'Y'};
+function hueLab(h){ // 'Y90R' of 'Y'
+  const m=h.match(/^([YRBG])(?:(\d+)([YRBG]))?$/);const a=EL[m[1]];if(!m[2])return a;
+  const b=EL[m[3]],t=+m[2]/100;return a.map((v,i)=>v+(b[i]-v)*t);
+}
+function ncs(s,c,h){
+  const w=Math.max(0,100-s-c)/100;
+  if(h=='N'){const v=gam(w*.92+.0);return [v,v,v]}
+  const full=fromLab(hueLab(h)).map(lin);
+  return full.map(v=>gam(w*.92+c/100*v*.95));
+}
+const code=(s,c,h)=>`S ${String(s).padStart(2,'0')}${String(c).padStart(2,'0')}-${h}`;
+
+/* ---------- driehoek ---------- */
+(function(){
+  let dots='';
+  for(let s=0;s<=90;s+=10)for(let c=0;c<=100-s;c+=10){
+    if(s+c>100)continue;const x=30+c*2.3,y=20+(s+c/2)*2.1;
+    dots+=`<circle cx="${x}" cy="${y}" r="10" fill="${css(ncs(s,c,'Y90R'))}" stroke="#8884" data-s="${s}" data-c="${c}" style="cursor:pointer"/>`;
+  }
+  $('tri').innerHTML=`<text x="6" y="24" font-size="15" fill="currentColor">W</text><text x="6" y="236" font-size="15" fill="currentColor">S</text><text x="270" y="130" font-size="15" fill="currentColor">C</text>${dots}`;
+  $('tri').querySelectorAll('circle').forEach(d=>d.onclick=()=>{
+    const s=+d.dataset.s,c=+d.dataset.c;
+    $('tri').querySelectorAll('circle').forEach(x=>x.setAttribute('stroke-width',x==d?4:1));
+    $('trio').innerHTML=`<b>${code(s,c,'Y90R')}</b>: zwartheid ${s}, kleurigheid ${c}, witheid ${100-s-c}.`;
+  });
+})();
+$('d3n').innerHTML=['Y','Y50R','R','B','G'].map(h=>`<div style="background:${css(ncs(20,30,h))}"></div>`).join('');
+
+quiz($('mq1'),{lab:'Even testen',
+  q:'Hoeveel witheid heeft NCS S 1050-B?',
+  o:['10%','40%','50%'],a:1,
+  w:['10 is de zwartheid.',,'50 is de kleurigheid.'],
+  e:'Witheid = 100 − zwartheid − kleurigheid = 100 − 10 − 50 = 40%.'});
+
+quiz($('mq2'),{lab:'Even testen',
+  q:'Een aannemer schrijft "RAL 9010" op de offerte voor de kozijnen. Wat weet je daarmee?',
+  o:['Dat het een witte kleur uit de RAL Classic-reeks is','Hoe licht de kleur precies is','Dat het dezelfde kleur is als NCS S 0500-N'],a:0,
+  w:[,'Een RAL Classic-nummer zegt niets over lichtheid; daarvoor heb je het staal of een meting nodig.','RAL en NCS zijn verschillende systemen; een code is niet zomaar om te zetten.'],
+  e:'Het eerste cijfer 9 betekent de groep wit en zwart. Verder is het een nummer in een verzameling: vergelijk het met een echt staal.'});
+
+/* ---------- spel: code naar kleur ---------- */
+const R1=[
+ {t:[10,20,'Y'],d:[[20,10,'Y'],[10,20,'B'],[40,20,'Y']],why:'Weinig zwart (10), weinig kleur (20), dus veel wit (70): een lichte, zachte geel.'},
+ {t:[20,30,'Y90R'],d:[[20,30,'Y10R'],[30,20,'Y90R'],[50,30,'Y90R']],why:'Y90R is geel met 90% rood: bijna rood. Y10R zou juist bijna geel zijn.'},
+ {t:[50,10,'B'],d:[[10,50,'B'],[50,10,'Y'],[20,10,'B']],why:'Zwartheid 50 met weinig kleurigheid: een donker, grijzig blauw. 1050 zou juist een heldere blauw zijn.'},
+ {t:[5,60,'G10Y'],d:[[5,60,'B10G'],[60,5,'G10Y'],[30,60,'G10Y']],why:'Bijna geen zwart, veel kleurigheid: een helder, fris groen met een vleugje geel.'},
+ {t:[30,0,'N'],d:[[0,30,'Y'],[70,0,'N'],[10,0,'N']],why:'-N betekent zonder kleurtoon. Zwartheid 30 en geen kleur: een middelgrijs.'},
+ {t:[40,40,'R10B'],d:[[40,40,'G10Y'],[10,40,'R10B'],[40,10,'R10B']],why:'Even veel zwart als kleur, met kleurtoon rood met 10% blauw: een diep, iets koel rood.'}
+];
+let i1=0,good1=0;
+function load1(){
+  const r=R1[i1],opts=shuf([r.t,...r.d]);
+  $('s1').textContent=`Ronde ${i1+1} van ${R1.length}`;
+  $('q1').innerHTML=`Welk staal is <b>NCS ${code(...r.t)}</b>?`;$('r1').hidden=true;
+  $('ga').innerHTML=`<div class="chips" style="grid-template-columns:repeat(2,minmax(0,1fr))">${opts.map((o,j)=>`<button class="chip" data-j="${j}" style="background:${css(ncs(...o))};aspect-ratio:3/2"></button>`).join('')}</div>`;
+  $('ga').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+    const j=+b.dataset.j,ok=opts[j]==r.t;if(ok)good1++;
+    $('ga').querySelectorAll('.chip').forEach((x,m)=>{x.disabled=true;x.style.opacity=1;if(opts[m]==r.t)x.classList.add('ok');else if(m==j)x.classList.add('no');x.innerHTML=`<b>${code(...opts[m])}</b>`});
+    const [s,c]=r.t;
+    $('r1').innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed gelezen':'Net niet'}</b><p>${r.why} Witheid: 100 − ${s} − ${c} = ${100-s-c}.</p><div class="row" style="margin-top:10px"><button class="go" id="n1">${i1<R1.length-1?'Volgende ronde':'Naar de begripsvragen'}</button></div>`;
+    $('r1').hidden=false;$('n1').onclick=()=>{if(i1<R1.length-1){i1++;load1()}else startQ()};
+  });
+}
+
+/* ---------- begripsvragen ---------- */
+const Q=[
+ {q:'Op welke theorie is NCS gebaseerd?',
+  o:['De driekleurentheorie van Young en Helmholtz','De tegenkleurentheorie van Hering','De kleurcirkel van Itten'],a:1,
+  w:['Die gaat over de drie kegeltjes; NCS gaat uit van zes elementaire kleuren.',,'Itten komt in les K5 aan bod; NCS is gebaseerd op Hering.'],
+  e:'Hering beschreef de tegenstellingen wit-zwart, geel-blauw en rood-groen. Die zes zijn de elementaire kleuren van NCS.'},
+ {q:'Wat is het verschil tussen S 1040-Y10R en S 1040-Y90R?',
+  o:['De zwartheid','De kleurtoon: de ene is bijna geel, de andere bijna rood','De kleurigheid'],a:1,
+  w:['De zwartheid is bij beide 10.',,'De kleurigheid is bij beide 40.'],
+  e:'Y10R is geel met 10% rood (geeloranje); Y90R is geel met 90% rood (bijna rood).'},
+ {q:'S 2030-Y en S 2030-B hebben dezelfde nuance. Zijn ze even licht?',
+  o:['Ja, want de zwartheid is gelijk','Nee, het blauw is donkerder','Nee, het geel is donkerder'],a:1,
+  w:['Zwartheid is niet hetzelfde als helderheid.',,'Geel heeft juist een hoge natuurlijke helderheid.'],
+  e:'Blauw heeft van nature een lage helderheid. Daarom is het blauw bij gelijke nuance donkerder.'},
+ {q:'Wat zegt het nummer van een RAL Classic-kleur?',
+  o:['De kleurgroep, via het eerste cijfer','Lichtheid en chroma','De plek in de NCS-driehoek'],a:0,
+  w:[,'Dat doet het RAL Design System, niet RAL Classic.','RAL en NCS zijn aparte systemen.'],
+  e:'RAL Classic is een genummerde verzameling. Alleen het eerste cijfer zegt iets: 1 is geel, 5 blauw, 9 wit en zwart.'},
+ {q:'Je stuurt een vriend de hexcode #D8C9B2 van een verf die je online zag. Wat is het risico?',
+  o:['Geen, een hexcode is een exacte kleur','De kleur oogt op elk scherm anders en is geen verfrecept','Hexcodes bestaan alleen voor wit'],a:1,
+  w:['Een hexcode is een recept voor een scherm, en schermen verschillen.',,'Elke schermkleur heeft een hexcode.'],
+  e:'RGB en hex zijn apparaatafhankelijk. Gebruik voor verf een NCS-code met merk, en bekijk een echt staal.'},
+ {q:'Waarom rekenen kleurmeters met CIELAB?',
+  o:['Omdat afstanden in CIELAB ongeveer overeenkomen met hoe groot we een verschil zien','Omdat het de standaard voor verf is','Omdat schermen in CIELAB werken'],a:0,
+  w:[,'Verf wordt doorgegeven in NCS, RAL of merkcodes; CIELAB is de meetruimte erachter.','Schermen werken in RGB.'],
+  e:'CIELAB is onafhankelijk van apparaten en zo opgezet dat afstanden (ΔE) passen bij waargenomen verschillen.'}
+];
+const TIP='Onthoud: S 2030-Y90R lees je als zwartheid 20, kleurigheid 30, kleurtoon geel met 90% rood. Witheid reken je zelf uit.';
+const SUMMARY=()=>`In Code naar kleur las je <b>${good1} van ${R1.length}</b> codes goed.`;
+const RESET=()=>{i1=0;good1=0;load1()};
+load1();
+</script>

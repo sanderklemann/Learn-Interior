@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les EP4: Schaal en proportie</title>
+<meta name="claude:search" content="Les uit een leerapp over interieurontwerp: schaal en proportie. Verschil tussen schaal (grootte ten opzichte van iets anders) en proportie (verhouding van delen), menselijke maat en de Modulor van Le Corbusier, de gulden snede en wat onderzoek ervan zegt (Fechner, latere replicaties, Friedenberg 2012), en de tweederderegel uit de stylingpraktijk. Toets Verhoudingen met één schuif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul,ol{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small,.strip small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.3}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* toegevoegd voor K1-K11: stalen, rijen, kaarten */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;margin:14px 0 6px}
+.strip div{aspect-ratio:1;border-radius:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin:12px 0}
+.chip{aspect-ratio:1;border-radius:16px;border:4px solid var(--line);padding:0;min-height:0;position:relative}
+.chip.sel{border-color:var(--ink)}
+.chip.ok{border-color:var(--acc)}.chip.no{border-color:var(--terra)}
+.chip b{position:absolute;left:8px;top:6px;font-size:15px;color:#000a;background:#fffc;border-radius:8px;padding:0 7px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0;min-height:70px}
+.ladder div{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line)}
+.lamps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lamps button{flex:1 1 120px}
+.stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.stage svg,.room{width:100%;height:100%;display:block}
+.room{border-radius:20px;background:var(--card);height:auto}
+.room [data-o]{cursor:pointer}
+.room .hit{stroke:var(--acc);stroke-width:6;fill:none;opacity:0;transition:opacity .2s}
+.room .hit.show{opacity:1}
+.target{display:flex;gap:14px;align-items:center;margin:8px 0}
+.target i{width:64px;height:64px;border-radius:14px;display:block;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 24px;min-height:190px;display:grid;align-content:center;font:500 25px/1.35 'Cormorant Garamond',Georgia,serif;touch-action:pan-y;user-select:none;transition:transform .25s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three button{padding:0 8px;line-height:1.2}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}
+.bars div{height:100%}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab figure{margin:0}.ab figcaption{text-align:center;font-weight:600;margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}.ladder{gap:4px}.three button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div,.card{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug:active{transform:scale(.97)}
+/* foto met bron */
+figure.ph{margin:14px 0 8px}figure.ph img{width:100%;border-radius:14px;display:block;background:var(--line)}
+figure.ph figcaption{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+figure.ph figcaption a{color:inherit}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo figure.ph{margin:10px 0 4px}
+.priv{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--warn);color:var(--card)}
+figure.ph img{width:auto;max-width:100%;max-height:min(70vh,560px);margin:0 auto}
+/* toegevoegd voor EP, OT, MR */
+.fig{margin:10px 0}
+.fig svg,.ill svg{width:100%;height:auto;display:block;background:var(--card);border-radius:16px;border:2px solid var(--line)}
+.ab svg{width:100%;height:auto;display:block;background:var(--card);border-radius:16px;border:2px solid var(--line)}
+.ill{margin:12px 0 6px}.ill figcaption{color:var(--mute);font-size:14px;text-align:center;margin-top:4px}
+.val{font:500 34px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);text-align:center;margin:8px 0 0}
+.num{display:inline-block;min-width:1.8em;font-weight:700;color:var(--terra)}
+.opts button.on2{border-color:var(--terra)}
+.tapfig [data-o]{transition:opacity .2s}
+.tapfig .isok{stroke:#2f7d4a!important;stroke-width:6!important}
+.tapfig .isno{stroke:#c0392b!important;stroke-width:6!important}
+.tapfig .hint{pointer-events:none}
+svg text{font-family:Outfit,system-ui,sans-serif}
+.dark-ok{color:var(--ink)}
+.opts.three button{text-align:center}
+.tapfig g.isok>rect:first-child{stroke:#2f7d4a!important;stroke-width:5!important;fill:#2f7d4a26!important;rx:8}
+.tapfig g.isno>rect:first-child{stroke:#c0392b!important;stroke-width:5!important;fill:#c0392b1f!important;rx:8}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#EP">&larr; Overzicht Ontwerpelementen en -principes</a>
+<p class="sub">Ontwerpelementen en -principes · les EP4 · ongeveer 16 minuten</p>
+<h1>Schaal en proportie</h1>
+<p class="sub">Past dit meubel bij de kamer en bij de mens? En wat is er waar van de gulden snede?</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<section class="part show" id="p1">
+
+<div class="sum">
+<h2>In het kort</h2>
+<ol>
+<li><b>Schaal</b> vergelijkt grootte: is dit meubel groot of klein ten opzichte van de kamer en het lichaam? <b>Proportie</b> gaat over de verhouding tussen de delen van één ding.</li>
+<li>Ontwerpers hebben maatsystemen bedacht op basis van het menselijk lichaam, zoals de Modulor van Le Corbusier (1948).</li>
+<li>Dat mensen de gulden snede (1 : 1,618) het mooist vinden, is zwak onderbouwd. De praktische tweederderegel is een vuistregel, geen wiskunde.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 6</span>
+<h3>Schaal en proportie: twee verschillende dingen</h3>
+<div class="ab"><figure><svg viewBox="0 0 200 150" id="d4a"></svg><figcaption>Schaal: te grote bank voor de kamer</figcaption></figure><figure><svg viewBox="0 0 200 150" id="d4b"></svg><figcaption>Proportie: te dun blad op te dikke poten</figcaption></figure></div>
+<p>De twee woorden worden vaak door elkaar gebruikt, maar de ontwerpleer onderscheidt ze:</p>
+<ul>
+<li><b>Schaal</b>: <q>Scale compares size.</q> Hoe groot is iets vergeleken met iets anders: de kamer, de andere meubels, het menselijk lichaam. Een enorme hoekbank in een kleine kamer is "uit schaal".</li>
+<li><b>Proportie</b>: <q>Proportion refers to the relationship of parts within an item.</q> Hoe verhouden de delen van één voorwerp zich: blad en poten van een tafel, zitting en rugleuning van een stoel, raam en kozijn.</li>
+</ul>
+<p>Een stoel kan dus goede proporties hebben en toch uit schaal zijn: een prachtig ontworpen fauteuil die voor de kamer te groot is.</p>
+<p class="cite">Oklahoma State University 4-H, Elements and principles of design</p>
+<a class="more" href="https://4h.okstate.edu/projects/design-and-construction/site-files/files/project-guide-sheets/elements-and-principles-of-design/elements-principles-of-design-pulling-it-together.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>Everything to Know About Scale and Proportion with Alexa Hampton</b>
+<span class="meta">kanaal House Beautiful · 6:22</span><br>
+<span class="chk">Bekende ontwerper legt schaal en proportie uit.</span><br>
+<a href="https://www.youtube.com/watch?v=lySr9UbQbF4" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">2 van 6</span>
+<h3>De menselijke maat <span class="flag">Ontwerpregel</span></h3>
+<figure class="ill"><svg viewBox="0 0 400 230" id="d4c"></svg><figcaption>De Modulor: 183 cm lengte, 226 cm met geheven arm, 113 cm tot de navel</figcaption></figure>
+<p>Het belangrijkste ijkpunt voor schaal in een woning is het lichaam. Een deurkruk, een zitting, een aanrecht en een trede hebben maten die van het lichaam zijn afgeleid. Daarover gaan de lessen Mens en ruimte (MR1 en MR2).</p>
+<p>De architect Le Corbusier maakte er een heel maatsysteem van: de <b>Modulor</b>, gepubliceerd in 1948. Uitgangspunt was een man van <b>1,83 m</b>, met de geheven arm tot <b>2,26 m</b>. Daaruit leidde hij twee reeksen maten af: een rode reeks vanaf de navelhoogte (1,13 m) en een blauwe vanaf de volle hoogte met geheven arm. Hij gebruikte het systeem onder meer voor de plattegronden, doorsneden en gevels van de Unité d'Habitation in Marseille.</p>
+<p>Het Modulor-systeem is een ontwerpgereedschap, geen bewezen schoonheidsformule. Het ging uit van één lichaamslengte, terwijl mensen sterk verschillen.</p>
+<figure class="ph"><img src="img/ep4-f1.jpg" alt="De mens van Vitruvius van Leonardo da Vinci (rond 1490)" loading="lazy"><figcaption>De mens van Vitruvius van Leonardo da Vinci (rond 1490): het lichaam als maatstaf voor proporties. Foto: Leonardo da Vinci, publiek domein, via <a href="https://commons.wikimedia.org/wiki/File:0_The_Vitruvian_Man_-_by_Leonardo_da_Vinci.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+<figure class="ph"><img src="img/ep4-f2.jpg" alt="Een beeld van Le Corbusiers Modulor (1948), een maatreeks gebaseerd op een man van 1,83 m met opgeheven arm" loading="lazy"><figcaption>Een beeld van Le Corbusiers Modulor (1948), een maatreeks gebaseerd op een man van 1,83 m met opgeheven arm. Foto: Luisalvaz, CC BY-SA 4.0, via <a href="https://commons.wikimedia.org/wiki/File:Escultura_del_Modulor_de_Le_Corbusier_en_Aguascalientes_2.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+<p class="cite">Wikipedia, Modulor</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Modulor" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq1"></div>
+
+<article class="blk">
+<span class="n">3 van 6</span>
+<h3>De gulden snede <span class="flag">Zwak onderbouwd</span></h3>
+<figure class="ill"><svg viewBox="0 0 400 170" id="d4d"></svg><figcaption>Gulden rechthoek (1 : 1,618) naast een rechthoek van 1 : 1,5</figcaption></figure>
+<p>De gulden snede is de verhouding 1 : 1,618. Het idee dat dit de mooiste verhouding is, is hardnekkig. Wat zegt onderzoek?</p>
+<ul>
+<li>Rond 1876 vond de Duitse psycholoog Gustav <b>Fechner</b> dat mensen rechthoeken rond de gulden snede verkozen. Latere zorgvuldige pogingen om dat te herhalen waren volgens wiskundige Mario Livio <b>op zijn best onbeslist</b>.</li>
+<li>Jay Friedenberg (2012) liet mensen driehoeken beoordelen: er was <b>geen</b> piek bij de gulden snede. Compacte, stabiele vormen scoorden het best.</li>
+<li>Beweringen dat het Parthenon in gulden rechthoeken past, worden door metingen niet ondersteund, aldus wiskundige Keith Devlin.</li>
+</ul>
+<p>Conclusie: de gulden snede is een mooi wiskundig gegeven en een bruikbaar ontwerpgereedschap, maar een aangeboren voorkeur ervoor is niet aangetoond.</p>
+<p class="cite">Wikipedia, Golden ratio (met verwijzing naar Livio 2002 en Devlin) · Friedenberg, i-Perception 3(3), 163-175 (2012)</p>
+<a class="more" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3485848" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>The Golden Ratio: Is It Myth or Math?</b>
+<span class="meta">kanaal Be Smart (PBS) · 22:55</span><br>
+<span class="chk">Kritische kijk op de gulden snede. Lang: kijk naar keuze.</span><br>
+<a href="https://www.youtube.com/watch?v=1Jj-sJ78O6M" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">4 van 6</span>
+<h3>De tweederderegel <span class="flag">Vuistregel</span></h3>
+<figure class="ill"><svg viewBox="0 0 400 200" id="d4e"></svg><figcaption>Schilderij ongeveer twee derde van de bankbreedte</figcaption></figure>
+<p>In de stylingpraktijk is een eenvoudiger regel populair: de <b>tweederderegel</b>. Volgens interieurontwerpers geldt ongeveer:</p>
+<ul>
+<li>Een bank is ongeveer <b>twee derde</b> van de lengte van de wand waar hij tegen staat.</li>
+<li>Een bank is ongeveer twee derde van de lengte van het vloerkleed.</li>
+<li>Kunst boven een bank, bed of dressoir is ongeveer twee derde van de breedte van dat meubel.</li>
+<li>Bij lambrisering zit de lijst op ongeveer een derde van de wandhoogte.</li>
+</ul>
+<p>De bron noemt het zelf <q>an easy styling guideline</q> en zegt: <q>It's not about math but about creating visual harmony.</q> Het is een startpunt om mee te beginnen, niet iets om na te meten.</p>
+<p class="cite">Apartment Therapy, The two-thirds rule (Finamore, 2025), met designers Kim Schroeder en Bailey Ward</p>
+<a class="more" href="https://www.apartmenttherapy.com/the-two-thirds-rule-for-furniture-sizing-37515813" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">5 van 6</span>
+<h3>Schaal lezen in een kamer</h3>
+<p>Hoe beoordeel je of iets in schaal is? Drie vergelijkingen:</p>
+<ul>
+<li><b>Met de kamer</b>: hoeveel vloer en wand neemt het in? Een meubel dat een wand bijna helemaal vult, laat geen lucht over (negatieve ruimte, EP2).</li>
+<li><b>Met de buren</b>: staan meubels die bij elkaar horen in een redelijke verhouding? Een fragiel bijzettafeltje naast een zware fauteuil oogt verloren.</li>
+<li><b>Met het lichaam</b>: kun je er comfortabel bij, op zitten, onderdoor lopen? Dat is de harde maatstaf; de andere twee zijn een kwestie van oog.</li>
+</ul>
+<p>Proportie lees je binnen één voorwerp: dikte van het blad tegenover de poten, hoogte van de rug tegenover de zitting.</p>
+<p class="cite">Oklahoma State University 4-H, Elements and principles of design</p>
+<a class="more" href="https://4h.okstate.edu/projects/design-and-construction/site-files/files/project-guide-sheets/elements-and-principles-of-design/elements-principles-of-design-pulling-it-together.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">6 van 6</span>
+<h3>Wat betekent dit in huis?</h3>
+<ul>
+<li><b>Meet eerst de wand en de kamer</b>, dan pas de bank. Twee derde van de wandlengte is een redelijk startpunt.</li>
+<li><b>Kunst boven een meubel</b>: begin bij ongeveer twee derde van de meubelbreedte. Te klein oogt verloren, te groot drukt.</li>
+<li><b>Laat je niet imponeren door de gulden snede.</b> Gebruik hem gerust als hulpmiddel, maar een verhouding van 1 : 1,5 is niet aantoonbaar minder mooi.</li>
+<li><b>Het lichaam beslist.</b> Of iets mooi in schaal oogt is oog; of je er goed bij kunt, is maat (MR2).</li>
+</ul>
+<p class="cite">Toepassing van de bronnen hierboven</p>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<details>
+<summary>Verdieping: waarom is de gulden snede zo hardnekkig?</summary>
+<div>
+<p>De gulden snede duikt wiskundig op veel plaatsen op, bijvoorbeeld in de reeks van Fibonacci (1, 1, 2, 3, 5, 8, 13...), waarvan de opeenvolgende verhoudingen naar 1,618 gaan. Dat maakt hem aantrekkelijk als "verborgen orde".</p>
+<p>Veel claims over de gulden snede in kunst, architectuur en natuur blijken bij meting niet te kloppen of zijn achteraf ingepast: bij bijna elk gebouw vind je wel twee maten die ongeveer 1,6 verschillen. Volgens het Wikipedia-artikel vond een onderzoeker de verhouding niet terug in de klassieke Griekse architectuur van de 5e eeuw voor Christus, en bespreekt Vitruvius alleen verhoudingen in hele getallen.</p>
+<p>Le Corbusier verbond zijn Modulor wel bewust met de gulden snede en de Fibonacci-reeks. Zijn villa in Garches (1927) benadert gulden rechthoeken. Daar is het dus een ontwerpkeuze, geen ontdekking.</p>
+<p class="cite">Wikipedia, Golden ratio · Wikipedia, Modulor</p>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Oklahoma State University 4-H. <a href="https://4h.okstate.edu/projects/design-and-construction/site-files/files/project-guide-sheets/elements-and-principles-of-design/elements-principles-of-design-pulling-it-together.pdf" target="_blank" rel="noopener">Elements and principles of design: pulling it together</a>.</li>
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Modulor" target="_blank" rel="noopener">Modulor</a>.</li>
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Golden_ratio" target="_blank" rel="noopener">Golden ratio</a>.</li>
+<li>Friedenberg, J. (2012). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3485848" target="_blank" rel="noopener">Aesthetic judgment of triangular shape: compactness and not the golden ratio determines perceived attractiveness</a>. i-Perception 3(3), 163-175.</li>
+<li>Finamore, E. (2025). <a href="https://www.apartmenttherapy.com/the-two-thirds-rule-for-furniture-sizing-37515813" target="_blank" rel="noopener">My designer friends swear by the "two-thirds rule"</a>. Apartment Therapy.</li>
+<li>House Beautiful. <a href="https://www.youtube.com/watch?v=lySr9UbQbF4" target="_blank" rel="noopener">Everything to Know About Scale and Proportion with Alexa Hampton</a> (video).</li>
+<li>Be Smart (PBS). <a href="https://www.youtube.com/watch?v=1Jj-sJ78O6M" target="_blank" rel="noopener">The Golden Ratio: Is It Myth or Math?</a> (video).</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+<!-- ================= DEEL 2 TOETS ================= -->
+<section class="part" id="p2">
+<section id="g1">
+<div class="head"><h2>Verhoudingen</h2><span class="step" id="s1"></span></div>
+<p id="q1" style="font-size:19px;margin:0 0 10px"></p>
+<div id="gb"></div>
+<div class="res" id="r1" hidden></div>
+</section>
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+</section>
+<p class="foot">Tekeningen in deze les zijn schematisch. Links openen de bron in een nieuw venster.</p>
+</div></main>
+
+<script>
+{
+const LES='EP4';
+const $=id=>document.getElementById(id);
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
+
+/* ---------- vraag-component (zelfde als K6) ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+/* ---------- kleurrekenen ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const gam=c=>{c=Math.max(0,Math.min(1,c));return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function fromLab([L,a,b]){
+  const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,ft=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);
+  const x=ft(fx)*.95047,y=ft(fy),z=ft(fz)*1.08883;
+  return [3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(gam);
+}
+const lch=(L,C,h)=>fromLab([L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)]);
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const Y=rgb=>{const [r,g,b]=rgb.map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`;
+const grey=rgb=>{const v=gam(Y(rgb)/100);return [v,v,v]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---------- kaartspel: tikken of vegen ---------- */
+function cards(el,items,labels,onDone){
+  let i=0,good=0;
+  function show(){
+    const it=items[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 8px">Kaart ${i+1} van ${items.length} · veeg naar links of rechts, of tik</p><div class="card" id="cd">${it.t}</div><div class="three">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><div class="res" id="cr" hidden></div>`;
+    const cd=el.querySelector('#cd');let x0=null;
+    cd.onpointerdown=e=>{x0=e.clientX};
+    cd.onpointermove=e=>{if(x0!==null)cd.style.transform=`translateX(${(e.clientX-x0)/3}px) rotate(${(e.clientX-x0)/40}deg)`};
+    cd.onpointerup=cd.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;cd.style.transform='';if(Math.abs(dx)>70)pick(dx<0?0:labels.length-1)};
+    el.querySelectorAll('.three button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  }
+  function pick(k){
+    const it=items[i],ok=k==it.a;if(ok)good++;
+    el.querySelectorAll('.three button').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j==it.a)b.classList.add('on')});
+    const r=el.querySelector('#cr');
+    r.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Het is: '+labels[it.a].toLowerCase()}</b><p>${it.e}</p><div class="row" style="margin-top:10px"><button class="go" id="cn">${i<items.length-1?'Volgende kaart':'Verder'}</button></div>`;
+    r.hidden=false;
+    el.querySelector('#cn').onclick=()=>{if(i<items.length-1){i++;show()}else onDone(good,items.length)};
+  }
+  show();
+}
+
+/* ---------- begripsvragen en eindscherm ---------- */
+let iq=0,score=0,order=[],seen=new Set();
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  tell({type:'learned',firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+
+/* ---------- spelmotor voor de basisdomeinen (EP, OT, MR) ----------
+   Elke ronde heeft een type t:
+   opts  : vis (svg/html) + knoppen o[], juiste index a
+   ab    : twee figuren A en B (svg-strings), ans 'a'|'b'|'n', optioneel n (label derde knop)
+   slide : draw(v) geeft svg, min,max,step,start, target, tol, unit, fmt(v)
+   tap   : svg met elementen data-o="id", ok = id of [ids]
+   order : items[] in juiste volgorde; worden geschud getoond, tik in volgorde
+   Alle rondes hebben q (vraag) en why (uitleg). */
+let GR=[],gi=0,ggood=0;
+function game(R){GR=R;gi=0;ggood=0;gload()}
+function gload(){
+  const r=GR[gi];
+  $('s1').textContent=`Ronde ${gi+1} van ${GR.length}`;
+  $('q1').innerHTML=r.q;$('r1').hidden=true;
+  const b=$('gb');b.innerHTML='';
+  GT[r.t||'opts'](b,r,gdone);
+}
+function gdone(ok,extra){
+  const r=GR[gi];if(ok)ggood++;
+  $('r1').innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Net niet'}</b>${extra||''}<p>${r.why}</p><div class="row" style="margin-top:10px"><button class="go" id="n1">${gi<GR.length-1?'Volgende ronde':'Naar de begripsvragen'}</button></div>`;
+  $('r1').hidden=false;
+  $('n1').onclick=()=>{if(gi<GR.length-1){gi++;gload();scrollTo({top:0})}else startQ()};
+}
+function lock(bs,right,picked){bs.forEach((y,j)=>{y.disabled=true;y.style.opacity=1;if(j==right)y.classList.add('right');else if(y==picked)y.classList.add('wrong')})}
+const GT={
+  opts(b,r,cb){
+    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${r.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div>`;
+    const bs=[...b.querySelectorAll('.opts button')];
+    bs.forEach(x=>x.onclick=()=>{lock(bs,r.a,x);cb(+x.dataset.i==r.a)});
+  },
+  ab(b,r,cb){
+    const sw=Math.random()<.5,A=sw?r.B:r.A,B=sw?r.A:r.B,right=r.ans=='n'?'n':((r.ans=='a')!=sw?'a':'b');
+    const ks=[['a','A'],['b','B']];if(r.n)ks.push(['n',r.n]);
+    b.innerHTML=`<div class="ab"><figure>${A}<figcaption>A</figcaption></figure><figure>${B}<figcaption>B</figcaption></figure></div><div class="opts three">${ks.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')}</div>`;
+    const bs=[...b.querySelectorAll('.opts button')];
+    bs.forEach(x=>x.onclick=()=>{lock(bs,ks.findIndex(k=>k[0]==right),x);cb(x.dataset.k==right)});
+  },
+  slide(b,r,cb){
+    const f=r.fmt||(v=>v+' '+(r.unit||''));
+    b.innerHTML=`<div class="fig" id="sv">${r.draw(r.start)}</div><p class="val" id="sval">${f(r.start)}</p><input type="range" id="sr" min="${r.min}" max="${r.max}" step="${r.step}" value="${r.start}" aria-label="schuif"><div class="row" style="justify-content:flex-end"><button class="go" id="sok">Kies deze waarde</button></div>`;
+    const s=$('sr');
+    s.oninput=()=>{const v=+s.value;$('sv').innerHTML=r.draw(v);$('sval').textContent=f(v)};
+    $('sok').onclick=()=>{const v=+s.value,ok=Math.abs(v-r.target)<=r.tol;s.disabled=true;$('sok').disabled=true;
+      $('sv').innerHTML=r.draw(v,r.target);
+      cb(ok,`<p>Jouw keuze: <b>${f(v)}</b> · richtwaarde: <b>${r.show||f(r.target)}</b></p>`)};
+  },
+  tap(b,r,cb){
+    b.innerHTML=`<div class="fig tapfig">${r.svg}</div>`;
+    const ok=[].concat(r.ok),els=[...b.querySelectorAll('[data-o]')];let done=false;
+    els.forEach(e=>{e.style.cursor='pointer';e.onclick=()=>{if(done)return;done=true;
+      const good=ok.includes(e.dataset.o);
+      els.forEach(x=>{if(ok.includes(x.dataset.o))x.classList.add('isok');else if(x==e)x.classList.add('isno')});
+      cb(good)}});
+  },
+  order(b,r,cb){
+    const idx=shuf(r.items.map((_,i)=>i));let seq=[];
+    b.innerHTML=`<p class="sub" style="margin:0 0 8px">Tik de stappen aan in de goede volgorde. Tik nog een keer om terug te nemen.</p><div class="opts" id="ol">${idx.map(i=>`<button data-i="${i}"><span class="num"></span>${r.items[i]}</button>`).join('')}</div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="go" id="ook" disabled>Controleer</button></div>`;
+    const bs=[...b.querySelectorAll('#ol button')];
+    const paint=()=>{bs.forEach(x=>{const p=seq.indexOf(+x.dataset.i);x.querySelector('.num').textContent=p<0?'':(p+1)+'.';x.classList.toggle('on2',p>=0)});$('ook').disabled=seq.length<r.items.length};
+    bs.forEach(x=>x.onclick=()=>{const i=+x.dataset.i,p=seq.indexOf(i);if(p<0)seq.push(i);else seq.splice(p,1);paint()});
+    $('ook').onclick=()=>{bs.forEach(x=>x.disabled=true);$('ook').disabled=true;
+      const good=seq.every((v,k)=>v==k);
+      bs.forEach(x=>{const i=+x.dataset.i;x.style.opacity=1;x.classList.add(seq.indexOf(i)==i?'right':'wrong')});
+      cb(good,good?'':`<p>De goede volgorde:</p><ol>${r.items.map(t=>`<li>${t}</li>`).join('')}</ol>`)};
+  }
+};
+
+/* ================= les EP4 ================= */
+const INK='#3b3a36',W='#efe9df',WD='#d9cfbf',WOOD='#8a7259',SAGE='#7f9283',TERRA='#c86d51';
+const svg=(vb,s)=>`<svg viewBox="${vb}">${s}</svg>`;
+$('d4a').innerHTML=`<rect x="10" y="10" width="180" height="130" fill="${W}" stroke="${INK}" stroke-width="4"/><path d="M20 20H180V60H60V130H20Z" fill="${SAGE}"/>`;
+$('d4b').innerHTML=`<rect width="200" height="150" fill="${W}"/><rect x="30" y="50" width="140" height="4" fill="${WOOD}"/><rect x="34" y="54" width="22" height="80" fill="${WOOD}"/><rect x="144" y="54" width="22" height="80" fill="${WOOD}"/><rect x="0" y="134" width="200" height="16" fill="${WD}"/>`;
+// modulor-achtige figuur
+$('d4c').innerHTML=`<rect width="400" height="230" fill="${W}"/><g fill="${INK}"><circle cx="170" cy="48" r="11"/><rect x="160" y="60" width="20" height="70" rx="8"/><rect x="161" y="128" width="8" height="90" rx="4"/><rect x="171" y="128" width="8" height="90" rx="4"/><rect x="176" y="10" width="7" height="60" rx="3"/><rect x="152" y="65" width="7" height="55" rx="3"/></g>
+<g stroke="${TERRA}" stroke-width="3"><path d="M230 218V37"/><path d="M224 37H236"/><path d="M224 218H236"/></g><text x="242" y="130" font-size="15" fill="${INK}">1,83 m</text>
+<g stroke="#5a6b8a" stroke-width="3"><path d="M300 218V8"/><path d="M294 8H306"/></g><text x="312" y="60" font-size="15" fill="${INK}">2,26 m</text>
+<g stroke="${SAGE}" stroke-width="3"><path d="M110 218V113"/><path d="M104 113H116"/></g><text x="40" y="170" font-size="15" fill="${INK}">1,13 m</text><rect x="0" y="218" width="400" height="12" fill="${WD}"/>`;
+const rect=(x,y,h,r,c)=>`<rect x="${x}" y="${y}" width="${h*r}" height="${h}" fill="${c}"/>`;
+$('d4d').innerHTML=`<rect width="400" height="170" fill="${W}"/>${rect(20,25,110,1.618,SAGE)}${rect(220,25,110,1.5,TERRA)}<text x="60" y="160" font-size="14" fill="${INK}">1 : 1,618</text><text x="265" y="160" font-size="14" fill="${INK}">1 : 1,5</text>`;
+function sofaWall(artW,sofaW=240,wall=400){const sx=(wall-sofaW)/2,ax=(wall-artW)/2;
+  return `<rect width="${wall}" height="200" fill="${W}"/><rect x="0" y="185" width="${wall}" height="15" fill="${WD}"/><rect x="${sx}" y="125" width="${sofaW}" height="60" rx="10" fill="${SAGE}"/><rect x="${sx}" y="110" width="${sofaW}" height="30" rx="10" fill="#6f8273"/><rect x="${ax}" y="${30}" width="${artW}" height="60" fill="${TERRA}" stroke="${INK}" stroke-width="3"/>`}
+$('d4e').innerHTML=sofaWall(160);
+
+quiz($('mq1'),{lab:'Even testen',
+  q:'Een tafel heeft een heel dun blad op dikke, zware poten. Wat klopt hier niet?',
+  o:['De proportie','De schaal','De textuur'],a:0,
+  w:[,'Schaal gaat over grootte ten opzichte van iets anders, zoals de kamer.','Textuur gaat over het oppervlak.'],
+  e:'Proportie is de verhouding tussen de delen van één voorwerp.'});
+
+quiz($('mq2'),{lab:'Even testen',
+  q:'Wat zegt onderzoek over een voorkeur voor de gulden snede?',
+  o:['Fechner vond hem, maar latere zorgvuldige proeven waren op zijn best onbeslist','Hij is in honderden studies bevestigd','Mensen vinden de gulden snede juist lelijk'],a:0,
+  w:[,'Dat is niet zo: herhalingen leverden geen duidelijke voorkeur op.','Ook dat is niet aangetoond.'],
+  e:'Een aangeboren voorkeur voor 1 : 1,618 is niet aangetoond. Label: zwak onderbouwd.'});
+
+const ROUNDS=[
+ {t:'opts',q:'Schaal of proportie?',card:'Een grote hoekbank die de hele woonkamer vult.',o:['Schaal','Proportie'],a:0,
+  why:'Het gaat om de grootte van de bank ten opzichte van de kamer: schaal.'},
+ {t:'opts',q:'Schaal of proportie?',card:'Een stoel met een heel hoge rugleuning op een heel lage zitting.',o:['Schaal','Proportie'],a:1,
+  why:'Het gaat om de verhouding tussen twee delen van hetzelfde voorwerp: proportie.'},
+ {t:'slide',q:'Schuif het schilderij tot de breedte die de tweederderegel aangeeft. De bank is 240 breed.',draw:(v,t)=>svg('0 0 400 200',sofaWall(v)+(t?`<rect x="${(400-t)/2}" y="30" width="${t}" height="60" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="8 6"/>`:'')),
+  min:60,max:380,step:10,start:80,target:160,tol:20,fmt:v=>`${Math.round(v/240*100)}% van de bank`,show:'ongeveer 67%',
+  why:'Ongeveer twee derde van de bankbreedte. Het is een vuistregel: 60 of 75% is ook prima, maar heel smal of breder dan de bank oogt uit verhouding.'},
+ {t:'slide',q:'Maak een gulden rechthoek: schuif tot de breedte 1,618 keer de hoogte is.',draw:(v,t)=>svg('0 0 400 170',`<rect width="400" height="170" fill="${W}"/>${rect(20,30,110,v,SAGE)}`+(t?`<rect x="20" y="30" width="${110*t}" height="110" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="8 6"/>`:'')),
+  min:1,max:3.4,step:.02,start:1,target:1.618,tol:.06,fmt:v=>`1 : ${v.toFixed(2).replace('.',',')}`,show:'1 : 1,62',
+  why:'De gulden snede is 1 : 1,618. Mooi wiskundig, maar dat mensen deze verhouding het mooist vinden is zwak onderbouwd.'},
+ {t:'ab',q:'Welke rechthoek vinden mensen volgens onderzoek mooier?',A:svg('0 0 200 140',`<rect width="200" height="140" fill="${W}"/>${rect(20,25,90,1.618,SAGE)}`),B:svg('0 0 200 140',`<rect width="200" height="140" fill="${W}"/>${rect(30,25,90,1.5,SAGE)}`),ans:'n',n:'Geen duidelijke voorkeur',
+  why:'Latere zorgvuldige proeven na Fechner waren op zijn best onbeslist. Er is geen betrouwbare voorkeur voor 1 : 1,618 boven 1 : 1,5.'},
+ {t:'opts',q:'Hoe lang is een bank tegen een wand van 4,5 meter volgens de tweederderegel ongeveer?',o:['Ongeveer 1,5 m','Ongeveer 3 m','Ongeveer 4,4 m'],a:1,
+  why:'Twee derde van 4,5 m is 3 m. Een vuistregel om mee te beginnen, geen voorschrift.'}
+];
+
+const Q=[
+ {q:'Wat is schaal?',
+  o:['De grootte van iets vergeleken met iets anders, zoals de kamer of het lichaam','De verhouding tussen de delen van één voorwerp','Het gewicht van een meubel'],a:0,
+  w:[,'Dat is proportie.','Gewicht is geen ontwerpbegrip hier.'],
+  e:'Scale compares size: schaal vergelijkt grootte.'},
+ {q:'Waarop is de Modulor van Le Corbusier gebaseerd?',
+  o:['Een man van 1,83 m met geheven arm tot 2,26 m','Het gemiddelde van alle Fransen','De maten van het Parthenon'],a:0,
+  w:[,'Het ging uit van één gekozen lichaamslengte.','Daar heeft het niets mee te maken.'],
+  e:'Uit die lichaamsmaten leidde hij een rode en een blauwe reeks maten af.'},
+ {q:'Welk label past bij "mensen vinden de gulden snede het mooist"?',
+  o:['Zwak onderbouwd','Onderbouwd','Ontwerpregel'],a:0,
+  w:[,'Na Fechner waren herhalingen op zijn best onbeslist.','Het is een bewering over waarneming, en die is niet goed onderbouwd.'],
+  e:'Fechner vond rond 1876 een voorkeur, latere zorgvuldige tests niet duidelijk.'},
+ {q:'Wat vond Friedenberg (2012) bij driehoeken?',
+  o:['Geen piek bij de gulden snede; compacte vormen scoorden het best','Een duidelijke voorkeur voor de gulden snede','Dat mensen alle driehoeken even mooi vinden'],a:0,
+  w:[,'Er was juist geen gulden-snede-effect.','Er waren wel verschillen, alleen niet bij 1,618.'],
+  e:'Lage, stabiele driehoeken met de punt omhoog werden mooier gevonden.'},
+ {q:'Hoe moet je de tweederderegel opvatten?',
+  o:['Als stylingvuistregel om mee te beginnen','Als wiskundige wet','Als bouwvoorschrift'],a:0,
+  w:[,'De bron zegt zelf: "It\'s not about math".','Het heeft niets met regelgeving te maken.'],
+  e:'Ongeveer twee derde is een handig startpunt, geen voorschrift.'},
+ {q:'Een fauteuil heeft mooie verhoudingen, maar is te groot voor de kamer. Wat is het probleem?',
+  o:['Schaal','Proportie','Ritme'],a:0,
+  w:[,'De proporties zijn juist goed.','Ritme gaat over herhaling.'],
+  e:'De grootte ten opzichte van de kamer klopt niet: hij is uit schaal.'}
+];
+const TIP='Onthoud: schaal vergelijkt met de omgeving, proportie met de eigen delen. Twee derde is een startpunt; de gulden snede is geen bewezen schoonheidswet.';
+const SUMMARY=()=>`In het spel had je <b>${ggood} van ${GR.length}</b> goed.`;
+const RESET=()=>game(ROUNDS);
+game(ROUNDS);
+}
+</script>
+</body>
+</html>

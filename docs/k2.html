@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les K2: Drie dimensies van kleur</title>
+<meta name="claude:search" content="Les uit een leerapp over interieurontwerp: de drie dimensies van kleur volgens Munsell, kleurtoon (hue), helderheid (value) en verzadiging (chroma). Theorie in korte blokken met kleurdemo&#x27;s, bronnen en een video, daarna een toets met de Helderheidsladder (tik stalen op volgorde van licht naar donker en controleer in grijs) en Welke is kleuriger. Gemaakt voor bediening op een tablet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul,ol{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small,.strip small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.3}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* toegevoegd voor K1-K11: stalen, rijen, kaarten */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;margin:14px 0 6px}
+.strip div{aspect-ratio:1;border-radius:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin:12px 0}
+.chip{aspect-ratio:1;border-radius:16px;border:4px solid var(--line);padding:0;min-height:0;position:relative}
+.chip.sel{border-color:var(--ink)}
+.chip.ok{border-color:var(--acc)}.chip.no{border-color:var(--terra)}
+.chip b{position:absolute;left:8px;top:6px;font-size:15px;color:#000a;background:#fffc;border-radius:8px;padding:0 7px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0;min-height:70px}
+.ladder div{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line)}
+.lamps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lamps button{flex:1 1 120px}
+.stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.stage svg,.room{width:100%;height:100%;display:block}
+.room{border-radius:20px;background:var(--card);height:auto}
+.room [data-o]{cursor:pointer}
+.room .hit{stroke:var(--acc);stroke-width:6;fill:none;opacity:0;transition:opacity .2s}
+.room .hit.show{opacity:1}
+.target{display:flex;gap:14px;align-items:center;margin:8px 0}
+.target i{width:64px;height:64px;border-radius:14px;display:block;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 24px;min-height:190px;display:grid;align-content:center;font:500 25px/1.35 'Cormorant Garamond',Georgia,serif;touch-action:pan-y;user-select:none;transition:transform .25s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three button{padding:0 8px;line-height:1.2}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}
+.bars div{height:100%}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab figure{margin:0}.ab figcaption{text-align:center;font-weight:600;margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}.ladder{gap:4px}.three button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div,.card{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug:active{transform:scale(.97)}
+/* foto met bron */
+figure.ph{margin:14px 0 8px}figure.ph img{width:100%;border-radius:14px;display:block;background:var(--line)}
+figure.ph figcaption{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+figure.ph figcaption a{color:inherit}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo figure.ph{margin:10px 0 4px}
+.priv{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--warn);color:var(--card)}
+figure.ph img{width:auto;max-width:100%;max-height:min(70vh,560px);margin:0 auto}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#K">&larr; Overzicht Kleur</a>
+<p class="sub">Kleur · les K2 · ongeveer 15 minuten</p>
+<h1>Drie dimensies van kleur</h1>
+<p class="sub">Kleurtoon, helderheid en verzadiging: elke kleur in drie getallen.</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<!-- ================= DEEL 1 THEORIE ================= -->
+<section class="part show" id="p1">
+
+<div class="sum">
+<h2>In het kort</h2>
+<ol>
+<li>Elke kleur heeft drie eigenschappen: <b>kleurtoon</b> (welke kleur), <b>helderheid</b> (hoe licht of donker) en <b>verzadiging</b> of chroma (hoe sterk of grijs). Albert Munsell legde dit in 1905 vast.</li>
+<li>De drie zijn onafhankelijk, maar niet even makkelijk te zien. Helderheid wordt vaak verward met kleurtoon: geel is van nature licht, blauw en violet zijn van nature donker.</li>
+<li>In huis bepaalt vooral het verschil in helderheid of een combinatie rustig of uitgesproken oogt. Kijk daarom ook naar kleuren alsof ze grijs zijn.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 6</span>
+<h3>Waarom kleurnamen tekortschieten</h3>
+<p>De Amerikaanse schilder en docent Albert Munsell ergerde zich aan kleurnamen. In <i>A Color Notation</i> (1905) schreef hij: <q>The incongruous and bizarre nature of our present color names must appear to any thoughtful person.</q> Namen als "erwtengroen" en "zeegroen" waren volgens hem onbruikbaar als je een stuk stof bestelt.</p>
+<p>Zijn oplossing: beschrijf elke kleur met drie maten, zoals je een doos beschrijft met lengte, breedte en hoogte. <q>It may sound strange to say that color has three dimensions</q>, schreef hij, maar zo werkt het.</p>
+<p>Munsell begon in 1898 en baseerde de stappen op metingen van hoe mensen kleurverschillen zien, zodat elke stap er ongeveer even groot uitziet. Zijn systeem wordt nog steeds gebruikt, bijvoorbeeld voor het bepalen van de kleur van grond in bodemonderzoek.</p>
+<p class="cite">Munsell, A Color Notation (1905), Project Gutenberg · Wikipedia, Munsell color system</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Munsell_color_system" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">2 van 6</span>
+<h3>Kleurtoon: welke kleur</h3>
+<p>Munsell definieerde: <q>Hue is the quality by which we distinguish one color from another, as a red from a yellow, a green, a blue, or a purple.</q></p>
+<p>De kleurtoon is de plek op de kleurcirkel. Munsell gebruikte vijf hoofdtonen: rood (R), geel (Y), groen (G), blauw (B) en paars (P), met daartussen vijf tussentonen zoals geelrood (YR). Elk van die tien families is weer verdeeld in tien stappen.</p>
+<p>Belangrijk: lichtroze, oudroze en bordeaux hebben allemaal ongeveer dezelfde kleurtoon, namelijk rood. Ze verschillen in de twee andere dimensies.</p>
+<div class="strip" id="d2r"></div>
+<p class="cite" style="text-align:center">Vier kleuren met dezelfde kleurtoon (rood)</p>
+<p class="cite">Munsell, A Color Notation · Munsell Color, How Color Notation Works</p>
+<a class="more" href="https://munsell.com/about-munsell-color/how-color-notation-works/" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">3 van 6</span>
+<h3>Helderheid: hoe licht</h3>
+<p><q>Value is the quality by which we distinguish a light color from a dark one.</q> Munsell noemde dit <i>value</i>; in het Nederlands zeg je helderheid of lichtheid. Zijn schaal loopt van zwart (0) onderaan tot wit (10) bovenaan.</p>
+<p>Elke kleur heeft een helderheid, ook als hij kleurrijk is. Haal de kleur weg en je ziet hem: dan blijft een grijswaarde over.</p>
+<div class="strip" id="d2a"></div>
+<button id="d2b">Toon in grijs</button>
+<p>Kleurtonen hebben elk hun eigen natuurlijke helderheid. Het NCS-instituut zegt het zo: <q>A yellow colour has an inherent lightness, while a blue colour has an inherent darkness.</q> De felste gele kleuren zijn dus licht, de felste blauwe en violette donker. Daardoor schat je de helderheid van een felle kleur vaak verkeerd in.</p>
+<p class="cite">Munsell, A Color Notation · Wikipedia, Munsell color system · NCS Colour, Colour harmonies</p>
+<a class="more" href="https://ncscolour.com/en-int/pages/colour-harmonies" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq1"></div>
+
+<article class="blk">
+<span class="n">4 van 6</span>
+<h3>Verzadiging: hoe sterk</h3>
+<p><q>Chroma is the quality by which we distinguish a strong color from a weak one.</q> Chroma, ook verzadiging of kleurkracht genoemd, zegt hoe ver een kleur van grijs af ligt. Grijs heeft chroma 0.</p>
+<div class="strip" id="d2c"></div>
+<p class="cite" style="text-align:center">Zelfde kleurtoon en helderheid, oplopende chroma</p>
+<p>Munsell ontdekte dat de maximale chroma per kleurtoon en helderheid verschilt. Lichte gelen kunnen veel sterker worden dan lichte paarsen. Volgens Wikipedia is er <q>no intrinsic upper limit to chroma</q>: de grens ligt bij wat met pigmenten te maken is. Munsells kleurlichaam is daarom geen nette bol maar een grillige vorm. Munsell zelf merkte op dat <q>no regular contour will serve</q>.</p>
+<p>Engelstalige bronnen gebruiken drie woorden die je in video's vaak hoort: <b>tint</b> (kleur plus wit), <b>shade</b> (kleur plus zwart) en <b>tone</b> (kleur plus grijs). Alle drie verlagen de chroma; tint en shade veranderen ook de helderheid. Let op: in het Nederlands betekent "tint" meestal gewoon een kleur.</p>
+<p class="cite">Munsell, A Color Notation · Wikipedia, Munsell color system · Kennedy, Color Theory, LibreTexts (CC BY-SA)</p>
+<a class="more" href="https://human.libretexts.org/Courses/Coalinga_College/Drawing_Basics/02%3A_Part_II/2.06%3A_Chapter_8-_Exploring_Color_Illustration/2.6.04%3A_Color_Theory" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>Colour for Artists: Hue, Value and Chroma</b>
+<span class="meta">Paul Foxton, schilder en docent · eigen kanaal</span><br>
+<span class="chk">Uitleg van de drie dimensies met verf</span><br>
+<a href="https://www.youtube.com/watch?v=d5-fJaZUfhc" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">5 van 6</span>
+<h3>Een kleur in één code</h3>
+<p>Munsell schrijft een kleur als <b>kleurtoon helderheid/chroma</b>. <q>A color is fully specified by listing the three numbers for hue, value, and chroma in that order.</q> Een voorbeeld:</p>
+<table class="t">
+<tr><th>5P 5/10</th><td></td></tr>
+<tr><td>5P</td><td>kleurtoon: het midden van de paarse familie</td></tr>
+<tr><td>5</td><td>helderheid: precies halverwege zwart (0) en wit (10)</td></tr>
+<tr><td>10</td><td>chroma: vrij sterk</td></tr>
+</table>
+<p>Neutrale grijzen hebben geen kleurtoon en worden geschreven met N, bijvoorbeeld N 5/ voor middelgrijs. Een ander veelgebruikt systeem, NCS, werkt dezelfde gedachte anders uit (les K3).</p>
+<figure class="ph"><img src="img/k2-f1.jpg" alt="Kaart C uit Munsells Atlas of the Munsell Color System (1915)" loading="lazy"><figcaption>Kaart C uit Munsells Atlas of the Munsell Color System (1915): verticaal de helderheid (value), horizontaal de verzadiging (chroma) bij twee tegenover elkaar liggende kleurtonen. Foto: Albert Henry Munsell (1858–1918), publiek domein, via <a href="https://commons.wikimedia.org/wiki/File:Atlas_of_the_Munsell_Color_System_page_13.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+<p class="cite">Wikipedia, Munsell color system</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Munsell_color_system" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">6 van 6</span>
+<h3>Wat betekent dit in huis?</h3>
+<ul>
+<li><b>Benoem een kleur in drie stappen.</b> Niet "een mooi groen", maar: welke kleurtoon, hoe licht, hoe sterk. Dan kun je gericht zoeken en vergelijken.</li>
+<li><b>Kijk in grijs.</b> Een zwart-witfoto van je stalen of kamer laat de helderheid zien zonder de afleiding van kleurtoon. Even lichte kleuren smelten samen; dat oogt rustig.</li>
+<li><b>Wil je contrast, varieer dan helderheid.</b> Een donkere bank voor een lichte wand valt op, ook als de kleurtonen verwant zijn.</li>
+<li><b>Even lichte kleuren versterken elkaars kleurtoon.</b> Uit les K6 weet je dat simultaancontrast het sterkst is bij kleuren die ongeveer even licht zijn.</li>
+<li><b>Lage chroma is makkelijk te combineren.</b> Gedempte kleuren liggen dicht bij grijs en botsen minder; hoge chroma vraagt om bewuste keuzes over waar en hoeveel (les K5).</li>
+</ul>
+<p class="cite">Toepassing van de bronnen hierboven en les K6</p>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<details>
+<summary>Verdieping: van Munsell naar CIELAB</summary>
+<div>
+<p>Munsells stappen zijn met het oog bepaald. In de jaren veertig liet de Optical Society of America ze opnieuw meten; die "renotation" uit 1943 is de basis van de huidige Munsell-kaarten.</p>
+<p>De meetruimte CIELAB, waarmee in les K6 het kleurverschil ΔE werd berekend, gebruikt verwante maten: <b>L*</b> voor lichtheid (0 tot 100), <b>C*</b> voor chroma en <b>h</b> voor de kleurtoonhoek. Ze zijn niet identiek aan Munsells waarde en chroma, maar volgen hetzelfde idee: drie dimensies, zo gelijkmatig mogelijk verdeeld naar hoe we kijken.</p>
+<p>De spellen in deze les rekenen met L* en C*.</p>
+<p class="cite">Wikipedia, Munsell color system · MDN, Color models for humans and devices (2025)</p>
+<a class="more" href="https://developer.mozilla.org/en-US/blog/color-models-humans-devices" target="_blank" rel="noopener">Verder lezen</a>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Munsell, A.H. (1905). <a href="https://gutenberg.org/files/26054/26054-h/26054-h.htm" target="_blank" rel="noopener">A Color Notation</a>. Project Gutenberg.</li>
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Munsell_color_system" target="_blank" rel="noopener">Munsell color system</a>.</li>
+<li>Munsell Color (X-Rite). <a href="https://munsell.com/about-munsell-color/how-color-notation-works/" target="_blank" rel="noopener">How Color Notation Works</a>.</li>
+<li>NCS Colour. <a href="https://ncscolour.com/en-int/pages/colour-harmonies" target="_blank" rel="noopener">Colour harmonies</a>.</li>
+<li>Kennedy, K. <a href="https://human.libretexts.org/Courses/Coalinga_College/Drawing_Basics/02%3A_Part_II/2.06%3A_Chapter_8-_Exploring_Color_Illustration/2.6.04%3A_Color_Theory" target="_blank" rel="noopener">Color Theory</a>. Coalinga College, LibreTexts, CC BY-SA 4.0.</li>
+<li>Gurtovaia, P. (2025). <a href="https://developer.mozilla.org/en-US/blog/color-models-humans-devices" target="_blank" rel="noopener">Color models for humans and devices</a>. MDN Blog.</li>
+<li>Foxton, P. <a href="https://www.youtube.com/watch?v=d5-fJaZUfhc" target="_blank" rel="noopener">Colour for Artists: Hue, Value and Chroma</a>. YouTube.</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+
+<!-- ================= DEEL 2 TOETS ================= -->
+<section class="part" id="p2">
+
+<section id="g1">
+<div class="head"><h2 id="gt">Helderheidsladder</h2><span class="step" id="s1"></span></div>
+<p id="q1" style="font-size:19px;margin:0 0 10px"></p>
+<div id="ga"></div>
+<div class="res" id="r1" hidden></div>
+</section>
+
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+
+</section>
+<p class="foot">Kleuren op een scherm zijn een benadering; elk scherm toont ze iets anders. Helderheid en kleurkracht worden in de spellen berekend in CIELAB (L* en C*), de meetmaat die het dichtst bij Munsells waarde en chroma ligt. Video's openen op YouTube.</p>
+</div></main>
+
+<script>
+{
+const LES='K2';
+const $=id=>document.getElementById(id);
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
+
+/* ---------- vraag-component (zelfde als K6) ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+/* ---------- kleurrekenen ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const gam=c=>{c=Math.max(0,Math.min(1,c));return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function fromLab([L,a,b]){
+  const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,ft=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);
+  const x=ft(fx)*.95047,y=ft(fy),z=ft(fz)*1.08883;
+  return [3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(gam);
+}
+const lch=(L,C,h)=>fromLab([L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)]);
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const Y=rgb=>{const [r,g,b]=rgb.map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`;
+const grey=rgb=>{const v=gam(Y(rgb)/100);return [v,v,v]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---------- kaartspel: tikken of vegen ---------- */
+function cards(el,items,labels,onDone){
+  let i=0,good=0;
+  function show(){
+    const it=items[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 8px">Kaart ${i+1} van ${items.length} · veeg naar links of rechts, of tik</p><div class="card" id="cd">${it.t}</div><div class="three">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><div class="res" id="cr" hidden></div>`;
+    const cd=el.querySelector('#cd');let x0=null;
+    cd.onpointerdown=e=>{x0=e.clientX};
+    cd.onpointermove=e=>{if(x0!==null)cd.style.transform=`translateX(${(e.clientX-x0)/3}px) rotate(${(e.clientX-x0)/40}deg)`};
+    cd.onpointerup=cd.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;cd.style.transform='';if(Math.abs(dx)>70)pick(dx<0?0:labels.length-1)};
+    el.querySelectorAll('.three button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  }
+  function pick(k){
+    const it=items[i],ok=k==it.a;if(ok)good++;
+    el.querySelectorAll('.three button').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j==it.a)b.classList.add('on')});
+    const r=el.querySelector('#cr');
+    r.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Het is: '+labels[it.a].toLowerCase()}</b><p>${it.e}</p><div class="row" style="margin-top:10px"><button class="go" id="cn">${i<items.length-1?'Volgende kaart':'Verder'}</button></div>`;
+    r.hidden=false;
+    el.querySelector('#cn').onclick=()=>{if(i<items.length-1){i++;show()}else onDone(good,items.length)};
+  }
+  show();
+}
+
+/* ---------- begripsvragen en eindscherm ---------- */
+let iq=0,score=0,order=[],seen=new Set();
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  tell({type:'learned',firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+
+/* ================= les K2 ================= */
+/* ---------- demo grijs ---------- */
+const D2=[[95,88,80],[250,40,45],[30,55,60],[140,60,50],[300,35,45]].map(([h,L,C])=>lch(L,C,h));
+let d2g=false;
+function d2(){ $('d2a').innerHTML=D2.map(c=>`<div style="background:${css(d2g?grey(c):c)}"></div>`).join('');$('d2b').textContent=d2g?'Toon in kleur':'Toon in grijs'}
+$('d2b').onclick=()=>{d2g=!d2g;d2()};d2();
+$('d2r').innerHTML=[[85,22],[62,30],[42,55],[25,40]].map(([L,C])=>`<div style="background:${css(lch(L,C,20))}"></div>`).join('');
+$('d2c').innerHTML=[0,12,24,36,48].map(C=>`<div style="background:${css(lch(60,C,150))}"></div>`).join('');
+
+quiz($('mq1'),{lab:'Even testen',
+  vis:'<div class="strip" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:300px"><div style="background:'+css(lch(80,75,95))+'"></div><div style="background:'+css(lch(42,55,280))+'"></div></div>',
+  q:'Een fel geel en een fel violet. Welke heeft de hoogste helderheid?',
+  o:['Het gele staal','Het violette staal','Ze zijn even licht, want beide zijn even fel'],a:0,
+  w:[,'Violet is een van nature donkere kleurtoon.','Fel zegt iets over chroma, niet over helderheid.'],
+  e:'Geel heeft een hoge natuurlijke helderheid, violet een lage. In grijs zie je dat direct.'});
+
+quiz($('mq2'),{lab:'Even testen',
+  q:'Je mengt wit door een felrode verf. Wat verandert er?',
+  o:['Alleen de kleurtoon','De helderheid gaat omhoog en de chroma omlaag','Alleen de chroma gaat omlaag'],a:1,
+  w:['De kleurtoon blijft ongeveer rood: het wordt roze, maar dat is nog steeds rood.',,'Wit maakt de kleur ook lichter.'],
+  e:'Wit toevoegen geeft een "tint": lichter en minder verzadigd, met ongeveer dezelfde kleurtoon.'});
+
+/* ---------- spel 1: helderheidsladder ---------- */
+const LAD=[[250,84,22],[95,74,55],[20,64,42],[150,54,40],[60,44,40],[300,34,40]];
+let sw=[],pick=[],ladScore=0,satScore=0,stage=0,iS=0;
+function startLadder(){
+  stage=0;pick=[];$('gt').textContent='Helderheidsladder';$('s1').textContent='Spel 1 van 2';
+  sw=shuf(LAD.map(([h,L,C],k)=>({k,c:lch(L,C,h)}))).map(s=>({...s,L:lab(s.c)[0]}));
+  $('q1').textContent='Tik de stalen aan van licht naar donker. Let alleen op helderheid, niet op kleur.';
+  $('r1').hidden=true;drawLadder();
+}
+function drawLadder(){
+  $('ga').innerHTML=`<p class="sub">Jouw ladder, licht → donker</p><div class="ladder">${[0,1,2,3,4,5].map(j=>pick[j]?`<div style="background:${css(pick[j].c)};border-style:solid"></div>`:'<div></div>').join('')}</div>
+  <div class="chips">${sw.map((s,j)=>pick.includes(s)?'':`<button class="chip" data-j="${j}" style="background:${css(s.c)}" aria-label="staal"></button>`).join('')}</div>
+  <div class="row">${pick.length==6?'<button class="go" id="chk">Controleer in grijs</button>':''}${pick.length?'<button id="undo">Laatste terug</button>':''}</div>`;
+  $('ga').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{pick.push(sw[+b.dataset.j]);drawLadder()});
+  if($('undo'))$('undo').onclick=()=>{pick.pop();drawLadder()};
+  if($('chk'))$('chk').onclick=checkLadder;
+}
+function checkLadder(){
+  const right=[...sw].sort((a,b)=>b.L-a.L);ladScore=pick.filter((s,j)=>s==right[j]).length;
+  $('ga').innerHTML=`<p class="sub">Jouw ladder in grijs</p><div class="ladder">${pick.map(s=>`<div style="background:${css(grey(s.c))};border-style:solid"></div>`).join('')}</div><p class="sub">Juiste volgorde</p><div class="ladder">${right.map(s=>`<div style="background:${css(s.c)};border-style:solid"></div>`).join('')}</div>`;
+  $('r1').innerHTML=`<b class="big">${ladScore} van 6 op de goede plek</b><p>In grijs zie je direct of je ladder klopt: hij moet gelijkmatig van licht naar donker lopen. ${ladScore<6?'Het gele staal is vaak donkerder dan je denkt en het lichtblauwe lichter: kleurtoon leidt af.':'Je liet je niet afleiden door de kleurtoon.'}</p><div class="row" style="margin-top:10px"><button class="go" id="n1">Naar spel 2</button></div>`;
+  $('r1').hidden=false;$('n1').onclick=startSat;
+}
+/* ---------- spel 2: welke is kleuriger ---------- */
+const SAT=[[[30,70,18],[200,45,40]],[[95,85,70],[280,50,30]],[[150,40,45],[60,75,20]],[[330,60,25],[110,62,50]],[[250,40,45],[40,80,20]]];
+function startSat(){stage=1;iS=0;satScore=0;$('gt').textContent='Welke is kleuriger?';loadSat()}
+function loadSat(){
+  const pr=shuf(SAT[iS].map(([h,L,C])=>({c:lch(L,C,h)})).map(s=>({...s,C:Math.hypot(lab(s.c)[1],lab(s.c)[2]),L:lab(s.c)[0]})));
+  $('s1').textContent=`Spel 2 van 2 · ronde ${iS+1} van ${SAT.length}`;
+  $('q1').textContent='Tik het staal met de hoogste chroma aan: het verst van grijs. Let niet op licht of donker.';
+  $('r1').hidden=true;
+  $('ga').innerHTML=`<div class="chips" style="grid-template-columns:repeat(2,minmax(0,1fr))">${pr.map((s,j)=>`<button class="chip" data-j="${j}" style="background:${css(s.c)}" aria-label="staal ${j+1}"></button>`).join('')}</div>`;
+  $('ga').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+    const j=+b.dataset.j,best=pr[0].C>pr[1].C?0:1,ok=j==best;if(ok)satScore++;
+    $('ga').querySelectorAll('.chip').forEach((x,m)=>{x.disabled=true;x.style.opacity=1;x.classList.add(m==best?'ok':'no');x.innerHTML=`<b>C* ${Math.round(pr[m].C)} · L* ${Math.round(pr[m].L)}</b>`});
+    $('r1').innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Net niet'}</b><p>De groene rand is het kleurigste staal. ${pr[best].L<pr[1-best].L?'Het is hier ook het donkerste: donker betekent niet grijzer.':'Het lichtere staal is hier ook het kleurigste.'} Chroma en helderheid staan los van elkaar.</p><div class="row" style="margin-top:10px"><button class="go" id="n2">${iS<SAT.length-1?'Volgende ronde':'Naar de begripsvragen'}</button></div>`;
+    $('r1').hidden=false;$('n2').onclick=()=>{if(iS<SAT.length-1){iS++;loadSat()}else startQ()};
+  });
+}
+
+/* ---------- begripsvragen ---------- */
+const Q=[
+ {q:'Lichtroze, oudroze en bordeaux. Wat hebben ze gemeen?',
+  o:['Dezelfde helderheid','Ongeveer dezelfde kleurtoon','Dezelfde chroma'],a:1,
+  w:['Lichtroze is veel lichter dan bordeaux.',,'Oudroze is veel grijzer dan bordeaux.'],
+  e:'Ze zijn alle drie rood van kleurtoon. Ze verschillen in helderheid en chroma.'},
+ {q:'Wat betekent de 5 in de Munsell-code 5P 5/10 na de spatie?',
+  o:['Kleurtoon','Helderheid, halverwege zwart en wit','Chroma'],a:1,
+  w:['De kleurtoon staat vooraan: 5P.',,'Chroma staat achter de schuine streep: 10.'],
+  e:'De volgorde is kleurtoon, helderheid/chroma. Helderheid 5 ligt precies tussen zwart (0) en wit (10).'},
+ {q:'Waarom is het moeilijk de helderheid van een felgeel staal goed te schatten?',
+  o:['Geel heeft van nature een hoge helderheid en de felheid leidt af','Geel heeft geen helderheid','Gele pigmenten verkleuren'],a:0,
+  w:[,'Elke kleur heeft een helderheid, ook geel.','Dat speelt hier niet; het gaat om waarneming.'],
+  e:'Kleurtoon en chroma trekken de aandacht. In grijs blijft alleen helderheid over, en dan zie je het verschil wel.'},
+ {q:'Je wilt een rustige combinatie van bank en wand. Wat helpt het meest?',
+  o:['Een groot verschil in helderheid','Weinig verschil in helderheid en gedempte chroma','Twee kleuren met maximale chroma'],a:1,
+  w:['Groot helderheidsverschil geeft juist contrast.',,'Hoge chroma maakt een combinatie uitgesprokener.'],
+  e:'Even lichte, gedempte kleuren smelten samen. Let wel op: even lichte kleuren versterken elkaars kleurtoon (simultaancontrast, K6).'},
+ {q:'Waarom is Munsells kleurlichaam geen nette bol?',
+  o:['Omdat de maximale chroma per kleurtoon en helderheid verschilt','Omdat Munsell te weinig stalen had','Omdat grijs geen helderheid heeft'],a:0,
+  w:[,'Het ligt aan de kleuren zelf: lichte gelen kunnen veel sterker worden dan lichte paarsen.','Grijzen lopen juist van 0 tot 10 in helderheid.'],
+  e:'Munsell mat kleuren in plaats van ze in een vorm te dwingen. "No regular contour will serve", schreef hij.'},
+ {q:'Een "shade" in Engelstalige kleurtheorie is…',
+  o:['Een kleur plus wit','Een kleur plus zwart','Een kleur plus grijs'],a:1,
+  w:['Dat is een tint.',,'Dat is een tone.'],
+  e:'Tint = plus wit, shade = plus zwart, tone = plus grijs. Alle drie verlagen de chroma.'}
+];
+const TIP='Onthoud: kleurtoon, helderheid en chroma zijn drie aparte knoppen. Draai je aan één ervan, dan blijven de andere twee staan.';
+const SUMMARY=()=>`Je zette <b>${ladScore} van 6</b> stalen op de goede trede en wees <b>${satScore} van ${SAT.length}</b> keer het kleurigste staal aan.`;
+const RESET=()=>startLadder();
+startLadder();
+}
+</script>
+</body>
+</html>

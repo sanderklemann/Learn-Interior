@@ -1,0 +1,217 @@
+<!--meta
+num: RP2
+title: Relatiematrix en bellendiagram
+sub: Hoe ontwerpers van een lijst wensen naar een plattegrond komen: eerst de relaties wegen, dan schuiven met bellen.
+duur: 15
+search: Les uit een leerapp over interieurontwerp: relatiematrix (adjacency matrix) en bellendiagram (bubble diagram) voor een woning. Casus met een programma van eisen, vier soorten relaties (verplicht, gewenst, neutraal, ongewenst), van bellen naar blokken naar plattegrond. Toets: relatiekaarten vegen en het bellendiagram koppelen aan de juiste plattegrond. Gemaakt voor bediening op een tablet.
+-->
+<section class="part show" id="p1">
+
+<div class="casus">
+<span class="lab">Casus · probeer eerst zelf</span>
+<p>Een gezin wil een woning met: entree, toilet, woonkamer, eetplek, keuken, twee slaapkamers en een badkamer. Voordat er één muur getekend wordt, zet de ontwerper elk paar ruimtes in een tabel en geeft aan hoe belangrijk het is dat ze naast elkaar liggen.</p>
+<div id="mq1"></div>
+</div>
+
+<div class="sum" style="margin-top:18px">
+<h2>In het kort</h2>
+<ol>
+<li>Een <b>relatiematrix</b> zet elk paar ruimtes in een driehoekige tabel en geeft per paar aan: verplicht naast elkaar, gewenst dichtbij, neutraal, of juist ongewenst.</li>
+<li>Een <b>bellendiagram</b> tekent elke ruimte als bel, ongeveer zo groot als de ruimte, met lijnen voor de sterke relaties. Het heeft nog geen vorm of maten.</li>
+<li>Pas daarna volgen blokken en een plattegrond. Zo ontwerp je eerst de samenhang en pas dan de muren.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 4</span>
+<h3>Van wensen naar plan</h3>
+<p>Ontwerpers werken in vaste stappen van programma naar plattegrond:</p>
+<ol>
+<li><b>Programma</b>: welke ruimtes, hoe groot, voor wie.</li>
+<li><b>Relatiematrix</b>: welke ruimtes bij elkaar horen en welke niet.</li>
+<li><b>Bellendiagram</b>: een losse schets van de ruimtes en hun verbindingen.</li>
+<li><b>Blokindeling</b>: de bellen worden rechthoeken binnen de echte omtrek, met hal, trap en gang.</li>
+<li><b>Plattegrond</b>: wanden, deuren, ramen, meubels.</li>
+</ol>
+<p>Deze volgorde komt uit de architectenopleiding; hij geldt voor grote gebouwen en woningen. In een woning is het programma klein, maar dezelfde stappen voorkomen dat je in stap 5 ontdekt dat de logeerkamer achter de woonkamer ligt (les RP1).</p>
+<p class="cite">Open Exam Prep, ARE studiegids 11.2: Adjacency matrices, bubble diagrams, blocking &amp; stacking</p>
+<a class="more" href="https://open-exam-prep.com/study-guides/are/ch11-pa-programming-feasibility/pa-adjacency-diagrams-graphics" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">2 van 4</span>
+<h3>De relatiematrix</h3>
+<p>De matrix is een driehoekig rooster. Elke ruimte staat één keer in de lijst; op het kruispunt van twee ruimtes zet je hun relatie. Vier gangbare codes:</p>
+<ul>
+<li><b>Verplicht</b>: direct verbonden of direct naast elkaar.</li>
+<li><b>Gewenst</b>: op loopafstand, bijvoorbeeld via een korte gang.</li>
+<li><b>Neutraal</b>: geen invloed op het gebruik.</li>
+<li><b>Ongewenst</b>: juist scheiden, vanwege geluid, geur, veiligheid of hygiëne.</li>
+</ul>
+<div id="mx"></div>
+<p>Een voorbeeld voor een woning, ingevuld volgens de zonering uit RP1. Tik in de matrix op de kleur om de legenda te zien: donker is verplicht, licht is gewenst, leeg is neutraal, terracotta is ongewenst.</p>
+<p class="cite">Open Exam Prep, ARE 11.2 (codes) · invulling: toepassing van Jones (1959)</p>
+<a class="more" href="https://open-exam-prep.com/study-guides/are/ch11-pa-programming-feasibility/pa-adjacency-diagrams-graphics" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>How to make a Criteria (Adjacency) Matrix &amp; Bubble Diagram</b>
+<span class="meta">kanaal aseel by sketchbook · 11:26</span><br>
+<span class="chk">Stap voor stap, voor interieurontwerpers.</span><br>
+<a href="https://www.youtube.com/watch?v=YSwt1sXJKnE" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<div class="mq" id="mq2"></div>
+
+<article class="blk">
+<span class="n">3 van 4</span>
+<h3>Het bellendiagram</h3>
+<p>Elke ruimte wordt een bel, ongeveer zo groot als de netto oppervlakte. Lijnen tussen bellen laten de sterkte van de relatie zien: dikke lijnen voor verplicht, gestippelde voor gewenst. Ongewenste paren leg je ver uit elkaar.</p>
+<div id="bub"></div>
+<p>De belangrijkste waarschuwing uit de studiegids: <q>A bubble diagram carries no geometry</q>. Twee bellen die naast elkaar staan, zeggen nog niets over waar de muur komt of hoe groot het raam is. Het diagram is een denkstap, geen plattegrond.</p>
+<p>Juist daardoor is het snel: je schuift bellen tot alle dikke lijnen kort zijn en geen enkele ongewenste buur meer naast elkaar ligt.</p>
+<p class="cite">Open Exam Prep, ARE 11.2</p>
+<a class="more" href="https://open-exam-prep.com/study-guides/are/ch11-pa-programming-feasibility/pa-adjacency-diagrams-graphics" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">4 van 4</span>
+<h3>Van bellen naar blokken</h3>
+<p>In de blokindeling worden de bellen rechthoeken binnen de echte omtrek van de woning. Eerst leg je de vaste elementen: entree, trap, schachten en de verkeersruimte. Daarna vul je de rest met de ruimtes, in de volgorde van de bellen.</p>
+<p>Wat je in een woning controleert:</p>
+<ul>
+<li>Liggen alle <b>verplichte</b> paren echt tegen elkaar, met een deur of opening?</li>
+<li>Zijn <b>gewenste</b> paren via een korte route bereikbaar?</li>
+<li>Staat er geen <b>ongewenst</b> paar wand aan wand, zoals een slaapkamer tegen de tv-wand?</li>
+<li>Heeft elke zone een eigen toegang (RP1)?</li>
+</ul>
+<p>Lukt het niet, dan ga je terug naar de bellen. Het proces is een lus, geen rechte lijn.</p>
+<p class="cite">Open Exam Prep, ARE 11.2 (blokindeling) · controle: toepassing van RP1</p>
+</article>
+
+<div class="mq" id="mq3"></div>
+
+<details>
+<summary>Verdieping: matrix of gevoel?</summary>
+<div>
+<p>Een relatiematrix is geen formule. Wat verplicht of ongewenst is, hangt af van de bewoners: een thuiswerker wil een werkkamer ver van de keuken, een gezin met jonge kinderen wil de kinderkamers juist dicht bij de ouders. De matrix dwingt je om die keuzes <b>expliciet</b> te maken voordat de plattegrond ze voor je maakt.</p>
+<p>Bij grote gebouwen worden matrices soms met software omgezet in indelingen. Voor een woning met tien ruimtes is een schets met de hand meestal sneller.</p>
+<p class="cite">Open Exam Prep, ARE 11.2 · toepassing</p>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Open Exam Prep. <a href="https://open-exam-prep.com/study-guides/are/ch11-pa-programming-feasibility/pa-adjacency-diagrams-graphics" target="_blank" rel="noopener">11.2 Adjacency Matrices, Bubble Diagrams, Blocking &amp; Stacking</a>. Studiegids voor het Amerikaanse architectenexamen (ARE).</li>
+<li>Jones, W.T. (1959). <a href="https://www.huduser.gov/portal/sites/default/files/pdf/House-Planning-Part-1.pdf" target="_blank" rel="noopener">House Planning, Part 1</a>. International Correspondence Schools.</li>
+<li>aseel by sketchbook. <a href="https://www.youtube.com/watch?v=YSwt1sXJKnE" target="_blank" rel="noopener">How to make a Criteria (Adjacency) Matrix &amp; Bubble Diagram</a> (video).</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+
+<section class="part" id="p2">
+<section id="g1">
+<div class="head"><h2>Relaties wegen</h2><span class="step" id="s1"></span></div>
+<div id="game"></div>
+</section>
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+</section>
+<script>
+quiz($('mq1'),{
+  q:'Welk paar zou jij als “ongewenst” markeren: liever niet naast elkaar?',
+  o:['Keuken en eetplek','Slaapkamer en woonkamer','Entree en toilet'],a:1,
+  w:['Keuken en eetplek wil je juist direct naast elkaar: je loopt er met borden heen en weer.',,'Een toilet bij de entree is handig voor gasten (les RP1).'],
+  e:'Slaapkamer en woonkamer horen in verschillende zones; wand aan wand hoor je de tv in bed. In de matrix krijgt dit paar de code ongewenst.'});
+
+/* matrix */
+const RM=['Entree','Toilet','Woonkamer','Eetplek','Keuken','Slaapkamer','Badkamer'];
+/* 3 verplicht,2 gewenst,0 neutraal,-1 ongewenst ; sleutel i<j */
+const REL={'0-1':2,'0-2':3,'0-3':0,'0-4':2,'0-5':2,'0-6':0,'1-2':0,'1-3':0,'1-4':-1,'1-5':0,'1-6':0,'2-3':3,'2-4':2,'2-5':-1,'2-6':0,'3-4':3,'3-5':0,'3-6':0,'4-5':-1,'4-6':0,'5-6':3};
+const COL={3:'var(--acc)',2:'color-mix(in srgb,var(--acc) 35%,var(--card))',0:'var(--card)','-1':'var(--terra)'};
+const NAME={3:'verplicht',2:'gewenst',0:'neutraal','-1':'ongewenst'};
+(function(){let s='';const c=60,x0=260;
+ RM.forEach((r,i)=>{s+=`<text x="${x0-12}" y="${40+i*c+c/2}" style="text-anchor:end">${r}</text>`});
+ for(let i=0;i<RM.length;i++)for(let j=i+1;j<RM.length;j++){const v=REL[i+'-'+j];
+  s+=`<rect x="${x0+(j-1)*c}" y="${40+i*c}" width="${c-6}" height="${c-6}" rx="8" style="fill:${COL[v]};stroke:var(--line);stroke-width:2" data-m="${RM[i]} en ${RM[j]}: ${NAME[v]}"/>`}
+ RM.slice(1).forEach((r,j)=>{s+=`<text x="${x0+j*c+c/2-3}" y="28" class="sm" style="font-size:15px">${r.slice(0,4)}.</text>`});
+ $('mx').innerHTML=PL.svg('0 0 640 470',s)+'<p class="sub" id="mxl" style="min-height:1.6em">Tik een vakje.</p>';
+ $('mx').querySelectorAll('[data-m]').forEach(r=>r.onclick=()=>$('mxl').textContent=r.dataset.m);
+})();
+
+/* bellen */
+function bubbles(pos,links){let s='';
+ links.forEach(([a,b,t])=>{s+=`<line x1="${pos[a][0]}" y1="${pos[a][1]}" x2="${pos[b][0]}" y2="${pos[b][1]}" style="stroke:var(--ink);stroke-width:${t==3?7:2.5};${t==2?'stroke-dasharray:8 7':''}"/>`});
+ Object.entries(pos).forEach(([n,[x,y,r,z]])=>{s+=`<circle cx="${x}" cy="${y}" r="${r}" class="rm ${z||''}"/><text x="${x}" y="${y}" class="ft">${n}</text>`});return s}
+const BP={'Entree':[150,200,60],'Toilet':[90,350,45,'z2'],'Woonkamer':[380,150,110,'z1'],'Eetplek':[560,260,75,'z1'],'Keuken':[700,150,75,'z1'],'Slaapkamer':[520,430,90,'z2'],'Badkamer':[730,420,65,'z2']};
+const BL=[['Entree','Woonkamer',3],['Woonkamer','Eetplek',3],['Eetplek','Keuken',3],['Slaapkamer','Badkamer',3],['Entree','Toilet',2],['Entree','Keuken',2],['Entree','Slaapkamer',2]];
+$('bub').innerHTML=PL.svg('0 0 820 540',bubbles(BP,BL))+'<p class="sub" style="font-size:14px">Dikke lijn: verplicht · stippellijn: gewenst. Slaapkamer en woonkamer staan ver uit elkaar.</p>';
+
+quiz($('mq2'),{lab:'Even testen',
+  q:'Toilet en keuken: welke code geef je dit paar als het toilet direct op de keuken uitkomt?',
+  o:['Verplicht','Neutraal','Ongewenst'],a:2,
+  w:['Er is geen reden om ze direct te verbinden.','Een directe verbinding heeft wel invloed: geur en hygiëne.'],
+  e:'Ongewenst betekent: scheiden vanwege geluid, geur of hygiëne. Een toilet dat direct op de keuken uitkomt, is het schoolvoorbeeld.'});
+
+quiz($('mq3'),{lab:'Variant op de casus',
+  q:'Het gezin wil ook een werkkamer voor thuiswerken met videobellen. Welke relatie geef je werkkamer en woonkamer?',
+  o:['Verplicht: direct naast elkaar','Ongewenst of hooguit neutraal: liever gescheiden','Maakt niet uit'],a:1,
+  w:['Dan hoor je de woonkamer in elk gesprek.',,'Voor bellen maakt het juist veel uit.'],
+  e:'Een werkkamer om te bellen vraagt om rust. De matrix maakt die keuze zichtbaar voordat je de plattegrond tekent.'});
+
+/* ---------- spel ---------- */
+const LAB=['Verplicht','Gewenst','Neutraal','Ongewenst'];
+const K=[
+ {t:'Keuken en eetplek',a:0,e:'Je loopt er met pannen en borden heen en weer: direct verbinden.'},
+ {t:'Slaapkamer en badkamer',a:1,e:'Dichtbij is fijn, maar ze hoeven niet per se aan elkaar vast.'},
+ {t:'Toilet dat direct op de keuken uitkomt',a:3,e:'Geur en hygiëne: dit paar wil je scheiden.'},
+ {t:'Entree en woonkamer',a:0,e:'De gemeenschappelijke ruimte ligt direct achter de entree (intimiteitsgradiënt, RP1).'},
+ {t:'Slaapkamer en tv-hoek, wand aan wand',a:3,e:'Geluid: dag- en nachtzone horen gescheiden (RP1).'},
+ {t:'Berging en badkamer',a:2,e:'Geen invloed op het gebruik: neutraal.'}
+];
+function bub2(pos){return bubbles(pos,[['Entree','Woonkamer',3],['Woonkamer','Keuken',3],['Slaapkamer','Bad',3],['Entree','Slaapkamer',2]])}
+const T=[
+ {q:'Welke plattegrond hoort bij dit bellendiagram? Tik plattegrond A of B.',vb:'0 0 1000 980',
+  svg:`<g transform="translate(90 0) scale(1)">${bubbles({'Entree':[120,100,50],'Woonkamer':[330,90,80,'z1'],'Keuken':[540,90,55,'z1'],'Slaapkamer':[330,280,70,'z2'],'Bad':[540,280,50,'z2']},[['Entree','Woonkamer',3],['Woonkamer','Keuken',3],['Slaapkamer','Bad',3],['Entree','Slaapkamer',2]])}</g>
+  <g transform="translate(20 400)">${PL.room(20,40,200,200,'Woonk.','z1')+PL.room(220,40,200,200,'Keuken','z1')+PL.room(20,240,120,180,'Entree','')+PL.room(140,240,280,180,'Slaapk.','z2')+PL.room(140,420,280,120,'Bad','z2')}${PL.hit('a',`<rect class="hz" x="0" y="0" width="460" height="560"/>`)}<text x="230" y="20" class="ft">A</text></g>
+  <g transform="translate(520 400)">${PL.room(20,40,200,200,'Slaapk.','z2')+PL.room(220,40,200,200,'Keuken','z1')+PL.room(20,240,120,180,'Entree','')+PL.room(140,240,280,180,'Woonk.','z1')+PL.room(140,420,280,120,'Bad','z2')}${PL.hit('b',`<rect class="hz" x="0" y="0" width="460" height="560"/>`)}<text x="230" y="20" class="ft">B</text></g>`,
+  a:'a',w:{b:'In B ligt het bad niet tegen de slaapkamer: een verplicht paar is gebroken.'},
+  why:'In A liggen alle verplichte paren (dikke lijnen) tegen elkaar: entree–woonkamer, woonkamer–keuken, slaapkamer–bad.'},
+ {q:'In dit bellendiagram is één paar dat ongewenst is toch met een dikke lijn verbonden. Tik de verkeerde lijn.',vb:'0 0 820 460',
+  svg:bubbles({'Entree':[120,120,55],'Woonkamer':[360,120,90,'z1'],'Eetplek':[600,120,65,'z1'],'Toilet':[120,330,45,'z2'],'Keuken':[600,330,65,'z1']},[['Entree','Woonkamer',3],['Woonkamer','Eetplek',3],['Eetplek','Keuken',3],['Entree','Toilet',2]])+
+   PL.hit('fout',`<line x1="120" y1="330" x2="600" y2="330" style="stroke:var(--ink);stroke-width:7"/><rect class="hz" x="170" y="305" width="370" height="50"/>`)+
+   PL.hit('g1',`<rect class="hz" x="180" y="95" width="100" height="50"/>`)+PL.hit('g2',`<rect class="hz" x="455" y="95" width="80" height="50"/>`)+PL.hit('g3',`<rect class="hz" x="575" y="190" width="50" height="80"/>`),
+  a:'fout',w:{g1:'Entree en woonkamer horen direct verbonden.',g2:'Woonkamer en eetplek horen bij elkaar.',g3:'Eetplek en keuken: verplicht.'},
+  why:'Toilet en keuken direct verbinden is ongewenst (geur en hygiëne). Die bellen horen uit elkaar.'}
+];
+let good1=0,tot1=0;
+function startGame(){chain($('game'),[
+  {title:'Kaarten',run:(el,d)=>cards(el,K,LAB,d)},
+  {title:'Bellen',run:(el,d)=>tapRounds(el,T,d)}],(g,t)=>{good1=g;tot1=t;startQ()})}
+
+const Q=[
+ {q:'Wat is de juiste volgorde?',o:['Plattegrond, bellen, matrix','Programma, relatiematrix, bellendiagram, blokindeling, plattegrond','Bellen, programma, plattegrond'],a:1,
+  w:['Dan beslis je de relaties pas als de muren er al staan.',,'Zonder programma weet je niet welke bellen er zijn.'],
+  e:'Eerst wat er moet komen, dan hoe het samenhangt, dan pas de vorm.'},
+ {q:'Wat zegt een bellendiagram níet?',o:['Welke ruimtes bij elkaar horen','Waar de muren komen en hoe de ruimtes eruitzien','Hoe groot ruimtes ongeveer zijn'],a:1,
+  w:['Dat is juist wat het laat zien, met lijnen.',,'De belgrootte geeft de oppervlakte ongeveer weer.'],
+  e:'“A bubble diagram carries no geometry”: het is een denkstap, geen plattegrond.'},
+ {q:'Wat betekent de code “ongewenst” in een relatiematrix?',o:['De ruimtes moeten gescheiden worden, bijvoorbeeld vanwege geluid of geur','De ruimte is niet nodig','De ruimtes zijn even groot'],a:0,
+  w:[,'Het gaat om de relatie tussen twee ruimtes, niet om de ruimte zelf.','Grootte staat in het programma.'],
+  e:'Ongewenst: scheiden vanwege geluid, geur, veiligheid of hygiëne.'},
+ {q:'Hoe laat een bellendiagram een verplichte relatie zien?',o:['Met een dikke lijn tussen de bellen','Met een grotere bel','Met een rode kleur'],a:0,
+  w:[,'Belgrootte gaat over oppervlakte.','Kleur kan, maar de gangbare notatie is de lijndikte.'],
+  e:'Dikke lijnen voor verplicht, stippellijnen voor gewenst.'},
+ {q:'Je blokindeling lukt niet: twee verplichte paren passen niet tegelijk. Wat doe je?',o:['Terug naar de bellen en opnieuw schuiven','De matrix negeren','Een extra gang toevoegen tot het past'],a:0,
+  w:[,'Dan verlies je het overzicht dat de matrix gaf.','Een gang kost ruimte en lost het probleem niet altijd op.'],
+  e:'Het proces is een lus: terug naar de bellen, of de matrix bijstellen met de bewoners.'}
+];
+const TIP='Onthoud: eerst de relaties, dan de muren. Een bellendiagram is een denkstap, geen plattegrond.';
+const SUMMARY=()=>`In het relatiespel had je <b>${good1} van ${tot1}</b> goed.`;
+const RESET=()=>{startGame()};
+startGame();
+</script>

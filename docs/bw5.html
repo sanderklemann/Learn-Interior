@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les BW5: Vloeren</title>
+<meta name="claude:search" content="Les uit een leerapp over interieurontwerp: vloertypen in Nederlandse woningen. Houten balklaag, kanaalplaatvloer met holle kanalen en voorspanwapening in de dammen, boren tot 25 mm in het hart van een kanaal (VBI verwerkingsvoorschrift), breedplaatvloer met tralieliggers en ingestorte leidingen, zwevende vloer tegen contactgeluid. Toets: tik waar je mag boren in een doorsnede en kaarten vegen. Gemaakt voor bediening op een tablet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul,ol{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small,.strip small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.3}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* toegevoegd voor K1-K11: stalen, rijen, kaarten */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;margin:14px 0 6px}
+.strip div{aspect-ratio:1;border-radius:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin:12px 0}
+.chip{aspect-ratio:1;border-radius:16px;border:4px solid var(--line);padding:0;min-height:0;position:relative}
+.chip.sel{border-color:var(--ink)}
+.chip.ok{border-color:var(--acc)}.chip.no{border-color:var(--terra)}
+.chip b{position:absolute;left:8px;top:6px;font-size:15px;color:#000a;background:#fffc;border-radius:8px;padding:0 7px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0;min-height:70px}
+.ladder div{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line)}
+.lamps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lamps button{flex:1 1 120px}
+.stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.stage svg,.room{width:100%;height:100%;display:block}
+.room{border-radius:20px;background:var(--card);height:auto}
+.room [data-o]{cursor:pointer}
+.room .hit{stroke:var(--acc);stroke-width:6;fill:none;opacity:0;transition:opacity .2s}
+.room .hit.show{opacity:1}
+.target{display:flex;gap:14px;align-items:center;margin:8px 0}
+.target i{width:64px;height:64px;border-radius:14px;display:block;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 24px;min-height:190px;display:grid;align-content:center;font:500 25px/1.35 'Cormorant Garamond',Georgia,serif;touch-action:pan-y;user-select:none;transition:transform .25s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three button{padding:0 8px;line-height:1.2}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}
+.bars div{height:100%}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab figure{margin:0}.ab figcaption{text-align:center;font-weight:600;margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}.ladder{gap:4px}.three button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div,.card{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug:active{transform:scale(.97)}
+/* foto met bron */
+figure.ph{margin:14px 0 8px}figure.ph img{width:100%;border-radius:14px;display:block;background:var(--line)}
+figure.ph figcaption{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+figure.ph figcaption a{color:inherit}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo figure.ph{margin:10px 0 4px}
+.priv{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--warn);color:var(--card)}
+figure.ph img{width:auto;max-width:100%;max-height:min(70vh,560px);margin:0 auto}
+
+/* ---------- lessen-rbb: plattegronden, casus, naslag ---------- */
+.plan{background:var(--card);border:2px solid var(--line);margin:12px 0 6px}
+.plan .rm{fill:var(--card);stroke:var(--ink);stroke-width:3;vector-effect:non-scaling-stroke}
+.plan .rm.z1{fill:color-mix(in srgb,var(--acc) 28%,var(--card))}
+.plan .gap{fill:var(--card)}
+.plan .rm.z2{fill:color-mix(in srgb,var(--terra) 16%,var(--card))}
+.plan .rm.z3{fill:color-mix(in srgb,var(--warn) 14%,var(--card))}
+.plan .wl{fill:var(--ink)}
+.plan .wd{fill:var(--mute)}
+.plan .wh{fill:url(#hatch)}
+.plan .fu{fill:color-mix(in srgb,var(--mute) 18%,var(--card));stroke:var(--mute);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .fu.hot{fill:color-mix(in srgb,var(--terra) 30%,var(--card));stroke:var(--terra)}
+.plan .fu.good{fill:color-mix(in srgb,var(--acc) 30%,var(--card));stroke:var(--acc)}
+.plan text{fill:var(--ink);font-family:Outfit,system-ui,sans-serif;font-weight:500;font-size:1em;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.plan .ft{font-size:.77em;fill:var(--ink)}
+.plan .sm{font-size:.7em;fill:var(--mute)}
+.plan .dr{fill:none;stroke:var(--mute);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .dm line{stroke:var(--terra);stroke-width:2;vector-effect:non-scaling-stroke}
+.plan .dm text{fill:var(--terra);font-size:.77em;font-weight:600}
+.plan .rt2{stroke:var(--terra);stroke-width:5;fill:none;stroke-dasharray:14 10;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.plan .rt3{stroke:var(--acc);stroke-width:5;fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.plan .zone{fill:color-mix(in srgb,var(--terra) 14%,transparent);stroke:var(--terra);stroke-dasharray:8 6;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .clr{fill:color-mix(in srgb,var(--acc) 14%,transparent);stroke:var(--acc);stroke-dasharray:8 6;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .ar{stroke:var(--terra);stroke-width:3;fill:none;vector-effect:non-scaling-stroke}
+.plan .ho{cursor:pointer}
+.plan .ho .hz{fill:transparent;stroke:transparent;stroke-width:4;vector-effect:non-scaling-stroke}
+.plan .ho:hover .hz{stroke:var(--acc);stroke-dasharray:6 5}
+.plan .ho.isok .hz{fill:color-mix(in srgb,var(--acc) 28%,transparent);stroke:var(--acc)}
+.plan .ho.isno .hz{fill:color-mix(in srgb,var(--terra) 28%,transparent);stroke:var(--terra)}
+.plan .ho.off{cursor:default}
+.qq{font-size:19px;margin:0 0 6px}
+.val{font:500 30px/1.2 'Cormorant Garamond',Georgia,serif;margin:6px 0 0;text-align:center}
+.casus{border:2px solid var(--terra);border-radius:20px;padding:20px 22px;background:color-mix(in srgb,var(--terra) 7%,var(--card))}
+.casus .lab{color:var(--terra);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.ref{background:var(--card);border:2px solid var(--acc);border-radius:20px;padding:20px 22px;margin-top:18px}
+.ref h3{margin-bottom:4px}
+.ref .lab{color:var(--acc);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+table.t td:last-child,table.t th:last-child{white-space:nowrap}
+.lamps button.play{flex:1 1 160px}
+.lamps button.play.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.meter{height:16px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lc{display:flex;flex-direction:column;gap:2px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--ink);min-height:120px}
+.lc b{color:var(--terra);font-size:14px;letter-spacing:.05em}
+.lc span{font:500 23px/1.2 'Cormorant Garamond',Georgia,serif}
+.lc small{color:var(--mute);font-size:14px;line-height:1.35}
+.sec{margin:20px 0 4px;font:500 26px/1.2 'Cormorant Garamond',Georgia,serif}
+.plan{max-height:78vh}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#BW">&larr; Overzicht Bouwkunde</a>
+<p class="sub">Bouwkunde · les BW5 · ongeveer 13 minuten</p>
+<h1>Vloeren</h1>
+<p class="sub">Houten balklaag, kanaalplaat of breedplaat: hoe je ze herkent, waar je mag boren, en wat een zwevende vloer doet.</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<section class="part show" id="p1">
+
+<div class="sum">
+<h2>In het kort</h2>
+<ol>
+<li>Woningvloeren zijn meestal een <b>houten balklaag</b> (vooral oudere woningen) of beton: <b>kanaalplaat</b>, <b>breedplaat</b> of gestort.</li>
+<li>Een kanaalplaat is hol. De wapening zit in de <b>dammen</b> tussen de kanalen. Een gat tot 25 mm boor je <b>in het hart van een kanaal</b>, nooit in een dam.</li>
+<li>Een breedplaat is een dunne prefab plaat met <b>tralieliggers</b> en een op de bouw gestorte laag; leidingen zitten er al in.</li>
+<li>Een <b>zwevende vloer</b> ligt los van de ondergrond en de wanden, zodat trillingen minder worden doorgegeven.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 5</span>
+<h3>De houten balklaag</h3>
+<div id="bal"></div>
+<p>Een vloerbalk is <q>a horizontal structural member used in framing to span an open space</q>: hij overspant de ruimte tussen twee dragende wanden. Daarop ligt een vloer van planken of platen.</p>
+<p>Hoe verder de balken uit elkaar liggen, hoe hoger ze moeten zijn om doorbuiging te beperken. Dwarse verbindingen tussen de balken voorkomen dat ze kantelen.</p>
+<p>In oude vloeren zit soms vulling tussen de balken, in het Engels <i>pugging</i>, die werd gebruikt om geluid te dempen en brand te vertragen. Houten begane grondvloeren zijn gangbaar in woningen tot 1945 (les BW3).</p>
+<p class="cite">Wikipedia, Joist · RVO (2022)</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Joist" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>Science of Simple Spans of Floor Joists</b>
+<span class="meta">kanaal Big Ben Gromicko · 11:30</span><br>
+<span class="chk">Over houten balken (Amerikaanse bouw).</span><br>
+<a href="https://www.youtube.com/watch?v=A-YyZAcYQCk" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">2 van 5</span>
+<h3>De kanaalplaat</h3>
+<div id="kp"></div>
+<p>Een kanaalplaatvloer bestaat uit prefab betonplaten met <b>holle kanalen</b> over de hele lengte. De standaardbreedte is 1200 mm. Door de kanalen zijn ze lichter dan massieve platen.</p>
+<p>Tussen de kanalen zitten betonnen <b>dammen</b>. Daarin zit de <b>voorspanwapening</b>: gespannen staaldraden die de plaat zijn draagkracht geven.</p>
+<p>Platen dragen in één richting, van oplegging naar oplegging. Op een legplan tonen pijlen die richting (les BW2).</p>
+<p class="cite">VBI, Verwerkingsvoorschrift kanaalplaatvloeren · Werkspot, Breedplaatvloer of kanaalplaatvloer</p>
+<a class="more" href="https://vbi.nl/wp-content/uploads/2024/03/H26-021-Verwerkingsvoorschrift_kanaalplaatvloeren.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>Introduction to Hollow Core Concrete</b>
+<span class="meta">kanaal Hollow Core Concrete · 9:09</span><br>
+<span class="chk">Bedrijfsvideo van een Australische producent van kanaalplaten.</span><br>
+<a href="https://www.youtube.com/watch?v=D3oCWG3g1gg" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<div class="mq" id="mq1"></div>
+
+<article class="blk">
+<span class="n">3 van 5</span>
+<h3>Boren in een kanaalplaat <span class="flag">Ontwerpregel</span></h3>
+<p>Een lamp ophangen of een leiding doorvoeren betekent boren. De fabrikant VBI schrijft voor:</p>
+<ul>
+<li><q>Kleine sparingen tot 25 mm kunnen zonder meer in het hart van het kanaal worden geboord.</q></li>
+<li>In een dam niet: <q>vanwege de aanwezigheid van voorspanwapening</q>.</li>
+<li>Ook ankers boor je alleen op de plaats van een kanaal, zodat ze in de boven- of onderschil grijpen.</li>
+<li>Grotere gaten alleen <q>wanneer dit is opgenomen op de tekening</q> en in de berekening is meegenomen.</li>
+</ul>
+<p>Waar de kanalen precies liggen, hangt af van het plaattype. Twijfel je, vraag dan de tekeningen van de vloer op.</p>
+<p class="cite">VBI, Verwerkingsvoorschrift kanaalplaatvloeren</p>
+<a class="more" href="https://vbi.nl/wp-content/uploads/2024/03/H26-021-Verwerkingsvoorschrift_kanaalplaatvloeren.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">4 van 5</span>
+<h3>De breedplaat</h3>
+<div id="bp"></div>
+<p>Een breedplaatvloer begint als een dunne prefab betonplaat <q>met daarin doorlopende tralieliggers</q>: driehoekige staalconstructies die boven de plaat uitsteken. Op de bouw wordt er een laag beton overheen gestort, de <b>druklaag</b>; samen vormen ze de vloer.</p>
+<p>Omdat de plaat in de fabriek wordt gemaakt, <q>kunnen er meerdere voorzieningen in worden gestort, zoals leidingen</q>. De platen worden met een minimale naad gelegd, wat een egaal plafond geeft.</p>
+<p>Voor een interieur betekent dat: leidingen en lichtpunten liggen al vast in de vloer. Wie later een lamp wil verplaatsen, moet weten waar die leidingen lopen.</p>
+<p class="cite">Werkspot, Breedplaatvloer of kanaalplaatvloer · Rijksoverheid, Stappenplan breedplaatvloeren (2022)</p>
+<a class="more" href="https://www.werkspot.nl/blog/breedplaatvloer-of-kanaalplaatvloer" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<article class="blk">
+<span class="n">5 van 5</span>
+<h3>De zwevende vloer</h3>
+<p>Een <b>zwevende vloer</b> wordt niet vastgespijkerd of gelijmd aan de ondervloer. Hij ligt op een dunne ondervloer of schuimlaag. De term staat ook voor een vloer die geluid of trilling moet verminderen.</p>
+<p>Langs de wanden blijft een kier, <q>to decouple them and allow for expansion</q>. Plinten dekken die af. Een laag van glasvezel, vilt of kurk dempt het geluid.</p>
+<p>Les BK3 legt uit waarom ontkoppelen tegen geluid werkt.</p>
+<p class="cite">Wikipedia, Floating floor</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Floating_floor" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Joist" target="_blank" rel="noopener">Joist</a>.</li>
+<li>VBI (2024). <a href="https://vbi.nl/wp-content/uploads/2024/03/H26-021-Verwerkingsvoorschrift_kanaalplaatvloeren.pdf" target="_blank" rel="noopener">Verwerkingsvoorschrift kanaalplaatvloeren</a>.</li>
+<li>Werkspot. <a href="https://www.werkspot.nl/blog/breedplaatvloer-of-kanaalplaatvloer" target="_blank" rel="noopener">Breedplaatvloer of kanaalplaatvloer</a>.</li>
+<li>Rijksoverheid (2022). <a href="https://www.rijksoverheid.nl/binaries/rijksoverheid/documenten/rapporten/2022/11/01/stappenplan-beoordeling-bestaande-gebouwen-met-breedplaatvloeren-2022/stappenplan-beoordeling-bestaande-gebouwen-met-breedplaatvloeren-2022.pdf" target="_blank" rel="noopener">Stappenplan beoordeling bestaande gebouwen met breedplaatvloeren</a>.</li>
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Floating_floor" target="_blank" rel="noopener">Floating floor</a>.</li>
+<li>RVO (2022). <a href="https://www.rvo.nl/sites/default/files/2023-01/brochure-voorbeeldwoningen-bestaande-bouw-2022.pdf" target="_blank" rel="noopener">Voorbeeldwoningen bestaande bouw 2022</a>.</li>
+<li>Big Ben Gromicko. <a href="https://www.youtube.com/watch?v=A-YyZAcYQCk" target="_blank" rel="noopener">Science of Simple Spans of Floor Joists</a> (video).</li>
+<li>Hollow Core Concrete. <a href="https://www.youtube.com/watch?v=D3oCWG3g1gg" target="_blank" rel="noopener">Introduction to Hollow Core Concrete</a> (video).</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+
+<section class="part" id="p2">
+<section id="g1">
+<div class="head"><h2>Waar mag de boor?</h2><span class="step" id="s1"></span></div>
+<div id="game"></div>
+</section>
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+</section>
+<p class="foot">Deze les leert herkennen en begrijpen. Of een wand dragend is en wat eraan mag veranderen, beoordeelt altijd een constructeur.</p>
+</div></main>
+
+<script>
+{
+const LES='BW5';
+const $=id=>document.getElementById(id);
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
+
+/* ---------- vraag-component (zelfde als K6) ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+/* ---------- kleurrekenen ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const gam=c=>{c=Math.max(0,Math.min(1,c));return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function fromLab([L,a,b]){
+  const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,ft=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);
+  const x=ft(fx)*.95047,y=ft(fy),z=ft(fz)*1.08883;
+  return [3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(gam);
+}
+const lch=(L,C,h)=>fromLab([L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)]);
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const Y=rgb=>{const [r,g,b]=rgb.map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`;
+const grey=rgb=>{const v=gam(Y(rgb)/100);return [v,v,v]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---------- kaartspel: tikken of vegen ---------- */
+function cards(el,items,labels,onDone){
+  let i=0,good=0;
+  function show(){
+    const it=items[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 8px">Kaart ${i+1} van ${items.length} · veeg naar links of rechts, of tik</p><div class="card" id="cd">${it.t}</div><div class="three">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><div class="res" id="cr" hidden></div>`;
+    const cd=el.querySelector('#cd');let x0=null;
+    cd.onpointerdown=e=>{x0=e.clientX};
+    cd.onpointermove=e=>{if(x0!==null)cd.style.transform=`translateX(${(e.clientX-x0)/3}px) rotate(${(e.clientX-x0)/40}deg)`};
+    cd.onpointerup=cd.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;cd.style.transform='';if(Math.abs(dx)>70)pick(dx<0?0:labels.length-1)};
+    el.querySelectorAll('.three button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  }
+  function pick(k){
+    const it=items[i],ok=k==it.a;if(ok)good++;
+    el.querySelectorAll('.three button').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j==it.a)b.classList.add('on')});
+    const r=el.querySelector('#cr');
+    r.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Het is: '+labels[it.a].toLowerCase()}</b><p>${it.e}</p><div class="row" style="margin-top:10px"><button class="go" id="cn">${i<items.length-1?'Volgende kaart':'Verder'}</button></div>`;
+    r.hidden=false;
+    el.querySelector('#cn').onclick=()=>{if(i<items.length-1){i++;show()}else onDone(good,items.length)};
+  }
+  show();
+}
+
+/* ---------- begripsvragen en eindscherm ---------- */
+let iq=0,score=0,order=[],seen=new Set();
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  tell({type:'learned',firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+
+/* ---------- plattegrond-tekenhulp (eenheden: cm) ---------- */
+const PL={
+  room:(x,y,w,h,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="rm${c?' '+c:''}"/>`+(t?`<text x="${x+w/2}" y="${y+h/2}" class="rt">${t}</text>`:''),
+  f:(x,y,w,h,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="fu${c?' '+c:''}"/>`+(t?`<text x="${x+w/2}" y="${y+h/2}" class="ft">${t}</text>`:''),
+  wall:(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c||'wl'}"/>`,
+  door:(x,y,r,a)=>`<g transform="translate(${x} ${y}) rotate(${a||0})"><rect x="2" y="-6" width="${r-4}" height="12" class="gap"/><path d="M0 0 L0 ${-r} M${r} 0 A${r} ${r} 0 0 0 0 ${-r}" class="dr"/></g>`,
+  dim:(x1,y1,x2,y2,t)=>{const mx=(x1+x2)/2,my=(y1+y2)/2,v=x1==x2;return `<g class="dm"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line x1="${x1-(v?12:0)}" y1="${y1-(v?0:12)}" x2="${x1+(v?12:0)}" y2="${y1+(v?0:12)}"/><line x1="${x2-(v?12:0)}" y1="${y2-(v?0:12)}" x2="${x2+(v?12:0)}" y2="${y2+(v?0:12)}"/><text x="${mx+(v?14:0)}" y="${my-(v?0:10)}" ${v?'text-anchor="start"':''}>${t}</text></g>`},
+  txt:(x,y,t,c)=>`<text x="${x}" y="${y}" class="${c||'rt'}">${t}</text>`,
+  hit:(id,inner)=>`<g data-o="${id}" class="ho">${inner}</g>`,
+  svg:(vb,inner,c)=>`<svg class="room plan${c?' '+c:''}" viewBox="${vb}" style="font-size:${(26*(+vb.split(/\s+/)[2])/860).toFixed(1)}px">${inner}</svg>`
+};
+
+/* ---------- spel 1: tik aan op een tekening ---------- */
+function tapRounds(el,R,done){
+  let i=0,good=0;
+  function load(){
+    const r=R[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 6px">Ronde ${i+1} van ${R.length} · tik aan</p><p class="qq">${r.q}</p>${PL.svg(r.vb,r.svg)}<div class="res" hidden></div>`;
+    el.querySelectorAll('[data-o]').forEach(g=>g.onclick=()=>pick(g.dataset.o));
+  }
+  function pick(o){
+    const r=R[i],ok=[].concat(r.a).includes(o);if(ok)good++;
+    el.querySelectorAll('[data-o]').forEach(g=>{g.onclick=null;g.classList.add('off');if([].concat(r.a).includes(g.dataset.o))g.classList.add('isok');else if(g.dataset.o==o)g.classList.add('isno')});
+    const res=el.querySelector('.res');
+    res.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Net niet'}</b>${!ok&&r.w&&r.w[o]?`<p>${r.w[o]}</p>`:''}<p>${r.why}</p><div class="row" style="margin-top:10px"><button class="go" id="next1">${i<R.length-1?'Volgende ronde':'Verder'}</button></div>`;
+    res.hidden=false;
+    el.querySelector('#next1').onclick=()=>{if(i<R.length-1){i++;load();scrollTo({top:el.offsetTop-10})}else done(good,R.length)};
+  }
+  load();
+}
+
+/* ---------- spel 2: één grote schuif ---------- */
+function slideRounds(el,R,done){
+  let i=0,good=0;
+  function load(){
+    const r=R[i],f=r.fmt||(v=>v+' cm');
+    el.innerHTML=`<p class="step" style="margin:0 0 6px">Ronde ${i+1} van ${R.length} · schuif en controleer</p><p class="qq">${r.q}</p><div class="sv"></div><p class="val"></p><div class="slide"><input type="range" min="${r.min}" max="${r.max}" step="${r.step||1}" value="${r.v0}" aria-label="${r.lab||'waarde'}"></div><div class="row"><button class="go" id="chk">Controleer</button></div><div class="res" hidden></div>`;
+    const s=el.querySelector('input'),sv=el.querySelector('.sv'),val=el.querySelector('.val');
+    const draw=()=>{sv.innerHTML=PL.svg(r.vb,r.draw(+s.value));val.textContent=(r.lab?r.lab+': ':'')+f(+s.value)};
+    s.oninput=draw;draw();
+    el.querySelector('#chk').onclick=()=>{
+      const v=+s.value,ok=v>=r.ok[0]&&v<=r.ok[1];if(ok)good++;
+      s.disabled=true;el.querySelector('#chk').disabled=true;
+      const res=el.querySelector('.res');
+      res.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':(v<r.ok[0]?(r.lo||'Te krap'):(r.hi||'Te ruim'))}</b><p>Jouw keuze: ${f(v)}. Goed is ${f(r.ok[0])}${r.ok[1]!=r.ok[0]?' tot '+f(r.ok[1]):''}.</p><p>${r.why}</p><div class="row" style="margin-top:10px"><button class="go" id="next1">${i<R.length-1?'Volgende ronde':'Verder'}</button></div>`;
+      res.hidden=false;
+      el.querySelector('#next1').onclick=()=>{if(i<R.length-1){i++;load()}else done(good,R.length)};
+    };
+  }
+  load();
+}
+
+/* ---------- spel 3: kaarten vegen, dan verder ---------- */
+function cardRounds(el,items,labels,done){cards(el,items,labels,done)}
+
+/* ---------- reeks spellen achter elkaar ---------- */
+function chain(el,parts,onEnd){
+  let k=0,good=0,tot=0;
+  function next(){
+    if(k>=parts.length){onEnd(good,tot);return}
+    const p=parts[k++];
+    $('s1').textContent=p.title||'';
+    p.run(el,(g,t)=>{good+=g;tot+=t;next()});
+  }
+  next();
+}
+
+
+/* ================= les BW5 ================= */
+const CON='fill:color-mix(in srgb,var(--mute) 35%,var(--card));stroke:var(--ink);stroke-width:2';
+/* doorsnede kanaalplaat: breedte 1200 mm -> 720 px, 5 kanalen */
+function hc(x0,y0,ids){let s=`<rect x="${x0}" y="${y0}" width="720" height="130" style="${CON}"/>`;const c=[];
+ for(let i=0;i<5;i++){const cx=x0+72+i*144;c.push(cx);s+=`<ellipse cx="${cx}" cy="${y0+65}" rx="52" ry="42" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`}
+ for(let i=0;i<6;i++){const dx=x0+i*144;for(let k=-1;k<=1;k+=2)if(dx+k*12>x0&&dx+k*12<x0+720)s+=`<circle cx="${dx+k*12}" cy="${y0+115}" r="5" style="fill:var(--terra)"/>`}
+ if(ids){s+=`<rect x="${x0}" y="${y0+138}" width="720" height="44" rx="8" style="fill:none;stroke:var(--mute);stroke-dasharray:5 5"/><text x="${x0+360}" y="${y0+210}" class="sm">tik hier onder de plaat</text>`;c.forEach((cx,i)=>s+=PL.hit('k'+i,`<rect class="hz" x="${cx-40}" y="${y0+130}" width="80" height="60"/>`));
+  [1,2,3,4].forEach(i=>s+=PL.hit('d'+i,`<rect class="hz" x="${x0+i*144-25}" y="${y0+130}" width="50" height="60"/>`))}
+ return s}
+$('kp').innerHTML=PL.svg('0 0 860 260',hc(70,40)+`<text x="430" y="25" class="sm">dwarsdoorsnede, 1200 mm breed</text><text x="142" y="200" class="sm">kanaal</text><text x="300" y="215" class="sm" style="fill:var(--terra);text-anchor:start">dam met wapening</text><path d="M295 210 L214 210 L214 165" style="fill:none;stroke:var(--terra);stroke-width:2"/>`);
+$('bal').innerHTML=PL.svg('0 0 860 240',`<rect x="40" y="60" width="780" height="16" style="fill:#d9b98a;stroke:var(--ink);stroke-width:1"/>`+[0,1,2,3,4,5].map(i=>`<rect x="${70+i*140}" y="76" width="40" height="110" style="fill:#c79a62;stroke:var(--ink);stroke-width:2"/>`).join('')+`<rect x="40" y="186" width="780" height="10" style="fill:#fff;stroke:var(--ink);stroke-width:1"/><text x="430" y="45" class="sm">vloerdelen</text><text x="430" y="225" class="sm">plafond</text><text x="160" y="140" class="sm" style="text-anchor:start">balk</text>`);
+$('bp').innerHTML=PL.svg('0 0 860 240',`<rect x="60" y="150" width="740" height="40" style="${CON}"/><rect x="60" y="60" width="740" height="90" style="fill:color-mix(in srgb,var(--mute) 18%,var(--card));stroke:var(--ink);stroke-width:1;stroke-dasharray:6 5"/>`+[0,1,2,3].map(i=>{const x=130+i*180;return `<path d="M${x} 150 L${x+30} 90 L${x+60} 150 M${x} 150 L${x+60} 150 M${x+10} 90 L${x+50} 90" style="fill:none;stroke:var(--ink);stroke-width:3"/>`}).join('')+`<circle cx="400" cy="170" r="9" style="fill:none;stroke:var(--terra);stroke-width:3"/><text x="430" y="45" class="sm">druklaag, op de bouw gestort</text><text x="430" y="222" class="sm">prefab plaat met leiding (rood)</text><text x="700" y="80" class="sm">tralieligger</text>`);
+
+quiz($('mq1'),{lab:'Even testen',
+  q:'Waar zit de voorspanwapening in een kanaalplaat?',
+  o:['In de dammen tussen de kanalen','In de holle kanalen','Alleen aan de randen'],a:0,
+  w:[,'De kanalen zijn hol; daar zit niets.','Elke dam bevat wapening.'],
+  e:'Daarom boor je in het hart van een kanaal en niet in een dam.'});
+quiz($('mq2'),{lab:'Even testen',
+  q:'Je wilt een lamp ophangen aan een breedplaatvloer, op een plek zonder lichtpunt. Wat moet je eerst weten?',
+  o:['Waar de ingestorte leidingen lopen','Hoe breed de kanalen zijn','Of de vloer van hout is'],a:0,
+  w:[,'Breedplaat heeft geen kanalen.','Breedplaat is beton.'],
+  e:'In breedplaat zijn leidingen al in de fabriek ingestort.'});
+
+/* ---------- spel ---------- */
+const T=[
+ {q:'Je boort een gat van 20 mm voor een lampsnoer. Tik onder de plaat waar het mag.',vb:'0 0 860 260',svg:hc(70,40,1),
+  a:['k0','k1','k2','k3','k4'],w:{d1:'Dat is een dam: daar zit voorspanwapening.',d2:'Dat is een dam: daar zit voorspanwapening.',d3:'Dat is een dam: daar zit voorspanwapening.',d4:'Dat is een dam: daar zit voorspanwapening.'},
+  why:'Tot 25 mm mag in het hart van een kanaal.'},
+ {q:'Een plug voor een zwaar plafondanker. Tik waar die mag.',vb:'0 0 860 260',svg:hc(70,40,1),
+  a:['k0','k1','k2','k3','k4'],w:{d1:'Niet in een dam: daar kan wapening zitten.',d2:'Niet in een dam: daar kan wapening zitten.',d3:'Niet in een dam: daar kan wapening zitten.',d4:'Niet in een dam: daar kan wapening zitten.'},
+  why:'Ankers boor je op de plaats van een kanaal, zodat ze in de onderschil grijpen.'}
+];
+const LAB=['Houten balklaag','Kanaalplaat','Breedplaat'];
+const K=[
+ {t:'Holle kanalen over de hele lengte, platen van 1200 mm breed',a:1,e:'Kenmerkend voor kanaalplaat.'},
+ {t:'Dunne prefab plaat met tralieliggers en een gestorte druklaag',a:2,e:'Zo is een breedplaat opgebouwd.'},
+ {t:'Planken op balken die van muur naar muur lopen',a:0,e:'Een houten balklaag.'},
+ {t:'Leidingen zijn in de fabriek al ingestort',a:2,e:'Bij breedplaat kan dat tijdens de productie.'},
+ {t:'Begane grondvloer van een rijwoning uit 1925',a:0,e:'RVO: rijwoningen tot 1945 hebben een houten begane grondvloer.'}
+];
+let good1=0,tot1=0;
+function startGame(){chain($('game'),[
+  {title:'Boren',run:(el,d)=>tapRounds(el,T,d)},
+  {title:'Kaarten',run:(el,d)=>cards(el,K,LAB,d)}],(g,t)=>{good1=g;tot1=t;startQ()})}
+
+const Q=[
+ {q:'Hoe groot mag een gat in een kanaalplaat zonder overleg zijn, volgens VBI?',o:['Tot 25 mm, in het hart van een kanaal','Tot 100 mm, overal','Elk formaat, als het in een dam zit'],a:0,
+  w:[,'Grotere gaten alleen als ze op de tekening staan.','Juist niet in een dam.'],
+  e:'Kleine sparingen tot 25 mm kunnen zonder meer in het hart van het kanaal.'},
+ {q:'Wat is een druklaag?',o:['Beton dat op de bouw over de prefab breedplaat wordt gestort','Het tapijt op een zwevende vloer','De onderkant van een kanaalplaat'],a:0,
+  w:[,'Dat is afwerking.','Dat is de onderschil.'],
+  e:'Prefab plaat en druklaag vormen samen de breedplaatvloer.'},
+ {q:'Waarom laat je bij een zwevende vloer een kier langs de wand?',o:['Om vloer en wand te ontkoppelen en uitzetten mogelijk te maken','Voor ventilatie','Om leidingen te leggen'],a:0,
+  w:[,'Dat is niet het doel.','Daar is de kier niet voor.'],
+  e:'Wikipedia: de kier is er to decouple them and allow for expansion.'},
+ {q:'Waarom moeten balken hoger zijn als ze verder uit elkaar liggen?',o:['Om spanning en doorbuiging te beperken','Om het plafond te verlagen','Voor de isolatie'],a:0,
+  w:[,'Dat is een gevolg, geen reden.','Niet de reden.'],
+  e:'Meer afstand betekent meer last per balk.'}
+];
+const TIP='Onthoud: kanaalplaat = boren in het kanaal, niet in de dam; breedplaat = leidingen al erin; zwevend = los van wand.';
+const SUMMARY=()=>`In het spel had je <b>${good1} van ${tot1}</b> goed.`;
+const RESET=()=>{startGame()};
+startGame();
+}
+</script>
+</body>
+</html>

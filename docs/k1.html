@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les K1: Wat is kleur?</title>
+<meta name="claude:search" content="Les uit een leerapp over interieurontwerp: wat kleur is. Licht en golflengte, drie soorten kegeltjes in het oog, kleur als waarneming, optellend en aftrekkend mengen en kleurenblindheid. Theorie in korte blokken met bronnen en een video, daarna de toets met het spel Lichtmixer: tik lampen of verfkleuren aan om een doelkleur te maken. Gemaakt voor bediening op een tablet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul,ol{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small,.strip small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.3}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* toegevoegd voor K1-K11: stalen, rijen, kaarten */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;margin:14px 0 6px}
+.strip div{aspect-ratio:1;border-radius:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin:12px 0}
+.chip{aspect-ratio:1;border-radius:16px;border:4px solid var(--line);padding:0;min-height:0;position:relative}
+.chip.sel{border-color:var(--ink)}
+.chip.ok{border-color:var(--acc)}.chip.no{border-color:var(--terra)}
+.chip b{position:absolute;left:8px;top:6px;font-size:15px;color:#000a;background:#fffc;border-radius:8px;padding:0 7px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0;min-height:70px}
+.ladder div{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line)}
+.lamps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lamps button{flex:1 1 120px}
+.stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.stage svg,.room{width:100%;height:100%;display:block}
+.room{border-radius:20px;background:var(--card);height:auto}
+.room [data-o]{cursor:pointer}
+.room .hit{stroke:var(--acc);stroke-width:6;fill:none;opacity:0;transition:opacity .2s}
+.room .hit.show{opacity:1}
+.target{display:flex;gap:14px;align-items:center;margin:8px 0}
+.target i{width:64px;height:64px;border-radius:14px;display:block;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 24px;min-height:190px;display:grid;align-content:center;font:500 25px/1.35 'Cormorant Garamond',Georgia,serif;touch-action:pan-y;user-select:none;transition:transform .25s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three button{padding:0 8px;line-height:1.2}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}
+.bars div{height:100%}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab figure{margin:0}.ab figcaption{text-align:center;font-weight:600;margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}.ladder{gap:4px}.three button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div,.card{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug:active{transform:scale(.97)}
+/* foto met bron */
+figure.ph{margin:14px 0 8px}figure.ph img{width:100%;border-radius:14px;display:block;background:var(--line)}
+figure.ph figcaption{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+figure.ph figcaption a{color:inherit}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo figure.ph{margin:10px 0 4px}
+.priv{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--warn);color:var(--card)}
+figure.ph img{width:auto;max-width:100%;max-height:min(70vh,560px);margin:0 auto}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#K">&larr; Overzicht Kleur</a>
+<p class="sub">Kleur · les K1 · ongeveer 15 minuten</p>
+<h1>Wat is kleur?</h1>
+<p class="sub">Hoe licht, oppervlakken en je ogen samen kleur maken.</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<!-- ================= DEEL 1 THEORIE ================= -->
+<section class="part show" id="p1">
+
+<div class="sum">
+<h2>In het kort</h2>
+<ol>
+<li>Kleur zit niet in het licht en niet in het voorwerp: het ontstaat in je oog en brein. Zichtbaar licht loopt van ongeveer 400 tot 700 nanometer golflengte en wordt opgevangen door drie soorten kegeltjes.</li>
+<li>Wat je van een oppervlak ziet, is licht van de lamp of de zon dat het oppervlak gedeeltelijk weerkaatst. Ander licht of ander materiaal geeft dus een andere kleur.</li>
+<li>Licht mengt optellend (rood plus groen licht geeft geel), verf mengt aftrekkend (meer verf geeft minder licht). In huis beoordeel je kleur daarom altijd onder het licht waarin je hem gebruikt.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 6</span>
+<h3>Licht heeft geen kleur</h3>
+<p>Isaac Newton liet zonlicht door een prisma vallen en zag het uiteenvallen in een reeks kleuren: het <b>spectrum</b>. In zijn boek <i>Opticks</i> (1704) trok hij daaruit een opmerkelijke conclusie:</p>
+<p><q>For the Rays to speak properly are not coloured.</q></p>
+<p>Lichtstralen hebben volgens Newton alleen het vermogen om een kleurgewaarwording op te wekken. De kleur zelf ontstaat in de waarnemer. Dat is nog steeds het uitgangspunt van de kleurwetenschap.</p>
+<p>Wat licht wel heeft, is een <b>golflengte</b>. Het deel dat ons oog kan zien, loopt ruwweg van 400 nanometer (dat zien we als blauw) tot 700 nanometer (dat zien we als rood). Daarbuiten liggen ultraviolet en infrarood, die we niet zien.</p>
+<div style="margin:14px 0 4px;height:54px;border-radius:12px;background:linear-gradient(90deg,#6a00c0 0%,#2b1bff 13%,#0077ff 27%,#00c8e0 35%,#00d060 45%,#9be000 54%,#ffe600 60%,#ff9900 70%,#ff3a00 82%,#a40000 100%)"></div>
+<div style="display:flex;justify-content:space-between" class="cite"><span>400 nm</span><span>500</span><span>600</span><span>700 nm</span></div>
+<p>Wit daglicht is een mengsel van al die golflengten. Een kleur als roze of bruin komt in het spectrum niet eens voor: die maakt je brein uit een combinatie van signalen.</p>
+<figure class="ph"><img src="img/k1-f1.jpg" alt="Zonlicht dat via glas wordt gebroken, valt uiteen in een spectrum op de muur" loading="lazy"><figcaption>Zonlicht dat via glas wordt gebroken, valt uiteen in een spectrum op de muur: wit licht bevat alle golflengten. Foto: Famartin, CC BY-SA 4.0, via <a href="https://commons.wikimedia.org/wiki/File:2023-11-30_08_09_16_Reflected_prism_of_light_from_a_window_inside_a_house_along_Aquetong_Lane_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+<p class="cite">Newton, Opticks (1704), boek I, deel II · Heeger, Perception Lecture Notes: Color, New York University</p>
+<a class="more" href="https://www.cns.nyu.edu/~david/courses/perception/lecturenotes/color/color.html" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">2 van 6</span>
+<h3>Drie soorten kegeltjes</h3>
+<p>In je netvlies zitten twee soorten lichtgevoelige cellen. De <b>staafjes</b> werken bij weinig licht en zien geen kleur; daarom wordt in de schemering alles grijs. De <b>kegeltjes</b> werken bij meer licht en zorgen voor kleurzien.</p>
+<p>Er zijn drie soorten kegeltjes, genoemd naar de golflengten waarvoor ze het gevoeligst zijn: <b>S</b> (kort, blauwviolet), <b>M</b> (middel) en <b>L</b> (lang). Hun gevoeligheid overlapt sterk.</p>
+<p>Belangrijk: één kegeltje weet niet welke golflengte het ontving. <q>Each cone outputs only a single number</q>: alleen hoeveel licht het opving. Je brein vergelijkt de drie signalen en maakt daar een kleur van. Dat heet <b>trichromatisch</b> kleurzien.</p>
+<p>Twee gevolgen die in latere lessen terugkomen:</p>
+<ul>
+<li><b>Drie lampen zijn genoeg.</b> Met drie gekleurde lichtbronnen kun je elke kleur nabootsen. <q>Three primaries are always enough to match any test light.</q> Daarom heeft een beeldscherm alleen rode, groene en blauwe puntjes.</li>
+<li><b>Verschillend licht kan gelijk ogen.</b> Twee fysiek verschillende lichtmengsels die dezelfde drie signalen geven, zie je als dezelfde kleur. Zulke paren heten <b>metameren</b> (les K8).</li>
+</ul>
+<p>Na de kegeltjes worden de signalen omgezet in drie tegenstellingen: licht tegen donker, rood tegen groen en geel tegen blauw. Dat idee komt van de fysioloog Ewald Hering en is de basis van het NCS-kleursysteem (les K3).</p>
+<p class="cite">Heeger, Perception Lecture Notes: Color, New York University</p>
+<a class="more" href="https://www.cns.nyu.edu/~david/courses/perception/lecturenotes/color/color.html" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq1"></div>
+
+<article class="blk">
+<span class="n">3 van 6</span>
+<h3>Hoe een oppervlak kleur krijgt</h3>
+<p>Een rood kussen geeft zelf geen licht. Het kaatst een deel van het licht dat erop valt terug en slokt de rest op. Het licht dat je oog bereikt, is dus een combinatie van twee dingen:</p>
+<p><q>The SPD of light reaching the eye depends on the SPD of the light source multiplied by the surface reflectance.</q></p>
+<p>SPD staat voor de verdeling van het licht over de golflengten. Vrij vertaald: <b>wat de lamp uitstraalt, maal wat het oppervlak terugkaatst</b>. Het rode kussen kaatst vooral lange golflengten terug. Valt er licht op dat weinig lange golflengten bevat, dan oogt het kussen dof en bruinig.</p>
+<div class="trio">
+<div><div class="pp" style="grid-template-columns:1fr"><div style="background:#f4f1ea;aspect-ratio:2/1"><i style="background:#b9343c;width:26%"></i></div></div><small>Daglicht</small></div>
+<div><div class="pp" style="grid-template-columns:1fr"><div style="background:#f6dcb0;aspect-ratio:2/1"><i style="background:#b6352a;width:26%"></i></div></div><small>Warm lamplicht</small></div>
+<div><div class="pp" style="grid-template-columns:1fr"><div style="background:#e6ecea;aspect-ratio:2/1"><i style="background:#86454a;width:26%"></i></div></div><small>Licht met weinig rood</small></div>
+</div>
+<p>Toch zie je een wit vel papier onder een gloeilamp nog als wit. Je visuele systeem past zich aan de lichtbron aan en <q>set[s] a consistent white point</q>, vergelijkbaar met de witbalans van een camera. Dat heet <b>kleuradaptatie</b>. Die aanpassing is niet volledig: kleuren blijven onder ander licht verschuiven.</p>
+<p class="cite">Heeger, Perception Lecture Notes: Color · U.S. Department of Energy, LED Color Characteristics (2016)</p>
+<a class="more" href="https://www.energy.gov/sites/prod/files/2016/08/f33/led-color-characteristics-factsheet.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">4 van 6</span>
+<h3>Licht mengen en verf mengen</h3>
+<p>Er zijn twee manieren om kleur te mengen, en ze werken tegengesteld.</p>
+<ul>
+<li><b>Optellend (additief): licht.</b> Lichtbundels tellen hun golflengten bij elkaar op. Rood en groen licht samen geven geel, alle drie samen geven wit. Zo werken beeldschermen en gekleurde lampen.</li>
+<li><b>Aftrekkend (subtractief): verf en pigment.</b> Elk pigment slokt een deel van het licht op. <q>Mixing more pigment (more paint) reduces the reflectance.</q> Hoe meer pigmenten je mengt, hoe donkerder en grijzer het resultaat. De basiskleuren zijn hier cyaan, magenta en geel.</li>
+</ul>
+<div class="stripes">
+<svg viewBox="0 0 200 150" style="background:#000;border-radius:12px;width:100%"><g style="isolation:isolate"><circle cx="80" cy="60" r="42" fill="#f00" style="mix-blend-mode:screen"/><circle cx="120" cy="60" r="42" fill="#0f0" style="mix-blend-mode:screen"/><circle cx="100" cy="95" r="42" fill="#00f" style="mix-blend-mode:screen"/></g></svg>
+<svg viewBox="0 0 200 150" style="background:#fff;border-radius:12px;width:100%"><g style="isolation:isolate"><circle cx="80" cy="60" r="42" fill="#0ff" style="mix-blend-mode:multiply"/><circle cx="120" cy="60" r="42" fill="#f0f" style="mix-blend-mode:multiply"/><circle cx="100" cy="95" r="42" fill="#ff0" style="mix-blend-mode:multiply"/></g></svg>
+</div>
+<p class="cite" style="display:flex;justify-content:space-around"><span>Licht: optellend</span><span>Verf: aftrekkend</span></p>
+<p>Echte verf gedraagt zich minder netjes dan dit schema: pigmenten absorberen niet precies volgens het boekje. Het principe klopt wel, en het verklaart waarom een kleur op je scherm (licht) nooit precies hetzelfde is als dezelfde kleur op de muur (pigment).</p>
+<p class="cite">Heeger, Perception Lecture Notes: Color, New York University</p>
+<a class="more" href="https://www.cns.nyu.edu/~david/courses/perception/lecturenotes/color/color.html" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>How we see color</b>
+<span class="meta">Colm Kelleher · kanaal TED-Ed</span><br>
+<span class="chk">Korte animatie, helemaal kijken</span><br>
+<a href="https://www.youtube.com/watch?v=l8_fZPHasdo" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">5 van 6</span>
+<h3>Niet iedereen ziet hetzelfde</h3>
+<p>Ongeveer <b>1 op de 12 mannen</b> heeft een kleurzienstoornis, meldt het Amerikaanse National Eye Institute. Bij vrouwen komt het veel minder voor. Een overzichtsstudie vond bij mensen van Europese afkomst ongeveer 8% bij mannen en 0,4% bij vrouwen.</p>
+<p>De meest voorkomende vorm maakt het moeilijk om <b>rood en groen</b> te onderscheiden. Dat ligt meestal aan een afwijkend of ontbrekend L- of M-kegeltje. Mensen met deze vorm zien wel kleur, maar sommige kleurparen vallen samen.</p>
+<p>Wat voor bijna iedereen zichtbaar blijft, is verschil in <b>licht en donker</b>. Twee kleuren die alleen in kleurtoon verschillen en even licht zijn, zoals een middelrood en een middelgroen, kunnen voor een kleurenblinde vrijwel gelijk ogen.</p>
+<p class="cite">National Eye Institute, Color Blindness · Birch, Worldwide prevalence of red-green color deficiency, JOSA A 2012</p>
+<a class="more" href="https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">6 van 6</span>
+<h3>Wat betekent dit in huis?</h3>
+<ul>
+<li><b>Een kleur bestaat alleen onder licht.</b> Dezelfde verf oogt anders onder daglicht, een warme lamp of een lamp met slechte kleurweergave. Kies kleuren onder het licht van de ruimte zelf (les K8).</li>
+<li><b>Vertrouw een schermkleur niet.</b> Een scherm mengt licht, de muur weerkaatst licht via pigment. Gebruik altijd een echt staal (les K3).</li>
+<li><b>Gedimd licht maakt kleuren vlak.</b> Bij weinig licht nemen de staafjes het over en verdwijnt kleur. Een sfeervol gedimde kamer toont zijn kleuren minder.</li>
+<li><b>Denk aan wie er woont.</b> Moet een verschil zichtbaar zijn, zoals een traprand of een knop, zorg dan ook voor verschil in licht en donker, niet alleen in rood tegen groen.</li>
+<li><b>Je oog past zich aan.</b> Een wit plafond blijft wit voor je gevoel, ook onder warm licht. Kleuren met weinig kleurkracht kunnen daardoor ongemerkt verschuiven.</li>
+</ul>
+<p class="cite">Samenvatting van de bronnen hierboven</p>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<details>
+<summary>Verdieping: twee theorieën die allebei klopten</summary>
+<div>
+<p>In de negentiende eeuw streden twee verklaringen voor kleurzien om voorrang.</p>
+<ul>
+<li><b>Driekleurentheorie (Thomas Young, Hermann von Helmholtz).</b> Het oog heeft drie soorten receptoren. Dat werd later bevestigd: de drie kegeltjes S, M en L.</li>
+<li><b>Tegenkleurentheorie (Ewald Hering).</b> We ervaren kleur in drie tegenstellingen: licht-donker, rood-groen en geel-blauw. Niemand ziet een "roodachtig groen" of een "geelachtig blauw".</li>
+</ul>
+<p>Beide blijken te kloppen, op verschillende plekken in het systeem. De kegeltjes werken trichromatisch; de zenuwcellen erna combineren hun signalen tot tegenstellingen, ongeveer als wit-zwart (L+M+S), rood-groen (L−M) en geel-blauw (L+M−S).</p>
+<p class="cite">Heeger, Perception Lecture Notes: Color, New York University</p>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>The Physics and Psychology of Colour</b>
+<span class="meta">Andrew Hanson · kanaal The Royal Institution</span><br>
+<span class="chk">Lange lezing: kijk naar keuze</span><br>
+<a href="https://www.youtube.com/watch?v=af78RPi6ayE" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Newton, I. (1704). <a href="https://gutenberg.org/files/33504/33504-h/33504-h.htm" target="_blank" rel="noopener">Opticks</a>. Project Gutenberg.</li>
+<li>Heeger, D. <a href="https://www.cns.nyu.edu/~david/courses/perception/lecturenotes/color/color.html" target="_blank" rel="noopener">Perception Lecture Notes: Color</a>. New York University.</li>
+<li>U.S. Department of Energy (2016). <a href="https://www.energy.gov/sites/prod/files/2016/08/f33/led-color-characteristics-factsheet.pdf" target="_blank" rel="noopener">LED Color Characteristics</a>, factsheet PNNL-SA-117512.</li>
+<li>National Eye Institute. <a href="https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness" target="_blank" rel="noopener">Color Blindness</a>.</li>
+<li>Birch, J. (2012). <a href="https://pubmed.ncbi.nlm.nih.gov/22472762/" target="_blank" rel="noopener">Worldwide prevalence of red-green color deficiency</a>. JOSA A 29(3), 313-320.</li>
+<li>TED-Ed, Kelleher, C. <a href="https://www.youtube.com/watch?v=l8_fZPHasdo" target="_blank" rel="noopener">How we see color</a>.</li>
+<li>The Royal Institution, Hanson, A. <a href="https://www.youtube.com/watch?v=af78RPi6ayE" target="_blank" rel="noopener">The Physics and Psychology of Colour</a>.</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+
+<!-- ================= DEEL 2 TOETS ================= -->
+<section class="part" id="p2">
+
+<section id="g1">
+<div class="head"><h2>Lichtmixer</h2><span class="step" id="s1"></span></div>
+<p id="q1" style="font-size:19px;margin:0 0 10px"></p>
+<div class="target"><i id="tg"></i><span class="sub" id="tgn"></span></div>
+<div class="stage" id="st"></div>
+<div class="lamps" id="lp"></div>
+<div class="row"><button class="go" id="done1">Dit is het</button><button id="next1" hidden>Volgende ronde</button></div>
+<div class="res" id="r1" hidden></div>
+</section>
+
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+
+</section>
+<p class="foot">Kleuren op een scherm zijn een benadering; elk scherm toont ze iets anders. Video's openen op YouTube.</p>
+</div></main>
+
+<script>
+{
+const LES='K1';
+const $=id=>document.getElementById(id);
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
+
+/* ---------- vraag-component (zelfde als K6) ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+/* ---------- kleurrekenen ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const gam=c=>{c=Math.max(0,Math.min(1,c));return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function fromLab([L,a,b]){
+  const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,ft=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);
+  const x=ft(fx)*.95047,y=ft(fy),z=ft(fz)*1.08883;
+  return [3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(gam);
+}
+const lch=(L,C,h)=>fromLab([L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)]);
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const Y=rgb=>{const [r,g,b]=rgb.map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`;
+const grey=rgb=>{const v=gam(Y(rgb)/100);return [v,v,v]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---------- kaartspel: tikken of vegen ---------- */
+function cards(el,items,labels,onDone){
+  let i=0,good=0;
+  function show(){
+    const it=items[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 8px">Kaart ${i+1} van ${items.length} · veeg naar links of rechts, of tik</p><div class="card" id="cd">${it.t}</div><div class="three">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><div class="res" id="cr" hidden></div>`;
+    const cd=el.querySelector('#cd');let x0=null;
+    cd.onpointerdown=e=>{x0=e.clientX};
+    cd.onpointermove=e=>{if(x0!==null)cd.style.transform=`translateX(${(e.clientX-x0)/3}px) rotate(${(e.clientX-x0)/40}deg)`};
+    cd.onpointerup=cd.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;cd.style.transform='';if(Math.abs(dx)>70)pick(dx<0?0:labels.length-1)};
+    el.querySelectorAll('.three button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  }
+  function pick(k){
+    const it=items[i],ok=k==it.a;if(ok)good++;
+    el.querySelectorAll('.three button').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j==it.a)b.classList.add('on')});
+    const r=el.querySelector('#cr');
+    r.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Het is: '+labels[it.a].toLowerCase()}</b><p>${it.e}</p><div class="row" style="margin-top:10px"><button class="go" id="cn">${i<items.length-1?'Volgende kaart':'Verder'}</button></div>`;
+    r.hidden=false;
+    el.querySelector('#cn').onclick=()=>{if(i<items.length-1){i++;show()}else onDone(good,items.length)};
+  }
+  show();
+}
+
+/* ---------- begripsvragen en eindscherm ---------- */
+let iq=0,score=0,order=[],seen=new Set();
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  tell({type:'learned',firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+
+/* ================= les K1 ================= */
+quiz($('mq1'),{lab:'Even testen',
+  q:'Een M-kegeltje geeft een sterk signaal. Weet je brein daarmee welke golflengte binnenkwam?',
+  o:['Ja, elk kegeltje meldt de golflengte','Nee, pas door de drie soorten te vergelijken','Ja, maar alleen bij daglicht'],a:1,
+  w:['Een kegeltje meldt alleen hoeveel licht het opving, niet welke golflengte.',,'Ook bij daglicht meldt een kegeltje maar één getal.'],
+  e:'Een kegeltje geeft één getal door. Pas de verhouding tussen S, M en L vertelt je brein welke kleur het is.'});
+
+quiz($('mq2'),{lab:'Even testen',
+  q:'Je rode bank oogt \'s avonds onder een goedkope ledlamp dof en bruinig. Wat is de meest waarschijnlijke oorzaak?',
+  o:['De stof verkleurt door het lamplicht','De lamp straalt weinig lange golflengten (rood) uit','Je ogen worden \'s avonds kleurenblind'],a:1,
+  w:['De stof blijft dezelfde; alleen het licht dat erop valt verandert.',,'Bij gewone kamerverlichting werken je kegeltjes nog. Het ligt aan het licht.'],
+  e:'Wat je ziet is lamplicht maal wat de stof terugkaatst. Zit er weinig rood in het licht, dan kan de bank ook weinig rood terugkaatsen.'});
+
+/* ---------- spel: lichtmixer ---------- */
+const LIGHT={bg:'#000',mode:'screen',c:{R:['Rood licht','#ff0000'],G:['Groen licht','#00ff00'],B:['Blauw licht','#0000ff']}};
+const PAINT={bg:'#ffffff',mode:'multiply',c:{C:['Cyaan verf','#00ffff'],M:['Magenta verf','#ff00ff'],Y:['Gele verf','#ffff00']}};
+const R1=[
+ {k:LIGHT,t:['R','G'],n:'geel',hex:'#ffff00',q:'Zet lampen aan tot het midden de doelkleur heeft.',why:'Rood en groen licht samen prikkelen de L- en M-kegeltjes. Je brein maakt daar geel van, ook al zit er geen geel licht in.'},
+ {k:LIGHT,t:['G','B'],n:'cyaan (blauwgroen)',hex:'#00ffff',q:'Welke lampen geven samen cyaan?',why:'Groen en blauw licht samen geven cyaan. Op je scherm is elke kleur zo opgebouwd.'},
+ {k:LIGHT,t:['R','B'],n:'magenta',hex:'#ff00ff',q:'Maak magenta. Let op: deze kleur staat niet in het spectrum.',why:'Magenta bestaat niet als één golflengte. Je brein maakt het van rood plus blauw, de twee uiteinden van het spectrum.'},
+ {k:LIGHT,t:['R','G','B'],n:'wit',hex:'#ffffff',q:'Maak wit licht.',why:'Alle drie samen geven wit: optellend mengen.'},
+ {k:PAINT,t:['M','Y'],n:'rood',hex:'#ff0000',q:'Nu met verf op wit papier. Welke verven geven samen rood?',why:'Magenta slokt groen op, geel slokt blauw op. Wat overblijft om terug te kaatsen is rood: aftrekkend mengen.'},
+ {k:PAINT,t:['C','Y'],n:'groen',hex:'#00ff00',q:'Welke verven geven samen groen?',why:'Cyaan slokt rood op, geel slokt blauw op. Groen blijft over.'},
+ {k:PAINT,t:['C','M','Y'],n:'bijna zwart',hex:'#111111',q:'Maak het donkerst mogelijke mengsel.',why:'Alle drie de pigmenten samen slokken bijna al het licht op. Meer verf betekent minder licht.'}
+];
+let i1=0,on=new Set(),good1=0;
+function draw1(){
+  const r=R1[i1],K=r.k,keys=Object.keys(K.c),pos=[[80,60],[120,60],[100,95]];
+  $('st').style.background=K.bg;
+  $('st').innerHTML=`<svg viewBox="0 0 200 150" role="img" aria-label="Mengvlak"><g style="isolation:isolate">${keys.map((k,j)=>`<circle cx="${pos[j][0]}" cy="${pos[j][1]}" r="44" fill="${on.has(k)?K.c[k][1]:'transparent'}" stroke="${K.bg=='#000'?'#555':'#ccc'}" stroke-dasharray="4 4" style="mix-blend-mode:${K.mode}"/>`).join('')}</g></svg>`;
+  $('lp').querySelectorAll('button').forEach(b=>b.classList.toggle('on',on.has(b.dataset.k)));
+}
+function load1(){
+  const r=R1[i1];on=new Set();
+  $('s1').textContent=`Ronde ${i1+1} van ${R1.length}`;$('q1').textContent=r.q;
+  $('tg').style.background=r.hex;$('tgn').textContent='Doelkleur: '+r.n;
+  $('lp').innerHTML=Object.keys(r.k.c).map(k=>`<button data-k="${k}">${r.k.c[k][0]}</button>`).join('');
+  $('lp').querySelectorAll('button').forEach(b=>b.onclick=()=>{if($('done1').hidden)return;const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k);draw1()});
+  $('done1').hidden=false;$('next1').hidden=true;$('r1').hidden=true;draw1();
+}
+$('done1').onclick=()=>{
+  const r=R1[i1],ok=r.t.length==on.size&&r.t.every(k=>on.has(k));if(ok)good1++;
+  $('r1').innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed gemengd':'Net niet'}</b><p>${ok?'':'Het juiste mengsel: '+r.t.map(k=>r.k.c[k][0].toLowerCase()).join(' + ')+'. '}${r.why}</p>`;
+  $('r1').hidden=false;$('done1').hidden=true;$('next1').hidden=false;
+  if(!ok){on=new Set(r.t);draw1()}
+  $('next1').textContent=i1<R1.length-1?'Volgende ronde':'Naar de begripsvragen';
+};
+$('next1').onclick=()=>{if(i1<R1.length-1){i1++;load1()}else startQ()};
+
+/* ---------- begripsvragen ---------- */
+const Q=[
+ {q:'Wat bedoelde Newton met "the Rays ... are not coloured"?',
+  o:['Licht is kleurloos tot het een voorwerp raakt','Kleur ontstaat in de waarnemer; licht wekt die gewaarwording alleen op','Alleen wit licht heeft geen kleur'],a:1,
+  w:['Ook licht dat een voorwerp raakt heeft geen kleur; het weerkaatste licht wekt pas in je oog een kleur op.',,'Newton bedoelde alle lichtstralen, ook die van één golflengte.'],
+  e:'Licht heeft een golflengte; kleur is de gewaarwording die je oog en brein daarvan maken.'},
+ {q:'Waarom zie je in de schemering bijna geen kleur meer?',
+  o:['Omdat de staafjes het overnemen en die zien geen kleur','Omdat het licht dan alleen blauw is','Omdat de kegeltjes dan alle drie hetzelfde signaal geven'],a:0,
+  w:[,'Schemerlicht is niet alleen blauw; het gaat om de hoeveelheid licht.','Bij weinig licht reageren de kegeltjes nauwelijks; dat is het probleem.'],
+  e:'Kegeltjes hebben meer licht nodig. Bij weinig licht werken alleen de staafjes, en die onderscheiden geen kleuren.'},
+ {q:'Een beeldscherm toont geel. Welk licht komt er dan uit de pixels?',
+  o:['Geel licht van ongeveer 580 nm','Rood en groen licht samen','Geel, rood en groen licht'],a:1,
+  w:['Een scherm heeft geen gele puntjes; alleen rode, groene en blauwe.',,'Er komt geen apart geel licht bij.'],
+  e:'Rood en groen licht prikkelen de kegeltjes zo dat je brein geel ziet. Dat is optellend mengen.'},
+ {q:'Wat gebeurt er als je steeds meer verschillende verfkleuren door elkaar mengt?',
+  o:['Het mengsel wordt lichter, richting wit','Het mengsel wordt donkerder en grijzer','De kleur blijft even licht, alleen de tint verandert'],a:1,
+  w:['Dat geldt voor licht, niet voor verf.',,'Elk extra pigment slokt licht op, dus het wordt donkerder.'],
+  e:'Verf mengt aftrekkend: elk pigment absorbeert een deel van het licht. Er blijft steeds minder over om terug te kaatsen.'},
+ {q:'Twee stalen zijn even licht; de ene is middelrood, de andere middelgroen. Wie ziet het verschil mogelijk niet?',
+  o:['Ongeveer 1 op de 12 mannen','Niemand: even lichte kleuren zijn voor iedereen anders','Alleen mensen boven de 70'],a:0,
+  w:[,'Voor mensen met de meest voorkomende kleurzienstoornis kunnen zulke kleuren samenvallen.','Leeftijd speelt wel mee bij zien, maar dit gaat over de veelvoorkomende rood-groenstoornis.'],
+  e:'Rood-groen kleurenblindheid komt bij ongeveer 8% van de mannen van Europese afkomst voor. Verschil in licht en donker blijft wel zichtbaar.'},
+ {q:'Een wit vel papier oogt onder een warme gloeilamp toch wit. Hoe komt dat?',
+  o:['Het papier kaatst onder elke lamp hetzelfde licht terug','Je visuele systeem past zich aan de lichtbron aan','Gloeilampen geven wit licht'],a:1,
+  w:['Het teruggekaatste licht is onder een gloeilamp juist geler.',,'Een gloeilamp geeft warm, gelig licht van ongeveer 2700 K.'],
+  e:'Dat heet kleuradaptatie: je brein stelt een nieuw wit punt in, zoals de witbalans van een camera. Die correctie is niet volledig.'}
+];
+const TIP='Onthoud: kleur is licht, materiaal en oog samen. Verander één van de drie en de kleur verandert mee.';
+const SUMMARY=()=>`In de Lichtmixer had je <b>${good1} van ${R1.length}</b> mengsels in één keer goed.`;
+const RESET=()=>{i1=0;good1=0;load1()};
+load1();
+}
+</script>
+</body>
+</html>

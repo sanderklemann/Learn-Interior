@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les EP1: Lijn</title>
+<meta name="claude:search" content="Les uit een leerapp over interieurontwerp: lijn als ontwerpelement. Echte en impliciete lijnen, verticale, horizontale, diagonale en gebogen lijnen en hun werking volgens de ontwerppraktijk, de verticaal-horizontaalillusie en de Helmholtz-illusie (horizontale strepen laten een vlak hoger lijken), met bronnen. Toets Lijnenkijker voor de tablet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul,ol{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small,.strip small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.3}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* toegevoegd voor K1-K11: stalen, rijen, kaarten */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;margin:14px 0 6px}
+.strip div{aspect-ratio:1;border-radius:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin:12px 0}
+.chip{aspect-ratio:1;border-radius:16px;border:4px solid var(--line);padding:0;min-height:0;position:relative}
+.chip.sel{border-color:var(--ink)}
+.chip.ok{border-color:var(--acc)}.chip.no{border-color:var(--terra)}
+.chip b{position:absolute;left:8px;top:6px;font-size:15px;color:#000a;background:#fffc;border-radius:8px;padding:0 7px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0;min-height:70px}
+.ladder div{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line)}
+.lamps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lamps button{flex:1 1 120px}
+.stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.stage svg,.room{width:100%;height:100%;display:block}
+.room{border-radius:20px;background:var(--card);height:auto}
+.room [data-o]{cursor:pointer}
+.room .hit{stroke:var(--acc);stroke-width:6;fill:none;opacity:0;transition:opacity .2s}
+.room .hit.show{opacity:1}
+.target{display:flex;gap:14px;align-items:center;margin:8px 0}
+.target i{width:64px;height:64px;border-radius:14px;display:block;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 24px;min-height:190px;display:grid;align-content:center;font:500 25px/1.35 'Cormorant Garamond',Georgia,serif;touch-action:pan-y;user-select:none;transition:transform .25s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three button{padding:0 8px;line-height:1.2}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}
+.bars div{height:100%}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab figure{margin:0}.ab figcaption{text-align:center;font-weight:600;margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}.ladder{gap:4px}.three button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div,.card{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug:active{transform:scale(.97)}
+/* foto met bron */
+figure.ph{margin:14px 0 8px}figure.ph img{width:100%;border-radius:14px;display:block;background:var(--line)}
+figure.ph figcaption{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+figure.ph figcaption a{color:inherit}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo figure.ph{margin:10px 0 4px}
+.priv{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--warn);color:var(--card)}
+figure.ph img{width:auto;max-width:100%;max-height:min(70vh,560px);margin:0 auto}
+/* toegevoegd voor EP, OT, MR */
+.fig{margin:10px 0}
+.fig svg,.ill svg{width:100%;height:auto;display:block;background:var(--card);border-radius:16px;border:2px solid var(--line)}
+.ab svg{width:100%;height:auto;display:block;background:var(--card);border-radius:16px;border:2px solid var(--line)}
+.ill{margin:12px 0 6px}.ill figcaption{color:var(--mute);font-size:14px;text-align:center;margin-top:4px}
+.val{font:500 34px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);text-align:center;margin:8px 0 0}
+.num{display:inline-block;min-width:1.8em;font-weight:700;color:var(--terra)}
+.opts button.on2{border-color:var(--terra)}
+.tapfig [data-o]{transition:opacity .2s}
+.tapfig .isok{stroke:#2f7d4a!important;stroke-width:6!important}
+.tapfig .isno{stroke:#c0392b!important;stroke-width:6!important}
+.tapfig .hint{pointer-events:none}
+svg text{font-family:Outfit,system-ui,sans-serif}
+.dark-ok{color:var(--ink)}
+.opts.three button{text-align:center}
+.tapfig g.isok>rect:first-child{stroke:#2f7d4a!important;stroke-width:5!important;fill:#2f7d4a26!important;rx:8}
+.tapfig g.isno>rect:first-child{stroke:#c0392b!important;stroke-width:5!important;fill:#c0392b1f!important;rx:8}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#EP">&larr; Overzicht Ontwerpelementen en -principes</a>
+<p class="sub">Ontwerpelementen en -principes · les EP1 · ongeveer 15 minuten</p>
+<h1>Lijn</h1>
+<p class="sub">Elke kamer zit vol lijnen. Welke richting overheerst, wat doet dat, en welke vuistregels kloppen?</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<section class="part show" id="p1">
+
+<div class="sum">
+<h2>In het kort</h2>
+<ol>
+<li>Een kamer bestaat uit lijnen: randen van wanden, kozijnen, plinten, meubels, naden en rijen voorwerpen. Welke richting overheerst, bepaalt mee hoe de kamer aanvoelt.</li>
+<li>De ontwerppraktijk koppelt verticaal aan hoogte en statigheid, horizontaal aan rust en breedte, diagonaal aan beweging, gebogen aan zachtheid. Dat zijn ontwerpregels, geen meetresultaten.</li>
+<li>Wat wel gemeten is: een verticale lijn lijkt langer dan een even lange horizontale. En een vlak met horizontale strepen lijkt hoger dan een vlak met verticale strepen, het omgekeerde van wat vaak wordt beweerd.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 6</span>
+<h3>Wat is een lijn in een interieur?</h3>
+<p>In ontwerpleer is een lijn <q>any mark greater in length than width</q>: alles wat duidelijk langer is dan breed. In een kamer zijn dat zelden getekende lijnen. Het zijn randen en overgangen:</p>
+<ul>
+<li><b>Bouwkundige lijnen</b>: de hoek tussen wand en plafond, een plint, een kozijn, een balk, de trapboom.</li>
+<li><b>Lijnen in meubels</b>: de rugleuning van een bank, een tafelblad, de poten van een stoel.</li>
+<li><b>Lijnen in materiaal</b>: planken van een vloer, voegen van tegels, strepen in een stof.</li>
+<li><b>Impliciete lijnen</b>: een rij lijsten aan de wand of een reeks hanglampen. Er is geen lijn getekend, maar het oog verbindt de punten. Waarom het oog dat doet, leer je bij de Gestaltwetten in les EP8.</li>
+</ul>
+<p>Lijnen geven richting aan de blik. Daarom is lijn het eerste element dat ontwerpers bekijken: het bepaalt de "skeletstructuur" van een ruimte.</p>
+<p class="cite">Oklahoma State University 4-H, Elements and principles of design · Utah State University Extension, Elements of Design (2010)</p>
+<a class="more" href="https://4h.okstate.edu/projects/design-and-construction/site-files/files/project-guide-sheets/elements-and-principles-of-design/elements-principles-of-design-pulling-it-together.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">2 van 6</span>
+<h3>Vier richtingen, vier karakters <span class="flag">Ontwerpregel</span></h3>
+<figure class="ill"><svg viewBox="0 0 400 120" id="d1a"></svg><figcaption>Verticaal · horizontaal · diagonaal · gebogen</figcaption></figure>
+<p>Ontwerpopleidingen leren een vaste koppeling tussen lijnrichting en werking:</p>
+<ul>
+<li><b>Verticaal</b>: hoogte, slankheid, waardigheid en kracht. Denk aan zuilen, hoge kasten, kamerhoge gordijnen.</li>
+<li><b>Horizontaal</b>: rust, ontspanning, breedte. Denk aan een lage lange bank, een doorlopende vensterbank, een horizon.</li>
+<li><b>Diagonaal</b>: beweging, actie, soms onrust. Denk aan een trap, een schuin dak, een visgraatvloer.</li>
+<li><b>Gebogen</b>: zachtheid, vriendelijkheid. Denk aan een ronde tafel, een boog, een gebogen bank.</li>
+</ul>
+<p>Deze werking komt uit de vakpraktijk en is in leerboeken en lesbrieven vastgelegd. Ze is voor interieurs nauwelijks experimenteel getoetst. Over gebogen vormen bestaat wel onderzoek; dat komt in les MR6.</p>
+<p class="cite">Utah State University Extension, Elements of Design (Roueche &amp; Shirley 2010, naar Wolfe 2011)</p>
+<a class="more" href="https://extension.usu.edu/research/elements-of-design" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>How Lines Change Your Space Perception: Design Element of Line</b>
+<span class="meta">kanaal Discover Interior Design · 11:22</span><br>
+<span class="chk">Uitleg van lijn in het interieur met voorbeelden.</span><br>
+<a href="https://www.youtube.com/watch?v=KX2q4SS8VsQ" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">3 van 6</span>
+<h3>Verticaal lijkt langer <span class="flag">Onderbouwd</span></h3>
+<figure class="ill"><svg viewBox="0 0 400 220" id="d1b"></svg><figcaption>Beide lijnen zijn precies even lang</figcaption></figure>
+<p>De <b>verticaal-horizontaalillusie</b> is een van de best bekende gezichtsbedrogen. Een verticale lijn lijkt langer dan een horizontale lijn van dezelfde lengte. Het effect is het sterkst in een omgekeerde T, waarbij de verticale lijn de horizontale in tweeën deelt. Ook als je weet dat ze even lang zijn, blijf je het zien.</p>
+<p>Onderzoekers vinden het effect bij kinderen en volwassenen, al worden de fouten kleiner tussen 8 en 14 jaar. Stedelingen blijken er gevoeliger voor dan mensen op het platteland, maar die verschillen zijn niet consistent. Er is nog geen sluitende verklaring.</p>
+<p>Voor het interieur betekent dit: een hoog, smal element (een kolom, een staande lamp, een deur) "telt" visueel zwaarder in de hoogte dan zijn maat doet vermoeden.</p>
+<p class="cite">Wikipedia, Vertical–horizontal illusion (met verwijzing naar Robinson 1998; Wolfe, Maloney &amp; Tam 2005)</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Vertical%E2%80%93horizontal_illusion" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq1"></div>
+
+<article class="blk">
+<span class="n">4 van 6</span>
+<h3>Strepen: precies andersom <span class="flag">Niet beslecht</span></h3>
+<div class="ab"><figure><svg viewBox="0 0 200 200" id="d1c"></svg><figcaption>Horizontaal gestreept</figcaption></figure><figure><svg viewBox="0 0 200 200" id="d1d"></svg><figcaption>Verticaal gestreept</figcaption></figure></div>
+<p>Volgens de bekende regel maken verticale strepen hoger en horizontale breder. Al in de 19e eeuw beschreef Hermann von Helmholtz het omgekeerde: een vierkant met <b>horizontale</b> strepen lijkt <b>hoger en smaller</b> dan hetzelfde vierkant met verticale strepen.</p>
+<p>Peter Thompson en Kyriaki Mikellidou (Universiteit van York) maten dit in 2011:</p>
+<ul>
+<li>Een verticaal gestreept vierkant moest gemiddeld <b>7,1% hoger</b> zijn om even hoog te lijken als een horizontaal gestreept vierkant.</li>
+<li>Bij een getekende vrouwenfiguur moest de horizontaal gestreepte versie 5,8% breder zijn om even breed te lijken. Bij een etalagepop in gestreept T-shirt was dat 10,7%.</li>
+</ul>
+<p>Hun conclusie: geen bewijs dat horizontale strepen breder maken; <q>All the evidence here points in the opposite direction.</q> Let op: dit is getest met figuren en kleding, niet met behang in een kamer. Of streepbehang een kamer hoger of lager laat lijken, is niet onderzocht. Daarom: niet beslecht.</p>
+<p class="cite">Thompson &amp; Mikellidou, i-Perception 2(1), 69-76 (2011), open access</p>
+<a class="more" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3485773" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">5 van 6</span>
+<h3>Een dominante richting kiezen <span class="flag">Ontwerpregel</span></h3>
+<figure class="ill"><svg viewBox="0 0 400 220" id="d1e"></svg><figcaption>Dezelfde wand, links horizontaal en rechts verticaal georganiseerd</figcaption></figure>
+<p>In ontwerpleer is het advies: laat in een ruimte één lijnrichting de toon zetten en gebruik de andere als tegenwicht. Een kamer met evenveel verticale, horizontale en diagonale lijnen leest als onrustig, omdat het oog geen richting krijgt.</p>
+<p>Hoe stel je de dominante richting vast? Kijk naar de <b>langste en meest doorlopende</b> lijnen: een lange vensterbank, een rij kastjes, de vloerplanken in de lengte van de kamer. Korte lijnen tellen minder mee.</p>
+<p>Lijnen herhalen is een manier om ritme te maken (les EP6). Eén afwijkende lijn, bijvoorbeeld een schuine trap in een verder horizontaal interieur, wordt vanzelf een blikvanger (les EP7).</p>
+<p class="cite">Oklahoma State University 4-H, Elements and principles of design · Utah State University Extension, Design Principles (2016)</p>
+<a class="more" href="https://extension.usu.edu/research/principles-of-design" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">6 van 6</span>
+<h3>Wat betekent dit in huis?</h3>
+<ul>
+<li><b>Lage kamer?</b> Ontwerpers zetten er verticale elementen in: kamerhoge gordijnen die vlak onder het plafond hangen, hoge smalle kasten, staande lampen. Dat is een vuistregel; de verticaal-horizontaalillusie geeft hem wel een plausibele basis.</li>
+<li><b>Streepbehang of strepenkleed?</b> Reken niet op het populaire effect. Gemeten bij vlakken en figuren werkt het eerder andersom; bij kamers is het niet getest.</li>
+<li><b>Rust gewenst?</b> Laat lange horizontale lijnen doorlopen: één vensterbank, één doorgaande kastlijn, lijsten op één hoogte.</li>
+<li><b>Te statisch?</b> Een paar gebogen of diagonale lijnen (een ronde tafel, een boog, een schuine lamp) breken de strengheid.</li>
+<li><b>Lees een kamer</b> door met half dichtgeknepen ogen te kijken: de lijnen die dan overblijven, zijn de dominante.</li>
+</ul>
+<p class="cite">Toepassing van de bronnen hierboven</p>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<details>
+<summary>Verdieping: waarom zien we lijnen verkeerd?</summary>
+<div>
+<p>Voor de verticaal-horizontaalillusie bestaan meerdere verklaringen, geen enkele sluitend. Het gezichtsveld is breder dan hoog, waardoor een verticale lijn een groter deel van de hoogte beslaat. Ook speelt het "doorsnijden" mee: de lijn die de andere in tweeën deelt, lijkt langer. Daarom geeft de omgekeerde T het grootste effect, en een L minder.</p>
+<p>De Helmholtz-illusie hangt volgens Thompson en Mikellidou samen met de Oppel-Kundt-illusie: een <b>gevulde</b> afstand lijkt groter dan een lege. Een vierkant met horizontale strepen is in de hoogte "gevuld" met veel lijnen, en lijkt daardoor hoger.</p>
+<p>Bij echte driedimensionale cilinders draaide het effect in hun proef deels om: verticale strepen maakten de cilinder breder. Illusies uit platte plaatjes zijn dus niet zonder meer over te zetten naar echte ruimtes.</p>
+<p class="cite">Thompson &amp; Mikellidou (2011) · Wikipedia, Vertical–horizontal illusion</p>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Oklahoma State University 4-H. <a href="https://4h.okstate.edu/projects/design-and-construction/site-files/files/project-guide-sheets/elements-and-principles-of-design/elements-principles-of-design-pulling-it-together.pdf" target="_blank" rel="noopener">Elements and principles of design: pulling it together</a> (lesbrief).</li>
+<li>Roueche, J. &amp; Shirley, L. (2010). <a href="https://extension.usu.edu/research/elements-of-design" target="_blank" rel="noopener">Elements of Design</a>. Utah State University Extension.</li>
+<li>Hale, E., Roueche, J. &amp; Shirley, L. (2016). <a href="https://extension.usu.edu/research/principles-of-design" target="_blank" rel="noopener">Design Principles</a>. Utah State University Extension.</li>
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Vertical%E2%80%93horizontal_illusion" target="_blank" rel="noopener">Vertical–horizontal illusion</a>.</li>
+<li>Thompson, P. &amp; Mikellidou, K. (2011). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3485773" target="_blank" rel="noopener">Applying the Helmholtz illusion to fashion: horizontal stripes won't make you look fatter</a>. i-Perception 2(1), 69-76.</li>
+<li>Discover Interior Design. <a href="https://www.youtube.com/watch?v=KX2q4SS8VsQ" target="_blank" rel="noopener">How Lines Change Your Space Perception: Design Element of Line</a> (video).</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+<!-- ================= DEEL 2 TOETS ================= -->
+<section class="part" id="p2">
+<section id="g1">
+<div class="head"><h2>Lijnenkijker</h2><span class="step" id="s1"></span></div>
+<p id="q1" style="font-size:19px;margin:0 0 10px"></p>
+<div id="gb"></div>
+<div class="res" id="r1" hidden></div>
+</section>
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+</section>
+<p class="foot">Tekeningen in deze les zijn schematisch. Links openen de bron in een nieuw venster.</p>
+</div></main>
+
+<script>
+{
+const LES='EP1';
+const $=id=>document.getElementById(id);
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
+
+/* ---------- vraag-component (zelfde als K6) ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+/* ---------- kleurrekenen ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const gam=c=>{c=Math.max(0,Math.min(1,c));return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function fromLab([L,a,b]){
+  const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,ft=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);
+  const x=ft(fx)*.95047,y=ft(fy),z=ft(fz)*1.08883;
+  return [3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(gam);
+}
+const lch=(L,C,h)=>fromLab([L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)]);
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const Y=rgb=>{const [r,g,b]=rgb.map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`;
+const grey=rgb=>{const v=gam(Y(rgb)/100);return [v,v,v]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---------- kaartspel: tikken of vegen ---------- */
+function cards(el,items,labels,onDone){
+  let i=0,good=0;
+  function show(){
+    const it=items[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 8px">Kaart ${i+1} van ${items.length} · veeg naar links of rechts, of tik</p><div class="card" id="cd">${it.t}</div><div class="three">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><div class="res" id="cr" hidden></div>`;
+    const cd=el.querySelector('#cd');let x0=null;
+    cd.onpointerdown=e=>{x0=e.clientX};
+    cd.onpointermove=e=>{if(x0!==null)cd.style.transform=`translateX(${(e.clientX-x0)/3}px) rotate(${(e.clientX-x0)/40}deg)`};
+    cd.onpointerup=cd.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;cd.style.transform='';if(Math.abs(dx)>70)pick(dx<0?0:labels.length-1)};
+    el.querySelectorAll('.three button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  }
+  function pick(k){
+    const it=items[i],ok=k==it.a;if(ok)good++;
+    el.querySelectorAll('.three button').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j==it.a)b.classList.add('on')});
+    const r=el.querySelector('#cr');
+    r.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Het is: '+labels[it.a].toLowerCase()}</b><p>${it.e}</p><div class="row" style="margin-top:10px"><button class="go" id="cn">${i<items.length-1?'Volgende kaart':'Verder'}</button></div>`;
+    r.hidden=false;
+    el.querySelector('#cn').onclick=()=>{if(i<items.length-1){i++;show()}else onDone(good,items.length)};
+  }
+  show();
+}
+
+/* ---------- begripsvragen en eindscherm ---------- */
+let iq=0,score=0,order=[],seen=new Set();
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  tell({type:'learned',firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+
+/* ---------- spelmotor voor de basisdomeinen (EP, OT, MR) ----------
+   Elke ronde heeft een type t:
+   opts  : vis (svg/html) + knoppen o[], juiste index a
+   ab    : twee figuren A en B (svg-strings), ans 'a'|'b'|'n', optioneel n (label derde knop)
+   slide : draw(v) geeft svg, min,max,step,start, target, tol, unit, fmt(v)
+   tap   : svg met elementen data-o="id", ok = id of [ids]
+   order : items[] in juiste volgorde; worden geschud getoond, tik in volgorde
+   Alle rondes hebben q (vraag) en why (uitleg). */
+let GR=[],gi=0,ggood=0;
+function game(R){GR=R;gi=0;ggood=0;gload()}
+function gload(){
+  const r=GR[gi];
+  $('s1').textContent=`Ronde ${gi+1} van ${GR.length}`;
+  $('q1').innerHTML=r.q;$('r1').hidden=true;
+  const b=$('gb');b.innerHTML='';
+  GT[r.t||'opts'](b,r,gdone);
+}
+function gdone(ok,extra){
+  const r=GR[gi];if(ok)ggood++;
+  $('r1').innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Net niet'}</b>${extra||''}<p>${r.why}</p><div class="row" style="margin-top:10px"><button class="go" id="n1">${gi<GR.length-1?'Volgende ronde':'Naar de begripsvragen'}</button></div>`;
+  $('r1').hidden=false;
+  $('n1').onclick=()=>{if(gi<GR.length-1){gi++;gload();scrollTo({top:0})}else startQ()};
+}
+function lock(bs,right,picked){bs.forEach((y,j)=>{y.disabled=true;y.style.opacity=1;if(j==right)y.classList.add('right');else if(y==picked)y.classList.add('wrong')})}
+const GT={
+  opts(b,r,cb){
+    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${r.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div>`;
+    const bs=[...b.querySelectorAll('.opts button')];
+    bs.forEach(x=>x.onclick=()=>{lock(bs,r.a,x);cb(+x.dataset.i==r.a)});
+  },
+  ab(b,r,cb){
+    const sw=Math.random()<.5,A=sw?r.B:r.A,B=sw?r.A:r.B,right=r.ans=='n'?'n':((r.ans=='a')!=sw?'a':'b');
+    const ks=[['a','A'],['b','B']];if(r.n)ks.push(['n',r.n]);
+    b.innerHTML=`<div class="ab"><figure>${A}<figcaption>A</figcaption></figure><figure>${B}<figcaption>B</figcaption></figure></div><div class="opts three">${ks.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')}</div>`;
+    const bs=[...b.querySelectorAll('.opts button')];
+    bs.forEach(x=>x.onclick=()=>{lock(bs,ks.findIndex(k=>k[0]==right),x);cb(x.dataset.k==right)});
+  },
+  slide(b,r,cb){
+    const f=r.fmt||(v=>v+' '+(r.unit||''));
+    b.innerHTML=`<div class="fig" id="sv">${r.draw(r.start)}</div><p class="val" id="sval">${f(r.start)}</p><input type="range" id="sr" min="${r.min}" max="${r.max}" step="${r.step}" value="${r.start}" aria-label="schuif"><div class="row" style="justify-content:flex-end"><button class="go" id="sok">Kies deze waarde</button></div>`;
+    const s=$('sr');
+    s.oninput=()=>{const v=+s.value;$('sv').innerHTML=r.draw(v);$('sval').textContent=f(v)};
+    $('sok').onclick=()=>{const v=+s.value,ok=Math.abs(v-r.target)<=r.tol;s.disabled=true;$('sok').disabled=true;
+      $('sv').innerHTML=r.draw(v,r.target);
+      cb(ok,`<p>Jouw keuze: <b>${f(v)}</b> · richtwaarde: <b>${r.show||f(r.target)}</b></p>`)};
+  },
+  tap(b,r,cb){
+    b.innerHTML=`<div class="fig tapfig">${r.svg}</div>`;
+    const ok=[].concat(r.ok),els=[...b.querySelectorAll('[data-o]')];let done=false;
+    els.forEach(e=>{e.style.cursor='pointer';e.onclick=()=>{if(done)return;done=true;
+      const good=ok.includes(e.dataset.o);
+      els.forEach(x=>{if(ok.includes(x.dataset.o))x.classList.add('isok');else if(x==e)x.classList.add('isno')});
+      cb(good)}});
+  },
+  order(b,r,cb){
+    const idx=shuf(r.items.map((_,i)=>i));let seq=[];
+    b.innerHTML=`<p class="sub" style="margin:0 0 8px">Tik de stappen aan in de goede volgorde. Tik nog een keer om terug te nemen.</p><div class="opts" id="ol">${idx.map(i=>`<button data-i="${i}"><span class="num"></span>${r.items[i]}</button>`).join('')}</div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="go" id="ook" disabled>Controleer</button></div>`;
+    const bs=[...b.querySelectorAll('#ol button')];
+    const paint=()=>{bs.forEach(x=>{const p=seq.indexOf(+x.dataset.i);x.querySelector('.num').textContent=p<0?'':(p+1)+'.';x.classList.toggle('on2',p>=0)});$('ook').disabled=seq.length<r.items.length};
+    bs.forEach(x=>x.onclick=()=>{const i=+x.dataset.i,p=seq.indexOf(i);if(p<0)seq.push(i);else seq.splice(p,1);paint()});
+    $('ook').onclick=()=>{bs.forEach(x=>x.disabled=true);$('ook').disabled=true;
+      const good=seq.every((v,k)=>v==k);
+      bs.forEach(x=>{const i=+x.dataset.i;x.style.opacity=1;x.classList.add(seq.indexOf(i)==i?'right':'wrong')});
+      cb(good,good?'':`<p>De goede volgorde:</p><ol>${r.items.map(t=>`<li>${t}</li>`).join('')}</ol>`)};
+  }
+};
+
+/* ================= les EP1 ================= */
+const INK='#3b3a36',W='#efe9df',WD='#d9cfbf';
+const lines=()=>`<g stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"><path d="M50 15V105"/><path d="M110 60H190"/><path d="M220 105L300 15"/><path d="M320 100Q360 0 390 100"/></g>`;
+const invT=(h=150,w=150)=>`<g stroke="${INK}" stroke-width="5" stroke-linecap="round"><path d="M${200-w/2} 190H${200+w/2}"/><path d="M200 190V${190-h}"/></g>`;
+const stripes=(dir,n=9)=>{let s='';for(let i=0;i<n;i++){const p=20+i*160/(n-1);s+=dir=='h'?`<path d="M20 ${p}H180"/>`:`<path d="M${p} 20V180"/>`}return `<g stroke="${INK}" stroke-width="7">${s}</g>`};
+function wall(o){ // o: curtains 'ceil'|'win', shelf 'low'|'tall', planks 'h'|'v'
+  let s=`<rect x="0" y="0" width="400" height="220" fill="${W}"/><rect x="0" y="200" width="400" height="20" fill="${WD}"/>`;
+  if(o.planks=='h')for(let y=30;y<200;y+=22)s+=`<path d="M0 ${y}H400" stroke="#0001" stroke-width="2"/>`;
+  if(o.planks=='v')for(let x=20;x<400;x+=26)s+=`<path d="M${x} 0V200" stroke="#0001" stroke-width="2"/>`;
+  s+=`<rect x="150" y="${o.win||60}" width="100" height="80" fill="#cfe0e8" stroke="${INK}" stroke-width="3"/>`;
+  if(o.curtains=='ceil')s+=`<rect x="120" y="4" width="22" height="196" fill="#b9a58a"/><rect x="258" y="4" width="22" height="196" fill="#b9a58a"/><path d="M110 4H290" stroke="${INK}" stroke-width="3"/>`;
+  if(o.curtains=='win')s+=`<rect x="128" y="50" width="20" height="110" fill="#b9a58a"/><rect x="252" y="50" width="20" height="110" fill="#b9a58a"/><path d="M120 50H280" stroke="${INK}" stroke-width="3"/>`;
+  if(o.shelf=='low')s+=`<rect x="20" y="160" width="360" height="40" fill="#8a7259"/><path d="M20 172H380" stroke="#0003" stroke-width="2"/>`;
+  if(o.shelf=='tall')s+=`<rect x="20" y="30" width="60" height="170" fill="#8a7259"/><rect x="320" y="30" width="60" height="170" fill="#8a7259"/>`;
+  if(o.lamp)s+=`<path d="M300 200V60" stroke="${INK}" stroke-width="4"/><circle cx="300" cy="55" r="14" fill="#e8c77a"/>`;
+  return `<svg viewBox="0 0 400 220">${s}</svg>`;
+}
+$('d1a').innerHTML=lines();
+$('d1b').innerHTML=invT();
+$('d1c').innerHTML=`<rect width="200" height="200" fill="${W}"/>`+stripes('h');
+$('d1d').innerHTML=`<rect width="200" height="200" fill="${W}"/>`+stripes('v');
+$('d1e').outerHTML=`<div class="ab">${wall({planks:'h',shelf:'low',win:70})}${wall({planks:'v',shelf:'tall',curtains:'ceil'})}</div>`;
+
+quiz($('mq1'),{lab:'Even testen',
+  q:'In welke figuur is de verticaal-horizontaalillusie het sterkst?',
+  o:['Een omgekeerde T','Een L','Twee losse lijnen naast elkaar'],a:0,
+  w:[,'De L geeft wel een effect, maar minder dan de omgekeerde T.','Het effect is het sterkst als de verticale lijn de horizontale in tweeën deelt.'],
+  e:'In de omgekeerde T deelt de verticale lijn de horizontale; dat versterkt het effect.'});
+
+quiz($('mq2'),{lab:'Even testen',
+  q:'Volgens het onderzoek van Thompson en Mikellidou: welk vierkant lijkt hoger?',
+  o:['Het vierkant met verticale strepen','Het vierkant met horizontale strepen','Ze lijken even hoog'],a:1,
+  w:['Dat is de populaire regel, maar de metingen wezen de andere kant op.',,'Er was een duidelijk verschil van gemiddeld 7%.'],
+  e:'De Helmholtz-illusie: horizontale strepen laten een vlak hoger en smaller lijken. Voor kamers is dit niet getest.'});
+
+const ROUNDS=[
+ {t:'opts',q:'Welke lijn is langer?',vis:`<svg viewBox="0 0 400 220">${invT()}</svg>`,o:['De verticale','De horizontale','Even lang'],a:2,
+  why:'Ze zijn precies even lang. De verticale lijkt langer: de verticaal-horizontaalillusie, het sterkst in deze omgekeerde T.'},
+ {t:'ab',q:'Welk vlak lijkt voor de meeste mensen hoger?',A:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="${W}"/>${stripes('h')}</svg>`,B:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="${W}"/>${stripes('v')}</svg>`,ans:'a',n:'Even hoog',
+  why:'Het horizontaal gestreepte vlak (de Helmholtz-illusie). Thompson en Mikellidou maten gemiddeld 7,1% verschil.'},
+ {t:'opts',q:'Welke lijnrichting overheerst in deze wand?',vis:wall({planks:'h',shelf:'low',win:70}),o:['Verticaal','Horizontaal','Diagonaal'],a:1,
+  why:'De lange lage kast en de liggende planken lopen over de hele breedte door. De langste doorlopende lijnen bepalen de dominante richting.'},
+ {t:'ab',q:'Volgens de ontwerpregel: welke wand oogt hoger?',A:wall({curtains:'ceil'}),B:wall({curtains:'win'}),ans:'a',n:'Geen verschil',
+  why:'Kamerhoge gordijnen vlak onder het plafond trekken een lange verticale lijn. Dit is een vuistregel uit de praktijk; de verticaal-horizontaalillusie maakt hem aannemelijk, gemeten in kamers is hij niet.'},
+ {t:'opts',q:'Welke werking schrijft de ontwerppraktijk toe aan diagonale lijnen, zoals een trap of een visgraatvloer?',card:'Diagonaal',o:['Rust en ontspanning','Beweging en dynamiek','Waardigheid en hoogte'],a:1,
+  why:'Diagonalen staan in de ontwerpleer voor beweging en actie. Rust hoort bij horizontaal, waardigheid en hoogte bij verticaal.'},
+ {t:'opts',q:'Een stylist zegt: "Neem verticaal streepbehang, dan lijkt je lage kamer zeker hoger." Wat is het beste antwoord?',o:['Klopt, dat is aangetoond','Niet zeker: bij vlakken werkt het juist andersom en in kamers is het niet getest','Klopt niet: strepen hebben nooit effect'],a:1,
+  why:'Thompson en Mikellidou vonden bij vlakken en figuren het omgekeerde van de regel. Voor behang in een kamer is het niet onderzocht, dus de bewering is niet beslecht.'}
+];
+
+const Q=[
+ {q:'Wat is een impliciete lijn?',
+  o:['Een lijn die het oog trekt tussen losse punten, zoals een rij lijsten','Een lijn die alleen op de bouwtekening staat','Een gebogen lijn'],a:0,
+  w:[,'Dat bedoelen we niet: impliciete lijnen zie je in de kamer zelf.','Een impliciete lijn kan recht of gebogen zijn.'],
+  e:'Het oog verbindt punten die op een rij staan tot een lijn, ook al is er geen lijn getekend.'},
+ {q:'Welke werking koppelt de ontwerppraktijk aan horizontale lijnen?',
+  o:['Rust en breedte','Hoogte en statigheid','Beweging'],a:0,
+  w:[,'Dat hoort bij verticale lijnen.','Dat hoort bij diagonale lijnen.'],
+  e:'Horizontaal staat voor rust, ontspanning en breedte. Dit is een ontwerpregel, geen meetresultaat.'},
+ {q:'Welk label past bij de verticaal-horizontaalillusie?',
+  o:['Onderbouwd','Ontwerpregel','Weerlegd'],a:0,
+  w:[,'Het is geen vuistregel uit de praktijk maar een gemeten waarnemingseffect.','Het effect is herhaaldelijk aangetoond.'],
+  e:'Een verticale lijn lijkt langer dan een even lange horizontale. Dat is in veel onderzoeken gevonden.'},
+ {q:'Wat vonden Thompson en Mikellidou over strepen?',
+  o:['Horizontale strepen laten een vlak hoger en smaller lijken','Verticale strepen maken alles hoger','Strepen hebben geen effect'],a:0,
+  w:[,'Dat is de populaire regel; hun metingen wezen de andere kant op.','Er was een effect van gemiddeld 7% bij vierkanten.'],
+  e:'De Helmholtz-illusie: een horizontaal gestreept vlak lijkt hoger. Getest met vlakken, figuren en kleding, niet met kamers.'},
+ {q:'Hoe bepaal je de dominante lijnrichting in een kamer?',
+  o:['Tel alle lijnen, ook de kleine','Kijk naar de langste en meest doorlopende lijnen','Kijk alleen naar het plafond'],a:1,
+  w:['Korte lijnen tellen minder mee.',,'Het plafond is maar één vlak.'],
+  e:'Lange doorlopende lijnen, zoals een vensterbank of een rij kasten, zetten de toon.'},
+ {q:'Waarom zijn illusies uit platte plaatjes niet zonder meer toe te passen op kamers?',
+  o:['Omdat echte ruimtes driedimensionaal zijn en effecten daar kunnen omdraaien','Omdat illusies alleen bij kinderen werken','Omdat kamers altijd wit zijn'],a:0,
+  w:[,'Volwassenen zien ze ook.','Dat heeft er niets mee te maken.'],
+  e:'Bij echte cilinders draaide het strepeneffect deels om. Wat op papier werkt, moet in een kamer apart getest worden.'}
+];
+const TIP='Onthoud: de langste doorlopende lijnen bepalen het karakter; populaire strepenregels zijn niet betrouwbaar.';
+const SUMMARY=()=>`In het spel had je <b>${ggood} van ${GR.length}</b> goed.`;
+const RESET=()=>game(ROUNDS);
+game(ROUNDS);
+}
+</script>
+</body>
+</html>

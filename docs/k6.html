@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les K6: Simultaancontrast</title>
+<meta name="claude:search" content="Proefles uit een leerapp over interieurontwerp: simultaancontrast, het effect dat een kleur anders oogt door de kleuren eromheen. Deel 1 is theorie in korte blokken met kleurdemo's, mini-vragen, videoverwijzingen en bronnen; deel 2 is een toets met het schuifspel 'Gelijk of niet?' en begripsvragen met uitleg. Gemaakt voor bediening op een tablet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}.terug:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#K">&larr; Overzicht Kleur</a>
+<p class="sub">Kleur · les K6 · ongeveer 15 minuten</p>
+<h1>Simultaancontrast</h1>
+<p class="sub">Waarom dezelfde kleur er naast een andere kleur anders uitziet.</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+
+<!-- ================= DEEL 1 THEORIE ================= -->
+<section class="part show" id="p1">
+
+<div class="sum">
+<h2>In het kort</h2>
+<ol>
+<li>Een kleur oogt anders door de kleuren die ernaast of eromheen staan. De kleur zelf verandert niet, alleen je waarneming.</li>
+<li>De omgeving duwt een kleur van zich af: lichter op donker, donkerder op licht, richting de tegenkleur van de buur, en grijzer naast fel.</li>
+<li>Beoordeel een kleur daarom altijd groot en op de plek waar hij komt, naast de echte vloer, meubels en wanden.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 6</span>
+<h3>Eén grijs, twee grijzen</h3>
+<p>Hieronder staat twee keer precies hetzelfde grijs. Op zwart lijkt het lichter, op wit donkerder. Dit heet <b>simultaancontrast</b>: een kleur verandert van uiterlijk door de kleuren die er tegelijk naast of omheen staan. "Simultaan" betekent gelijktijdig: het gaat om kleuren die je op hetzelfde moment ziet.</p>
+<p>Drie dingen zijn belangrijk om te onthouden:</p>
+<ul>
+<li><b>De kleur zelf verandert niet.</b> De verf, stof of het pigment blijft gelijk; alleen je waarneming verschuift.</li>
+<li><b>Het werkt altijd en bij iedereen.</b> Ook als je het weet, zie je het nog steeds. Kennis helpt je alleen om er rekening mee te houden.</li>
+<li><b>Het werkt in twee richtingen.</b> Twee kleuren naast elkaar beïnvloeden elkaar allebei, al trekt het grootste en sterkste vlak het meest.</li>
+</ul>
+<div class="demo" id="d1"><div style="background:#151515"><i style="background:#7a7a7a"></i></div><div style="background:#f2f2f0"><i style="background:#7a7a7a"></i></div></div>
+<button id="d1b">Haal de achtergrond weg</button>
+</article>
+
+<article class="blk">
+<span class="n">2 van 6</span>
+<h3>Ontdekt in een tapijtweverij</h3>
+<p>De Franse scheikundige Michel-Eugène Chevreul leidde de ververij van de Gobelins, de Parijse tapijtweverij van het Franse hof. Wevers klaagden dat zijn zwarte wol flets was. Chevreul vond geen fout in de verf. Het zwart oogde slap door de kleuren eromheen, zoals blauw en violet:</p>
+<p><q>the want of vigour alleged against the blacks was owing to the colours contiguous to them</q></p>
+<p>In 1839 publiceerde hij zijn wet van het simultaancontrast. De kern: <q>When two contiguous colours are seen at the same time, they appear as dissimilar as possible</q>. Twee kleuren naast elkaar lijken dus zo veel mogelijk van elkaar te verschillen. Chevreul schreef erbij dat dit zowel de kleurtoon als de lichtheid betreft.</p>
+<p>Zijn boek ging uitdrukkelijk ook over toepassingen: de volledige titel noemt onder meer schilderkunst, de decoratie van gebouwen, tapijtweven, behang en kleding. De ontdekking kwam dus uit de praktijk van textiel en interieur, niet uit een laboratorium.</p>
+<p class="cite">Chevreul, The Laws of Contrast of Colour, Engelse vertaling J. Spanton, 1861 · Penn State University Libraries</p>
+<a class="more" href="https://exhibitions.psu.edu/s/sad-purple-and-mauve/page/contrasting-colors" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">3 van 6</span>
+<h3>De omgeving duwt een kleur weg</h3>
+<p>Het effect werkt in drie richtingen. Links en rechts staat in elk paar hetzelfde middenvlak.</p>
+<div class="trio">
+<div><div class="pp"><div style="background:#1a1a1a"><i style="background:#8c857c"></i></div><div style="background:#ecebe8"><i style="background:#8c857c"></i></div></div><small>Licht-donker</small></div>
+<div><div class="pp"><div style="background:#2f8a3a"><i style="background:#9a9590"></i></div><div style="background:#e26a1e"><i style="background:#9a9590"></i></div></div><small>Kleurtoon</small></div>
+<div><div class="pp"><div style="background:#c8302e"><i style="background:#a86a62"></i></div><div style="background:#8a8a8a"><i style="background:#a86a62"></i></div></div><small>Verzadiging</small></div>
+</div>
+<ul>
+<li><b>Licht-donker:</b> op een donkere omgeving lijkt een kleur lichter, op een lichte donkerder.</li>
+<li><b>Kleurtoon:</b> een kleur schuift naar de tegenkleur (complementaire kleur) van zijn omgeving. De tegenkleur is de kleur die op de kleurcirkel recht tegenover ligt: rood en groen, blauw en oranje, geel en violet. Grijs op groen krijgt daardoor een rozige zweem, grijs op oranje een blauwige.</li>
+<li><b>Verzadiging:</b> naast een felle kleur oogt een kleur grijzer, naast grijs juist kleuriger.</li>
+</ul>
+<p>Vaak gebeuren deze drie tegelijk, en bij beide kleuren. Resene geeft een voorbeeld: naast een licht, dof rood oogt een donker, fel geel donkerder, feller en groener. Het rood oogt tegelijk lichter, doffer en blauwer.</p>
+<p><b>Het effect wordt sterker</b> bij:</p>
+<ul>
+<li>een klein vlak in een groot vlak;</li>
+<li>tegengestelde kleurtonen, of tonen die er dicht bij liggen;</li>
+<li>kleuren die ongeveer even licht zijn;</li>
+<li>een felle, zuivere omgevingskleur en sterk licht;</li>
+<li>vlakken die direct tegen elkaar liggen, zonder lijn ertussen.</li>
+</ul>
+<p><b>Het effect wordt zwakker</b> bij een groot licht-donkerverschil, als de omgevingskleur gedempter is, als beide vlakken even groot zijn, of als een lijn of rand de vlakken scheidt. Zo'n rand werkt als een pauze voor het oog.</p>
+<p>Twee felle kleuren van tegengestelde temperatuur, zoals rood en blauwgroen, die even licht zijn, kunnen op hun grens zelfs lijken te trillen. Op een poster is dat een bewust effect; in een woonruimte oogt het meestal onrustig.</p>
+<p class="cite">Champlin, Color Theory and Composition, Rio Hondo College (LibreTexts) · Resene, Relatively speaking</p>
+<a class="more" href="https://human.libretexts.org/Courses/Rio_Hondo_College/Color_Theory_and_Composition/07%3A_Color_Perception/7.02%3A_Understanding_Simultaneous_Contrast" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq1"></div>
+
+<article class="blk">
+<span class="n">4 van 6</span>
+<h3>Albers: kleur bedriegt</h3>
+<p>Kunstenaar en docent Josef Albers maakte van dit effect een lesmethode. Zijn boek <i>Interaction of Color</i> (Yale University Press, 1963) begint met: <q>In visual perception a color is almost never seen as it really is</q>.</p>
+<p>Zijn bekendste oefening: laat één kleur eruitzien als twee kleuren, alleen door de achtergrond te kiezen. Het kan ook andersom: twee verschillende kleuren lijken gelijk. Albers noemde kleur het meest relatieve medium in de kunst. Hij vond kleurcirkels en vaste regels weinig waard en liet studenten in een reeks oefeningen, van eenvoudig naar complex, zelf kijken en vergelijken.</p>
+<p>De les voor het interieur: een kleurnaam of kleurcode zegt alleen wat de verf <i>is</i>, niet hoe hij in jouw kamer <i>oogt</i>. Twee kamers met dezelfde wandverf kunnen er anders uitzien door de vloer, de meubels en de kleuren ernaast.</p>
+<p class="cite">Josef &amp; Anni Albers Foundation</p>
+<a class="more" href="https://www.albersfoundation.org/alberses/teaching/interaction-of-color" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>Teaching Josef Albers' Interaction of Color</b>
+<span class="meta">Anoka Faruqee (Yale School of Art) · kanaal Yale Press</span><br>
+<span class="chk">Korte video, helemaal kijken</span><br>
+<a href="https://www.youtube.com/watch?v=hYn3Ou8L3o0" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">5 van 6</span>
+<h3>Fijn patroon: het omgekeerde effect</h3>
+<p>Bij heel kleine vlakjes gebeurt het tegenovergestelde. Hetzelfde rood oogt tussen dunne zwarte lijntjes donkerder en tussen witte lijntjes lichter. De kleuren mengen in je oog naar elkaar toe. Dit heet <b>assimilatie</b> of het <b>Bezold-effect</b>, naar de Duitse meteoroloog Wilhelm von Bezold.</p>
+<div class="stripes">
+<div style="background:repeating-linear-gradient(90deg,#c0392b 0 7px,#111 7px 9px)"></div>
+<div style="background:repeating-linear-gradient(90deg,#c0392b 0 7px,#fff 7px 9px)"></div>
+</div>
+<p>Vuistregel: grote vlakken naast elkaar geven contrast, kleine vlakken door elkaar geven assimilatie. Een stof of behang met een fijn patroon oogt van een afstand dus meer als een menging van zijn kleuren.</p>
+<p class="cite">Wikipedia, Bezold effect (met verwijzing naar Albers, Interaction of Color)</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Bezold_effect" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">6 van 6</span>
+<h3>Wat betekent dit in huis?</h3>
+<ul>
+<li><b>Beoordeel verf op de wand waar hij komt,</b> niet in de winkel tussen honderd andere stalen.</li>
+<li><b>Gebruik een groot staal.</b> Verffabrikant Resene adviseert een vel A2 in twee lagen, met rondom ongeveer 2 cm onbeschilderd, zodat de huidige wandkleur er niet tegenaan drukt. Bekijk het op verschillende plekken en tijden van de dag.</li>
+<li><b>Een wand kleurt alles wat ervoor staat.</b> Een beige bank voor een diepblauwe wand oogt warmer en geler; voor een okergele wand oogt dezelfde bank koeler.</li>
+<li><b>Een wand kleurt ook de vloer en het hout.</b> Een eikenhouten vloer naast een blauwgrijze wand oogt warmer en oranjer dan naast een terracotta wand.</li>
+<li><b>Wil je een kleur rustig houden?</b> Zet hem naast kleuren met een duidelijk licht-donkerverschil, kies een gedemptere buurkleur of scheid de vlakken met een plint, lijst of rand.</li>
+<li><b>Wil je een accent juist laten opvallen?</b> Zet het klein in een groot vlak van de tegenkleur, bijvoorbeeld een oranje fauteuil voor een blauwe wand.</li>
+<li><b>Licht telt mee.</b> Ook de lichtkleur en het tijdstip veranderen hoe een kleur oogt. Dat komt aan bod in les K8.</li>
+</ul>
+<p class="cite">Resene (verffabrikant), blackwhite magazine 09, Relatively speaking</p>
+<a class="more" href="https://www.resene.co.nz/blackwhitemag/09-relatively-speaking.htm" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<details>
+<summary>Verdieping: waarom gebeurt dit? <span class="flag">Niet beslecht</span></summary>
+<div>
+<p>Dat het effect bestaat, staat vast. Hoe het precies ontstaat in oog en brein, is nog niet volledig bekend. Er zijn van oudsher twee verklaringen.</p>
+<ul>
+<li><b>In de zenuwcellen (Ewald Hering).</b> Cellen in netvlies en hersenen remmen hun buren af. Een lichte omgeving dempt het signaal van het vlak ernaast, dat daardoor donkerder lijkt. Dit mechanisme heet nu laterale inhibitie.</li>
+<li><b>In de interpretatie (Hermann von Helmholtz).</b> Het brein probeert de invloed van de verlichting weg te rekenen. De omgeving wordt mede gelezen als informatie over het licht, en het vlak wordt daarvoor gecorrigeerd.</li>
+</ul>
+<p>Een open leerboek van de University of Minnesota noemt laterale inhibitie als enige verklaring onvoldoende. Bij White's illusie gaat het effect de andere kant op dan die verklaring voorspelt. Daar speelt mee bij welk vlak je brein een grijs stukje laat horen.</p>
+<p class="cite">Olman, Introduction to Sensation and Perception, par. 10.4 (2022, CC BY 4.0) · McDermott, MIT 9.35 Perception, college 12 (2024)</p>
+<a class="more" href="https://open.lib.umn.edu/sensationandperception/chapter/simultaneous-contrast/" target="_blank" rel="noopener">Verder lezen</a>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>12: Lightness Perception, Color Perception</b>
+<span class="meta">Josh McDermott · MIT OpenCourseWare, CC BY-NC-SA</span><br>
+<span class="chk">Lang college: simultaancontrast komt in de eerste ±10 minuten</span><br>
+<a href="https://www.youtube.com/watch?v=uv2vYLFCgX0" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+<h3 style="margin-top:20px">Verwant</h3>
+<ul>
+<li>Johannes Itten nam simultaancontrast op als een van zijn zeven kleurcontrasten (les K5).</li>
+<li>Staar je eerst naar rood en daarna naar wit, dan zie je een groenig nabeeld. Dat heet successief contrast: kleuren na elkaar in plaats van naast elkaar.</li>
+<li>In het spel hierna wordt het verschil gemeten in ΔE. Een verschil van ongeveer 2,3 is net zichtbaar (Sharma, Digital Color Imaging Handbook, 2003).</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Chevreul, M.E. (1839; Engelse vertaling J. Spanton 1861). <a href="https://gutenberg.org/ebooks/76939" target="_blank" rel="noopener">The Laws of Contrast of Colour</a>. Project Gutenberg.</li>
+<li>Penn State University Libraries. <a href="https://exhibitions.psu.edu/s/sad-purple-and-mauve/page/contrasting-colors" target="_blank" rel="noopener">Contrasting Colors</a>, tentoonstelling Sad Purple and Mauve.</li>
+<li>Champlin, L. <a href="https://human.libretexts.org/Courses/Rio_Hondo_College/Color_Theory_and_Composition/07%3A_Color_Perception/7.02%3A_Understanding_Simultaneous_Contrast" target="_blank" rel="noopener">Understanding Simultaneous Contrast</a>. Rio Hondo College, LibreTexts.</li>
+<li>Josef &amp; Anni Albers Foundation. <a href="https://www.albersfoundation.org/alberses/teaching/interaction-of-color" target="_blank" rel="noopener">Interaction of Color</a>.</li>
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Bezold_effect" target="_blank" rel="noopener">Bezold effect</a>.</li>
+<li>Resene (verffabrikant). <a href="https://www.resene.co.nz/blackwhitemag/09-relatively-speaking.htm" target="_blank" rel="noopener">Relatively speaking</a>, blackwhite 09.</li>
+<li>Olman, C. (red., 2022). <a href="https://open.lib.umn.edu/sensationandperception/chapter/simultaneous-contrast/" target="_blank" rel="noopener">Simultaneous Contrast</a>. University of Minnesota.</li>
+<li>McDermott, J. (2024). <a href="https://ocw.mit.edu/courses/9-35-perception-spring-2024/resources/mit9_35s24_lec12_1080p_mp4/" target="_blank" rel="noopener">Lightness Perception, Color Perception</a>. MIT OpenCourseWare 9.35.</li>
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Color_difference" target="_blank" rel="noopener">Color difference</a> (ΔE 2,3 als net zichtbaar verschil, naar Sharma 2003).</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+
+<!-- ================= DEEL 2 TOETS ================= -->
+<section class="part" id="p2">
+
+<section id="g1">
+<div class="head"><h2>Gelijk of niet?</h2><span class="step" id="s1"></span></div>
+<p id="q1" style="font-size:19px;margin:0 0 14px"></p>
+<div class="pair">
+<div><div class="panel" id="pl"><div class="patch" id="xl"></div></div><div class="lbl">Voorbeeld</div></div>
+<div><div class="panel" id="pr"><div class="patch" id="xr"></div></div><div class="lbl">Jouw kleur</div></div>
+</div>
+<div class="slide"><label for="sl" class="sub" id="sll"></label><input type="range" id="sl" min="0" max="1000" value="500"></div>
+<div class="row"><button class="go" id="done1">Klaar, dit is gelijk</button><button id="next1" hidden>Volgende ronde</button></div>
+<div class="res" id="r1" hidden></div>
+</section>
+
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+
+</section>
+
+<p class="foot">Kleuren op een scherm zijn een benadering; elk scherm toont ze iets anders. Het simultaancontrast zelf is wel echt. Video's zijn in deze voorvertoning niet in te sluiten en openen daarom op YouTube.</p>
+</div></main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);try{parent.postMessage({app:'leerapp',les:'K6',type:'seen'},'*')}catch(e){}};
+
+/* ---------- demo 1 ---------- */
+let d1=false;
+$('d1b').onclick=()=>{d1=!d1;const c=$('d1').children;c[0].style.background=d1?'#9a9a9a':'#151515';c[1].style.background=d1?'#9a9a9a':'#f2f2f0';$('d1b').textContent=d1?'Zet de achtergrond terug':'Haal de achtergrond weg'};
+
+/* ---------- vraag-component ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${q.w[i]||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+quiz($('mq1'),{lab:'Even testen',
+  vis:'<div class="demo" style="grid-template-columns:1fr;max-width:340px;margin:10px 0"><div style="background:#f2cf1d;aspect-ratio:3/2"><i style="background:#9b9b9b;width:28%"></i></div></div>',
+  q:'Het vlakje is neutraal grijs op een groot geel vlak. Welke zweem krijgt het grijs?',
+  o:['Een gelige zweem','Een blauwviolette zweem','Geen zweem, grijs blijft grijs'],a:1,
+  w:['Dat zou assimilatie zijn, en dat speelt alleen bij heel fijne patronen.',,'Ook neutraal grijs krijgt een zweem: die van de tegenkleur van zijn omgeving.'],
+  e:'De omgeving duwt het grijs naar de tegenkleur van geel: blauwviolet. Bij een groot vlak om een klein vlakje is dat effect het sterkst.'});
+
+quiz($('mq2'),{lab:'Even testen',
+  q:'Je houdt een staal lichtgrijs tegen je donkergroene wand. Hoe oogt het staal waarschijnlijk?',
+  o:['Lichter en iets rozig','Donkerder en iets groenig','Precies zoals het op de wand zal worden'],a:0,
+  w:[,'Een kleur schuift weg van zijn omgeving, niet ernaartoe. Donker maakt lichter, groen geeft een zweem van de tegenkleur.','De donkergroene wand verandert juist hoe je het staal ziet. Als de hele wand grijs is, verdwijnt dat groen.'],
+  e:'Donker eromheen maakt het staal lichter, groen eromheen geeft een zweem van de tegenkleur: rozig. Daarom adviseert Resene een staal met een witte rand.'});
+
+/* ---------- kleurrekenen (uit prototype) ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(Math.round).join(',')})`;
+
+/* ---------- spel: gelijk of niet ---------- */
+const R1=[
+ {q:'Dezelfde verf op een donkere en een lichte wand. Schuif tot het rechter vlak even licht lijkt als het linker.',
+  lab:'Lichter of donkerder',bgL:'#141414',bgR:'#f3f3f1',h:30,s:4,l:48,key:'l',min:22,max:78,
+  name:'licht-donkercontrast',why:'Op een donkere omgeving lijkt een kleur lichter, op een lichte omgeving donkerder. De meeste mensen maken het rechter vlak daarom te licht.'},
+ {q:'Dezelfde okerkleur naast oranje en naast blauw. Schuif tot de kleurtoon rechts gelijk lijkt aan links.',
+  lab:'Meer geel of meer rood',bgL:'#e8661c',bgR:'#2556b0',h:36,s:52,l:52,key:'h',min:6,max:66,
+  name:'kleurtooncontrast',why:'Een omgeving duwt de kleur ernaast richting haar tegenkleur. Naast oranje oogt oker koeler en geler, naast blauw warmer en oranjer.'},
+ {q:'Hetzelfde gedempte groen naast fel groen en naast grijs. Schuif tot de kleurkracht rechts gelijk lijkt.',
+  lab:'Grijzer of feller',bgL:'#14a33c',bgR:'#8b8b8b',h:110,s:22,l:50,key:'s',min:0,max:60,
+  name:'verzadigingscontrast',why:'Naast een felle versie van dezelfde kleur oogt een kleur grijzer; naast grijs oogt hij juist kleuriger.'}
+];
+let i1=0,sum1=0;
+function cur1(){const r=R1[i1],x={h:r.h,s:r.s,l:r.l};x[r.key]=r.min+(r.max-r.min)*$('sl').value/1000;return x}
+function paint1(){const x=cur1();$('xr').style.background=css(hsl(x.h,x.s,x.l))}
+function load1(){
+  const r=R1[i1];
+  $('s1').textContent=`Ronde ${i1+1} van ${R1.length}`;$('q1').textContent=r.q;$('sll').textContent=r.lab;
+  $('pl').style.background=r.bgL;$('pr').style.background=r.bgR;
+  $('xl').style.background=css(hsl(r.h,r.s,r.l));
+  const t=(r[r.key]-r.min)/(r.max-r.min),off=(Math.random()<.5?-1:1)*(.22+Math.random()*.15);
+  $('sl').value=Math.round(1000*Math.max(.02,Math.min(.98,t+off)));
+  $('sl').disabled=false;$('done1').hidden=false;$('next1').hidden=true;$('r1').hidden=true;paint1();
+}
+$('sl').oninput=paint1;
+$('done1').onclick=()=>{
+  const r=R1[i1],x=cur1(),d=dE(hsl(x.h,x.s,x.l),hsl(r.h,r.s,r.l));sum1+=d;
+  $('pl').style.background=$('pr').style.background='#808080';$('sl').disabled=true;
+  const verdict=d<2.3?'Vrijwel exact. De meeste mensen zitten er verder naast.':d<8?'Dichtbij, maar je ziet het verschil nu de achtergrond grijs is.':'Een flink verschil. Dat is precies het effect van de omgeving.';
+  $('r1').innerHTML=`<b class="big">Ze waren gelijk</b><p>Beide vlakken staan nu op hetzelfde grijs. Jouw kleur wijkt <b>ΔE ${d.toFixed(1)}</b> af van het voorbeeld; vanaf ongeveer 2,3 zie je een verschil. ${verdict}</p><p><b>Dit heet ${r.name}.</b> ${r.why}</p>`;
+  $('r1').hidden=false;$('done1').hidden=true;$('next1').hidden=false;
+  $('next1').textContent=i1<R1.length-1?'Volgende ronde':'Naar de begripsvragen';
+};
+$('next1').onclick=()=>{if(i1<R1.length-1){i1++;load1()}else{$('g1').hidden=true;$('g2').hidden=false;loadQ();scrollTo({top:0})}};
+load1();
+
+/* ---------- begripsvragen ---------- */
+const Q=[
+ {q:'Een beige bank staat voor een diepblauwe wand. Hoe oogt de bank?',
+  o:['Warmer en geler dan hij is','Koeler en blauwer dan hij is','Precies zoals in de showroom'],a:0,
+  w:[,'Een kleur schuift weg van zijn omgeving. Blauw eromheen duwt de bank naar de tegenkleur van blauw.','In de showroom stond de bank tussen andere kleuren, dus daar oogde hij ook anders.'],
+  e:'Blauw duwt de bank richting de tegenkleur: geel-oranje. De bank oogt daardoor warmer.'},
+ {q:'Wanneer is simultaancontrast het sterkst?',
+  o:['Twee even grote vlakken met een groot licht-donkerverschil','Een klein vlak in een groot vlak met een tegengestelde kleurtoon','Een fijn patroon van dunne lijntjes'],a:1,
+  w:['Een groot licht-donkerverschil dempt het kleurtooneffect juist.',,'Bij fijne patronen krijg je het omgekeerde: assimilatie, de kleuren mengen naar elkaar toe.'],
+  e:'Groot om klein en tegengestelde kleurtonen versterken het effect. Een groot licht-donkerverschil of een omlijning dempt het.'},
+ {q:'Een gordijnstof heeft dunne witte lijntjes over een rode grond. Hoe oogt het rood van een afstand?',
+  o:['Donkerder, door contrast met het wit','Lichter, door assimilatie met het wit','Hetzelfde'],a:1,
+  w:['Contrast speelt bij grote vlakken. Bij een fijn patroon mengen de kleuren juist naar elkaar toe.',,'Dunne lijntjes veranderen de totaalindruk wel: je oog mengt ze met de ondergrond.'],
+  e:'Dit is het Bezold-effect: bij fijne patronen schuift een kleur naar zijn buur toe, hier richting wit.'},
+ {q:'Hoe test je een verfkleur het betrouwbaarst?',
+  o:['Een klein staaltje direct op de huidige wand','Een groot vel (A2) in twee lagen, met een witte rand, op verschillende plekken en tijden','In de winkel onder een daglichtlamp'],a:1,
+  w:['Klein en direct tegen de oude kleur: dan beïnvloedt de huidige wand je oordeel sterk.',,'De winkel heeft ander licht en andere buren dan je kamer.'],
+  e:'Groot, geïsoleerd van de oude wandkleur, en bekeken in de echte ruimte op verschillende momenten (advies van verffabrikant Resene).'},
+ {q:'Chevreuls zwarte wol oogde flets. Wat was de oorzaak?',
+  o:['Slechte kleurstof','De kleuren ernaast, zoals blauw en violet','Vervaging door daglicht'],a:1,
+  w:['Chevreul vond juist geen fout in de verf.',,'Daar ging zijn onderzoek niet over; het lag aan de buurkleuren.'],
+  e:'Het zwart werd beïnvloed door de kleuren eromheen. Dat leidde tot zijn wet van het simultaancontrast (1839).'},
+ {q:'Waarover zijn onderzoekers het nog niet eens?',
+  o:['Of simultaancontrast echt bestaat','Hoe het effect precies in oog en brein ontstaat','Dat Chevreul het systematisch beschreef'],a:1,
+  w:['Het effect zelf is overtuigend aangetoond; dat heb je in het spel net zelf gezien.',,'Dat is goed gedocumenteerd.'],
+  e:'Laterale inhibitie in de zenuwcellen verklaart een deel, maar niet alles. Hoe zwaar interpretatie door het brein meeweegt, is nog onderwerp van onderzoek.'}
+];
+let iq=0,score=0,order=Q.map((_,i)=>i),seen=new Set(),tries=0;
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:'K6'},m),'*')}catch(e){}};
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{tries++;if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  const avg=sum1/R1.length;
+  tell({type:'learned',dE:+avg.toFixed(1),firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed; de andere heb je na een herkansing alsnog goed. In <i>Gelijk of niet?</i> zat je gemiddeld <b>ΔE ${avg.toFixed(1)}</b> naast de echte kleur.</p><p class="tip">Onthoud: een kleur bestaat in een interieur nooit los. Beoordeel hem groot en op zijn plek. De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{i1=0;sum1=0;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();$('g2').hidden=true;$('g1').hidden=false;load1();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+}
+</script>
+</body>
+</html>

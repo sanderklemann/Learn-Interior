@@ -1,0 +1,182 @@
+<!--meta
+num: BK2
+title: Absorptie: wat slokt geluid op?
+sub: Waarom tapijt en gordijnen de galm wegnemen, waarom de lage tonen blijven, en hoe je uitrekent hoeveel zacht materiaal een kamer nodig heeft.
+duur: 13
+search: Les uit een leerapp over interieurontwerp: geluidsabsorptie in woningen. Absorptiecoëfficiënt per materiaal en toonhoogte (tapijt, zware gordijnen, pleister, baksteen, houten vloer, multiplex op regels, marmer, akoestische plafondplaat), totale absorptie in sabin, lage tonen vragen grote absorbers. Geluidsvoorbeelden van galm in hoge en lage tonen. Toets: luister en kies, schuif met de formule van Sabine, kaarten vegen. Gemaakt voor bediening op een tablet.
+-->
+<section class="part show" id="p1">
+
+<div class="sum">
+<h2>In het kort</h2>
+<ol>
+<li>De <b>absorptiecoëfficiënt</b> α zegt welk deel van het geluid een oppervlak opslokt: 0 is alles terug, 1 is alles weg.</li>
+<li>Harde materialen (marmer, baksteen, pleister) halen 0,01-0,10. Tapijt en zware gordijnen 0,5-0,75, maar <b>alleen in de midden- en hoge tonen</b>.</li>
+<li>Lage tonen zijn lastig: daarvoor zijn grote absorbers nodig. Een houten paneel op regels doet daar relatief veel.</li>
+<li>Oppervlak × α opgeteld geeft de totale absorptie A. Met Sabine (les BK1) reken je de nagalm uit.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 4</span>
+<h3>Hoeveel slokt een oppervlak op?</h3>
+<p>Geluid dat een oppervlak raakt, wordt deels teruggekaatst en deels opgenomen. De <b>absorptiecoëfficiënt</b> α is het opgenomen deel, tussen 0 en 1.</p>
+<p>Vermenigvuldig je een oppervlak (in m²) met zijn α, dan krijg je zijn absorptie in m² sabin. Tel je dat op voor vloer, plafond, wanden en meubels, dan heb je de totale absorptie <b>A</b>: <q>the product Sa is the total absorption in sabins</q>.</p>
+<p>Voorbeeld: 20 m² tapijt met α 0,60 geeft 12 m² sabin.</p>
+<figure class="ph"><img src="img/bk2-f1.jpg" alt="Een geluiddode kamer" loading="lazy"><figcaption>Een geluiddode kamer: wanden, plafond en vloer vol wiggen van absorptiemateriaal slokken bijna alle geluid op. Het uiterste van absorptie. Foto: Applus+ IDIADA, CC BY-SA 3.0 de, via <a href="https://commons.wikimedia.org/wiki/File:Akustikkammer.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+<p class="cite">Wikipedia, Reverberation · Wikipedia, Absorption (acoustics)</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Absorption_(acoustics)" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>Sound Absorption Coefficient and Noise Reduction Coefficient</b>
+<span class="meta">kanaal Amber Book · 4:20</span><br>
+<span class="chk">Uitleg van de absorptiecoëfficiënt.</span><br>
+<a href="https://www.youtube.com/watch?v=ysdfoA-t1aA" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">2 van 4</span>
+<h3>De tabel <span class="flag">Onderbouwd</span></h3>
+<div id="bars"></div>
+<table class="t"><tr><th>Materiaal</th><th>125 Hz</th><th>500 Hz</th><th>2000 Hz</th></tr>
+<tr><td>Marmer</td><td>0,01</td><td>0,01</td><td>0,02</td></tr>
+<tr><td>Baksteen</td><td>0,03</td><td>0,03</td><td>0,05</td></tr>
+<tr><td>Pleister op beton</td><td>0,10</td><td>0,08</td><td>0,05</td></tr>
+<tr><td>Houten vloer</td><td>0,15</td><td>0,10</td><td>0,06</td></tr>
+<tr><td>Multiplex op regels</td><td>0,30</td><td>0,15</td><td>0,09</td></tr>
+<tr><td>Tapijt op beton</td><td>0,08</td><td>0,60</td><td>0,72</td></tr>
+<tr><td>Zware gordijnen</td><td>0,15</td><td>0,55</td><td>0,70</td></tr>
+<tr><td>Akoestische plafondplaat</td><td>0,80</td><td>0,90</td><td>0,90</td></tr></table>
+<p>125 Hz is een lage toon, 2000 Hz een hoge. De tabel in de bron loopt tot 2000 Hz.</p>
+<p class="cite">Wikipedia, Absorption (acoustics), tabel absorptiecoëfficiënten</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Absorption_(acoustics)" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq1"></div>
+
+<article class="blk">
+<span class="n">3 van 4</span>
+<h3>De lage tonen blijven</h3>
+<p>Kijk naar tapijt: 0,72 bij 2000 Hz, maar 0,08 bij 125 Hz. Gordijnen idem. Een kamer vol textiel klinkt daardoor niet meer scherp, maar de lage tonen galmen door. Luister:</p>
+<div class="lamps" id="demo">
+<button class="play" data-rt="1.2">▶ Galm in alle tonen</button>
+<button class="play" data-rt="1.2" data-low="1">▶ Galm alleen in lage tonen</button>
+<button class="play" data-rt="0">▶ Geen galm</button>
+</div>
+<p>Voor lage tonen geldt: <q>the lower the frequencies to be absorbed, the larger they must be</q>. Dunne lagen textiel zijn daarvoor te klein. In de tabel doet het houten paneel op regels het juist bij 125 Hz het best van de gewone materialen (0,30).</p>
+<p class="cite">Wikipedia, Absorption (acoustics) · geluid: computerstem met nagemaakte galm</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Absorption_(acoustics)" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">4 van 4</span>
+<h3>Rekenen aan een kamer</h3>
+<p>Een kale kamer van 5 × 4 m, 2,6 m hoog (52 m³), met houten vloer en pleisterwerk. Bij 500 Hz:</p>
+<table class="t"><tr><th>Oppervlak</th><th>m²</th><th>α</th><th>Sabin</th></tr>
+<tr><td>Houten vloer</td><td>20</td><td>0,10</td><td>2,0</td></tr>
+<tr><td>Plafond, pleister</td><td>20</td><td>0,08</td><td>1,6</td></tr>
+<tr><td>Wanden, pleister</td><td>47</td><td>0,08</td><td>3,7</td></tr>
+<tr><td><b>Totaal A</b></td><td></td><td></td><td><b>7,3</b></td></tr></table>
+<p>T = 0,161 × 52 / 7,3 ≈ <b>1,1 s</b>. Om naar ongeveer 0,5 s te gaan (les BK1) is ruim 16 m² sabin nodig: 9 meer. Elke m² tapijt of gordijn die een hard oppervlak bedekt, levert ongeveer 0,5 sabin op (0,6 min wat het harde oppervlak al deed). Dat is dus zo'n 18 m² textiel, of minder als ook bank en kasten meedoen.</p>
+<p>Voor 125 Hz verandert dat tapijt bijna niets.</p>
+<p class="cite">Berekening met de waarden uit de tabel en de formule van Sabine</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Reverberation" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>How to Calculate Reverberation Time in a Room</b>
+<span class="meta">kanaal Commercial Acoustics · 6:00</span><br>
+<span class="chk">Rekenvoorbeeld met de formule van Sabine.</span><br>
+<a href="https://www.youtube.com/watch?v=bMVDPkwzL8I" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<div class="mq" id="mq2"></div>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Absorption_(acoustics)" target="_blank" rel="noopener">Absorption (acoustics)</a>.</li>
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Reverberation" target="_blank" rel="noopener">Reverberation</a>.</li>
+<li>Amber Book. <a href="https://www.youtube.com/watch?v=ysdfoA-t1aA" target="_blank" rel="noopener">Sound Absorption Coefficient and Noise Reduction Coefficient</a> (video).</li>
+<li>Commercial Acoustics. <a href="https://www.youtube.com/watch?v=bMVDPkwzL8I" target="_blank" rel="noopener">How to Calculate Reverberation Time in a Room</a> (video).</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+
+<section class="part" id="p2">
+<section id="g1">
+<div class="head"><h2>Demp de kamer</h2><span class="step" id="s1"></span></div>
+<div id="game"></div>
+</section>
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+</section>
+<script>
+wirePlay($('demo'));
+(function(){const M=[['Marmer',.01,.02],['Pleister',.10,.05],['Houten vloer',.15,.06],['Multiplex op regels',.30,.09],['Tapijt',.08,.72],['Zware gordijnen',.15,.70]];
+let s=`<text x="250" y="22" class="sm" style="fill:var(--acc)">125 Hz (laag)</text><text x="560" y="22" class="sm" style="fill:var(--terra)">2000 Hz (hoog)</text>`;
+M.forEach((m,i)=>{const y=40+i*46;s+=`<text x="190" y="${y+26}" class="sm" style="text-anchor:end">${m[0]}</text><rect x="200" y="${y+4}" width="${m[1]*600}" height="16" style="fill:var(--acc)"/><rect x="200" y="${y+22}" width="${m[2]*600}" height="16" style="fill:var(--terra)"/>`});
+s+=`<line x1="200" y1="36" x2="200" y2="${40+M.length*46}" style="stroke:var(--ink)"/>`;
+$('bars').innerHTML=PL.svg('0 0 860 '+(50+M.length*46),s)})();
+
+quiz($('mq1'),{lab:'Even testen',
+  q:'Welk materiaal slokt bij 500 Hz het meeste geluid op?',
+  o:['Tapijt op beton','Pleister op beton','Houten vloer'],a:0,
+  w:[,'Pleister: 0,08.','Hout: 0,10.'],
+  e:'Tapijt: 0,60 bij 500 Hz.'});
+quiz($('mq2'),{lab:'Even testen',
+  q:'Je legt tapijt in een galmende kamer. De stem klinkt nu droog, maar een basgitaar bromt nog. Waarom?',
+  o:['Tapijt absorbeert lage tonen nauwelijks','Tapijt kaatst bas extra terug','De kamer is te klein'],a:0,
+  w:[,'Het absorbeert ze gewoon weinig (0,08 bij 125 Hz).','Kleiner volume geeft juist minder galm.'],
+  e:'Lage tonen vragen grote absorbers; tapijt is te dun.'});
+
+/* ---------- spel ---------- */
+const L=[
+ {q:'Kamer met kale wanden en marmeren vloer, of kamer met tapijt en gordijnen. Welke opname is de kamer met textiel?',play:[{t:'A',rt:1.4},{t:'B',rt:1.2,low:true}],o:['A','B'],a:1,
+  why:'In B galmen alleen nog de lage tonen: textiel neemt de hoge tonen weg, de lage niet.'},
+ {q:'Welke opname heeft galm in de hoge tonen, zoals een kamer met veel glas en tegels?',play:[{t:'A',rt:1.2,low:true},{t:'B',rt:1.2}],o:['A','B'],a:1,
+  why:'B klinkt helder en sissend na; A dof, met alleen lage galm.'}
+];
+const rt=x=>.161*52/(7.3+.5*x);
+const S=[
+ {q:'De kale kamer van 52 m³ (A = 7,3). Hoeveel m² tapijt of gordijn is nodig voor ongeveer 0,5 s bij 500 Hz?',min:0,max:40,step:1,v0:0,vb:'0 0 860 160',
+  lab:'Textiel',fmt:v=>v+' m² → '+rt(v).toFixed(2).replace('.',',')+' s',ok:[16,23],lo:'Te weinig textiel',hi:'Te veel textiel',
+  draw:v=>{const t=rt(v),w=Math.min(800,t/1.4*800);return `<rect x="30" y="50" width="800" height="40" rx="10" style="fill:var(--line)"/><rect x="30" y="50" width="${w}" height="40" rx="10" style="fill:${t>.6?'var(--terra)':'var(--acc)'}"/><line x1="${30+.5/1.4*800}" y1="35" x2="${30+.5/1.4*800}" y2="105" style="stroke:var(--ink);stroke-width:3"/><text x="${30+.5/1.4*800}" y="130" class="sm">0,5 s</text><text x="30" y="25" class="sm" style="text-anchor:start">nagalmtijd bij 500 Hz</text>`},
+  why:'Elke m² levert ongeveer 0,5 sabin. Voor 0,45-0,55 s is 16-23 m² nodig.'}
+];
+const LAB=['Kaatst terug','Slokt op'];
+const K=[
+ {t:'Marmeren vloer',a:0,e:'α 0,01.'},
+ {t:'Zware gordijnen, bij 2000 Hz',a:1,e:'α 0,70.'},
+ {t:'Tapijt, bij 125 Hz',a:0,e:'α 0,08: lage tonen gaan er bijna allemaal weer af.'},
+ {t:'Akoestische plafondplaat',a:1,e:'α 0,80-0,95.'},
+ {t:'Pleisterwand',a:0,e:'α rond 0,05-0,10.'}
+];
+let good1=0,tot1=0;
+function startGame(){chain($('game'),[
+  {title:'Luisteren',run:(el,d)=>listenRounds(el,L,d)},
+  {title:'Schuiven',run:(el,d)=>slideRounds(el,S,d)},
+  {title:'Kaarten',run:(el,d)=>cards(el,K,LAB,d)}],(g,t)=>{good1=g;tot1=t;startQ()})}
+
+const Q=[
+ {q:'Wat betekent α = 0,60?',o:['60% van het geluid wordt opgenomen','60% wordt teruggekaatst','Het materiaal is 60 cm dik'],a:0,
+  w:[,'Dat is 1 − α = 40%.','α is een verhouding, geen dikte.'],
+  e:'α is het deel van het geluid dat het oppervlak opneemt.'},
+ {q:'Hoe bereken je de totale absorptie A?',o:['Tel per oppervlak m² × α op','Tel alle α op','Neem de grootste α'],a:0,
+  w:[,'Een groter oppervlak doet meer; vermenigvuldig met m².','Alle oppervlakken tellen mee.'],
+  e:'A in m² sabin, de waarde in de formule van Sabine.'},
+ {q:'Waarom halen dunne textielmaterialen de lage tonen niet weg?',o:['Hoe lager de toon, hoe groter de absorber moet zijn','Lage tonen zijn zachter','Textiel kaatst lage tonen extra terug'],a:0,
+  w:[,'Lage tonen zijn niet zachter; ze worden minder opgenomen.','Ze gaan er gewoon weer af, niet extra.'],
+  e:'Tapijt: 0,08 bij 125 Hz.'},
+ {q:'Welk gewoon materiaal uit de tabel doet het bij 125 Hz het best?',o:['Multiplex op regels','Tapijt','Marmer'],a:0,
+  w:[,'Tapijt: 0,08.','Marmer: 0,01.'],
+  e:'Multiplex op regels: 0,30 bij 125 Hz.'}
+];
+const TIP='Onthoud: A = som van m² × α. Textiel dempt hoog, nauwelijks laag. Lage tonen vragen grote absorbers.';
+const SUMMARY=()=>`In het spel had je <b>${good1} van ${tot1}</b> goed.`;
+const RESET=()=>{startGame()};
+startGame();
+</script>

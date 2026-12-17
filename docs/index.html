@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interieur leren</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font:500 clamp(37px,5.8vw,55px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0}
+h2{font:500 clamp(26px,3.4vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 23px/1.2 'Cormorant Garamond',Georgia,serif;margin:0}
+p{margin:.45em 0}
+.sub{color:var(--mute)}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+.inv{background:var(--on);color:var(--acc);border-color:var(--on)}
+button:disabled{opacity:.45;cursor:default}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.week{display:flex;gap:8px;align-items:center}
+.week span{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--mute)}
+.week span.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.week span.now{border-color:var(--ink);color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:20px}
+.left{display:flex;flex-direction:column;gap:16px}
+.due,.nxt{border-radius:22px;padding:20px 24px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}
+.due{background:var(--acc);color:var(--on)}.due h3{color:inherit}
+.feat{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 24px;flex:1}.feat button{min-height:46px;font-size:15px;padding:0 16px}.lab2{font-size:13px;font-weight:600;border-radius:8px;padding:2px 9px;background:var(--line);color:var(--ink)}.lab2.g{background:var(--acc);color:var(--on)}.lab2.w{background:var(--terra);color:#1E1E1C}
+.nxt{background:var(--card);border:2px solid var(--line);grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:560px){.due,.nxt{grid-template-columns:minmax(0,1fr)}.due .n{text-align:left}}
+.due .n{font:500 58px/1 'Cormorant Garamond',Georgia,serif;min-width:1.2em;text-align:center}
+.due p{color:inherit;opacity:.9;margin:2px 0 0;font-size:15px}
+.side{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 22px}
+.mile{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.mile span{border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;color:var(--mute)}
+.mile span.got{border-color:var(--ok);color:var(--ok)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.dom{text-align:left;min-height:150px;padding:18px 20px;border-radius:20px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-weight:400}
+.dom h3{font-size:19px}
+.dom .st{font-size:14px;color:var(--mute)}
+.dom.lock{background:transparent;border-style:dashed}
+.dom.lock h3{color:var(--mute)}
+.dom.rec{border-color:var(--acc)}
+.segs{display:flex;gap:3px}
+.segs i{flex:1;height:10px;border-radius:3px;background:var(--line)}
+.segs i.g{background:var(--half)}.segs i.l{background:var(--acc)}.segs i.b{background:var(--ok)}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:8px;padding:2px 9px;background:var(--terra);color:#1E1E1C;align-self:flex-start}
+.path{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.les{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:12px 18px;border-radius:18px;font-weight:400;min-height:76px}
+.les .k{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:600;border:3px solid var(--line);font-size:15px}
+.les.g .k{background:var(--half);border-color:var(--half)}
+.les.l .k{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.les.b .k{background:var(--ok);border-color:var(--ok);color:var(--bg);box-shadow:0 0 0 4px var(--card),0 0 0 7px var(--ok)}
+.les b{display:block}
+.les .lv{font-size:14px;font-weight:600;color:var(--mute);text-align:right}
+.les:disabled{opacity:1;cursor:default}
+.les.lockd{border-style:dashed;background:transparent}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:2px solid var(--line)}
+.back{min-height:48px;padding:0 16px;font-size:16px}
+.frame{width:100%;height:calc(100vh - 90px);min-height:600px;border:0;border-radius:18px;background:var(--bg)}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px 24px;margin-top:14px}
+.qcard .from{font-size:14px;font-weight:600;color:var(--mute)}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb b.big{font:500 28px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin:12px 0 4px}
+.bar{margin:8px 0}.bl{display:flex;justify-content:space-between;font-size:15px}.bl b{font-weight:600}.bt{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin-top:4px}.bt i{display:block;height:100%;border-radius:7px;transition:width .6s}
+@media(prefers-reduced-motion:reduce){.bt i{transition:none}}
+.dsegs{display:flex;gap:4px;margin-top:6px}.dsegs span{flex:1;height:22px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}.dsegs i,.dsegs u{position:absolute;left:0;top:0;bottom:0}.dsegs i{background:var(--acc)}.dsegs u{background:var(--ok)}
+.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;background:var(--acc)}
+.demo{display:grid;grid-template-columns:minmax(0,1fr);border-radius:16px;overflow:hidden;margin:10px 0;max-width:340px}
+.demo div{aspect-ratio:3/2;display:grid;place-items:center}.demo i{display:block;width:28%;aspect-ratio:1;border-radius:4px}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.lab{border:2px dashed var(--line);border-radius:20px;padding:18px 20px;margin-top:28px}
+.lab .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.lab button{min-height:46px;font-size:15px;padding:0 16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.view{display:none}.view.show{display:block}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.week span{width:30px;height:30px}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+
+<section class="view show" id="vHome">
+<div class="top">
+<div style="display:flex;gap:16px;align-items:center"><svg width="56" height="56" viewBox="0 0 60 60" aria-hidden="true" style="flex:none"><rect width="60" height="60" rx="14" fill="#5C6F62"/><path d="M16 44V16h28v28H31" fill="none" stroke="#F8F7F4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 44a13 13 0 0 0-13-13" fill="none" stroke="#F8F7F4" stroke-width="2.5" stroke-linecap="round"/><path d="M18 44h0" stroke="#F8F7F4" stroke-width="2.5" stroke-linecap="round"/><circle cx="37" cy="23" r="2.6" fill="#C86D51"/></svg><div><p class="sub" style="margin:0">Interieurontwerp</p><h1>Interieur leren</h1></div></div>
+</div>
+<div class="hero">
+<div class="left">
+<div class="due"><span class="n" id="dueN">0</span><div><h3>Herhalen</h3><p id="dueTxt"></p></div><button id="startRev" class="inv">Herhaal</button></div>
+<div class="nxt"><div><p class="sub" style="margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.07em" id="nxtK"></p><h3 id="nxtT"></h3><p class="sub" id="nxtS" style="margin:2px 0 0"></p></div><button class="go" id="nxtB">Open les</button></div>
+<div class="feat" id="feat"></div>
+</div>
+<div class="side"><h3>Voortgang</h3><div id="tot"></div><h3 style="margin-top:18px">Mijlpalen</h3><div class="mile" id="mile"></div></div>
+</div>
+<h2 style="margin-top:30px">Kaart</h2>
+<p class="sub" style="margin-top:-4px">Kies zelf. Een domein gaat open als de voorkennis geleerd is. De omrande tegel is de aanbevolen volgende stap.</p>
+<div class="map" id="map"></div>
+
+<div class="lab">
+<h3>Over deze app</h3>
+<p class="note">Je voortgang wordt alleen in deze browser bewaard. Alle lessen hebben bronnen; foto's komen van Wikimedia Commons met bronvermelding.</p>
+<div class="row"><button id="dReset">Voortgang wissen</button></div>
+</div>
+</section>
+
+<section class="view" id="vDom">
+<div class="row"><button class="back" data-home>← Kaart</button></div>
+<h1 style="margin-top:14px" id="domName">Kleur</h1>
+<p class="sub" id="domSub"></p>
+<div class="legend"><span><i></i>Niet begonnen</span><span><i style="background:var(--half);border-color:var(--half)"></i>Gezien</span><span><i style="background:var(--acc);border-color:var(--acc)"></i>Geleerd</span><span><i style="background:var(--ok);border-color:var(--ok)"></i>Beheerst</span></div>
+<div class="path" id="path"></div>
+</section>
+
+<section class="view" id="vLes">
+<div class="row" style="margin-bottom:10px"><button class="back" id="lesBack">← Kleur</button><span class="sub" id="lesInfo"></span></div>
+<iframe class="frame" id="frame" title="Les"></iframe>
+</section>
+
+<section class="view" id="vRev">
+<div class="row"><button class="back" data-home>← Stoppen</button></div>
+<h1 style="margin-top:14px" id="revTitle">Herhaalronde</h1>
+<div class="prog"><i id="revBar" style="width:0"></i></div>
+<div id="revBody"></div>
+</section>
+
+</div></main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const DAY=864e5,IV=[1,3,7,21,60,150],MAXR=15;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+/* ---------- domeinen (lessen en vragen komen uit tools/maak_app.py) ---------- */
+const D=[
+ {id:'EP',n:'Ontwerpelementen en -principes',req:[]},
+ {id:'OT',n:'Ontwerpproces en tekeningen',req:[]},
+ {id:'ST',n:'Stijl- en designgeschiedenis',req:[]},
+ {id:'K',n:'Kleur',req:[]},
+ {id:'LI',n:'Licht',req:['K']},
+ {id:'MR',n:'Mens en ruimte',req:['OT']},
+ {id:'RP',n:'Ruimtelijke planning en meubilair',req:['OT','MR']},
+ {id:'MA',n:'Materialen en afwerkingen',req:[]},
+ {id:'BK',n:'Binnenklimaat',req:[]},
+ {id:'BW',n:'Bouwkunde',req:['OT']}
+];
+const ROUTE=['EP','OT','MR','RP','K','LI','MA','ST','BK','BW'];
+const LL={"BK": [["BK1", "Nagalm: luister naar de kamer"], ["BK2", "Absorptie: wat slokt geluid op?"], ["BK3", "Isoleren is iets anders dan dempen"], ["BK4", "Warm genoeg? Thermisch comfort"], ["BK5", "Frisse lucht: CO₂, vocht, koken en planten"]], "BW": [["BW1", "Hoe een huis blijft staan"], ["BW2", "Dragende wand herkennen"], ["BW3", "Bouwjaar lezen"], ["BW4", "Wanden: zwaar en licht"], ["BW5", "Vloeren"]], "EP": [["EP1", "Lijn"], ["EP2", "Vorm en ruimte"], ["EP3", "Textuur en patroon"], ["EP4", "Schaal en proportie"], ["EP5", "Balans"], ["EP6", "Ritme"], ["EP7", "Nadruk en blikvanger"], ["EP8", "Eenheid, variatie en Gestalt"]], "K": [["K1", "Wat is kleur?"], ["K2", "Drie dimensies van kleur"], ["K3", "Kleursystemen"], ["K4", "Kleurcirkel en kleurharmonieën"], ["K5", "De zeven kleurcontrasten van Itten"], ["K6", "Simultaancontrast"], ["K7", "Ondertonen van neutralen"], ["K8", "Licht en kleur"], ["K9", "Kleur en ruimtewerking"], ["K10", "Vuistregels voor kleur"], ["K11", "Kleurpsychologie"]], "LI": [["LI1", "Licht meten"], ["LI2", "Daglicht en oriëntatie"], ["LI3", "Lichtlagen"], ["LI4", "Hoeveel licht?"], ["LI5", "Verblinding en contrast"], ["LI6", "Lichtrichting en ruimte-indruk"], ["LI7", "Licht, dag-nachtritme en slaap"], ["LI8", "Lampen kiezen en verlichtingsplan"]], "MA": [["MA1", "Hout"], ["MA2", "Plaatmateriaal en fineer"], ["MA3", "Vloeren"], ["MA4", "Natuursteen en composiet"], ["MA5", "Keramiek en glas"], ["MA6", "Textiel"], ["MA7", "Verf en glansgraad"], ["MA8", "Milieu en gezondheid"]], "MR": [["MR1", "Antropometrie"], ["MR2", "Maten in huis"], ["MR3", "Afstand en opstelling"], ["MR4", "Ontwerpen voor iedereen"], ["MR5", "Prospect, schuilplek en natuur"], ["MR6", "Ruimtevorm en beleving"]], "OT": [["OT1", "Het ontwerpproces"], ["OT2", "Van wensen naar concept"], ["OT3", "Plattegrond, doorsnede en aanzicht"], ["OT4", "Schaal en maten lezen"], ["OT5", "Symbolen in de plattegrond"], ["OT6", "Ruimtelijk tekenen"]], "RP": [["RP1", "Zones in een woning"], ["RP2", "Relatiematrix en bellendiagram"], ["RP3", "Looproutes"], ["RP4", "Woonkamer en zitgroep"], ["RP5", "Eetplek"], ["RP6", "Keuken"], ["RP7", "Slaapkamer en badkamer"]], "ST": [["ST1", "Van renaissance tot rococo"], ["ST2", "Neoclassicisme en biedermeier"], ["ST3", "De 19e eeuw: neostijlen en Thonet"], ["ST4", "Arts and Crafts en art nouveau"], ["ST5", "De Stijl en Bauhaus"], ["ST6", "Art deco"], ["ST7", "Midcentury en Scandinavisch design"], ["ST8", "Postmodernisme en Memphis"], ["ST9", "De grote tijdlijn"]]};
+const EXTRA={"RP": [["naslag.html", "Naslag: standaardmaten", "Alle maten uit RP4 tot RP7 op één kaart"]]};
+const Q={"BK1":[
+ {q:'Wat meet de nagalmtijd RT60?',o:['De tijd tot het geluid 60 dB zachter is','Het volume van de kamer','Hoe hard het geluid begint'],a:0,
+  w:[,'Volume is een oorzaak, geen meting van galm.','Het gaat om het uitsterven, niet om het begin.'],
+  e:'Gemeten vanaf het moment dat de bron abrupt stopt.'},
+ {q:'Wat deed Sabine in de Fogg Lecture Hall?',o:['Hij mat de nagalm met en zonder geleende zitkussens','Hij bouwde nieuwe wanden','Hij gebruikte een computer'],a:0,
+  w:[,'Hij veranderde de absorptie, niet de constructie.','In 1895 waren die er niet.'],
+  e:'Zo vond hij het verband tussen absorptie en nagalm.'},
+ {q:'Wat gebeurt er met de nagalm als het volume groter wordt bij gelijke absorptie?',o:['Hij wordt langer','Hij wordt korter','Hij blijft gelijk'],a:0,
+  w:[,'V staat in de teller.','V staat in de formule.'],
+  e:'T = 0,161 × V / A.'},
+ {q:'Hoe zeker is de waarde van ongeveer 0,5 s voor woonkamers?',o:['Beperkt: weinig en vooral oudere, Britse metingen','Heel zeker: een wereldwijde norm','Onbekend: nooit gemeten'],a:0,
+  w:[,'Het is geen norm; deze app gaat niet over normen.','Er zijn wel metingen (Perkin, BRE).'],
+  e:'Burgess vond eerder waarden ruim onder 0,5 s.'}
+],
+"BK2":[
+ {q:'Wat betekent α = 0,60?',o:['60% van het geluid wordt opgenomen','60% wordt teruggekaatst','Het materiaal is 60 cm dik'],a:0,
+  w:[,'Dat is 1 − α = 40%.','α is een verhouding, geen dikte.'],
+  e:'α is het deel van het geluid dat het oppervlak opneemt.'},
+ {q:'Hoe bereken je de totale absorptie A?',o:['Tel per oppervlak m² × α op','Tel alle α op','Neem de grootste α'],a:0,
+  w:[,'Een groter oppervlak doet meer; vermenigvuldig met m².','Alle oppervlakken tellen mee.'],
+  e:'A in m² sabin, de waarde in de formule van Sabine.'},
+ {q:'Waarom halen dunne textielmaterialen de lage tonen niet weg?',o:['Hoe lager de toon, hoe groter de absorber moet zijn','Lage tonen zijn zachter','Textiel kaatst lage tonen extra terug'],a:0,
+  w:[,'Lage tonen zijn niet zachter; ze worden minder opgenomen.','Ze gaan er gewoon weer af, niet extra.'],
+  e:'Tapijt: 0,08 bij 125 Hz.'},
+ {q:'Welk gewoon materiaal uit de tabel doet het bij 125 Hz het best?',o:['Multiplex op regels','Tapijt','Marmer'],a:0,
+  w:[,'Tapijt: 0,08.','Marmer: 0,01.'],
+  e:'Multiplex op regels: 0,30 bij 125 Hz.'}
+],
+"BK3":[
+ {q:'Wat doen akoestische panelen tegen geluid naar de buren?',o:['Weinig: ze verminderen vooral galm in de eigen kamer','Ze houden het geluid tegen','Ze maken het geluid harder'],a:0,
+  w:[,'Dat is isoleren; daarvoor zijn massa en ontkoppelen nodig.','Nee.'],
+  e:'Dempen en isoleren zijn verschillende problemen.'},
+ {q:'Welke tonen komen het makkelijkst door een wand?',o:['Lage tonen','Hoge tonen','Allemaal even makkelijk'],a:0,
+  w:[,'Hoge tonen worden juist beter tegengehouden.','De massawet hangt af van de toonhoogte.'],
+  e:'Per verdubbeling van de frequentie ongeveer 6 dB meer isolatie.'},
+ {q:'Waarom helpt isolatie in de spouw meer bij een ontkoppelde wand?',o:['Bij starre stijlen loopt het geluid via de stijlen om de spouw heen','Omdat er meer wol in past','Omdat ontkoppelde wanden altijd zwaarder zijn'],a:0,
+  w:[,'Het gaat om de verbinding, niet de hoeveelheid.','Niet per se.'],
+  e:'Warnock: ongeveer +8 tegen +3 punten.'},
+ {q:'Wat is contactgeluid?',o:['Geluid dat als trilling via de constructie gaat, zoals voetstappen','Geluid van een gesprek','Galm in de kamer'],a:0,
+  w:[,'Dat gaat vooral door de lucht.','Dat is nagalm.'],
+  e:'Daartegen helpt ontkoppelen, bijvoorbeeld een zwevende vloer.'}
+],
+"BK4":[
+ {q:'Welke PMV-waarden horen bij de aanbevolen comfortzone?',o:['Tussen −0,5 en +0,5','Tussen −3 en +3','Precies 0'],a:0,
+  w:[,'Dat is de hele schaal, van koud tot heet.','0 is neutraal, maar de zone is breder.'],
+  e:'Fanger (1970); ook dan is een deel van de mensen ontevreden.'},
+ {q:'Wat is stralingstemperatuur?',o:['De gemiddelde temperatuur van de oppervlakken om je heen','De temperatuur van de lucht','De temperatuur van je huid'],a:0,
+  w:[,'Dat is de luchttemperatuur.','Dat is geen factor van de ruimte.'],
+  e:'Koude ramen en warme kachels veranderen hem.'},
+ {q:'Waarom wordt een warm plafond sneller onprettig dan een warme wand?',o:['Mensen zijn gevoeliger voor warmte van boven: max ~5 °C tegen ~23 °C','Plafonds zijn altijd groter','Lucht bij het plafond is vochtiger'],a:0,
+  w:[,'Het gaat om de richting, niet de grootte.','Dat is niet de reden.'],
+  e:'Stralingsasymmetrie verdraag je niet in elke richting even goed.'},
+ {q:'Wat zegt het adaptieve model?',o:['In huizen met te openen ramen schuift het comfort mee met de buitentemperatuur','Iedereen wil altijd 21 °C','Kleding speelt geen rol'],a:0,
+  w:[,'Juist niet.','Kleding is een van de zes factoren.'],
+  e:'De Dear en Brager: een breder bereik zonder mechanische koeling.'}
+],
+"BK5":[
+ {q:'Waar is een CO₂-meter vooral goed voor?',o:['Zien of er genoeg geventileerd wordt','Schimmel meten','Stikstofdioxide meten'],a:0,
+  w:[,'Daarvoor meet je vocht.','Dat is een ander gas.'],
+  e:'CO₂ wordt veel gebruikt als indicator van ventilatie.'},
+ {q:'Is bewezen dat CO₂ boven 1000 ppm het denken vertraagt?',o:['Nee: er zijn aanwijzingen, maar het bewijs is onzeker','Ja, altijd','Nee, het is weerlegd'],a:0,
+  w:[,'Het bewijs is niet eenduidig.','Het is ook niet weerlegd.'],
+  e:'Niet beslecht.'},
+ {q:'Wat ontstaat bij koken op gas?',o:['Stikstofdioxide en koolmonoxide','Alleen waterdamp','Ozon'],a:0,
+  w:[,'Er ontstaan ook verbrandingsgassen.','Dat noemt de bron niet bij gas.'],
+  e:'Een afzuigkap naar buiten voert ze af.'},
+ {q:'Waarom zijn de NASA-proeven met planten geen bewijs voor woningen?',o:['Ze werden slecht herhaald en gebeurden in kleine afgesloten kamers','Ze gebruikten de verkeerde planten','Ze zijn nooit gepubliceerd'],a:0,
+  w:[,'Het probleem is de opzet, niet de soort.','Ze zijn wel gepubliceerd.'],
+  e:'In een echt huis doet gewone ventilatie veel meer.'}
+],
+"BW1":[
+ {q:'Wat is krachtenafdracht?',o:['De weg die het gewicht van een gebouw naar de fundering volgt','De sterkte van een muur','De windkracht op een gevel'],a:0,
+  w:[,'Sterkte is een eigenschap; afdracht is een route.','Wind is een van de krachten, niet de route.'],
+  e:'Dak, vloeren, wanden of kolommen, fundering, grond.'},
+ {q:'Wat draagt een niet-dragende wand?',o:['Alleen zichzelf','De vloer erboven','Het dak'],a:0,
+  w:[,'Dat doet een dragende wand.','Dat doet de dragende constructie.'],
+  e:'Hij scheidt ruimtes, maar brengt geen last van boven naar beneden.'},
+ {q:'Wat doet een stabiliteitswand (shear wall)?',o:['Hij weerstaat krachten in zijn eigen vlak, zoals wind','Hij isoleert geluid','Hij draagt altijd het dak'],a:0,
+  w:[,'Dat is een andere functie.','Dat kan, maar is niet wat hem stabiliserend maakt.'],
+  e:'Zoals de achterwand van een boekenkast voorkomt dat hij scheef zakt.'},
+ {q:'Een wand draagt niets van boven. Mag hij dan zeker weg?',o:['Ja, altijd','Niet zeker: hij kan nodig zijn voor de stabiliteit','Nee, nooit'],a:1,
+  w:['Dragen en stabiliseren zijn aparte vragen.',,'Veel niet-dragende wanden kunnen wel weg.'],
+  e:'Laat het beoordelen door een constructeur.'}
+],
+"BW2":[
+ {q:'Een wand staat haaks op de balken erboven. Wat betekent dat waarschijnlijk?',o:['Hij is dragend','Hij is niet-dragend','Hij is een gevel'],a:0,
+  w:[,'Evenwijdige wanden zijn meestal niet-dragend.','Dat staat los van de richting.'],
+  e:'Silva: “perpendicular to the joists, it\'s gonna be load-bearing, probably.”'},
+ {q:'Wat tonen de pijlen op een legplan van een kanaalplaatvloer?',o:['De draagrichting van de platen','De looproute','De richting van leidingen'],a:0,
+  w:[,'Een legplan gaat over de vloer zelf.','Leidingen staan op een installatietekening.'],
+  e:'Alle pijlen in een vloerveld wijzen dezelfde kant op; de platen liggen op de wanden aan de uiteinden.'},
+ {q:'Welke wanden zijn volgens Silva meestal dragend?',o:['Gevels','Wanden in de badkamer','Wanden met een deur'],a:0,
+  w:[,'Dat zegt niets over dragen.','Een deur zegt niets over dragen; er kan een latei boven zitten.'],
+  e:'Buitenmuren zijn meestal dragend.'},
+ {q:'Waarom is herkennen alleen niet genoeg om een wand weg te halen?',o:['Een wand kan stabiliseren, lasten kunnen verlegd zijn, en er kan een verborgen balk zijn','Omdat het altijd verboden is','Omdat je het niet kunt zien'],a:0,
+  w:[,'Deze app gaat niet over regels; het punt is constructief.','Je kunt veel zien, maar niet alles.'],
+  e:'Laat het beoordelen door een constructeur, zegt ook Silva.'},
+ {q:'Wat beschrijft RVO als gangbare bouwwijze van veel woningen van 1965-1974 en 1992-2005?',o:['Kalkzandsteen dragende wanden en betonvloeren','Houtskelet met houten vloeren','Staalskelet met glasgevels'],a:0,
+  w:[,'Houtskeletbouw nam pas later toe en bleef kleiner.','Niet in woningbouw.'],
+  e:'“Traditioneel gebouwd met kalkzandsteen dragende wanden en beton vloeren.”'}
+],
+"BW3":[
+ {q:'Tot wanneer werden volgens RVO geen spouwmuren toegepast?',o:['Tot circa 1930','Tot circa 1960','Tot circa 1990'],a:0,
+  w:[,'Toen waren spouwmuren al gangbaar.','Veel te laat.'],
+  e:'Woningen van vóór circa 1930 hebben een massieve gevel.'},
+ {q:'Wat is systeembouw?',o:['Bouwen met vaste, vaak in de fabriek gemaakte onderdelen of herhaalde mallen','Bouwen zonder tekening','Bouwen met alleen hout'],a:0,
+  w:[,'Juist het tegendeel: alles is gestandaardiseerd.','Systeembouw was vooral beton.'],
+  e:'Zo bouw je snel veel gelijke woningen; na 1945 nam het sterk toe.'},
+ {q:'Wat is gietbouw?',o:['Beton op de bouwplaats in een bekisting storten, bij tunnelgietbouw wanden en vloer in één keer','Bakstenen met mortel verlijmen','Gipsblokken stapelen'],a:0,
+  w:[,'Dat is metselen.','Dat is een lichte binnenwand.'],
+  e:'Het geeft massieve betonwanden; RVO noemt het vooral bij rijwoningen vanaf 1975.'},
+ {q:'Waarom is het bouwjaar alleen een eerste gok?',o:['Binnen elke periode zijn er uitzonderingen en verbouwingen','Omdat bouwjaren vaak verkeerd zijn','Omdat alle huizen hetzelfde zijn gebouwd'],a:0,
+  w:[,'Het gaat om variatie in bouwwijze, niet om fouten in het jaartal.','Dan zou het juist een zekere voorspelling zijn.'],
+  e:'De bron beschrijft gangbare bouw; controleer altijd in het huis zelf.'}
+],
+"BW4":[
+ {q:'Waarvoor diende de spouw oorspronkelijk?',o:['Om vocht buiten te houden','Om de wand lichter te maken','Om leidingen te verbergen'],a:0,
+  w:[,'Dat was niet het doel.','Dat is niet de functie.'],
+  e:'Water dat door het buitenblad komt, loopt in de spouw naar beneden. Later kwam er isolatie in.'},
+ {q:'Hoe wordt kalkzandsteen hard?',o:['Onder stoomdruk in een autoclaaf','Door bakken in een oven','Door drogen aan de lucht'],a:0,
+  w:[,'Dat is baksteen.','Dat is niet genoeg.'],
+  e:'Zand en kalk (ongeveer 10:1) met water, geperst en in de autoclaaf uitgehard.'},
+ {q:'Wat is de maximale hart-op-hartafstand van de C-stijlen in een metal-stud-wand?',o:['600 mm','300 mm','1200 mm'],a:0,
+  w:[,'Kan, maar is niet het maximum.','Dat is te ver; zo breed is een hele plaat.'],
+  e:'Volgens het Handboek droge afbouw maximaal 600 mm.'},
+ {q:'Waarom isoleert een wand met twee losse rijen stijlen beter?',o:['Beide kanten trillen minder met elkaar mee','Hij is dikker en dus zwaarder','Er past meer behang op'],a:0,
+  w:[,'Het gewicht stijgt nauwelijks; de ontkoppeling doet het werk.','Niet relevant.'],
+  e:'Ontkoppelen versterkt de werking van massa-veer-massa.'},
+ {q:'Wat gebeurt er als je de naden van een dubbel beplate wand niet dicht?',o:['Rw kan met wel 20 dB dalen','Er verandert niets','De wand wordt sterker'],a:0,
+  w:[,'Geluid zoekt de kieren.','Naden hebben niets met sterkte te maken.'],
+  e:'Afdichten is essentieel; het handboek noemt tot 20 dB verlies.'}
+],
+"BW5":[
+ {q:'Hoe groot mag een gat in een kanaalplaat zonder overleg zijn, volgens VBI?',o:['Tot 25 mm, in het hart van een kanaal','Tot 100 mm, overal','Elk formaat, als het in een dam zit'],a:0,
+  w:[,'Grotere gaten alleen als ze op de tekening staan.','Juist niet in een dam.'],
+  e:'Kleine sparingen tot 25 mm kunnen zonder meer in het hart van het kanaal.'},
+ {q:'Wat is een druklaag?',o:['Beton dat op de bouw over de prefab breedplaat wordt gestort','Het tapijt op een zwevende vloer','De onderkant van een kanaalplaat'],a:0,
+  w:[,'Dat is afwerking.','Dat is de onderschil.'],
+  e:'Prefab plaat en druklaag vormen samen de breedplaatvloer.'},
+ {q:'Waarom laat je bij een zwevende vloer een kier langs de wand?',o:['Om vloer en wand te ontkoppelen en uitzetten mogelijk te maken','Voor ventilatie','Om leidingen te leggen'],a:0,
+  w:[,'Dat is niet het doel.','Daar is de kier niet voor.'],
+  e:'Wikipedia: de kier is er to decouple them and allow for expansion.'},
+ {q:'Waarom moeten balken hoger zijn als ze verder uit elkaar liggen?',o:['Om spanning en doorbuiging te beperken','Om het plafond te verlagen','Voor de isolatie'],a:0,
+  w:[,'Dat is een gevolg, geen reden.','Niet de reden.'],
+  e:'Meer afstand betekent meer last per balk.'}
+],
+"EP1":[
+ {q:'Wat is een impliciete lijn?',
+  o:['Een lijn die het oog trekt tussen losse punten, zoals een rij lijsten','Een lijn die alleen op de bouwtekening staat','Een gebogen lijn'],a:0,
+  w:[,'Dat bedoelen we niet: impliciete lijnen zie je in de kamer zelf.','Een impliciete lijn kan recht of gebogen zijn.'],
+  e:'Het oog verbindt punten die op een rij staan tot een lijn, ook al is er geen lijn getekend.'},
+ {q:'Welke werking koppelt de ontwerppraktijk aan horizontale lijnen?',
+  o:['Rust en breedte','Hoogte en statigheid','Beweging'],a:0,
+  w:[,'Dat hoort bij verticale lijnen.','Dat hoort bij diagonale lijnen.'],
+  e:'Horizontaal staat voor rust, ontspanning en breedte. Dit is een ontwerpregel, geen meetresultaat.'},
+ {q:'Welk label past bij de verticaal-horizontaalillusie?',
+  o:['Onderbouwd','Ontwerpregel','Weerlegd'],a:0,
+  w:[,'Het is geen vuistregel uit de praktijk maar een gemeten waarnemingseffect.','Het effect is herhaaldelijk aangetoond.'],
+  e:'Een verticale lijn lijkt langer dan een even lange horizontale. Dat is in veel onderzoeken gevonden.'},
+ {q:'Wat vonden Thompson en Mikellidou over strepen?',
+  o:['Horizontale strepen laten een vlak hoger en smaller lijken','Verticale strepen maken alles hoger','Strepen hebben geen effect'],a:0,
+  w:[,'Dat is de populaire regel; hun metingen wezen de andere kant op.','Er was een effect van gemiddeld 7% bij vierkanten.'],
+  e:'De Helmholtz-illusie: een horizontaal gestreept vlak lijkt hoger. Getest met vlakken, figuren en kleding, niet met kamers.'},
+ {q:'Hoe bepaal je de dominante lijnrichting in een kamer?',
+  o:['Tel alle lijnen, ook de kleine','Kijk naar de langste en meest doorlopende lijnen','Kijk alleen naar het plafond'],a:1,
+  w:['Korte lijnen tellen minder mee.',,'Het plafond is maar één vlak.'],
+  e:'Lange doorlopende lijnen, zoals een vensterbank of een rij kasten, zetten de toon.'},
+ {q:'Waarom zijn illusies uit platte plaatjes niet zonder meer toe te passen op kamers?',
+  o:['Omdat echte ruimtes driedimensionaal zijn en effecten daar kunnen omdraaien','Omdat illusies alleen bij kinderen werken','Omdat kamers altijd wit zijn'],a:0,
+  w:[,'Volwassenen zien ze ook.','Dat heeft er niets mee te maken.'],
+  e:'Bij echte cilinders draaide het strepeneffect deels om. Wat op papier werkt, moet in een kamer apart getest worden.'}
+],
+"EP2":[
+ {q:'Wat is het verschil tussen een vlak (shape) en een volume (form)?',
+  o:['Een vlak is plat, een volume heeft ook diepte','Een vlak is altijd rechthoekig','Een volume is altijd rond'],a:0,
+  w:[,'Een vlak kan elke omtrek hebben.','Een volume kan elke vorm hebben.'],
+  e:'Vlak: twee dimensies. Volume: lengte, breedte en diepte.'},
+ {q:'Waarom is een cirkel een geometrische vorm?',
+  o:['Omdat hij regelmatig is en exact te construeren','Omdat hij rond is','Omdat hij in de natuur voorkomt'],a:0,
+  w:[,'Rond zegt niets: ook organische vormen kunnen rond zijn.','Dat zou eerder bij organisch passen.'],
+  e:'Geometrisch betekent regelmatig, met liniaal en passer te tekenen.'},
+ {q:'Wat is negatieve ruimte in een kamer?',
+  o:['De lege ruimte tussen en rond de voorwerpen','Ruimte met donkere kleuren','Een kamer zonder ramen'],a:0,
+  w:[,'Het gaat om leeg tegenover gevuld, niet om kleur.','Daar gaat het niet om.'],
+  e:'Positieve ruimte is gevuld, negatieve ruimte blijft leeg. Beide zijn ontwerp.'},
+ {q:'Welke vier eigenschappen maken een vlak volgens het Gestaltonderzoek eerder tot figuur?',
+  o:['Klein, omsloten, bol en symmetrisch','Groot, open, hol en asymmetrisch','Donker, glanzend, hoog en breed'],a:0,
+  w:[,'Dat zijn juist eigenschappen van grond.','Kleur en glans spelen mee, maar dit zijn niet de klassieke vier.'],
+  e:'Wagemans e.a. (2012) noemen klein gebied, omslotenheid, bolheid en symmetrie.'},
+ {q:'Wat liet Edgar Rubin zien met zijn vaas-gezichtenplaatje?',
+  o:['Dat figuur en grond kunnen omslaan','Dat mensen vazen mooier vinden dan gezichten','Dat zwart altijd figuur is'],a:0,
+  w:[,'Het ging niet om voorkeur.','Je kunt de witte vaas of de zwarte gezichten als figuur zien.'],
+  e:'Je ziet de vaas of de gezichten, nooit beide tegelijk. Wat figuur is, wisselt.'},
+ {q:'Je wilt dat een bijzondere stoel opvalt. Wat helpt volgens deze les?',
+  o:['Lege ruimte eromheen laten','Hem tussen andere stoelen zetten','Hem tegen een drukke wand zetten'],a:0,
+  w:[,'Dan wordt hij deel van een groep.','Een drukke achtergrond concurreert met de stoel.'],
+  e:'Met lucht eromheen is de stoel klein en omsloten: figuur.'}
+],
+"EP3":[
+ {q:'Wat is textuur volgens de ontwerpleer?',
+  o:['De oppervlaktekwaliteit: hoe iets voelt of eruitziet alsof het zou voelen','De kleur van een materiaal','De vorm van een meubel'],a:0,
+  w:[,'Kleur is een ander element.','Vorm is een ander element.'],
+  e:'Textuur gaat over het oppervlak: tastbaar of visueel.'},
+ {q:'Een tegel met marmerprint is een voorbeeld van:',
+  o:['Visuele textuur','Tastbare textuur','Spiegelende reflectie'],a:0,
+  w:[,'De tegel is glad; het marmer is alleen afgebeeld.','Reflectie gaat over glans, niet over het motief.'],
+  e:'Een beeld van een materiaal op een glad oppervlak is visuele textuur.'},
+ {q:'Wat is diffuse reflectie?',
+  o:['Licht dat in alle richtingen wordt verstrooid','Licht dat onder één hoek terugkaatst, als bij een spiegel','Licht dat volledig wordt opgenomen'],a:0,
+  w:[,'Dat is spiegelende reflectie.','Dat is absorptie.'],
+  e:'Diffuse reflectie maakt dat een mat oppervlak vanuit elke hoek ongeveer even licht oogt.'},
+ {q:'Hoe hard is de regel "grove textuur geeft meer visueel gewicht"?',
+  o:['Een ontwerpregel met plausibele basis, niet hard gemeten','Herhaaldelijk aangetoond','Weerlegd'],a:0,
+  w:[,'Onderzoekers noemen textuur alleen als mogelijke factor.','Er is geen onderzoek dat het tegenspreekt.'],
+  e:'Gershoni en Hochstein (2011) noemen grove textuur "mogelijk" een factor. Beperkt onderzoek.'},
+ {q:'Welke patrooncombinatie volgt de vuistregel?',
+  o:['Eén groot patroon, een kleiner patroon en een streep in dezelfde kleuren','Drie grote patronen naast elkaar','Alleen patronen met hoog contrast'],a:0,
+  w:[,'Gelijke schalen concurreren.','Luide patronen gebruik je juist spaarzaam.'],
+  e:'Varieer de schaal, verbind via kleur, laat effen vlakken over.'},
+ {q:'Wanneer merk je het verschil tussen visuele en tastbare textuur het duidelijkst?',
+  o:['Als je het oppervlak aanraakt','Als je er van ver naar kijkt','Nooit, ze zijn gelijk'],a:0,
+  w:[,'Op afstand kan een print juist overtuigen.','Visuele textuur heeft geen reliëf.'],
+  e:'Visuele textuur imiteert de look; bij aanraking voel je dat het glad is.'}
+],
+"EP4":[
+ {q:'Wat is schaal?',
+  o:['De grootte van iets vergeleken met iets anders, zoals de kamer of het lichaam','De verhouding tussen de delen van één voorwerp','Het gewicht van een meubel'],a:0,
+  w:[,'Dat is proportie.','Gewicht is geen ontwerpbegrip hier.'],
+  e:'Scale compares size: schaal vergelijkt grootte.'},
+ {q:'Waarop is de Modulor van Le Corbusier gebaseerd?',
+  o:['Een man van 1,83 m met geheven arm tot 2,26 m','Het gemiddelde van alle Fransen','De maten van het Parthenon'],a:0,
+  w:[,'Het ging uit van één gekozen lichaamslengte.','Daar heeft het niets mee te maken.'],
+  e:'Uit die lichaamsmaten leidde hij een rode en een blauwe reeks maten af.'},
+ {q:'Welk label past bij "mensen vinden de gulden snede het mooist"?',
+  o:['Zwak onderbouwd','Onderbouwd','Ontwerpregel'],a:0,
+  w:[,'Na Fechner waren herhalingen op zijn best onbeslist.','Het is een bewering over waarneming, en die is niet goed onderbouwd.'],
+  e:'Fechner vond rond 1876 een voorkeur, latere zorgvuldige tests niet duidelijk.'},
+ {q:'Wat vond Friedenberg (2012) bij driehoeken?',
+  o:['Geen piek bij de gulden snede; compacte vormen scoorden het best','Een duidelijke voorkeur voor de gulden snede','Dat mensen alle driehoeken even mooi vinden'],a:0,
+  w:[,'Er was juist geen gulden-snede-effect.','Er waren wel verschillen, alleen niet bij 1,618.'],
+  e:'Lage, stabiele driehoeken met de punt omhoog werden mooier gevonden.'},
+ {q:'Hoe moet je de tweederderegel opvatten?',
+  o:['Als stylingvuistregel om mee te beginnen','Als wiskundige wet','Als bouwvoorschrift'],a:0,
+  w:[,'De bron zegt zelf: "It\'s not about math".','Het heeft niets met regelgeving te maken.'],
+  e:'Ongeveer twee derde is een handig startpunt, geen voorschrift.'},
+ {q:'Een fauteuil heeft mooie verhoudingen, maar is te groot voor de kamer. Wat is het probleem?',
+  o:['Schaal','Proportie','Ritme'],a:0,
+  w:[,'De proporties zijn juist goed.','Ritme gaat over herhaling.'],
+  e:'De grootte ten opzichte van de kamer klopt niet: hij is uit schaal.'}
+],
+"EP5":[
+ {q:'Wat is asymmetrische balans?',
+  o:['Twee kanten met gelijk visueel gewicht, maar niet gelijk','Twee gespiegelde kanten','Alles rond een middelpunt'],a:0,
+  w:[,'Dat is symmetrische balans.','Dat is radiale ordening.'],
+  e:'Informeel evenwicht: verschillende dingen, gelijk gewicht.'},
+ {q:'Wat telt mee in visueel gewicht?',
+  o:['Grootte, contrast, kleur en mogelijk textuur','Alleen het werkelijke gewicht in kilo\'s','Alleen de prijs'],a:0,
+  w:[,'Visueel gewicht is iets anders dan echt gewicht.','Daar heeft het niets mee te maken.'],
+  e:'Onderzoek naar beeldbalans noemt grootte, kleur, contrast en mogelijk grove textuur.'},
+ {q:'Een donker vlak op een lichte wand weegt visueel zwaarder dan een licht vlak van gelijke maat. Waarom?',
+  o:['Het heeft meer contrast met de achtergrond','Donkere verf is zwaarder','Het is groter'],a:0,
+  w:[,'Het gaat om waarneming, niet om materiaal.','Ze zijn even groot.'],
+  e:'Contrast in lichtheid met de achtergrond is een belangrijke factor van visueel gewicht.'},
+ {q:'Wat concludeerden Bertamini e.a. over symmetrie?',
+  o:['Het effect hangt af van de context: sterk bij vormen, omgekeerd bij landschappen','Symmetrie is altijd mooier','Symmetrie is altijd lelijker'],a:0,
+  w:[,'Bij bloemen deed het niets en bij landschappen draaide het om.','Bij abstracte vormen werd symmetrie juist verkozen.'],
+  e:'De waardering van symmetrie hangt samen met wat je bekijkt.'},
+ {q:'Wat is een voorbeeld van radiale ordening in een woning?',
+  o:['Stoelen rond een ronde tafel onder een ronde lamp','Twee gelijke fauteuils naast een schouw','Een bank met aan één kant een plant'],a:0,
+  w:[,'Dat is symmetrisch.','Dat is asymmetrisch.'],
+  e:'Radiaal: alles rond een middelpunt.'},
+ {q:'Hoe goed voorspelde het hefboommodel van balans de oordelen van proefpersonen?',
+  o:['Vrijwel niet','Heel goed','Alleen bij kunstenaars'],a:0,
+  w:[,'De score verklaarde vrijwel niets van de oordelen.','Ook bij kunstenaars niet; zij reageerden juist op draaien.'],
+  e:'Gershoni en Hochstein: balans is niet zomaar een statistische eigenschap van een beeld.'}
+],
+"EP6":[
+ {q:'Wat is ritme in een interieur?',
+  o:['Een ordening die het oog van element naar element leidt','Het aantal meubels in een kamer','Muziek die in de kamer klinkt'],a:0,
+  w:[,'Het gaat om ordening, niet om aantal.','Het begrip komt uit de muziek, maar hier gaat het om ruimte.'],
+  e:'Ritme geeft een gevoel van beweging en stuurt de blik.'},
+ {q:'Wat is gradatie?',
+  o:['Een element dat stap voor stap groter, kleiner of lichter wordt','Lijnen die haaks samenkomen','Een patroon rond een middelpunt'],a:0,
+  w:[,'Dat is oppositie.','Dat is radiaal.'],
+  e:'Gradatie heeft een richting: het oog loopt mee.'},
+ {q:'Een geruite stof is een voorbeeld van:',
+  o:['Oppositie','Overgang','Gradatie'],a:0,
+  w:[,'Overgang is vloeiend, zoals een boog.','Er verandert niets geleidelijk.'],
+  e:'Ruiten bestaan uit lijnen die haaks op elkaar staan.'},
+ {q:'Welke vorm van ritme leidt het oog vloeiend, zoals een gebogen trapleuning?',
+  o:['Overgang','Oppositie','Herhaling'],a:0,
+  w:[,'Oppositie is juist hoekig en statisch.','Een leuning herhaalt zich niet.'],
+  e:'Overgang: het oog beweegt geleidelijk mee.'},
+ {q:'Welke twee Gestaltwetten verklaren dat we herhaalde elementen als reeks zien?',
+  o:['Nabijheid en gelijkenis','Figuur en grond','Symmetrie en balans'],a:0,
+  w:[,'Dat gaat over wat voor- en achtergrond is.','Dat zijn ontwerpprincipes, geen groeperingswetten.'],
+  e:'Wat dicht bij elkaar staat of op elkaar lijkt, groeperen we.'},
+ {q:'Wat is het risico van exact dezelfde herhaling overal in een kamer?',
+  o:['Eentonigheid','Onbalans','Te weinig licht'],a:0,
+  w:[,'Herhaling maakt juist vaak evenwichtig.','Daar heeft het niets mee te maken.'],
+  e:'Herhaal met variatie: zelfde kleur in andere vormen of zelfde vorm in andere maten.'}
+],
+"EP7":[
+ {q:'Wat bepaalt volgens Itti en Koch vooral of iets automatisch opvalt?',
+  o:['Contrast met de omgeving','Hoe duur het is','Hoe fel het op zichzelf is'],a:0,
+  w:[,'Daar heeft aandacht niets mee te maken.','Een felle kleur valt niet op tussen andere felle kleuren.'],
+  e:'Feature contrast rather than local absolute feature strength.'},
+ {q:'Op welke kenmerken werkt dit contrast in hun model?',
+  o:['Kleur, lichtheid en richting','Alleen kleur','Geur en geluid'],a:0,
+  w:[,'Ook lichtheid en richting (oriëntatie) tellen.','Het gaat om visuele aandacht.'],
+  e:'Het model gebruikt kaarten voor kleur, lichtheid en oriëntatie.'},
+ {q:'Wat is inhibition of return?',
+  o:['Na de opvallendste plek schuift de aandacht door naar de volgende','Je kijkt steeds terug naar hetzelfde punt','Je ziet niets meer na een tijdje'],a:0,
+  w:[,'Juist niet: een bekeken plek wordt tijdelijk "uitgezet".','Daar gaat het niet om.'],
+  e:'Zo ontstaat een kijkvolgorde langs de opvallendste plekken.'},
+ {q:'Welk middel is GEEN middel voor nadruk?',
+  o:['Hetzelfde element overal even sterk herhalen','Contrast','Isolatie'],a:0,
+  w:[,'Contrast is het belangrijkste middel.','Lege ruimte rond iets maakt het tot figuur.'],
+  e:'Gelijke sterkte overal is het tegendeel van nadruk.'},
+ {q:'Waarom concurreren twee sterke blikvangers vlak bij elkaar?',
+  o:['Als veel dingen contrasteren, valt geen enkel ding meer op','Omdat het oog maar één kleur tegelijk ziet','Omdat het dan te donker wordt'],a:0,
+  w:[,'Dat is niet zo.','Daar heeft het niets mee te maken.'],
+  e:'Opvallen is relatief: één uitschieter valt op, twee verdelen de aandacht.'},
+ {q:'Wat is top-down aandacht?',
+  o:['Aandacht gestuurd door wat je zoekt of van plan bent','Aandacht voor het plafond','De snelste vorm van aandacht'],a:0,
+  w:[,'Het woord gaat niet over richting in de kamer.','Bewuste aandacht is juist trager, 200 ms of meer.'],
+  e:'Wat je zoekt, zie je eerder. De functie van een kamer stuurt de blik mee.'}
+],
+"EP8":[
+ {q:'Wanneer is er eenheid in een interieur?',
+  o:['Als alle elementen en principes samen een geheel of thema vormen','Als alle meubels dezelfde kleur hebben','Als er geen blikvanger is'],a:0,
+  w:[,'Dat is één manier, maar eenheid is breder en kan saai worden.','Een blikvanger kan juist bijdragen.'],
+  e:'Unity: alles werkt samen tot een look of thema.'},
+ {q:'Welk Gestaltprincipe noemde Wertheimer als eerste?',
+  o:['Nabijheid','Geslotenheid','Symmetrie'],a:0,
+  w:[,'Geslotenheid is een ander principe.','Symmetrie werkt ook, maar was niet het eerste.'],
+  e:'Volgens Wagemans e.a. noemde Wertheimer nabijheid als eerste groeperingsprincipe.'},
+ {q:'Wat zegt het principe van gelijkenis?',
+  o:['Elementen die op elkaar lijken in kleur, grootte of richting horen bij elkaar','Elementen die samen bewegen horen bij elkaar','We volgen liever een doorgaande lijn'],a:0,
+  w:[,'Dat is gemeenschappelijk lot.','Dat is goede voortzetting.'],
+  e:'Gelijkenis verbindt ook dingen die verder uit elkaar staan.'},
+ {q:'Hoe maak je volgens deze les zones in een open woonruimte?',
+  o:['Met nabijheid: meubels die bij elkaar horen dicht bij elkaar','Door alles tegen de wanden te zetten','Door alle meubels dezelfde kleur te geven'],a:0,
+  w:[,'Dan ontstaan er geen groepen.','Dan verbind je juist alles.'],
+  e:'Nabijheid maakt groepen, gelijkenis verbindt ze.'},
+ {q:'Wat vonden Street e.a. (2016) bij fractalpatronen?',
+  o:['Gemiddeld won middelmatige complexiteit, maar cultuur en geslacht maakten verschil','Iedereen vond hetzelfde mooi','Hoe simpeler, hoe mooier'],a:0,
+  w:[,'Er waren juist groeps- en individuele verschillen.','Dat vonden ze niet.'],
+  e:'Een gemiddelde voorkeur, met duidelijke verschillen tussen mensen.'},
+ {q:'Wat is de beste samenvatting van het onderzoek naar orde en complexiteit?',
+  o:['Diffuus en tegenstrijdig; mensen verschillen','Eenduidig: altijd middelmatig','Eenduidig: altijd zo eenvoudig mogelijk'],a:0,
+  w:[,'Sommige studies vinden een lineair verband.','Ook dat wordt niet gevonden.'],
+  e:'Van Geert en Wagemans (2020): de literatuur is diffuus en tegenstrijdig.'}
+],
+"K1":[
+ {q:'Wat bedoelde Newton met "the Rays ... are not coloured"?',
+  o:['Licht is kleurloos tot het een voorwerp raakt','Kleur ontstaat in de waarnemer; licht wekt die gewaarwording alleen op','Alleen wit licht heeft geen kleur'],a:1,
+  w:['Ook licht dat een voorwerp raakt heeft geen kleur; het weerkaatste licht wekt pas in je oog een kleur op.',,'Newton bedoelde alle lichtstralen, ook die van één golflengte.'],
+  e:'Licht heeft een golflengte; kleur is de gewaarwording die je oog en brein daarvan maken.'},
+ {q:'Waarom zie je in de schemering bijna geen kleur meer?',
+  o:['Omdat de staafjes het overnemen en die zien geen kleur','Omdat het licht dan alleen blauw is','Omdat de kegeltjes dan alle drie hetzelfde signaal geven'],a:0,
+  w:[,'Schemerlicht is niet alleen blauw; het gaat om de hoeveelheid licht.','Bij weinig licht reageren de kegeltjes nauwelijks; dat is het probleem.'],
+  e:'Kegeltjes hebben meer licht nodig. Bij weinig licht werken alleen de staafjes, en die onderscheiden geen kleuren.'},
+ {q:'Een beeldscherm toont geel. Welk licht komt er dan uit de pixels?',
+  o:['Geel licht van ongeveer 580 nm','Rood en groen licht samen','Geel, rood en groen licht'],a:1,
+  w:['Een scherm heeft geen gele puntjes; alleen rode, groene en blauwe.',,'Er komt geen apart geel licht bij.'],
+  e:'Rood en groen licht prikkelen de kegeltjes zo dat je brein geel ziet. Dat is optellend mengen.'},
+ {q:'Wat gebeurt er als je steeds meer verschillende verfkleuren door elkaar mengt?',
+  o:['Het mengsel wordt lichter, richting wit','Het mengsel wordt donkerder en grijzer','De kleur blijft even licht, alleen de tint verandert'],a:1,
+  w:['Dat geldt voor licht, niet voor verf.',,'Elk extra pigment slokt licht op, dus het wordt donkerder.'],
+  e:'Verf mengt aftrekkend: elk pigment absorbeert een deel van het licht. Er blijft steeds minder over om terug te kaatsen.'},
+ {q:'Twee stalen zijn even licht; de ene is middelrood, de andere middelgroen. Wie ziet het verschil mogelijk niet?',
+  o:['Ongeveer 1 op de 12 mannen','Niemand: even lichte kleuren zijn voor iedereen anders','Alleen mensen boven de 70'],a:0,
+  w:[,'Voor mensen met de meest voorkomende kleurzienstoornis kunnen zulke kleuren samenvallen.','Leeftijd speelt wel mee bij zien, maar dit gaat over de veelvoorkomende rood-groenstoornis.'],
+  e:'Rood-groen kleurenblindheid komt bij ongeveer 8% van de mannen van Europese afkomst voor. Verschil in licht en donker blijft wel zichtbaar.'},
+ {q:'Een wit vel papier oogt onder een warme gloeilamp toch wit. Hoe komt dat?',
+  o:['Het papier kaatst onder elke lamp hetzelfde licht terug','Je visuele systeem past zich aan de lichtbron aan','Gloeilampen geven wit licht'],a:1,
+  w:['Het teruggekaatste licht is onder een gloeilamp juist geler.',,'Een gloeilamp geeft warm, gelig licht van ongeveer 2700 K.'],
+  e:'Dat heet kleuradaptatie: je brein stelt een nieuw wit punt in, zoals de witbalans van een camera. Die correctie is niet volledig.'}
+],
+"K2":[
+ {q:'Lichtroze, oudroze en bordeaux. Wat hebben ze gemeen?',
+  o:['Dezelfde helderheid','Ongeveer dezelfde kleurtoon','Dezelfde chroma'],a:1,
+  w:['Lichtroze is veel lichter dan bordeaux.',,'Oudroze is veel grijzer dan bordeaux.'],
+  e:'Ze zijn alle drie rood van kleurtoon. Ze verschillen in helderheid en chroma.'},
+ {q:'Wat betekent de 5 in de Munsell-code 5P 5/10 na de spatie?',
+  o:['Kleurtoon','Helderheid, halverwege zwart en wit','Chroma'],a:1,
+  w:['De kleurtoon staat vooraan: 5P.',,'Chroma staat achter de schuine streep: 10.'],
+  e:'De volgorde is kleurtoon, helderheid/chroma. Helderheid 5 ligt precies tussen zwart (0) en wit (10).'},
+ {q:'Waarom is het moeilijk de helderheid van een felgeel staal goed te schatten?',
+  o:['Geel heeft van nature een hoge helderheid en de felheid leidt af','Geel heeft geen helderheid','Gele pigmenten verkleuren'],a:0,
+  w:[,'Elke kleur heeft een helderheid, ook geel.','Dat speelt hier niet; het gaat om waarneming.'],
+  e:'Kleurtoon en chroma trekken de aandacht. In grijs blijft alleen helderheid over, en dan zie je het verschil wel.'},
+ {q:'Je wilt een rustige combinatie van bank en wand. Wat helpt het meest?',
+  o:['Een groot verschil in helderheid','Weinig verschil in helderheid en gedempte chroma','Twee kleuren met maximale chroma'],a:1,
+  w:['Groot helderheidsverschil geeft juist contrast.',,'Hoge chroma maakt een combinatie uitgesprokener.'],
+  e:'Even lichte, gedempte kleuren smelten samen. Let wel op: even lichte kleuren versterken elkaars kleurtoon (simultaancontrast, K6).'},
+ {q:'Waarom is Munsells kleurlichaam geen nette bol?',
+  o:['Omdat de maximale chroma per kleurtoon en helderheid verschilt','Omdat Munsell te weinig stalen had','Omdat grijs geen helderheid heeft'],a:0,
+  w:[,'Het ligt aan de kleuren zelf: lichte gelen kunnen veel sterker worden dan lichte paarsen.','Grijzen lopen juist van 0 tot 10 in helderheid.'],
+  e:'Munsell mat kleuren in plaats van ze in een vorm te dwingen. "No regular contour will serve", schreef hij.'},
+ {q:'Een "shade" in Engelstalige kleurtheorie is…',
+  o:['Een kleur plus wit','Een kleur plus zwart','Een kleur plus grijs'],a:1,
+  w:['Dat is een tint.',,'Dat is een tone.'],
+  e:'Tint = plus wit, shade = plus zwart, tone = plus grijs. Alle drie verlagen de chroma.'}
+],
+"K3":[
+ {q:'Op welke theorie is NCS gebaseerd?',
+  o:['De driekleurentheorie van Young en Helmholtz','De tegenkleurentheorie van Hering','De kleurcirkel van Itten'],a:1,
+  w:['Die gaat over de drie kegeltjes; NCS gaat uit van zes elementaire kleuren.',,'Itten komt in les K5 aan bod; NCS is gebaseerd op Hering.'],
+  e:'Hering beschreef de tegenstellingen wit-zwart, geel-blauw en rood-groen. Die zes zijn de elementaire kleuren van NCS.'},
+ {q:'Wat is het verschil tussen S 1040-Y10R en S 1040-Y90R?',
+  o:['De zwartheid','De kleurtoon: de ene is bijna geel, de andere bijna rood','De kleurigheid'],a:1,
+  w:['De zwartheid is bij beide 10.',,'De kleurigheid is bij beide 40.'],
+  e:'Y10R is geel met 10% rood (geeloranje); Y90R is geel met 90% rood (bijna rood).'},
+ {q:'S 2030-Y en S 2030-B hebben dezelfde nuance. Zijn ze even licht?',
+  o:['Ja, want de zwartheid is gelijk','Nee, het blauw is donkerder','Nee, het geel is donkerder'],a:1,
+  w:['Zwartheid is niet hetzelfde als helderheid.',,'Geel heeft juist een hoge natuurlijke helderheid.'],
+  e:'Blauw heeft van nature een lage helderheid. Daarom is het blauw bij gelijke nuance donkerder.'},
+ {q:'Wat zegt het nummer van een RAL Classic-kleur?',
+  o:['De kleurgroep, via het eerste cijfer','Lichtheid en chroma','De plek in de NCS-driehoek'],a:0,
+  w:[,'Dat doet het RAL Design System, niet RAL Classic.','RAL en NCS zijn aparte systemen.'],
+  e:'RAL Classic is een genummerde verzameling. Alleen het eerste cijfer zegt iets: 1 is geel, 5 blauw, 9 wit en zwart.'},
+ {q:'Je stuurt een vriend de hexcode #D8C9B2 van een verf die je online zag. Wat is het risico?',
+  o:['Geen, een hexcode is een exacte kleur','De kleur oogt op elk scherm anders en is geen verfrecept','Hexcodes bestaan alleen voor wit'],a:1,
+  w:['Een hexcode is een recept voor een scherm, en schermen verschillen.',,'Elke schermkleur heeft een hexcode.'],
+  e:'RGB en hex zijn apparaatafhankelijk. Gebruik voor verf een NCS-code met merk, en bekijk een echt staal.'},
+ {q:'Waarom rekenen kleurmeters met CIELAB?',
+  o:['Omdat afstanden in CIELAB ongeveer overeenkomen met hoe groot we een verschil zien','Omdat het de standaard voor verf is','Omdat schermen in CIELAB werken'],a:0,
+  w:[,'Verf wordt doorgegeven in NCS, RAL of merkcodes; CIELAB is de meetruimte erachter.','Schermen werken in RGB.'],
+  e:'CIELAB is onafhankelijk van apparaten en zo opgezet dat afstanden (ΔE) passen bij waargenomen verschillen.'}
+],
+"K4":[
+ {q:'Wat is een split-complementair schema?',
+  o:['Twee tegenkleuren, elk in twee tinten','Een basiskleur plus de twee buren van zijn tegenkleur','Drie kleuren op gelijke afstand'],a:1,
+  w:['Dat is complementair met variaties.',,'Dat is een triade.'],
+  e:'Je splitst de tegenkleur in zijn twee buren. Het geeft contrast, maar minder hard dan zuiver complementair.'},
+ {q:'Waarom begon Newton met een cirkel in plaats van een lijn?',
+  o:['Omdat hij de uiteinden van het spectrum, violet en rood, liet aansluiten','Omdat het spectrum rond is','Omdat zijn prisma rond was'],a:0,
+  w:[,'Het spectrum is een lijn van kort naar lang.','Dat had er niets mee te maken.'],
+  e:'Door de lijn te sluiten ontstaat een cirkel, met daarin ook paars en magenta, die niet in het spectrum staan.'},
+ {q:'Een bank in blauw, een fauteuil in oranje, verder neutraal. Welk schema?',
+  o:['Analoog','Complementair','Triade'],a:1,
+  w:['Blauw en oranje liggen niet naast elkaar.',,'Een triade heeft drie kleuren op gelijke afstand.'],
+  e:'Blauw en oranje liggen op de schilderscirkel tegenover elkaar: complementair.'},
+ {q:'Wat vonden Schloss en Palmer over complementaire kleurparen?',
+  o:['Ze werden het mooist gevonden','Ze werden niet als harmonieus of mooi beoordeeld, maar laten een figuur wel opvallen','Ze hadden geen enkel effect'],a:1,
+  w:['Dat gold juist voor verwante kleurtonen.',,'Ze hadden wel effect: een contrasterende achtergrond maakte een figuur aantrekkelijker.'],
+  e:'Contrast in kleurtoon helpt een accent op te vallen, maar maakt het paar niet harmonieuzer.'},
+ {q:'Drie wandkleuren hebben alle drie NCS-nuance 2020, maar verschillende kleurtonen. Wat hebben ze gemeen?',
+  o:['Een vergelijkbaar "gewicht": zelfde zwartheid en kleurigheid','Dezelfde helderheid','Dezelfde kleurtoon'],a:0,
+  w:[,'Helderheid verschilt per kleurtoon (geel is lichter dan blauw).','Juist de kleurtoon verschilt.'],
+  e:'Zelfde nuance is een NCS-harmonie: verschillende kleuren die als familie ogen.'},
+ {q:'Wat is de beste houding tegenover kleurschema\'s?',
+  o:['Het zijn natuurwetten: wie ze volgt, krijgt altijd harmonie','Het zijn handige ontwerpafspraken; onderzoek steunt vooral verwante kleuren met helderheidsverschil','Ze zijn onzin en je kunt ze negeren'],a:1,
+  w:['Er zijn meerdere cirkels, en onderzoek steunt niet elk schema.',,'Ze helpen wel bij kiezen; ze zijn alleen geen garantie.'],
+  e:'Gebruik schema\'s als startpunt. Wat onderzoek het best steunt: verwante kleurtonen, gevarieerd in licht en donker.'}
+],
+"K5":[
+ {q:'Welk contrast blijft over als je een foto van een kamer in zwart-wit zet?',
+  o:['Koud-warm','Licht-donker','Complementair'],a:1,
+  w:['Warm en koud verdwijnen zonder kleur.',,'Tegenkleuren verdwijnen zonder kleur.'],
+  e:'Zonder kleur blijft alleen helderheid over: het licht-donkercontrast.'},
+ {q:'Wanneer zie je koud-warmcontrast het zuiverst?',
+  o:['Als de warme en koude kleur ongeveer even licht zijn','Als de warme kleur veel lichter is','Als beide kleuren grijs zijn'],a:0,
+  w:[,'Dan gaat licht-donker overheersen.','Grijs heeft geen temperatuur.'],
+  e:'Bij gelijke helderheid valt licht-donker weg en blijft het verschil in temperatuur over.'},
+ {q:'Een groen vlak tussen doffe groenen gaat stralen. Welk contrast is dat?',
+  o:['Kwaliteitscontrast','Kwantiteitscontrast','Kleur tegen kleur'],a:0,
+  w:[,'Kwantiteit gaat over hoeveel oppervlak, niet over zuiverheid.','Hier is er maar één kleurtoon.'],
+  e:'Kwaliteitscontrast is zuiver tegenover gedempt, vaak binnen één kleurtoon.'},
+ {q:'Waar komen de getallen achter Ittens vlakverhoudingen vandaan?',
+  o:['Uit metingen met een lichtmeter','Uit de lichtwaarden die Goethe op het oog schatte','Uit NCS-codes'],a:1,
+  w:['Er is niet gemeten; het zijn schattingen.',,'NCS bestond toen nog niet.'],
+  e:'Goethe gaf geel 9, oranje 8, rood en groen 6, blauw 4, violet 3. Itten maakte daar vlakverhoudingen van.'},
+ {q:'Een blauwe bank met een oranje plaid. Welke contrasten spelen er?',
+  o:['Alleen complementair','Complementair en koud-warm, en meestal ook licht-donker','Alleen kwantiteit'],a:1,
+  w:['Contrasten overlappen bijna altijd.',,'Kwantiteit speelt mee, maar is niet het enige.'],
+  e:'Oranje en blauw zijn tegenkleuren, warm tegen koud, en vaak verschillend van helderheid. Vraag je af welk contrast overheerst.'},
+ {q:'Hoe kun je Ittens contrasten het best gebruiken?',
+  o:['Als bewezen wetten van kleurwerking','Als taal om te benoemen en te sturen wat een combinatie doet','Alleen voor schilderijen, niet voor interieurs'],a:1,
+  w:['Behalve simultaancontrast zijn ze niet experimenteel getoetst.',,'Ze zijn juist bruikbaar om kamers te analyseren.'],
+  e:'Het zijn ontwerpgereedschappen uit de kunstpraktijk. Handig om te analyseren, geen natuurwetten.'}
+],
+"K6":[
+ {q:'Een beige bank staat voor een diepblauwe wand. Hoe oogt de bank?',
+  o:['Warmer en geler dan hij is','Koeler en blauwer dan hij is','Precies zoals in de showroom'],a:0,
+  w:[,'Een kleur schuift weg van zijn omgeving. Blauw eromheen duwt de bank naar de tegenkleur van blauw.','In de showroom stond de bank tussen andere kleuren, dus daar oogde hij ook anders.'],
+  e:'Blauw duwt de bank richting de tegenkleur: geel-oranje. De bank oogt daardoor warmer.'},
+ {q:'Wanneer is simultaancontrast het sterkst?',
+  o:['Twee even grote vlakken met een groot licht-donkerverschil','Een klein vlak in een groot vlak met een tegengestelde kleurtoon','Een fijn patroon van dunne lijntjes'],a:1,
+  w:['Een groot licht-donkerverschil dempt het kleurtooneffect juist.',,'Bij fijne patronen krijg je het omgekeerde: assimilatie, de kleuren mengen naar elkaar toe.'],
+  e:'Groot om klein en tegengestelde kleurtonen versterken het effect. Een groot licht-donkerverschil of een omlijning dempt het.'},
+ {q:'Een gordijnstof heeft dunne witte lijntjes over een rode grond. Hoe oogt het rood van een afstand?',
+  o:['Donkerder, door contrast met het wit','Lichter, door assimilatie met het wit','Hetzelfde'],a:1,
+  w:['Contrast speelt bij grote vlakken. Bij een fijn patroon mengen de kleuren juist naar elkaar toe.',,'Dunne lijntjes veranderen de totaalindruk wel: je oog mengt ze met de ondergrond.'],
+  e:'Dit is het Bezold-effect: bij fijne patronen schuift een kleur naar zijn buur toe, hier richting wit.'},
+ {q:'Hoe test je een verfkleur het betrouwbaarst?',
+  o:['Een klein staaltje direct op de huidige wand','Een groot vel (A2) in twee lagen, met een witte rand, op verschillende plekken en tijden','In de winkel onder een daglichtlamp'],a:1,
+  w:['Klein en direct tegen de oude kleur: dan beïnvloedt de huidige wand je oordeel sterk.',,'De winkel heeft ander licht en andere buren dan je kamer.'],
+  e:'Groot, geïsoleerd van de oude wandkleur, en bekeken in de echte ruimte op verschillende momenten (advies van verffabrikant Resene).'},
+ {q:'Chevreuls zwarte wol oogde flets. Wat was de oorzaak?',
+  o:['Slechte kleurstof','De kleuren ernaast, zoals blauw en violet','Vervaging door daglicht'],a:1,
+  w:['Chevreul vond juist geen fout in de verf.',,'Daar ging zijn onderzoek niet over; het lag aan de buurkleuren.'],
+  e:'Het zwart werd beïnvloed door de kleuren eromheen. Dat leidde tot zijn wet van het simultaancontrast (1839).'},
+ {q:'Waarover zijn onderzoekers het nog niet eens?',
+  o:['Of simultaancontrast echt bestaat','Hoe het effect precies in oog en brein ontstaat','Dat Chevreul het systematisch beschreef'],a:1,
+  w:['Het effect zelf is overtuigend aangetoond; dat heb je in het spel net zelf gezien.',,'Dat is goed gedocumenteerd.'],
+  e:'Laterale inhibitie in de zenuwcellen verklaart een deel, maar niet alles. Hoe zwaar interpretatie door het brein meeweegt, is nog onderwerp van onderzoek.'}
+],
+"K7":[
+ {q:'Wat is een ondertoon, in termen van kleurdimensies?',
+  o:['De helderheid van een neutraal','De kleurtoon van een kleur met heel lage chroma','Een tweede verflaag'],a:1,
+  w:['Helderheid zegt hoe licht, niet welke kleur erdoorheen schemert.',,'Killam bedoelt het figuurlijk: kleur die door een andere heen schemert.'],
+  e:'Een neutraal heeft een klein beetje kleur. De kleurtoon daarvan is de ondertoon, zoals Y in NCS S 0502-Y.'},
+ {q:'Welke ondertonen gelden volgens Benjamin Moore als koel?',
+  o:['Rood, oranje en geel','Groen, blauw en violet','Grijs en zwart'],a:1,
+  w:['Dat zijn de warme.',,'Grijs en zwart zijn geen ondertonen.'],
+  e:'Warme witten neigen naar rood, oranje of geel; koele naar groen, blauw of violet.'},
+ {q:'Waarom zie je een ondertoon slecht als het staal alleen hangt?',
+  o:['Omdat je visuele systeem het lichtste vlak als wit gaat zien','Omdat ondertonen alleen bij daglicht bestaan','Omdat de verf nog nat is'],a:0,
+  w:[,'Ondertonen zijn er altijd; licht verandert alleen hoe ze ogen.','Dat speelt bij het drogen, niet bij het zien van de ondertoon.'],
+  e:'Kleuradaptatie: je brein stelt een wit punt in. Een tweede, witter vlak geeft een nieuw referentiepunt.'},
+ {q:'Een wit oogt in de winkel neutraal en thuis gelig. Wat is de meest waarschijnlijke verklaring?',
+  o:['De fabrikant leverde de verkeerde verf','Ander licht en andere buurkleuren laten de ondertoon anders uitkomen','Wit vergeelt in een paar uur'],a:1,
+  w:['Dat kan, maar eerst ligt licht en omgeving voor de hand.',,'Vergelen gaat niet zo snel.'],
+  e:'Ondertonen zijn klein en daardoor gevoelig voor licht (K8) en buurkleuren (K6).'},
+ {q:'Wat is de beste manier om een gebroken wit te testen?',
+  o:['Een klein vlakje direct op de oude muur','Twee lagen op een groot karton, door de kamer bewegen, op verschillende momenten','Een foto op je telefoon vergelijken'],a:1,
+  w:['Klein en direct op de oude kleur geeft een vertekend beeld.',,'Een foto past de witbalans aan en verandert de kleur.'],
+  e:'Groot, los van de oude wandkleur, in je eigen licht en naast je vaste elementen.'},
+ {q:'Een eikenhouten vloer met een gelige gloed. Welk wit oogt het meest samenhangend op de wand?',
+  o:['Een wit met een blauwe ondertoon','Een wit met een gelige ondertoon','Maakt niet uit, wit is wit'],a:1,
+  w:['Dat geeft juist meer contrast tussen vloer en wand.',,'Juist bij wit maakt de ondertoon het verschil.'],
+  e:'Een verwante ondertoon sluit aan bij de warme vloer. Een koel wit kan ook, maar dan kies je bewust voor contrast.'}
+],
+"K8":[
+ {q:'Wat beschrijft de kleurtemperatuur van een lamp?',
+  o:['Hoe warm of koel het licht zelf oogt','Hoe natuurgetrouw kleuren eronder zijn','Hoe heet de lamp wordt'],a:0,
+  w:[,'Dat is kleurweergave (CRI).','Het getal verwijst naar een verhit zwart voorwerp, niet naar de lamp zelf.'],
+  e:'Kelvin beschrijft de kleur van het licht. Lage waarden zijn warm, hoge waarden koel.'},
+ {q:'Een lamp heeft CRI 92. Hoe beoordeelt het DOE dat?',
+  o:['Acceptabel','Goed','Uitstekend'],a:2,
+  w:['Acceptabel is 70-79.','Goed is 80-89.',],
+  e:'90 en hoger geldt als uitstekend. Controleer bij led ook R9 voor verzadigd rood.'},
+ {q:'Waarom heeft R9 een eigen waarde naast CRI?',
+  o:['Omdat verzadigd rood niet in de acht testkleuren van CRI zit','Omdat R9 de kleurtemperatuur meet','Omdat R9 alleen voor tl-lampen geldt'],a:0,
+  w:[,'R9 gaat over kleurweergave van rood.','R9 geldt voor elke lichtbron.'],
+  e:'CRI is het gemiddelde van acht pastelachtige testkleuren. Fel rood valt erbuiten, en juist dat doen sommige leds slecht.'},
+ {q:'Bij welke kleuren komt metamerie volgens Architectural Record vaak voor?',
+  o:['Felle primaire kleuren','Bijna-neutralen, grijzen, grijsblauw, grijsgroen en mauve','Alleen bij zwart'],a:1,
+  w:['Juist de gedempte, bijna neutrale kleuren zijn gevoelig.',,'Zwart kaatst te weinig terug om er last van te hebben.'],
+  e:'Bij gedempte kleuren vallen kleine verschillen in terugkaatsing het eerst op als het licht verandert.'},
+ {q:'Een donkere kamer moet lichter ogen. Waar let je op bij de verf?',
+  o:['Een hoge LRV op wanden en plafond','Een hoge kleurtemperatuur','Een hoge chroma'],a:0,
+  w:[,'Kleurtemperatuur hoort bij lampen, niet bij verf.','Felheid maakt een kleur niet lichter.'],
+  e:'Hoe hoger de LRV, hoe meer licht de verf terugkaatst. ASHRAE noemt minstens 80 voor plafonds en 50 voor wanden.'},
+ {q:'Je kiest een blauwgrijs voor de woonkamer, waar \'s avonds warme lampen branden. Wat is het risico?',
+  o:['Geen, kleuradaptatie corrigeert alles','Onder warm licht kan het blauwgrijs vlak en groezelig ogen','Het wordt onder warm licht feller blauw'],a:1,
+  w:['Adaptatie corrigeert maar deels.',,'Warm licht bevat juist weinig blauw.'],
+  e:'Warm licht bevat weinig blauw. Blauwige kleuren verschuiven het sterkst. Test het staal ook \'s avonds.'}
+],
+"K9":[
+ {q:'Welke kleureigenschap bepaalt vooral of een plafond hoog oogt?',
+  o:['Kleurtoon','Lichtheid','Verzadiging'],a:1,
+  w:['Kleurtoon had maar een klein effect.',,'Verzadiging had vrijwel geen effect.'],
+  e:'Von Castell e.a. (2018): lichtheid is het hoofdeffect, ongeacht kleurtoon en verzadiging.'},
+ {q:'Wat dachten de meeste deelnemers, experts én leken, in de enquête van Oberfeld en Hecht?',
+  o:['Dat de vloer de hoogte bepaalt','Dat contrast tussen plafond en wand de kamer hoger maakt','Dat kleur geen invloed heeft'],a:1,
+  w:['Daar ging het niet om.',,'Ze dachten juist dat kleur veel invloed had, via contrast.'],
+  e:'In de metingen bleek contrast geen rol te spelen. Plafond en wanden werkten los van elkaar en telden op.'},
+ {q:'Hoe groot was het effect van een licht plafond in het experiment van 2011?',
+  o:['Ongeveer 4,5 cm hoger','Ongeveer 50 cm hoger','Het verdubbelde de hoogte'],a:0,
+  w:[,'Zo groot is het niet: een paar centimeter op ongeveer 3 meter.','Lang niet.'],
+  e:'Een licht plafond liet de kamer ongeveer 4,5 cm hoger lijken: echt, maar bescheiden.'},
+ {q:'Waarom is "warme kleuren komen naar voren" zwak onderbouwd voor interieurs?',
+  o:['Het effect bestaat helemaal niet','Chromostereopsis verschilt sterk per persoon en omstandigheid, en in kamerproeven deed kleurtoon weinig','Omdat warme kleuren altijd lichter zijn'],a:1,
+  w:['Chromostereopsis bestaat wel, maar is grillig.',,'Niet alle warme kleuren zijn lichter.'],
+  e:'Rood kan voor blauw lijken te zweven, maar niet bij iedereen en vooral op een donkere achtergrond. In kamers was lichtheid veel belangrijker.'},
+ {q:'Welk vlak bepaalt vooral hoe diep een kamer lijkt?',
+  o:['De achterwand','Het plafond','De vloer'],a:0,
+  w:[,'Het plafond had geen merkbaar effect op diepte.','Daar is geen effect voor aangetoond.'],
+  e:'De vlakken die een maat begrenzen, bepalen die maat. Een lichte achterwand gaf ongeveer 7 cm extra diepte.'},
+ {q:'Wat is een terechte kanttekening bij deze onderzoeken?',
+  o:['Ze werden in lege virtuele kamers gedaan, met kleine groepen','De onderzoekers waren verffabrikanten','Ze zijn nooit gepubliceerd'],a:0,
+  w:[,'Het waren universitaire psychologen.','Ze verschenen in vaktijdschriften met peer review.'],
+  e:'De richting is consistent, maar hoe groot het effect in een ingerichte kamer is, is niet gemeten.'}
+],
+"K10":[
+ {q:'Wat weten we over de herkomst van de 60-30-10-regel?',
+  o:['Hij komt uit een onderzoek van Itten','Er is geen duidelijke herkomst of onderzoek bekend','Hij is wettelijk vastgelegd'],a:1,
+  w:['Itten beschreef kwantiteitscontrast, niet deze regel.',,'Er zijn geen regels over kleurverdeling in woningen.'],
+  e:'Livingetc noemt geen herkomst. Een verwante regel circuleert in herenmode. Het is een vuistregel.'},
+ {q:'Welke rol krijgt de felste kleur in 60-30-10?',
+  o:['De 60%','De 30%','De 10%'],a:2,
+  w:['Dan overheerst de felste kleur de kamer.','Dan is hij nog steeds een groot vlak.',],
+  e:'Het accent is klein. Dat sluit aan bij kwantiteitscontrast: felle kleuren tellen al mee op een klein oppervlak.'},
+ {q:'Welke regel is weerlegd door onderzoek?',
+  o:['Een licht plafond maakt een kamer hoger','Contrast tussen plafond en wanden maakt een kamer hoger','Groot testen geeft een betrouwbaarder beeld'],a:1,
+  w:['Die is juist bevestigd.',,'Die volgt uit simultaancontrast.'],
+  e:'Oberfeld en Hecht vonden geen contrasteffect. Plafond en wanden tellen los van elkaar op.'},
+ {q:'"Kamer op het noorden, dus warme kleuren." Hoe label je dit?',
+  o:['Onderbouwd: getest in kamers op het noorden','Vuistregel: het licht is wel koel, maar het effect van warme verf is niet gemeten','Weerlegd'],a:1,
+  w:['In de bronnen van deze lessen is dit niet getest.',,'Er is ook geen onderzoek dat het tegendeel aantoont.'],
+  e:'De lichtkwaliteit op het noorden is beschreven; dat warme verf dit "compenseert" is een smaakregel.'},
+ {q:'Wat is de eerste vraag bij een nieuwe kleurregel?',
+  o:['Vind ik hem mooi?','Waar komt hij vandaan en is hij getest?','Hoe oud is hij?'],a:1,
+  w:['Smaak telt, maar zegt niets over of de regel klopt.',,'Ouderdom zegt weinig over juistheid.'],
+  e:'Herkomst, toetsing en omstandigheden bepalen hoeveel waarde je aan een regel hecht.'},
+ {q:'Waarom kunnen ook ervaren ontwerpers een onjuiste kleurregel aanhouden?',
+  o:['Omdat ze nooit naar kamers kijken','Omdat een regel in een mooie kamer lijkt te werken, ook als de kamer om andere redenen mooi is','Omdat onderzoek geheim is'],a:1,
+  w:['Ze kijken juist veel; dat lost dit probleem niet op.',,'De onderzoeken zijn openbaar.'],
+  e:'Zonder vergelijking zie je niet wat een regel zelf doet. Oberfeld en Hecht noemden het "fashion versus perception".'}
+],
+"K11":[
+ {q:'Wat is het verschil tussen een kleurassociatie en een kleureffect?',
+  o:['Er is geen verschil','Een associatie is wat je bij een kleur denkt of voelt; een effect is een meetbare verandering in stemming of gedrag','Een effect geldt alleen voor licht'],a:1,
+  w:['Dat is precies de valkuil van veel populaire artikelen.',,'Effecten kunnen ook van oppervlakkleur komen, als ze aangetoond worden.'],
+  e:'Rood met liefde verbinden betekent niet dat een rode kamer je verliefder maakt.'},
+ {q:'Welke zwakte noemt Elliot NIET als probleem van het veld?',
+  o:['Kleine groepen proefpersonen','Kleur niet nauwkeurig gecontroleerd','Te veel geld voor onderzoek'],a:2,
+  w:['Die noemt hij wel.','Die noemt hij wel.',],
+  e:'Elliot noemt kleine steekproeven, slecht gecontroleerde kleur en wisselende kijkomstandigheden.'},
+ {q:'Waarom zegt de studie van Jonauskaite weinig over verfkleuren in huis?',
+  o:['Omdat deelnemers kleurnamen kregen, geen kleurstalen','Omdat er te weinig landen meededen','Omdat het om kinderen ging'],a:0,
+  w:[,'Dertig landen is juist veel.','Het ging om volwassenen.'],
+  e:'Het onderzoek meet de betekenis van woorden als "rood", niet het effect van een bepaalde kleur in een ruimte.'},
+ {q:'Wat gebeurde er met de agressie in de proef met roze cellen?',
+  o:['Die daalde alleen in roze cellen','Die daalde in beide groepen, zonder verschil door kleur','Die steeg in roze cellen'],a:1,
+  w:['Dat was de oorspronkelijke claim, maar dat werd niet gevonden.',,'Dat werd niet gemeten; de onderzoekers opperden alleen dat het averechts kón werken.'],
+  e:'Agressie nam in beide groepen af, wat laat zien waarom een vergelijkingsgroep nodig is.'},
+ {q:'Wat is een typisch patroon bij claims over rood?',
+  o:['Eerste studies vinden grote effecten, latere en grotere studies kleinere of geen','Het effect wordt steeds groter','Alle studies vinden precies hetzelfde'],a:0,
+  w:[,'In de meta-analyse leken de effecten juist kleiner te worden.','De resultaten liepen uiteen.'],
+  e:'Dat patroon past bij publicatiebias en kleine steekproeven, typisch voor een jong veld.'},
+ {q:'Wat is een verstandige houding bij het kiezen van kleuren voor je huis?',
+  o:['Kies op basis van kleurpsychologische effecten','Kies op sfeer, smaak en licht; behandel psychologische claims als omstreden','Vermijd rood altijd'],a:1,
+  w:['Die effecten zijn grotendeels niet stevig aangetoond.',,'Daar is geen reden voor.'],
+  e:'Persoonlijke associaties tellen voor jouw huis. Gemeten effecten van licht en lichtheid zijn betrouwbaarder dan claims over kleurtoon.'}
+],
+"LI1":[
+ {q:'Wat is één lux?',o:['Eén lumen per vierkante meter','Eén candela per meter','Eén watt per vierkante meter'],a:0,w:[,'Candela gaat over een richting, niet over een oppervlak.','Watt is vermogen, geen lichtmaat.'],e:'Lux is de lichtstroom (lumen) die op één m² valt.'},
+ {q:'Een ledlamp moet de helderheid van een gloeilamp van 60 W hebben. Waar kijk je naar?',o:['Ongeveer 60 W op de verpakking','Ongeveer 800 lumen','Ongeveer 60 lux'],a:1,w:['Een ledlamp van 60 W zou veel feller zijn; watt is verbruik.',,'Lux staat niet op de verpakking.'],e:'Milieu Centraal geeft 700-850 lumen als vervanger van 60 W.'},
+ {q:'Een spot geeft op 1 m 900 lux. Hoeveel op 3 m?',o:['300 lux','100 lux','450 lux'],a:1,w:['Dat zou gelden als het licht lineair afnam.',,'Dat is de helft, niet een negende.'],e:'Drie keer de afstand geeft een negende: 900 ÷ 9 = 100 lux.'},
+ {q:'Wat beschrijft luminantie?',o:['Het totale licht van een lamp','Hoe helder een oppervlak oogt','Hoe warm het licht is'],a:1,w:['Dat is lumen.',,'Dat is kleurtemperatuur (les K8).'],e:'Luminantie (cd/m²) is de helderheidsindruk van een oppervlak; die hangt af van het licht dat erop valt én van de reflectie.'},
+ {q:'Waarom heeft een spot vaak een hoge waarde in candela, terwijl hij weinig lumen heeft?',o:['Omdat hij zijn licht in één richting bundelt','Omdat hij warm licht geeft','Omdat candela hetzelfde is als lumen'],a:0,w:[,'Kleurtemperatuur staat los van candela.','Lumen is het totaal, candela één richting.'],e:'Door het licht te bundelen gaat er veel licht in één richting, dus een hoge lichtsterkte bij weinig lichtstroom.'},
+ {q:'Een kamer krijgt donkere wanden. Wat gebeurt er met de benodigde hoeveelheid licht?',o:['Die blijft gelijk','Er is meer licht nodig om even licht te ogen','Er is minder licht nodig'],a:1,w:['De lux blijft gelijk, maar de kamer oogt donkerder.',,'Donker kaatst minder terug.'],e:'Donkere oppervlakken kaatsen minder terug, dus de luminantie is lager. licht.de: donkere oppervlakken vragen een hogere verlichtingssterkte.'}
+],
+"LI2":[
+ {q:'Waarom komt de winterzon dieper een kamer in dan de zomerzon?',o:['Omdat ze lager staat','Omdat ze feller is','Omdat de dagen korter zijn'],a:0,w:[,'In de winter is de zon juist zwakker.','Daglengte verandert de hoek niet.'],e:'Op 21 december staat de middagzon in Nederland ongeveer 15° hoog, op 21 juni ongeveer 61°. Een lage zon schijnt verder naar binnen.'},
+ {q:'Welke kamer krijgt warm avondlicht maar kan in de zomer oververhit raken?',o:['Noord','Oost','West'],a:2,w:['Noord krijgt weinig direct zonlicht.','Oost krijgt ochtendzon.',],e:'Op het westen schijnt de lage middag- en avondzon naar binnen; zonwering helpt in de zomer.'},
+ {q:'Waarom zijn ramen op het noorden geliefd voor ateliers en werkplekken?',o:['Ze geven gelijkmatig licht met weinig verblinding','Ze geven het meeste licht','Ze geven warm licht'],a:0,w:[,'Zuid geeft het meeste licht.','Noordlicht is juist koel.'],e:'Er valt nauwelijks direct zonlicht binnen, dus het licht is egaal en verandert weinig door de dag.'},
+ {q:'Hoe kun je daglicht dieper een kamer in krijgen?',o:['De bovenkant van het raam hoger leggen','Het raam lager plaatsen','Een donker plafond kiezen'],a:0,w:[,'Juist de hoogte van de bovenkant bepaalt de diepte.','Een donker plafond kaatst minder licht terug.'],e:'Level: bruikbaar daglicht tot ongeveer 1,5 keer de hoogte van de bovenkant van het raam, tot 2 keer of meer met hoge ramen.'},
+ {q:'Hoe hard is de factor 1,5 (of 2,5) voor de diepte van daglicht?',o:['Een natuurwet','Een vuistregel die niet overal klopt','Weerlegd'],a:1,w:['Het is een ontwerpregel, geen wet.',,'Hij is niet weerlegd, wel beperkt geldig.'],e:'Trisha en Ahmed (2017) vonden dat de regel van 2,5 in Dhaka vaak afweek, vooral met zonwering en op het westen.'},
+ {q:'Welk oppervlak kaatst volgens Level het meeste daglicht terug als het licht van kleur is?',o:['De vloer','De wanden','Het plafond'],a:2,w:['De vloer: 20-40%.','Wanden: 50-70%.',],e:'Een licht plafond kaatst tot 80% terug en verdeelt daglicht diep de kamer in.'}
+],
+"LI3":[
+ {q:'Welke vier lagen onderscheidt Natural Resources Canada?',o:['Algemeen, taak, accent en decoratief','Warm, neutraal, koel en daglicht','Plafond, wand, vloer en tafel'],a:0,w:[,'Dat zijn lichtkleuren (les K8).','Dat zijn plekken, geen functies.'],e:'Lagen zijn functies van licht: de ruimte vullen, een bezigheid ondersteunen, iets laten opvallen en sfeer geven.'},
+ {q:'Waarom raadt licht.de af om in de woonkamer op één plafondlamp te vertrouwen?',o:['Die verbruikt te veel stroom','Die kan niet alle functies tegelijk goed vervullen','Plafondlampen zijn verboden in woonkamers'],a:1,w:['Het gaat om lichtkwaliteit, niet om verbruik.',,'Daar bestaat geen regel voor.'],e:'licht.de adviseert verspreide verlichting met licht per zone, indirect licht en sfeerlicht.'},
+ {q:'Wat is volgens het Lighting Design Lab ongeveer het minimum voor een sterk accent?',o:['2 : 1','10 : 1','100 : 1'],a:1,w:['2:1 is zichtbaar, maar vlak.',,'Dat is ver boven de genoemde verhoudingen.'],e:'5:1 geeft een duidelijk middelpunt, 10:1 een sterk accent en 15:1 een dramatisch effect.'},
+ {q:'Waar komt leeslicht volgens licht.de het best vandaan?',o:['Van voren','Van opzij of van achter de lezer','Recht van boven, hoog aan het plafond'],a:1,w:['Licht van voren verblindt.',,'Dan zit je met je hoofd in je eigen licht.'],e:'Licht van opzij of achter voorkomt verblinding en valt op het boek.'},
+ {q:'Wat is het verschil tussen accentlicht en decoratief licht?',o:['Accent belicht iets anders; decoratief licht is zelf het mooie object','Er is geen verschil','Decoratief licht is altijd feller'],a:0,w:[,'Ze hebben een andere functie.','Decoratief licht moet juist gloeien.'],e:'Een spot op een schilderij is accent; een kroonluchter die je bekijkt is decoratief.'},
+ {q:'Waarom zet je accentlampen op een eigen schakelaar?',o:['Zodat ze alleen branden als je ze nodig hebt','Omdat het verplicht is','Omdat ze anders flikkeren'],a:0,w:[,'Het is advies, geen verplichting.','Schakelen heeft daar niets mee te maken.'],e:'Het LRC noemt het voordeel: minder energie en minder licht op lichtgevoelige foto\'s en kunst.'}
+],
+"LI4":[
+ {q:'Welke richtwaarde noemt licht.de voor het aanrecht?',o:['Minstens 100 lux','Minstens 500 lux','Minstens 2000 lux'],a:1,w:['Dat is genoeg voor een gang, niet voor snijden.',,'Dat is veel hoger dan de richtwaarden.'],e:'500 lux op het werkvlak, bijvoorbeeld met lichtlijnen onder de bovenkastjes.'},
+ {q:'Waarom heeft het weinig zin een hele woonkamer op 500 lux te verlichten?',o:['Omdat alleen de taakplek dat nodig heeft','Omdat 500 lux schadelijk is','Omdat lampen dat niet kunnen'],a:0,w:[,'500 lux is niet schadelijk.','Dat kan wel, maar is niet nodig.'],e:'Algemeen licht rond 100-200 lux, met taaklicht waar je leest of werkt.'},
+ {q:'Wat weten we zeker over leeftijd en licht?',o:['Ouderen hebben precies twee keer zoveel licht nodig','Ouderen hebben meer licht nodig; de factor verschilt per bron','Leeftijd maakt niet uit'],a:1,w:['Bronnen noemen twee tot vier keer.',,'Alle bronnen zeggen dat de behoefte stijgt.'],e:'De richting is onderbouwd; de exacte factor hangt af van persoon, taak en methode.'},
+ {q:'Wat is de benuttingsfactor?',o:['Het deel van het lamplicht dat op het werkvlak terechtkomt','Hoeveel lumen per watt een lamp geeft','Hoe lang een lamp meegaat'],a:0,w:[,'Dat is de lichtopbrengst (les LI1).','Dat is levensduur.'],e:'Hij hangt af van de armatuur, de kamervorm en hoe licht plafond, wanden en vloer zijn.'},
+ {q:'Een donkere kamer en een lichte kamer krijgen dezelfde lampen. Welke heeft de hoogste lux op tafel?',o:['De donkere','De lichte','Geen verschil'],a:1,w:['Donkere oppervlakken nemen licht op.',,'Licht via wanden en plafond telt mee.'],e:'Lichte oppervlakken kaatsen licht terug naar het werkvlak; dat verhoogt de benuttingsfactor.'},
+ {q:'Hoe ziet Penn State de richtwaarden?',o:['Als harde eis','Als vertrekpunt; lichtniveau is ook een kwestie van voorkeur','Als verouderd'],a:1,w:['Het zijn richtwaarden, geen wettelijke eisen.',,'Ze worden nog steeds gebruikt.'],e:'Dimbaar licht maakt het mogelijk om per persoon en per moment bij te stellen.'}
+],
+"LI5":[
+ {q:'Wat is psychologische verblinding (discomfort glare)?',o:['Je ziet minder','Je ziet nog alles, maar het licht is onaangenaam en vermoeiend','Je ziet kleuren verkeerd'],a:1,w:['Dat is fysiologische verblinding.',,'Dat is een kwestie van kleurweergave.'],e:'In huis gaat het meestal om deze sluipende hinder.'},
+ {q:'Wat doet een afschermhoek?',o:['Hij voorkomt dat je vanuit de normale kijkrichting in de lamp kijkt','Hij maakt het licht warmer','Hij verhoogt het aantal lumen'],a:0,w:[,'Afscherming verandert de kleur niet.','Afscherming kost eerder wat licht.'],e:'Hoe feller het lichtgevende deel, hoe groter de afschermhoek moet zijn: 15° tot 30° volgens licht.de.'},
+ {q:'Welke drie remedies noemt licht.de tegen gereflecteerde verblinding?',o:['Licht van opzij, matte oppervlakken, geschikte armaturen','Meer lampen, fellere lampen, hoogglans','Koeler licht, minder ramen, donkere wanden'],a:0,w:[,'Dat maakt spiegelingen erger.','Die hebben geen of een averechts effect.'],e:'Licht van opzij valt niet in je spiegelbeeld, mat verstrooit het licht.'},
+ {q:'Welke reflectie raadt licht.de aan voor plafonds?',o:['0,2 - 0,4','0,5 - 0,8','0,7 - 0,9'],a:2,w:['Dat is voor vloeren.','Dat is voor wanden.',],e:'Een licht plafond verzacht contrasten en verdeelt het licht.'},
+ {q:'Waarom zijn spots in het plafond boven het bad een slecht idee?',o:['Ze zijn te duur','Wie in bad ligt, kijkt er recht in','Ze geven te weinig licht'],a:1,w:['Het gaat om verblinding, niet om kosten.',,'Het probleem is juist het felle punt in je zicht.'],e:'licht.de: vermijd spots in het zicht vanuit het bad; kies indirect of opaal licht.'},
+ {q:'Een raam in een donkere wand voelt verblindend, ook zonder zon. Waarom?',o:['Het helderheidsverschil met de wand is te groot','Glas geeft UV-licht','Het raam is te klein'],a:0,w:[,'Daar gaat het niet om.','Grootte is niet de oorzaak.'],e:'Te sterke contrasten in het gezichtsveld geven hinder. Een lichtere wand rond het raam verkleint het verschil.'}
+],
+"LI6":[
+ {q:'Wat is strijklicht (grazing)?',o:['Licht dat dicht langs een wand scheert en textuur laat zien','Licht dat de wand gelijkmatig aanlicht','Licht van achter een object'],a:0,w:[,'Dat is wandverlichting (washing).','Dat is tegenlicht.'],e:'Armaturen dicht tegen een wand met textuur geven strijklicht: elk reliëf werpt een schaduwtje.'},
+ {q:'Wat was de belangrijkste kritiek van Veitch (2001) op het onderzoek van Flynn?',o:['Te weinig proefpersonen en nooit onafhankelijk herhaald','Het was in een woning gedaan','Er werd gelogen'],a:0,w:[,'Het was juist één vergaderzaal.','Daar is geen sprake van.'],e:'96 deelnemers voor 34 schalen is te weinig, en de bevindingen zijn nooit onafhankelijk herhaald.'},
+ {q:'Wat vonden von Castell en collega\'s (2018) over heldere wanden?',o:['Ze lieten een kamer een paar meter groter lijken','Ze lieten een kamer een paar centimeter dieper of breder lijken','Geen enkel effect'],a:1,w:['Het effect was veel kleiner.',,'Er was een klein, meetbaar effect.'],e:'Gemiddeld 7 tot 8 cm, in gesimuleerde kamers.'},
+ {q:'Welke spiegelverlichting raadt licht.de aan?',o:['Eén spot erboven','Lampen links en rechts van de spiegel','Een lamp achter je'],a:1,w:['Dat geeft schaduw onder ogen en neus.',,'Dan sta je in tegenlicht.'],e:'Lijnvormige lampen aan beide kanten geven schaduwvrij licht op het gezicht.'},
+ {q:'Waarom vermijd je strijklicht op een oneffen gestucte wand?',o:['Omdat het elke bult zichtbaar maakt','Omdat het te weinig licht geeft','Omdat het verboden is'],a:0,w:[,'Het gaat om de schaduwen, niet om de hoeveelheid.','Het is een ontwerpkeuze.'],e:'Kies daar licht van verder weg, dat de wand gelijkmatig aanlicht.'},
+ {q:'Waarom licht je met wandverlichting geen ramen of spiegels aan?',o:['Je ziet de lampen erin terug','Glas wordt warm','Het licht gaat verloren naar buiten'],a:0,w:[,'Daar gaat het niet om.','Ook dat, maar het LRC noemt de spiegeling.'],e:'Spiegelende vlakken tonen het spiegelbeeld van de lampen: gereflecteerde verblinding (les LI5).'}
+],
+"LI7":[
+ {q:'Welke cellen in het oog sturen vooral de biologische klok?',o:['Kegeltjes','Cellen met melanopsine (ipRGC\'s)','Staafjes'],a:1,w:['Kegeltjes zijn voor kleur en scherp zien.',,'Staafjes zijn voor zien bij weinig licht.'],e:'De ipRGC\'s met melanopsine sturen klok en alertheid.'},
+ {q:'Wat is melanopische EDI?',o:['De hoeveelheid daglicht-lux met hetzelfde effect op melanopsine','Het aantal lumen van een lamp','De kleurtemperatuur'],a:0,w:[,'Lumen gaat over het zien.','Kleurtemperatuur is iets anders (les K8).'],e:'Het wordt gemeten bij het oog, verticaal (CIE S 026:2018).'},
+ {q:'Wat is de avondrichtwaarde van Brown e.a.?',o:['Hoogstens 10 lux melanopische EDI, vanaf 3 uur voor bedtijd','Minstens 250 lux','Hoogstens 1 lux de hele avond'],a:0,w:[,'Dat is de waarde voor overdag.','1 lux geldt voor de slaapkamer \'s nachts.'],e:'Warm, gedimd licht haalt dat vaak al.'},
+ {q:'Met hoeveel werd de melatonineperiode korter onder kamerlicht bij Gooley e.a.?',o:['Ongeveer 10 minuten','Ongeveer 90 minuten','Ongeveer 6 uur'],a:1,w:['Het effect was groter.',,'Zo groot was het niet.'],e:'Ongeveer 90 minuten, vergeleken met gedimd licht.'},
+ {q:'Voor wie gelden de richtwaarden van Brown e.a.?',o:['Voor iedereen, ook nachtwerkers','Voor gezonde volwassenen van 18 tot 55 met een gewoon dagritme','Alleen voor kinderen'],a:1,w:['Nachtdiensten vallen er uitdrukkelijk buiten.',,'Kinderen vallen buiten de doelgroep.'],e:'De auteurs beperken de doelgroep en noemen grote verschillen tussen mensen.'},
+ {q:'Waarom is daglicht overdag de makkelijkste manier om de dagrichtwaarde te halen?',o:['Omdat kantoorverlichting van 500 lux vaak minder dan 200 lux melanopisch geeft','Omdat daglicht warm is','Omdat lampen geen kortgolvig licht kunnen geven'],a:0,w:[,'Daglicht is juist rijk aan kortgolvig licht.','Lampen kunnen dat wel, maar zelden genoeg bij het oog.'],e:'Brown e.a.: gewone binnenverlichting haalt de 250 lux melanopisch bij het oog vaak niet.'}
+],
+"LI8":[
+ {q:'Hoe definieert de CIE de bundelhoek?',o:['De hoek waarbinnen de lichtsterkte minstens 50% is van die in het midden','De hoek tot het licht helemaal ophoudt','De hoek waaronder je de lamp ophangt'],a:0,w:[,'Licht houdt niet abrupt op; daarom de 50%-grens.','Dat is de richting, niet de bundel.'],e:'Het is een volle hoek, in graden.'},
+ {q:'Wat zegt Ra op een lampverpakking?',o:['De kleurweergave','De lichtkleur','De levensduur'],a:0,w:[,'Dat is kelvin.','Die staat in uren.'],e:'Ra 80 is genoeg voor gewoon gebruik; Ra 90+ als kleuren moeten kloppen.'},
+ {q:'Hoe meet je de levensduur van een ledlamp volgens het LRC?',o:['Tot hij kapotgaat','Tot de lichtstroom is gedaald tot 70%','Tot hij 1000 uur heeft gebrand'],a:1,w:['Leds gaan zelden plotseling kapot; ze worden zwakker.',,'Dat is de levensduur van een gloeilamp.'],e:'Led verliest geleidelijk licht; de levensduur is de tijd tot 70% van de beginwaarde.'},
+ {q:'Waarom spreid je inbouwspots niet in een raster over het hele plafond?',o:['Het LRC raadt aan spots bij de bezigheden te plaatsen','Omdat spots dan te warm worden','Omdat het verboden is'],a:0,w:[,'Warmte is niet de reden.','Het is een ontwerpkeuze.'],e:'Licht hoort waar je iets doet; een raster lost dat zelden op.'},
+ {q:'Wat is de eerste stap van een verlichtingsplan?',o:['Lampen uitzoeken','Bepalen welke bezigheden waar plaatsvinden','Schakelaars plaatsen'],a:1,w:['Dat komt pas als je weet wat het licht moet doen.',,'Dat is de laatste stap.'],e:'Uit de bezigheden volgen lagen, plekken, lampen en groepen.'},
+ {q:'Waarom houd je één lichtkleur per ruimte?',o:['Om warme en koele vlekken naast elkaar te voorkomen','Omdat lampen anders niet dimmen','Omdat het goedkoper is'],a:0,w:[,'Dimmen staat los van kleur.','Daar gaat het niet om.'],e:'Lampen van verschillende kelvins in één ruimte geven vlekken van warm en koel licht (les K8).'}
+],
+"MA1":[
+ {q:'Waar verwijst de term hardwood (loofhout) naar?',o:['Hout boven een bepaalde Janka-waarde','Hout van bedektzadige bomen (loofbomen)','Tropisch hout'],a:1,w:['Er is geen hardheidsgrens; het is een botanische indeling.',,'Ook eik en beuk zijn hardwood.'],e:'Softwood komt van naaktzadigen, de naaldbomen.'},
+ {q:'Wat meet de Janka-test?',o:['De kracht om een stalen kogel half in het hout te drukken','Het vochtgehalte','De buigsterkte van een plank'],a:0,w:[,'Daar gebruik je een vochtmeter voor.','Dat is een andere test.'],e:'Hoe hoger de waarde, hoe beter het hout deuken weerstaat.'},
+ {q:'Wat gebeurt er met een houten vloer als de lucht in huis in de winter droger wordt?',o:['Hij zwelt op','Hij krimpt, vooral in de breedte','Er gebeurt niets als hij gelakt is'],a:1,w:['Droge lucht onttrekt vocht; dan krimpt hout.',,'Lak remt de vochtuitwisseling, maar houdt haar niet tegen.'],e:'Bij 30% luchtvochtigheid zakt hout naar ongeveer 6% vocht, bij 60% stijgt het naar 11%.'},
+ {q:'Waarom is kwartiers gezaagd hout duurder dan dosse?',o:['Het is altijd hardere soort','Het levert smallere planken en meer afval op','Het moet langer drogen'],a:1,w:['De soort is dezelfde; het gaat om de zaagwijze.',,'Daar gaat het niet om.'],e:'Wel werkt het minder in de breedte en blijft het vlakker.'},
+ {q:'Wat zijn de spiegels in eikenhout?',o:['Houtstralen die op kwartiers gezaagd hout zichtbaar worden','Glanzende lak','Kwasten van zijtakken'],a:0,w:[,'Ze zitten in het hout zelf.','Kwasten zijn de donkere ronde plekken, zoals in grenen.'],e:'Op de kopse kant zie je dezelfde stralen als lijnen van het hart naar buiten.'},
+ {q:'Bij welk vochtgehalte raadt het FPL aan binnenhout te verwerken in verwarmde huizen?',o:['Ongeveer 8%','Ongeveer 15%','Ongeveer 25%'],a:0,w:[,'Dan krimpt het daarna nog flink.','Dat is bijna het vezelverzadigingspunt.'],e:'Hout dat op het vocht van de woning wordt verwerkt, werkt daarna het minst.'}
+],
+"MA2":[
+ {q:'Waarvan wordt MDF gemaakt?',o:['Houtspaanders','Fijne houtvezels met lijm','Lagen fineer'],a:1,w:['Dat is spaanplaat.',,'Dat is multiplex.'],e:'Het hout wordt eerst tot losse vezels vermalen.'},
+ {q:'Waarom is spaanplaat minder geschikt onder dunne folie?',o:['Het is te zwaar','De spaanders tekenen zich af','Folie hecht niet op hout'],a:1,w:['Gewicht is niet het probleem.',,'Folie hecht prima op een gladde plaat.'],e:'Onder dunne lagen zie je oneffenheden terug. Daar is MDF beter.'},
+ {q:'Waarom heeft multiplex meestal een oneven aantal lagen?',o:['Zodat de plaat in balans is en niet krom trekt','Omdat het goedkoper is','Voor de kleur van de rand'],a:0,w:[,'Het gaat om balans.','Dat heeft er niets mee te maken.'],e:'Rond de middelste laag liggen de lagen dan symmetrisch.'},
+ {q:'Wat is fineer?',o:['Een kunststof houtprint','Een dun plakje echt hout op een plaat','Een soort lak'],a:1,w:['Dat is een print of folie.',,'Fineer is hout.'],e:'Zo krijg je het beeld van een dure houtsoort met weinig van dat hout.'},
+ {q:'In welke platen zit volgens de EPA formaldehyde in de lijm?',o:['Alleen in spaanplaat','Multiplex van loofhout, MDF en spaanplaat','Alleen in geïmporteerde platen'],a:1,w:['Ook in MDF en multiplex.',,'Het gaat om het type lijm, niet om de herkomst.'],e:'Formaldehyde kan ogen, neus en keel irriteren; daarom gelden grenzen aan de uitstoot.'},
+ {q:'Wat bepaalt sterk hoe goed een plaat schroeven vasthoudt?',o:['De kleur','De dichtheid','De dikte van de toplaag'],a:1,w:['Kleur speelt geen rol.',,'De toplaag doet weinig voor de schroef.'],e:'Bij hogere dichtheid zijn spaanplaat en MDF sterker en schroefvaster.'}
+],
+"MA3":[
+ {q:'Waar komt het houtbeeld van laminaat vandaan?',o:['Een dun laagje echt hout','Een gedrukt decorpapier','De HDF-kern'],a:1,w:['Dat is parket of fineer.',,'De kern zie je niet.'],e:'Het decorpapier is gedrukt en gedrenkt in melaminehars.'},
+ {q:'Waarvoor dient de tegenlaag van laminaat?',o:['Geluid dempen','Kromtrekken voorkomen','Kleur geven'],a:1,w:['Daarvoor is een ondervloer.',,'Dat doet het decor.'],e:'Hij houdt de spanning van de bovenlagen in evenwicht.'},
+ {q:'Wat is de hoofdgrondstof van linoleum?',o:['Pvc','Lijnolie','Rubber'],a:1,w:['Dat is vinyl.',,'Nee.'],e:'De naam komt ervan: linseed oil.'},
+ {q:'Waarom raadt men linoleum af in een badkamer?',o:['Het is te glad','Het is gevoeliger voor water dan pvc','Het is te koud'],a:1,w:['Daar gaat het niet om.',,'Daar gaat het niet om.'],e:'Pvc kan beter tegen water.'},
+ {q:'Welke vloer is erg geschikt bij vloerverwarming?',o:['Dik tapijt','Massief hout','Tegels'],a:2,w:['Gaat niet goed samen met vloerverwarming.','Minder goed te combineren.',],e:'Tegels, steen en beton noemt Milieu Centraal erg geschikt.'},
+ {q:'Waarom zijn parket en laminaat lastiger te recyclen dan massief hout?',o:['Door de lijm','Door de kleur','Door het gewicht'],a:0,w:[,'Nee.','Nee.'],e:'Lijm verbindt verschillende materialen; massief hout is juist goed tweedehands te gebruiken.'}
+],
+"MA4":[
+ {q:'Hoe ontstaat marmer?',o:['Uit gestold magma','Uit bestaand gesteente door hitte, druk en tijd','Uit zand en hars in een fabriek'],a:1,w:['Dat is stollingsgesteente zoals graniet.',,'Dat is composiet.'],e:'Marmer is metamorf gesteente.'},
+ {q:'Welke steen is bestand tegen zuur?',o:['Marmer','Kalksteen','Graniet'],a:2,w:['Kalkhoudend: gevoelig.','Kalkhoudend: gevoelig.',],e:'Graniet is kiezelhoudend.'},
+ {q:'Wat doet impregneren?',o:['Het maakt de steen vlekvrij','Het remt het opnemen van vlekken','Het beschermt tegen zuur'],a:1,w:['Dat beloven sommige verkopers, maar het klopt niet.',,'Zuur reageert met de steen zelf.'],e:'Impregneren is onderhoud, geen garantie.'},
+ {q:'Waaruit bestaat terrazzo?',o:['Stukjes steen of glas in cement of hars, glad geslepen','Gegoten beton zonder toeslag','Geperste marmerpoeder met lijm'],a:0,w:[,'Dan mis je de stukjes.','Nee.'],e:'Het wordt na uitharden geslepen en gepolijst.'},
+ {q:'Wat maakt kwartscomposiet weinig poreus?',o:['De polyesterhars','Het pigment','Het polijsten'],a:0,w:[,'Pigment geeft kleur.','Polijsten doet weinig aan poreusheid.'],e:'Diezelfde hars maakt het blad gevoelig voor hitte.'},
+ {q:'Hoeveel kristallijn silica kan kwartscomposiet volgens NIOSH bevatten?',o:['Tot 10%','Minder dan 45%','Tot 93%'],a:2,w:['Veel meer.','Dat is graniet.',],e:'Daarom is zagen en slijpen ervan riskant voor werkers.'}
+],
+"MA5":[
+ {q:'Wanneer heet een tegel porselein (ANSI A137.1)?',o:['Als hij wit is','Als hij hoogstens 0,5% water opneemt','Als hij geglazuurd is'],a:1,w:['Kleur doet er niet toe.',,'Glazuur doet er niet toe.'],e:'De wateropname bepaalt het.'},
+ {q:'Waar komt de rode kleur van terracotta vandaan?',o:['Uit ijzeroxide in de klei','Uit verf','Uit het glazuur'],a:0,w:[,'Nee.','Terracotta is vaak juist ongeglazuurd.'],e:'Het ijzer reageert in de oven met zuurstof.'},
+ {q:'Waarom is porselein dichter dan terracotta?',o:['Het wordt heter gebakken; een deel smelt tot glas','Het wordt geïmpregneerd','Het is dikker'],a:0,w:[,'Dat is een nabehandeling.','Dikte is niet de oorzaak.'],e:'Rond 1200 °C smelt de veldspaat tot een glasfase.'},
+ {q:'Wat is het voordeel van een doorgekleurde tegel?',o:['Hij is goedkoper','Een beschadiging valt minder op','Hij is minder glad'],a:1,w:['Niet per se.',,'Daar gaat het niet om.'],e:'De kleur zit door de hele dikte.'},
+ {q:'Hoe breekt gehard glas?',o:['In grote scherpe scherven','In kleine korrels','Het blijft hangen aan een folie'],a:1,w:['Dat is gewoon glas.',,'Dat is gelaagd glas.'],e:'Het is ongeveer vier keer sterker dan gewoon glas.'},
+ {q:'Waarom gebruik je gelaagd glas boven je hoofd?',o:['Het is sterker dan gehard glas','Het blijft na breuk op zijn plek','Het is goedkoper'],a:1,w:['Dat is niet het punt.',,'Meestal niet.'],e:'De tussenlaag houdt de stukken vast.'}
+],
+"MA6":[
+ {q:'Wat meet de Martindale-test?',o:['Hoeveel toeren schuren een stof kan hebben','Hoe snel een stof verbleekt','Hoe brandbaar een stof is'],a:0,w:[,'Dat is lichtechtheid.','Dat is een andere test.'],e:'De stof wordt geschuurd tot er draden doorslijten.'},
+ {q:'Welk bereik geeft Kvadrat voor woonmeubels?',o:['5.000-10.000','15.000-30.000','50.000-100.000'],a:1,w:['Te laag.',,'Dat is ruim meer dan nodig.'],e:'Lichter gebruik 10.000-15.000, zwaar gebruik 30.000 en meer.'},
+ {q:'Welke vezel is gevoelig voor motten?',o:['Polyester','Wol','Olefin'],a:1,w:['Nee.',,'Nee.'],e:'Tenzij speciaal behandeld.'},
+ {q:'Wat zegt een lichtechtheid van 8?',o:['De kleur verbleekt snel','De kleur houdt zich uitstekend','De stof is 8 jaar garantie'],a:1,w:['Dat is 1.',,'Nee.'],e:'Kvadrat hanteert minimaal 5.'},
+ {q:'Waardoor ontstaat het gevlekte patroon van crushed velvet?',o:['De kleur loopt uit','De pool is in verschillende richtingen gedrukt','Het pilt'],a:1,w:['Nee.',,'Dat is iets anders.'],e:'De richting van de pool bepaalt glans en kleurdiepte.'},
+ {q:'Wat telt naast de vezel voor slijtage?',o:['De kleur','De dichtheid van het weefsel','Het gewicht van de rol'],a:1,w:['Nee.',,'Nee.'],e:'Dicht geweven stof slijt langzamer dan losse weefsels of satijn.'}
+],
+"MA7":[
+ {q:'Wat is het nadeel van matte verf volgens Sherwin-Williams?',o:['Verbergt oneffenheden slecht','Gevoelig voor schuren en vlekken','Spiegelt lampen'],a:1,w:['Juist goed in verbergen.',,'Dat doet glans.'],e:'Er bestaan ook afwasbare matte verven.'},
+ {q:'Waar adviseert Sherwin-Williams halfglans?',o:['Plafonds','Keuken, badkamer en kozijnen','Oneffen wanden'],a:1,w:['Daar is mat beter.',,'Daar is mat beter.'],e:'Halfglans is makkelijk schoon te maken.'},
+ {q:'Waarom zie je een lamp terug in een hoogglanswand?',o:['Glans kaatst licht gericht terug','De verf is doorschijnend','De wand is nat'],a:0,w:[,'Nee.','Nee.'],e:'Invalshoek is uitvalshoek, net als bij een spiegel.'},
+ {q:'Wat is het oplosmiddel in traditionele alkydverf?',o:['Water','Terpentine','Alcohol'],a:1,w:['Dat is acrylverf.',,'Nee.'],e:'Watergedragen acrylverf bevat meestal veel minder oplosmiddel.'},
+ {q:'Welke verf vergeelt minder in donkere ruimtes?',o:['Alkydverf','Acrylverf'],a:1,w:['Juist alkyd vergeelt meer.',],e:'Dat meldt Kassa.'},
+ {q:'Wat doe je met ingedroogde verfresten?',o:['Restafval','Gootsteen','Papierbak'],a:0,w:[,'Natte resten en spoelwater horen niet in de gootsteen.','Nee.'],e:'Natte verf en spoelwater zijn klein chemisch afval.'}
+],
+"MA8":[
+ {q:'Hoeveel hoger is de concentratie van veel organische stoffen binnen gemiddeld, volgens de EPA?',o:['Gelijk','2 tot 5 keer','100 keer'],a:1,w:['Nee.',,'Alleen bij klussen zoals afbijten loopt het extreem op.'],e:'Bij verf afbijten tot 1000 keer.'},
+ {q:'Wat is het verschil in opzet tussen FSC en PEFC volgens de NBvT?',o:['FSC van bovenaf, PEFC van onderaf','FSC alleen tropisch, PEFC alleen Europees','Er is geen verschil'],a:0,w:[,'Dat staat er niet.','De bond ziet wel een verschil in opzet.'],e:'Over de inhoud zijn bond en milieuorganisaties het oneens.'},
+ {q:'Wat deed Greenpeace International in 2018?',o:['Het werd lid van PEFC','Het zegde het FSC-lidmaatschap op, maar bleef FSC 100% aanraden','Het riep op tot een houtboycot'],a:1,w:['Nee, het raadt PEFC af.',,'Nee.'],e:'Reden: ongelijke uitvoering van FSC.'},
+ {q:'Wat vond de Nature-studie (2024) bij kleine zoogdieren?',o:['Ook veel meer in FSC-gebieden','Geen verschil','Minder in FSC-gebieden'],a:1,w:['Het verschil zat bij de grote dieren.',,'Nee.'],e:'De onderzoekers verklaren het verschil bij grote dieren uit de maatregelen tegen stroperij.'},
+ {q:'Waarom krijgt de FSC-studie het label beperkt onderzoek?',o:['Ze is slecht uitgevoerd','Het is één studie in één regio','Ze is door FSC betaald'],a:1,w:['Ze is groot en goed opgezet.',,'De studie werd gesteund door WWF en WCS.'],e:'Of het elders ook geldt, laat ze niet zien.'},
+ {q:'Wat maakt recycling van vloeren lastig volgens Milieu Centraal?',o:['De kleur','De lijm','Het gewicht'],a:1,w:['Nee.',,'Nee.'],e:'Massief hout is juist goed tweedehands te gebruiken.'}
+],
+"MR1":[
+ {q:'Wat is antropometrie?',
+  o:['Het meten van het menselijk lichaam','De leer van kleuren in een ruimte','Het tekenen van plattegronden'],a:0,
+  w:[,'Dat is kleurleer.','Dat is bouwkundig tekenen.'],
+  e:'Lichaamsmaten zoals lengte, ellebooghoogte en armbereik.'},
+ {q:'Wat betekent het 95e percentiel lichaamslengte?',
+  o:['95% van de mensen is kleiner','95% van de mensen is groter','De gemiddelde lengte'],a:0,
+  w:[,'Dat is het 5e percentiel.','Dat is ongeveer het 50e percentiel.'],
+  e:'Slechts 5% is groter dan het 95e percentiel.'},
+ {q:'Waarom is ontwerpen voor de "gemiddelde mens" een slecht idee?',
+  o:['Niemand is op alle maten gemiddeld','Gemiddelden zijn altijd te hoog','Gemiddelden zijn geheim'],a:0,
+  w:[,'Niet te hoog of te laag: ze passen alleen niet op één persoon.','Ze zijn gewoon te vinden, onder meer in DINED.'],
+  e:'Lichaamsmaten hangen niet strak samen, dus een ontwerp op gemiddelden past velen net niet.'},
+ {q:'Voor welke gebruikers bepaal je de breedte van een doorgang?',
+  o:['De grootste','De kleinste','De gemiddelde'],a:0,
+  w:[,'Die passen er altijd door.','Dan past een deel er niet door.'],
+  e:'Doorgangen: grootste uiterste. Reiken: kleinste uiterste.'},
+ {q:'Welke Nederlandse database bevat lichaamsmaten van onder andere Nederlandse volwassenen?',
+  o:['DINED (TU Delft)','Modulor','Double Diamond'],a:0,
+  w:[,'De Modulor is het maatsysteem van Le Corbusier.','Dat is een ontwerpprocesmodel.'],
+  e:'DINED is de antropometrische database van de TU Delft.'},
+ {q:'Hoe zijn de CBS-lengtecijfers van Nederlanders verzameld?',
+  o:['Zelf opgegeven in een enquête','Gemeten bij de huisarts','Geschat uit schoenmaten'],a:0,
+  w:[,'Het CBS noemt ze "volgens eigen opgave".','Nee.'],
+  e:'Zelf opgegeven. Voor nauwkeurige maten is meten beter.'}
+],
+"MR2":[
+ {q:'Waarvan leid je de juiste werkhoogte af?',
+  o:['Je ellebooghoogte','Je schoenmaat','De hoogte van het plafond'],a:0,
+  w:[,'Nee.','Nee.'],
+  e:'Werkhoogte volgt uit de elleboog en het soort taak.'},
+ {q:'Hoeveel ruimte hoort er tussen zitting en tafelblad?',
+  o:['24-30 cm','10-15 cm','40-50 cm'],a:0,
+  w:[,'Dan zitten je benen klem.','Dan zit het blad te hoog.'],
+  e:'24-30 cm, volgens IKEA.'},
+ {q:'Wat is de standaard werkbladhoogte in de keuken?',
+  o:['90 cm','75 cm','105 cm'],a:0,
+  w:[,'Dat is ongeveer een eettafel.','Dat is ver boven de standaard.'],
+  e:'90 cm. Beter: ellebooghoogte min 10 tot 15 cm.'},
+ {q:'Waar ligt het werkvlak voor schrijven ten opzichte van de elleboog?',
+  o:['5-10 cm erboven','5-10 cm eronder','25 cm eronder'],a:0,
+  w:[,'Dat is voor gewone handwerk.','Dat is voor zwaar werk.'],
+  e:'Precisiewerk, ook schrijven: 50-100 mm boven de elleboog (HSE).'},
+ {q:'Waar komt de bovenkant van een oven in een hoge kast?',
+  o:['Ongeveer op schouderhoogte','Op vloerhoogte','Op ooghoogte plus 20 cm'],a:0,
+  w:[,'Dan moet je diep bukken.','Dan kun je er niet veilig in.'],
+  e:'Neff: bovenkant oven op schouderhoogte.'},
+ {q:'Hoe meet je de hoogte bij een spoelbak?',
+  o:['Vanaf de bodem van de spoelbak','Vanaf de rand van het werkblad','Vanaf de kraan'],a:0,
+  w:[,'Je handen werken in de bak, niet op de rand.','Nee.'],
+  e:'De bodem van de spoelbak is het meetpunt; de spoelbak mag tot 15 cm hoger.'}
+],
+"MR3":[
+ {q:'Wie beschreef de vier afstandszones (intiem, persoonlijk, sociaal, publiek)?',
+  o:['Edward T. Hall','Robert Sommer','Le Corbusier'],a:0,
+  w:[,'Sommer onderzocht zitopstellingen.','Le Corbusier maakte de Modulor.'],
+  e:'Hall noemde dit proxemiek.'},
+ {q:'Tot welke afstand loopt de persoonlijke zone ongeveer?',
+  o:['1,2 m','0,3 m','4 m'],a:0,
+  w:[,'Dat valt binnen de intieme zone.','Dat is al publiek.'],
+  e:'Persoonlijk: 0,46 tot 1,22 m.'},
+ {q:'Welke zitpositie kwam in Sommers kantine minder vaak voor dan bij toeval?',
+  o:['Recht tegenover elkaar','Hoek aan hoek','Geen enkele'],a:0,
+  w:[,'Die kwam juist vaker voor.','Tegenover kwam duidelijk minder voor: 5 tegen 13,9.'],
+  e:'Tegenover: 5 gezien, 13,9 verwacht.'},
+ {q:'Wat betekent sociopetaal?',
+  o:['Een opstelling die mensen naar elkaar toe trekt','Een opstelling die mensen uit elkaar houdt','Een afstand van meer dan 3,7 m'],a:0,
+  w:[,'Dat is sociofugaal.','Dat is de publieke zone.'],
+  e:'Sociopetaal: samenkomen. Sociofugaal: uit elkaar.'},
+ {q:'Waarom zijn de zones van Hall geen vaste maten?',
+  o:['Ze verschillen per cultuur en situatie','Ze zijn nooit gemeten','Ze gelden alleen voor kinderen'],a:0,
+  w:[,'Hall beschreef wel afstanden, maar als grove indeling.','Nee.'],
+  e:'Sorokowska e.a. vonden grote verschillen tussen landen.'},
+ {q:'Hoe zet je een zithoek op om gesprekken uit te lokken?',
+  o:['Zitplekken in een L of kring, naar elkaar toe','Alle stoelen naar de tv','Stoelen langs de muren'],a:0,
+  w:[,'Dat is voor kijken.','Dat is sociofugaal.'],
+  e:'Naar elkaar toe en niet te ver uit elkaar.'}
+],
+"MR4":[
+ {q:'Hoeveel principes van universeel ontwerp zijn er?',
+  o:['Zeven','Drie','Twaalf'],a:0,
+  w:[,'Nee.','Nee.'],
+  e:'Zeven, opgesteld in 1997 aan NC State University.'},
+ {q:'Hoe groot is de draairuimte voor een rolstoel?',
+  o:['Een cirkel van 150 cm','Een cirkel van 90 cm','Een vierkant van 60 cm'],a:0,
+  w:[,'Te klein om te keren.','Veel te klein.'],
+  e:'150 cm doorsnede, buiten het draaivlak van de deur.'},
+ {q:'Hoeveel vrije doorgang hoort een binnendeur te hebben?',
+  o:['85 cm','65 cm','120 cm'],a:0,
+  w:[,'Te smal voor een rolstoel.','Dat is de gangbreedte.'],
+  e:'85 cm vrij, bij een deurblad van 93 cm.'},
+ {q:'Wat is het verschil tussen een aangepaste en een aanpasbare woning?',
+  o:['Aangepast is al ingericht; aanpasbaar kan later zonder grote verbouwing','Er is geen verschil','Aanpasbaar is alleen voor ouderen'],a:0,
+  w:[,'Er is wel een verschil.','Nee.'],
+  e:'Aanpasbaar bouwen maakt latere aanpassing makkelijk.'},
+ {q:'Waarom hoort er onder een wastafel geen kastje?',
+  o:['Zodat iemand in een rolstoel met de knieën eronder kan','Voor de ventilatie','Om water te besparen'],a:0,
+  w:[,'Nee.','Nee.'],
+  e:'Vrije ruimte van minstens 75 cm hoog en 60 cm breed.'},
+ {q:'Op welke hoogte horen schakelaars in een aangepaste woning?',
+  o:['80-90 cm','140-150 cm','30 cm'],a:0,
+  w:[,'Moeilijk te bereiken vanuit zit.','Te laag.'],
+  e:'80-90 cm boven de vloer, 50 cm uit een binnenhoek.'}
+],
+"MR5":[
+ {q:'Wat betekent "prospect" in de prospect-refuge-theorie?',
+  o:['Uitzicht: kunnen zien wat er gebeurt','Beschutting','Een vooruitzicht op winst'],a:0,
+  w:[,'Dat is refuge.','Nee, het gaat om zicht.'],
+  e:'Prospect is uitzicht, refuge is beschutting.'},
+ {q:'Wie bedacht de prospect-refuge-theorie, oorspronkelijk voor landschappen?',
+  o:['Jay Appleton (1975)','Edward Hall (1966)','Robert Sommer (1959)'],a:0,
+  w:[,'Hall beschreef de afstandszones.','Sommer onderzocht zitopstellingen.'],
+  e:'De geograaf Jay Appleton, in 1975.'},
+ {q:'Welk label krijgt prospect-refuge in deze app?',
+  o:['Niet beslecht','Onderbouwd','Weerlegd'],a:0,
+  w:[,'Het bewijs is inconsistent.','Er zijn ook veel steunende bevindingen.'],
+  e:'Inconsistent bewijs: niet beslecht.'},
+ {q:'Wat is biofilie?',
+  o:['Het idee dat mensen een aangeboren voorkeur hebben voor natuur','Angst voor planten','Een soort plantenvoeding'],a:0,
+  w:[,'Nee.','Nee.'],
+  e:'De biofiliehypothese: contact met natuur is goed voor ons.'},
+ {q:'Welke beperking noemen Grinde en Patil zelf?',
+  o:['Kans op publicatiebias','Te veel deelnemers','De studies waren te lang'],a:0,
+  w:[,'Nee.','Integendeel: de studies waren kort.'],
+  e:'Positieve uitkomsten worden vaker gepubliceerd; ook duurden studies kort.'},
+ {q:'Waardoor kan een gezondheidseffect van planten ook komen, behalve door het zien?',
+  o:['Geur of luchtkwaliteit','De kleur van de pot','Niets anders'],a:0,
+  w:[,'Niet genoemd.','De auteurs noemen wel andere verklaringen.'],
+  e:'Geur of luchtkwaliteit zijn lastig uit te sluiten.'}
+],
+"MR6":[
+ {q:'Wat is het kathedraaleffect?',
+  o:['Onder een hoger plafond denken mensen abstracter','Een hoog plafond maakt een kamer kouder','Echo in hoge ruimtes'],a:0,
+  w:[,'Daarover gaat het niet.','Daarover gaat het niet.'],
+  e:'Meyers-Levy & Zhu (2007): 10 voet abstracter, 8 voet concreter.'},
+ {q:'Welke plafondhoogtes vergeleken Meyers-Levy en Zhu?',
+  o:['8 en 10 voet (ca. 2,4 en 3 m)','2 en 5 m','3 en 6 m'],a:0,
+  w:[,'Nee.','Nee.'],
+  e:'8 voet tegenover 10 voet.'},
+ {q:'Welk label krijgen deze studies naar plafondhoogte en vorm in de app?',
+  o:['Beperkt onderzoek','Onderbouwd','Weerlegd'],a:0,
+  w:[,'Daarvoor zijn het te weinig en te kleine studies.','Ze zijn niet weerlegd.'],
+  e:'Weinig studies, kleine groepen, vooral foto\'s en labsituaties.'},
+ {q:'Wat laat een kamer hoger lijken?',
+  o:['Een lichter plafond','Een donkerder plafond','Een donkere vloer'],a:0,
+  w:[,'Dat werkt juist andersom.','Daarover ging dit onderzoek niet.'],
+  e:'Oberfeld e.a. (2010): lichter plafond, hogere geschatte hoogte.'},
+ {q:'Vertaalt "mooi vinden" zich volgens Vartanian (2013) in "binnen willen gaan"?',
+  o:['Nee, de vorm had geen effect op binnengaan','Ja, altijd','Dat is niet gemeten'],a:0,
+  w:[,'Het werd gemeten en er was geen effect.','Het werd juist wel gemeten.'],
+  e:'Twee verschillende uitkomsten: mooi wel, binnengaan niet.'},
+ {q:'Is hoger altijd beter volgens Baird e.a. (1978)?',
+  o:['Nee, de voorkeur daalde boven ongeveer 3 m','Ja','Ze onderzochten alleen lage plafonds'],a:0,
+  w:[,'De voorkeur had een top rond 10 voet.','Ze vergeleken verschillende hoogtes.'],
+  e:'Rond 10 voet het meest geliefd; hoger en lager minder.'}
+],
+"OT1":[
+ {q:'Wat stellen de twee ruiten in het Double Diamond-model voor?',
+  o:['Afwisselend verbreden en versmallen, eerst voor het probleem en dan voor de oplossing','Twee verschillende ontwerpers','Twee bouwfasen'],a:0,
+  w:[,'Het model gaat over denkwijzen, niet over personen.','Het gaat over ontwerpdenken, niet over bouwen.'],
+  e:'Divergent en convergent denken, twee keer.'},
+ {q:'Wie gaf opdracht voor de STB 2026?',
+  o:['BNA en NLingenieurs','De Design Council','De overheid'],a:0,
+  w:[,'Die maakte het Double Diamond-model.','De STB is een hulpmiddel uit de branche.'],
+  e:'De STB 2026 is ontwikkeld in opdracht van BNA en NLingenieurs.'},
+ {q:'In welke fase hoort het programma van eisen?',
+  o:['Projectdefinitie, voordat het ontwerpen begint','Uitvoering','Gebruik'],a:0,
+  w:[,'Dan wordt er al gebouwd.','Dan is het project klaar.'],
+  e:'Het programma van eisen legt wensen en eisen vast als basis voor het ontwerp.'},
+ {q:'Waarom werk je van grof naar fijn?',
+  o:['Kleine keuzes hangen af van grote: eerst de indeling, dan de details','Omdat details niet belangrijk zijn','Omdat het goedkoper is'],a:0,
+  w:[,'Details zijn wel belangrijk, alleen later.','Dat is niet de reden.'],
+  e:'Een deurgreep kiezen heeft weinig zin zolang niet vaststaat waar de deur komt.'},
+ {q:'Wat vonden Dorst en Cross bij negen ontwerpers?',
+  o:['Probleem en oplossing ontwikkelden zich samen','Ze werkten strikt fase na fase','Ze begonnen altijd met kleur'],a:0,
+  w:[,'Dat is juist wat het model van co-evolutie nuanceert.','Daar ging het onderzoek niet over.'],
+  e:'Co-evolutie: een schets verandert het probleem, en andersom.'},
+ {q:'Welk label past bij de co-evolutiestudie van Dorst en Cross?',
+  o:['Beperkt onderzoek','Weerlegd','Omstreden'],a:0,
+  w:[,'Het is niet tegengesproken.','Er is geen botsend onderzoek genoemd.'],
+  e:'Eén studie met negen ontwerpers: waardevol, maar beperkt.'}
+],
+"OT2":[
+ {q:'Wat is het verschil tussen een eis en een wens in een PvE?',
+  o:['Aan een eis moet voldaan worden, aan een wens zo veel mogelijk','Een eis is duur, een wens goedkoop','Een eis komt van de ontwerper, een wens van de bewoner'],a:0,
+  w:[,'Het gaat om noodzaak, niet om prijs.','Beide komen meestal van de opdrachtgever.'],
+  e:'Eisen moeten, wensen zo veel mogelijk.'},
+ {q:'Wanneer wordt het programma van eisen gemaakt?',
+  o:['Voordat het ontwerpen begint','Na de oplevering','Tijdens de uitvoering'],a:0,
+  w:[,'Dan is het te laat om richting te geven.','Dan wordt er al gebouwd.'],
+  e:'Het PvE legt grenzen en randvoorwaarden vast als basis voor het ontwerp.'},
+ {q:'Wie maakt volgens de definitie het programma van eisen?',
+  o:['De opdrachtgever','De aannemer','De gemeente'],a:0,
+  w:[,'Die bouwt het ontwerp.','Die toetst vergunningen.'],
+  e:'De opdrachtgever maakt het, de ontwerper gebruikt het als kader.'},
+ {q:'Waar staat de M in SMART voor?',
+  o:['Meetbaar','Mooi','Modern'],a:0,
+  w:[,'Mooi is juist niet meetbaar.','Daar gaat het niet om.'],
+  e:'Specifiek, meetbaar, acceptabel, realistisch, tijdgebonden.'},
+ {q:'Hoe omschrijft de Ohio-lesbrief een concept statement?',
+  o:['Als de essentie van een ontwerpvoorstel, een soort missie','Als een kostenoverzicht','Als een bouwtekening'],a:0,
+  w:[,'Het gaat over intentie, niet over kosten.','Tekeningen komen later.'],
+  e:'"The essence of an interior design proposal", een mission statement.'},
+ {q:'Wat is een voordeel van een fysiek moodboard boven een digitaal?',
+  o:['Je ziet echte kleuren en voelt textuur','Het is makkelijker te delen','Het past altijd op een telefoon'],a:0,
+  w:[,'Dat is juist een voordeel van digitaal.','Dat is ook een voordeel van digitaal.'],
+  e:'Echte stalen tonen kleur en textuur beter dan een scherm.'}
+],
+"OT3":[
+ {q:'Wat is een plattegrond?',
+  o:['Een horizontale snede van boven bekeken','Een foto van boven','Een tekening van het dak'],a:0,
+  w:[,'Een foto heeft perspectief.','Het dak zie je niet: je snijdt eronder door.'],
+  e:'A section viewed from the top, gesneden op ongeveer 1,2 m.'},
+ {q:'Wat laat een doorsnede zien die een plattegrond niet laat zien?',
+  o:['Plafondhoogtes en hoogteverschillen','Welke kamer waar ligt','De looproutes'],a:0,
+  w:[,'Dat zie je juist op de plattegrond.','Ook dat is plattegrondwerk.'],
+  e:'Een verticale snede toont hoogtes, trappen, vides en plafonds.'},
+ {q:'Wat is het verschil tussen een aanzicht en een doorsnede?',
+  o:['Bij een aanzicht snijd je niets door; bij een doorsnede wel','Een aanzicht is altijd in kleur','Er is geen verschil'],a:0,
+  w:[,'Kleur heeft er niets mee te maken.','Ze tonen verschillende dingen.'],
+  e:'Aanzicht: kijken. Doorsnede: snijden en tegen het snijvlak kijken.'},
+ {q:'Hoe wordt doorgesneden materiaal meestal getekend?',
+  o:['Dik of gevuld','Gestippeld','Helemaal niet'],a:0,
+  w:[,'Gestippeld betekent boven de snede of verborgen.','Het is juist het belangrijkste deel.'],
+  e:'As a bold line, often with a solid fill.'},
+ {q:'Wat is orthogonale projectie?',
+  o:['Loodrecht op een vlak projecteren, zonder perspectief','Tekenen met een vluchtpunt','Een schets uit de vrije hand'],a:0,
+  w:[,'Dat is perspectief.','Dat is een schets.'],
+  e:'Daarom kloppen de maten en kun je meten.'},
+ {q:'Waar vind je het type en de hoogte van een raam?',
+  o:['In de aanzichten','Op de plattegrond','Nergens'],a:0,
+  w:[,'Een plattegrond toont alleen waar het raam in de wand zit.','Aanzichten tonen het wel.'],
+  e:'De plattegrond zegt waar, het aanzicht zegt hoe hoog en wat voor raam.'}
+],
+"OT4":[
+ {q:'Wat betekent schaal 1:100?',
+  o:['1 mm op papier is 100 mm in het echt','100 mm op papier is 1 mm in het echt','De tekening is 100 keer groter dan het echt'],a:0,
+  w:[,'Dan is het andersom: dat zou een vergroting zijn.','De tekening is juist kleiner.'],
+  e:'1:N: 1 mm op papier = N mm in werkelijkheid.'},
+ {q:'Een kamer van 3600 mm op 1:100. Hoe lang op papier?',
+  o:['36 mm','360 mm','3,6 mm'],a:0,
+  w:[,'Dan reken je op 1:10.','Dan reken je op 1:1000.'],
+  e:'3600 ÷ 100 = 36 mm.'},
+ {q:'In welke eenheid staan maten op metrische bouwtekeningen meestal?',
+  o:['Millimeters','Centimeters','Meters'],a:0,
+  w:[,'Niet gebruikelijk op bouwtekeningen.','Alleen bij grote afstanden of hoogtes soms.'],
+  e:'Almost entirely in millimetres: één eenheid, geen verwarring.'},
+ {q:'Wat zie je op 1:20 wel en op 1:100 niet?',
+  o:['De lagen waaruit een wand is opgebouwd','Waar de kamers liggen','De deuren'],a:0,
+  w:[,'Dat zie je juist goed op 1:100.','Ook die staan op 1:100.'],
+  e:'Op 1:100 is een wand alleen een omtrek; op 1:20 zie je de lagen.'},
+ {q:'Wat is een streepschaal?',
+  o:['Een balkje met afstanden op de tekening dat meekrimpt bij verkleinen','Een gestippelde lijn','Een liniaal van 30 cm'],a:0,
+  w:[,'Gestippeld betekent boven de snede.','Een gewone liniaal krimpt niet mee.'],
+  e:'Daarom blijft een streepschaal bruikbaar op een afdruk of scherm.'},
+ {q:'Welke schaal wordt vaak gebruikt voor interieurindelingen en meubelplannen?',
+  o:['1:50 of 1:20','1:1000','1:1'],a:0,
+  w:[,'Dat is voor situatietekeningen.','Dat is voor details op ware grootte.'],
+  e:'1:50 en 1:20 tonen meubels groot genoeg om de opstelling te beoordelen.'}
+],
+"OT5":[
+ {q:'Hoe wordt een draaideur getekend?',
+  o:['Een lijn haaks op de wand met een kwartcirkel','Drie evenwijdige lijnen','Een gestippelde lijn'],a:0,
+  w:[,'Dat is een raam.','Dat is iets boven de snede of verborgen.'],
+  e:'De lijn is het open deurblad, de boog de draaibeweging.'},
+ {q:'Waarom heeft een schuifdeur geen boog?',
+  o:['Omdat hij niet draait maar schuift','Omdat hij altijd open staat','Omdat hij van glas is'],a:0,
+  w:[,'Hij kan dicht en open.','Het materiaal bepaalt het symbool niet.'],
+  e:'Twee evenwijdige lijnen: twee bladen die langs elkaar schuiven.'},
+ {q:'Wat laat een plattegrond NIET zien van een raam?',
+  o:['De hoogte en het type','Waar het in de wand zit','Hoe breed het is'],a:0,
+  w:[,'Dat zie je juist wel.','Dat zie je ook.'],
+  e:'Hoogte en type staan in de aanzichten en de kozijnstaat.'},
+ {q:'Wat betekent de pijl bij een trap?',
+  o:['De richting waarin je omhoog loopt','De richting van het noorden','De vluchtroute'],a:0,
+  w:[,'Daarvoor is de noordpijl.','Daar is een ander symbool voor.'],
+  e:'De pijl begint onderaan en wijst naar boven.'},
+ {q:'Hoe worden bestaande wanden op een verbouwingstekening vaak getekend?',
+  o:['Gevuld zwart of donker gearceerd','Gestippeld','Helemaal niet'],a:0,
+  w:[,'Gestippeld is boven of verborgen.','Ze worden wel getekend.'],
+  e:'Solid black or a heavy grey hatch, nieuwe wanden vaak als twee lijnen.'},
+ {q:'Waarom is de deurboog belangrijk bij het plaatsen van meubels?',
+  o:['Binnen de boog moet het vrij blijven, anders gaat de deur niet open','Omdat de boog de mooiste plek aangeeft','Hij is niet belangrijk'],a:0,
+  w:[,'Het gaat om ruimte, niet om schoonheid.','Hij laat precies zien welke ruimte de deur nodig heeft.'],
+  e:'De kwartcirkel is een ruimteclaim.'}
+],
+"OT6":[
+ {q:'Wat is het verschil tussen een parallelle projectie en perspectief?',
+  o:['Bij parallelle projectie worden dingen verderop niet kleiner, bij perspectief wel','Parallelle projectie is altijd in kleur','Er is geen verschil'],a:0,
+  w:[,'Kleur heeft er niets mee te maken.','Het is een wezenlijk verschil.'],
+  e:'Parallelle projectie: geen verkleining met afstand. Perspectief: wel.'},
+ {q:'Onder welke hoek staan de assen in een isometrische tekening ten opzichte van elkaar?',
+  o:['120 graden','90 graden','45 graden'],a:0,
+  w:[,'Dan zou het een gewone plattegrond of aanzicht zijn.','45 graden hoort bij de axonometrie met gedraaide plattegrond.'],
+  e:'De drie assen staan op 120 graden en worden even sterk verkort.'},
+ {q:'Wat is een verdwijnpunt?',
+  o:['Het punt waar evenwijdige lijnen in perspectief samenkomen','Het midden van een plattegrond','De plek waar een trap eindigt'],a:0,
+  w:[,'Dat heeft geen naam als zodanig.','Dat is iets anders.'],
+  e:'In eenpuntsperspectief is er één, in tweepuntsperspectief twee.'},
+ {q:'Wat is het nadeel van isometrie volgens Wikipedia?',
+  o:['Diepte en hoogte kunnen lastig in te schatten zijn','Je kunt er niet op meten','Het kost altijd meer tijd dan perspectief'],a:0,
+  w:[,'Langs de assen kun je juist wel meten.','Daar zegt de bron niets over.'],
+  e:'Omdat niets kleiner wordt met de afstand, mist de diepte-aanwijzing.'},
+ {q:'Waarvoor is een schets bedoeld?',
+  o:['Snel een idee vastleggen en ontwikkelen','Als uitvoeringstekening voor de aannemer','Om maten op te meten'],a:0,
+  w:[,'Daarvoor zijn maatvaste tekeningen nodig.','Een schets is niet op schaal.'],
+  e:'A quick way to record and develop an idea.'},
+ {q:'Waarom is een 45-gradenaxonometrie handig voor interieurs?',
+  o:['Je kunt de plattegrond direct gebruiken en ziet tegelijk de wanden','Omdat hij het meest op een foto lijkt','Omdat hij geen maten bevat'],a:0,
+  w:[,'Dat is een perspectief.','Hij is juist meetbaar.'],
+  e:'De rechte hoeken van de plattegrond blijven intact.'}
+],
+"RP1":[
+ {q:'Welke drie gebieden onderscheidt Jones in een woning?',o:['Wonen, slapen, werk en dienst','Boven, beneden, kelder','Binnen, buiten, overdekt'],a:0,
+  w:[,'Dat zijn verdiepingen, geen functiezones.','Dat gaat over klimaat, niet over functies.'],
+  e:'Wonen (woonkamer, eten), slapen (slaapkamers, bad) en werk en dienst (keuken, berging).'},
+ {q:'Wat is de kernregel van de zonering?',o:['Elke kamer moet minstens 10 m² zijn','Het slaapgebied is bereikbaar zonder door woonkamer, eetplek of keuken te gaan','De keuken moet op het zuiden liggen'],a:1,
+  w:['Dat gaat over grootte, niet over zonering.',,'Dat gaat over oriëntatie.'],
+  e:'Elke zone heeft een eigen toegang vanuit hal of gang.'},
+ {q:'Wat beschrijft de intimiteitsgradiënt van Alexander?',o:['Een reeks ruimtes van openbaar bij de entree naar privé achterin','Een kleurverloop op de wanden','Hoe dicht mensen bij elkaar willen staan'],a:0,
+  w:[,'Gradiënt betekent hier een verloop in privacy, niet in kleur.','Dat is proxemiek (Hall), een ander onderwerp.'],
+  e:'Patroon 127: begin bij de entree, eindig bij de meest private ruimtes.'},
+ {q:'Wat voor kennis is de intimiteitsgradiënt?',o:['Een ontwerpregel uit observatie','Een wettelijke eis','Een gemeten natuurwet'],a:0,
+  w:[,'Het is geen regelgeving.','Er is geen experiment dat het bewijst.'],
+  e:'Alexander baseert de patronen op waarnemingen van gebouwen en gebruik. Daarom het label Ontwerpregel.'},
+ {q:'Een kamer is alleen via de woonkamer bereikbaar. Welke functie past daar het best?',o:['Logeerkamer','Eetkamer of speelkamer','Badkamer'],a:1,
+  w:['Dan hangt de nachtzone aan de dagzone.',,'Een badkamer is privé; die hoort niet achter de woonkamer.'],
+  e:'Een doorloopkamer werkt het best als iets gedeelds, dat bij de dagzone hoort.'},
+ {q:'Wat lieten de Peruaanse bewoners in Alexanders voorbeeld zien?',o:['Dat ze het samenvoegen van sala en familiekamer geen verbetering vonden','Dat ze liever open keukens wilden','Dat ze geen bezoek ontvingen'],a:0,
+  w:[,'Daar ging het voorbeeld niet over.','Juist bezoek ontvangen was het punt.'],
+  e:'Met het samenvoegen verdween de plek om bezoek te ontvangen zonder het gezinsleven erbij.'}
+],
+"RP2":[
+ {q:'Wat is de juiste volgorde?',o:['Plattegrond, bellen, matrix','Programma, relatiematrix, bellendiagram, blokindeling, plattegrond','Bellen, programma, plattegrond'],a:1,
+  w:['Dan beslis je de relaties pas als de muren er al staan.',,'Zonder programma weet je niet welke bellen er zijn.'],
+  e:'Eerst wat er moet komen, dan hoe het samenhangt, dan pas de vorm.'},
+ {q:'Wat zegt een bellendiagram níet?',o:['Welke ruimtes bij elkaar horen','Waar de muren komen en hoe de ruimtes eruitzien','Hoe groot ruimtes ongeveer zijn'],a:1,
+  w:['Dat is juist wat het laat zien, met lijnen.',,'De belgrootte geeft de oppervlakte ongeveer weer.'],
+  e:'“A bubble diagram carries no geometry”: het is een denkstap, geen plattegrond.'},
+ {q:'Wat betekent de code “ongewenst” in een relatiematrix?',o:['De ruimtes moeten gescheiden worden, bijvoorbeeld vanwege geluid of geur','De ruimte is niet nodig','De ruimtes zijn even groot'],a:0,
+  w:[,'Het gaat om de relatie tussen twee ruimtes, niet om de ruimte zelf.','Grootte staat in het programma.'],
+  e:'Ongewenst: scheiden vanwege geluid, geur, veiligheid of hygiëne.'},
+ {q:'Hoe laat een bellendiagram een verplichte relatie zien?',o:['Met een dikke lijn tussen de bellen','Met een grotere bel','Met een rode kleur'],a:0,
+  w:[,'Belgrootte gaat over oppervlakte.','Kleur kan, maar de gangbare notatie is de lijndikte.'],
+  e:'Dikke lijnen voor verplicht, stippellijnen voor gewenst.'},
+ {q:'Je blokindeling lukt niet: twee verplichte paren passen niet tegelijk. Wat doe je?',o:['Terug naar de bellen en opnieuw schuiven','De matrix negeren','Een extra gang toevoegen tot het past'],a:0,
+  w:[,'Dan verlies je het overzicht dat de matrix gaf.','Een gang kost ruimte en lost het probleem niet altijd op.'],
+  e:'Het proces is een lus: terug naar de bellen, of de matrix bijstellen met de bewoners.'}
+],
+"RP3":[
+ {q:'Hoe breed is een comfortabele looproute volgens de NKBA?',o:['61 cm','91 cm','150 cm'],a:1,
+  w:['Dat is de krappe ondergrens tussen meubels.',,'Dat is veel meer dan nodig voor één persoon.'],
+  e:'91 cm (36 inch). Rond meubels is 81 cm een gangbaar minimum.'},
+ {q:'Waarom is een werkgang breder dan een looproute?',o:['Er staat iemand te werken én er moet iemand langs kunnen','Omdat keukens groter zijn','Voor de koelkastdeur alleen'],a:0,
+  w:[,'Het gaat om mensen, niet om de kamergrootte.','Deuren spelen mee, maar het hoofdpunt is werken en passeren.'],
+  e:'Een staande persoon neemt zelf ruimte in; daar komt de route naast. Vandaar 107 cm voor één kok.'},
+ {q:'Wat zegt de keukenrichtlijn over looproutes?',o:['Ze horen niet door de werkdriehoek te lopen','Ze moeten altijd langs de koelkast','Ze mogen alleen recht zijn'],a:0,
+  w:[,'Dat is geen regel.','Vorm maakt niet uit; het gaat om wat de route kruist.'],
+  e:'Wie kookt, moet niet steeds iemand ontwijken.'},
+ {q:'Hoeveel ruimte reken je achter een zittende als er iemand gewoon langs moet lopen?',o:['81 cm','91 cm','112 cm'],a:2,
+  w:['Dat is als er niemand langs hoeft.','Daarmee kun je je erlangs schuiven.'],
+  e:'112 cm (44 inch) volgens de NKBA.'},
+ {q:'Wat raadt Alexander aan voor gangen?',o:['Kort houden en zo veel mogelijk als een kamer inrichten','Zo lang mogelijk voor privacy','Altijd zonder ramen'],a:0,
+  w:[,'Hij noemt lange gangen juist het slechtste van moderne architectuur.','Hij raadt juist mooie ramen en veel licht aan.'],
+  e:'Patroon 132: Short Passages. Een gang mag boeken, meubels en licht hebben.'}
+],
+"RP4":[
+ {q:'Wat beschreef Edward T. Hall?',o:['Afstandszones die mensen tussen elkaar houden','De ideale grootte van een woonkamer','Kijkhoeken voor tv'],a:0,
+  w:[,'Hall ging over mensen, niet over kamers.','Kijkhoeken komen van SMPTE en THX.'],
+  e:'Proxemiek: intiem, persoonlijk, sociaal, publiek.'},
+ {q:'Waarom krijgt Hall hier het label “Beperkt onderzoek”?',o:['De zones zijn beschrijvend en verschillen per cultuur','Hall is weerlegd','Het is een wettelijke norm'],a:0,
+  w:[,'Hij is niet weerlegd; de afstanden variëren alleen sterk.','Het is geen regelgeving.'],
+  e:'Hall bedoelde ze niet als harde regels; Amerikanen en Europeanen houden andere gespreksafstanden aan.'},
+ {q:'Hoe ver staat de salontafel van de bank?',o:['15 cm','35 tot 46 cm','80 cm'],a:1,
+  w:['Dan stoot je je knieën.',,'Dan moet je opstaan om iets te pakken.'],
+  e:'Een vuistregel van ontwerpers: knieën vrij, kopje binnen bereik.'},
+ {q:'Een tv met 100 cm diagonaal. Welke afstand hoort bij 30 graden kijkhoek?',o:['Ongeveer 1,6 m','Ongeveer 3,5 m','Ongeveer 0,8 m'],a:0,
+  w:[,'Dat is ruim twee keer zo ver.','Dat is dichter dan 40 graden.'],
+  e:'1,6 × de diagonaal. Voor 40 graden (THX) is het 1,2 ×.'},
+ {q:'Waarom geven SMPTE en THX een hoek in plaats van een afstand?',o:['Omdat wat je ervaart afhangt van hoe groot het beeld in je blikveld is','Omdat kamers verschillen in hoogte','Omdat hoeken makkelijker te meten zijn'],a:0,
+  w:[,'Hoogte speelt geen rol in deze regel.','Het gaat om de ervaring, niet om meetgemak.'],
+  e:'Een groot scherm ver weg en een klein scherm dichtbij kunnen even groot lijken.'}
+],
+"RP5":[
+ {q:'Hoeveel tafelbreedte reken je per persoon?',o:['45 cm','61 cm','90 cm'],a:1,
+  w:['Dan zitten de ellebogen tegen elkaar.',,'Dat is royaal, maar niet nodig.'],
+  e:'NKBA: 61 cm (24 inch) per persoon.'},
+ {q:'Hoeveel ruimte reken je achter een stoel als er niemand langs hoeft?',o:['61 cm','81 cm','112 cm'],a:1,
+  w:['Te krap om de stoel naar achteren te schuiven.',,'Dat is voor een doorgaande route.'],
+  e:'81 cm (32 inch) vanaf de rand van het blad.'},
+ {q:'Waarom vraagt een bar minder kniediepte dan een eettafel?',o:['Je zit hoger en rechter op','Barkrukken zijn smaller','Aan een bar zit je korter'],a:0,
+  w:[,'Het gaat om diepte, niet om breedte.','Tijd speelt geen rol in de maat.'],
+  e:'76 cm hoog: 46 cm diep; 107 cm hoog: 30 cm diep.'},
+ {q:'Kamer 320 cm breed, aan één kant een route (112) en aan de andere niet (81). Hoe breed mag de tafel maximaal?',o:['127 cm','158 cm','96 cm'],a:0,
+  w:[,'Dan heb je aan beide kanten 81 gerekend.','Dan heb je aan beide kanten 112 gerekend.'],
+  e:'320 − 112 − 81 = 127 cm.'},
+ {q:'Hoe hoog hangt een hanglamp boven de eettafel?',o:['30 tot 50 cm boven het blad','76 tot 91 cm boven het blad','Op 2 meter van de vloer'],a:1,
+  w:['Dat is lager dan de vuistregel.',,'Ongeveer 2,1 m vanaf de vloer noemt Tokarski voor een hanglamp waar je onder doorloopt, niet boven een tafel.'],
+  e:'Ontwerper Izabela Tokarski: 76 tot 91 cm (30 tot 36 inch) boven het blad.'}
+],
+"RP6":[
+ {q:'Welke drie punten verbindt de werkdriehoek?',o:['Spoelbak, kookplaat, koelkast','Oven, magnetron, vaatwasser','Deur, raam, eettafel'],a:0,
+  w:[,'Dat zijn apparaten, maar niet de drie werkcentra.','Dat is geen keukenregel.'],
+  e:'Opslag (koelkast), voorbereiden en afwassen (spoelbak), koken (kookplaat).'},
+ {q:'Hoe lang mag één been van de driehoek zijn?',o:['0,5 tot 1,5 m','1,2 tot 2,7 m','3 tot 5 m'],a:1,
+  w:['Te kort: geen werkvlak.',,'Te veel lopen.'],
+  e:'Minstens 1,2 m, hoogstens 2,7 m; samen hoogstens 7,9 m.'},
+ {q:'Welk label past bij de werkdriehoek?',o:['Onderbouwd: herhaald onderzoek','Vuistregel: vakpraktijk, niet onderzocht','Weerlegd'],a:1,
+  w:['Er is geen onderzoek dat hem bewijst.',,'Hij is ook niet weerlegd; hij past alleen niet bij elke keuken.'],
+  e:'De driehoek komt uit efficiëntiestudies van 1929 en 1946-1949 en wordt via de vakpraktijk doorgegeven.'},
+ {q:'Waarom denken ontwerpers nu vaker in zones?',o:['Meer apparaten, vaker samen koken, de keuken als sociaal hart','Omdat driehoeken lelijk zijn','Omdat koelkasten kleiner werden'],a:0,
+  w:[,'Het gaat om gebruik, niet om vorm.','Koelkasten werden juist groter.'],
+  e:'Kitchen &amp; Bath Business (2023): zones voor voorbereiden, koken, afwassen, serveren, eten en ontmoeten.'},
+ {q:'Hoe ver mag de vaatwasser van de spoelbak?',o:['Hoogstens 91 cm','Maakt niet uit','Minstens 2 m'],a:0,
+  w:[,'Dan loop je met druppelend servies door de keuken.','Juist dichtbij.'],
+  e:'NKBA: de dichtstbijzijnde rand binnen 91 cm van de spoelbak.'}
+],
+"RP7":[
+ {q:'Hoeveel ruimte reken je naast een tweepersoonsbed?',o:['20 cm','61 tot 76 cm','150 cm'],a:1,
+  w:['Dan kom je er niet langs.',,'Ruim, maar niet nodig.'],
+  e:'Tokarski: 61 tot 76 cm voor een queen-size bed, minimaal 46 cm.'},
+ {q:'Waarom vraagt een kast met draaideuren meer ruimte dan een met schuifdeuren?',o:['De deur zwaait uit én jij moet ervoor staan','Draaideuren zijn dieper','Schuifdeuren zijn smaller'],a:0,
+  w:[,'De kast zelf is even diep.','De breedte maakt minder uit dan de draaicirkel.'],
+  e:'91 cm voor draaideuren, 61 tot 76 cm voor schuifdeuren.'},
+ {q:'Wat is een vrij vloervlak in de NKBA-richtlijnen?',o:['Een vlak van minstens 76 × 122 cm voor een toestel, dat niet geblokkeerd mag worden','De totale vloer van de badkamer','Het vlak onder de douche'],a:0,
+  w:[,'Het is per toestel.','Het ligt vóór het toestel.'],
+  e:'Gecentreerd op het toestel; overlappen mag, blokkeren door deur of kast niet.'},
+ {q:'Mogen de vrije vlakken van toilet en wastafel elkaar overlappen?',o:['Ja','Nee, nooit','Alleen in grote badkamers'],a:0,
+  w:[,'Overlap is juist toegestaan.','Juist in kleine badkamers is overlap handig.'],
+  e:'Overlap is toegestaan; zo past een kleine badkamer.'},
+ {q:'Welk label past bij de bedmaten uit Homes & Gardens?',o:['Vuistregel','Onderbouwd','Omstreden'],a:0,
+  w:[,'Het zijn praktijkmaten van ontwerpers, geen onderzoek.','Ontwerpers spreken elkaar niet tegen.'],
+  e:'Vuistregels uit de vakpraktijk.'}
+],
+"ST1":[
+ {q:'Waarvoor diende een studiolo?',o:['Om gasten te ontvangen','Om te studeren en na te denken','Om te slapen'],a:1,w:['Daar was hij te klein en te besloten voor.',,'Nee.'],e:'Een kleine, private kamer van de hertog.'},
+ {q:'Wat toont de studiolo van Gubbio over zijn tijd?',o:['Interesse in lineair perspectief','Interesse in Japanse kunst','Interesse in machines'],a:0,w:[,'Dat is art nouveau.','Dat is later.'],e:'De traliedeurtjes zijn in perspectief ingelegd.'},
+ {q:'Hoe veranderde de stoel in de régence?',o:['De rechthoek werd losser door symmetrische rondingen','Hij kreeg stalen buizen','Hij werd volledig recht'],a:0,w:[,'Dat is de 20e eeuw.','Juist niet.'],e:'Daarna kwam de volle rococo met doorlopende golvende lijnen.'},
+ {q:'Wat is rocaille?',o:['Snijwerk met rots- en schelpvormen','Een type stof','Een houtsoort'],a:0,w:[,'Nee.','Nee.'],e:'Een kernmotief van de rococo.'},
+ {q:'Waarom noemt het Met de Varengeville-lambrisering vroege rococo?',o:['Er zit geen goud op','De versiering is nog grotendeels symmetrisch','Ze is van steen'],a:1,w:['Er zit juist veel verguldsel op.',,'Ze is van eikenhout.'],e:'De volle rococo is asymmetrisch.'},
+ {q:'Welke stoelrug past bij de late barok?',o:['Hoog, recht en rechthoekig','Laag en golvend','Rond van gebogen hout'],a:0,w:[,'Dat is rococo.','Dat is Thonet, 19e eeuw.'],e:'Met rechte of gedraaide poten en regels.'}
+],
+"ST2":[
+ {q:'Waartegen reageerde het neoclassicisme?',o:['Tegen de golvende rococo','Tegen het Bauhaus','Tegen de renaissance'],a:0,w:[,'Veel later.','Nee.'],e:'Met rechte lijnen en klassieke vormen.'},
+ {q:'Welke poten horen bij het neoclassicisme?',o:['Cabriolepoten','Rechte, vaak gecanneleerde poten','Stalen buizen'],a:1,w:['Dat is rococo.',,'Dat is 20e eeuw.'],e:'Gecanneleerd betekent met verticale groeven, zoals een zuil.'},
+ {q:'Wat was de Grand Tour?',o:['Een reis van rijke Britten langs Italië en Romeinse oudheden','Een meubelbeurs in Parijs','Een rondleiding door Versailles'],a:0,w:[,'Nee.','Nee.'],e:'Zo leerden opdrachtgevers de klassieke vormen kennen.'},
+ {q:'Wie ontwierp de eetkamer van Lansdowne House?',o:['Robert Adam','Thomas Chippendale','Michael Thonet'],a:0,w:[,'Nee.','Nee.'],e:'1766-69, Londen.'},
+ {q:'Wat valt op aan de Weense globetafel?',o:['Hij is van stalen buis','Hij draait open en heeft verborgen vakjes','Hij is ongeverfd grenen'],a:1,w:['Nee.',,'Nee, wortelnoten, mahonie en ebben.'],e:'Vernuft en fraai fineer zijn typisch voor deze meubelmakerij.'},
+ {q:'Welk ornament past bij het neoclassicisme?',o:['Rocaille','Urnen en acanthusbladeren','Zweepslaglijnen'],a:1,w:['Rococo.',,'Art nouveau.'],e:'Ontleend aan de oudheid.'}
+],
+"ST3":[
+ {q:'Wat waren neostijlen?',o:['Nieuwe stijlen zonder voorbeeld','Oude stijlen die in de 19e eeuw opnieuw werden gebruikt','Stijlen uit Japan'],a:1,w:['Juist niet.',,'Nee.'],e:'Neogotiek, neorococo, neorenaissance en meer.'},
+ {q:'Welke achtergrond noemt het Met voor de neostijlen?',o:['Verstedelijking en mechanisatie, en een romantisch verlangen naar het verleden','Een tekort aan hout','Een verbod op nieuwe ontwerpen'],a:0,w:[,'Nee.','Nee.'],e:'Welgestelden zochten het eenvoudige verleden.'},
+ {q:'Welke neostijl was geliefd in de salon?',o:['Neogotiek','Neorococo','Neo-Egyptisch'],a:1,w:['Die paste bij de bibliotheek.',,'Die diende voor losse blikvangers.'],e:'Vaak wit en goud.'},
+ {q:'Wat was het principe van de firma Thonet?',o:['Elk meubel uniek','Zo veel mogelijk modellen uit zo weinig mogelijk onderdelen','Alleen op bestelling'],a:1,w:['Juist niet.',,'Nee.'],e:'De onderdelen werden bij de verkoper in elkaar gezet.'},
+ {q:'Welke houtsoort gebruikte Thonet in Koritschan?',o:['Eiken','Beuken','Mahonie'],a:1,w:['Nee.',,'Nee.'],e:'De fabriek lag bij beukenbossen.'},
+ {q:'Waarvoor pleitte Eastlake in 1868?',o:['Meer verguldsel','Eerlijke eikenhouten meubels','Stalen buizen'],a:1,w:['Juist niet.',,'Veel later.'],e:'Het Met zet het woord eerlijk bij Eastlakes eikenhouten Modern Gothic tussen aanhalingstekens.'}
+],
+"ST4":[
+ {q:'Waar en wanneer begon de Arts and Crafts-beweging?',o:['Frankrijk, rond 1700','Groot-Brittannië, tweede helft 19e eeuw','Duitsland, 1919'],a:1,w:['Nee.',,'Dat is het Bauhaus.'],e:'Ze verspreidde zich naar Europa en Amerika.'},
+ {q:'Waar komt de naam art nouveau vandaan?',o:['Van de galerie van Siegfried Bing in Parijs','Van een boek van William Morris','Van een tentoonstelling in 1925'],a:0,w:[,'Nee.','Dat is art deco.'],e:'De galerie opende in december 1895.'},
+ {q:'Waarom heette art nouveau in Frankrijk ook Style Métro?',o:['Om de metro-ingangen van Guimard','Omdat het in de metro werd verkocht','Om de rechte lijnen'],a:0,w:[,'Nee.','Juist niet.'],e:'Ijzer en glas in plantvormen.'},
+ {q:'Wat was de Wiener Werkstätte?',o:['Een Weense ontwerperscoöperatie uit 1903, gebaseerd op Arts and Crafts','Een meubelfabriek van Thonet','Een school in Dessau'],a:0,w:[,'Nee.','Dat is het Bauhaus.'],e:'Onder leiding van Josef Hoffmann.'},
+ {q:'Welke bron noemt het Met voor art nouveau, naast de natuur?',o:['Japanse kunst','Egyptische tempels','Romeinse villa\'s'],a:0,w:[,'Nee.','Dat is neoclassicisme.'],e:'Plus plantenstudies en tekeningen van diepzeedieren.'},
+ {q:'Hoe ziet het Met art nouveau in de geschiedenis?',o:['Als voorloper van het modernisme','Als terugkeer naar de barok','Als eindpunt van alle stijlen'],a:0,w:[,'Nee.','Nee.'],e:'Het modernisme schrapte daarna het ornament.'}
+],
+"ST5":[
+ {q:'Welke lijnen gebruikte De Stijl?',o:['Alleen horizontale en verticale','Golvende','Diagonale en ronde'],a:0,w:[,'Dat is art nouveau.','Juist niet.'],e:'Met rechthoekige vlakken.'},
+ {q:'Wat is bijzonder aan de rood-blauwe stoel van Rietveld?',o:['Hij is van gebogen hout','Vlakken en latten doorsnijden elkaar niet maar liggen over elkaar','Hij is rijk gesneden'],a:1,w:['Dat is Thonet.',,'Juist niet.'],e:'Een driedimensionale versie van de De Stijl-beeldtaal.'},
+ {q:'Wie richtte het Bauhaus op?',o:['Walter Gropius','Piet Mondriaan','William Morris'],a:0,w:[,'De Stijl.','Arts and Crafts.'],e:'In 1919 in Weimar.'},
+ {q:'Wat wilde het Bauhaus?',o:['Terug naar handwerk zonder machines','Kunst, ambacht en techniek verenigen, met oog voor massaproductie','Oude stijlen nieuw leven inblazen'],a:1,w:['Dat is Arts and Crafts.',,'Dat zijn de neostijlen.'],e:'Ontwerp voor functie en productie.'},
+ {q:'Wat veranderde rond 1900 in het denken over machines, volgens het Met?',o:['Machines werden verboden','Ze werden gezien als nodig om goed ontwerp voor veel mensen bereikbaar te maken','Niets'],a:1,w:['Nee.',,'Er veranderde juist veel.'],e:'Een breuk met de Arts and Crafts-gedachte.'},
+ {q:'Hoe kwamen Bauhausideeën in de VS?',o:['Door emigratie na 1933','Door een tentoonstelling in 1925','Via Thonet'],a:0,w:[,'Dat is art deco.','Nee.'],e:'Onder meer via Mies van der Rohe in Chicago.'}
+],
+"ST6":[
+ {q:'Waar komt de naam art deco vandaan?',o:['Van de tentoonstelling van 1925 in Parijs','Van de galerie van Bing','Van het Bauhaus'],a:0,w:[,'Dat is art nouveau.','Nee.'],e:'Het woord zelf verscheen pas in 1966 in druk.'},
+ {q:'Welke eis stelde de tentoonstelling van 1925 volgens het Met?',o:['Alles moest grondig modern zijn','Alles moest handgemaakt zijn','Alles moest Frans zijn'],a:0,w:[,'Nee.','Nee.'],e:'Ze trok meer dan 16 miljoen bezoekers.'},
+ {q:'Welke materialen horen bij vroege art deco?',o:['Ebben, ivoor, parelmoer, exotisch hout','Grenen en jute','Beton en staal'],a:0,w:[,'Nee.','Nee.'],e:'Later kwamen chroom, aluminium en bakeliet.'},
+ {q:'Welke kunststroming beïnvloedde art deco sterk?',o:['Kubisme','Impressionisme','Barok'],a:0,w:[,'Nee.','Nee.'],e:'Vandaar de geometrie.'},
+ {q:'Wat beschrijft het Cleveland Museum of Art als art deco aan het scherm van Fehér?',o:['Geometrische patronen en gestileerde natuurvormen','Asymmetrische krullen','Onbewerkt hout'],a:0,w:[,'Dat is rococo.','Nee.'],e:'Symmetrisch, in verzilverd en verguld metaal.'},
+ {q:'Waarom verloor art deco terrein in de jaren 1930?',o:['De crisis kostte rijke klanten en modernisten wezen het ornament af','Het werd verboden','Er was geen hout meer'],a:0,w:[,'Nee.','Nee.'],e:'Na de Tweede Wereldoorlog verdween het uit de architectuur.'}
+],
+"ST7":[
+ {q:'Wanneer was midcentury modern het populairst?',o:['Ca. 1945-1970','Ca. 1880-1914','Ca. 1920-1935'],a:0,w:[,'Art nouveau.','Art deco.'],e:'Na de Tweede Wereldoorlog.'},
+ {q:'Wat kenmerkt midcentury modern?',o:['Schone lijnen zonder versiering','Zweepslaglijnen','Rijk snijwerk'],a:0,w:[,'Art nouveau.','Barok.'],e:'Met eerlijk materiaalgebruik.'},
+ {q:'Welke tentoonstelling bracht Scandinavisch design naar de VS?',o:['Design in Scandinavia, Brooklyn Museum, 1954','Parijs 1925','Bauhaus-tentoonstelling 1923'],a:0,w:[,'Art deco.','Nee.'],e:'Daarna werd Scandinavian Modern in Amerika een rage.'},
+ {q:'Wat vond Aalto uit?',o:['Een nieuwe vorm van gelaagd, gebogen multiplex meubilair','Stalen buismeubels','Fiberglas'],a:0,w:[,'Bauhaus.','Eames.'],e:'1932, patent in 1933.'},
+ {q:'Welk nieuw materiaal gebruikten de Eameses voor massaproductie van stoelen?',o:['Fiberglas','Bakeliet','Marmer'],a:0,w:[,'Art deco.','Nee.'],e:'Stoelschalen vanaf 1948.'},
+ {q:'Wat betekent democratisch ontwerp?',o:['Goed ontwerp voor iedereen','Ontwerpen door stemming','Alleen staatsmeubilair'],a:0,w:[,'Nee.','Nee.'],e:'Een kernidee van Scandinavisch design.'}
+],
+"ST8":[
+ {q:'Waartegen reageerde het postmodernisme?',o:['Tegen het strenge modernisme','Tegen de rococo','Tegen art nouveau'],a:0,w:[,'Nee.','Nee.'],e:'Met humor, ornament en verwijzingen.'},
+ {q:'Welk boek gaf het postmodernisme een manifest?',o:['Complexity and Contradiction in Architecture (Venturi, 1966)','Hints on Household Taste (Eastlake)','De Stijl (Van Doesburg)'],a:0,w:[,'19e eeuw.','1917.'],e:'Venturi: Less is a bore.'},
+ {q:'Wat hoort bij postmodernisme volgens Wikipedia?',o:['Humor, ornament en verwijzing','Alleen rechte lijnen in primaire kleuren','Rocaille en goud'],a:0,w:[,'De Stijl.','Rococo.'],e:'Plus felle kleuren en asymmetrie.'},
+ {q:'Wanneer bestond de Memphis-groep?',o:['1980-1987','1919-1933','1945-1970'],a:0,w:[,'Bauhaus.','Midcentury.'],e:'Opgericht door Ettore Sottsass.'},
+ {q:'Wat is de Carlton van Sottsass?',o:['Een roomdivider als totemzuil in felle kleuren','Een stoel van gebogen hout','Een behangpatroon'],a:0,w:[,'Thonet.','Morris.'],e:'Van goedkoop kunststof laminaat.'},
+ {q:'Welke ontwerper maakte in 1982 de draai van modernisme naar postmodernisme?',o:['Michael Graves','Alvar Aalto','Marcel Breuer'],a:0,w:[,'Midcentury.','Bauhaus.'],e:'Met het Portland Building.'}
+],
+"ST9":[
+ {q:'Welke volgorde klopt?',o:['Barok, rococo, neoclassicisme','Rococo, barok, neoclassicisme','Neoclassicisme, barok, rococo'],a:0,w:[,'Barok kwam eerst.','Neoclassicisme kwam als laatste.'],e:'Neoclassicisme was een reactie op de rococo.'},
+ {q:'Welke stijl hoort bij 1880-1914?',o:['Art deco','Art nouveau','Bauhaus'],a:1,w:['Jaren 1920-1930.',,'1919-1933.'],e:'Zweepslaglijnen uit de natuur.'},
+ {q:'Wat hebben Thonet en de Eameses gemeen?',o:['Gebogen hout','Rococokrullen','Kunststof laminaat'],a:0,w:[,'Nee.','Memphis.'],e:'Thonet boog massief hout, de Eameses vormden multiplex.'},
+ {q:'Welke beweging koos bewust voor handwerk?',o:['Bauhaus','Arts and Crafts','Midcentury'],a:1,w:['Juist voor de machine.',,'Nee.'],e:'William Morris en anderen.'},
+ {q:'Welke stijl gebruikt alleen horizontale en verticale lijnen?',o:['De Stijl','Art nouveau','Rococo'],a:0,w:[,'Golvend.','Golvend.'],e:'Met rood, geel en blauw.'},
+ {q:'Welke stijl bracht humor en historische citaten terug?',o:['Postmodernisme','Bauhaus','Neoclassicisme'],a:0,w:[,'Juist geen ornament.','Wel citaten, maar zonder knipoog.'],e:'Less is a bore.'}
+]};
+Q.K6.unshift(...[
+  {q:'Het vlakje is neutraal grijs op een groot geel vlak. Welke zweem krijgt het grijs?',vis:'<div class="demo"><div style="background:#f2cf1d"><i style="background:#9b9b9b"></i></div></div>',o:['Een gelige zweem','Een blauwviolette zweem','Geen zweem, grijs blijft grijs'],a:1,e:'De omgeving duwt het grijs naar de tegenkleur van geel: blauwviolet.'},
+  {q:'Je houdt een staal lichtgrijs tegen je donkergroene wand. Hoe oogt het staal waarschijnlijk?',o:['Lichter en iets rozig','Donkerder en iets groenig','Precies zoals het op de wand zal worden'],a:0,e:'Donker eromheen maakt het staal lichter, groen eromheen geeft een zweem van de tegenkleur: rozig.'}]);
+
+const ALL=D.flatMap(d=>LL[d.id]);
+const domOf=k=>D.find(d=>LL[d.id].some(l=>l[0]===k));
+const lesName=k=>(ALL.find(l=>l[0]===k)||[k,k])[1];
+const domName=id=>D.find(d=>d.id===id).n;
+Object.entries(Q).forEach(([k,a])=>a.forEach((x,i)=>{x.id=k+'-'+(i+1);x.les=k}));
+
+/* ---------- toestand ---------- */
+const KEY='leerapp-v1';
+const fresh=()=>({off:0,les:{},items:{},rec:null,active:[],miles:[],domB:{}});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY)+S.off;
+
+function addItems(k,day){(Q[k]||[]).forEach(x=>{if(!S.items[x.id])S.items[x.id]={les:k,box:0,due:day+1,ok:[],learned:day}})}
+function level(k){
+  const l=S.les[k]||{};
+  if(l.learned==null)return l.seen?'g':'';
+  const its=(Q[k]||[]).map(x=>S.items[x.id]).filter(Boolean);
+  if(l.forceB)return 'b';
+  if(its.length&&its.every(it=>it.ok.length>=3&&Math.max(...it.ok)>=l.learned+21))return 'b';
+  return 'l';
+}
+const LV={'':'Niet begonnen',g:'Gezien',l:'Geleerd',b:'Beheerst'};
+const isL=v=>v==='l'||v==='b';
+function domLevel(id){
+  const lv=LL[id].map(([k])=>level(k));
+  return {learned:lv.every(isL),allB:lv.every(v=>v==='b'),lv};
+}
+const open=d=>d.req.every(r=>domLevel(r).learned);
+const recDom=()=>{const r=ROUTE.map(id=>D.find(d=>d.id===id)).find(d=>open(d)&&!domLevel(d.id).learned);return r?r.id:null};
+function dueList(){const t=today();return Object.entries(S.items).filter(([,it])=>it.due<=t).sort((a,b)=>a[1].due-b[1].due)}
+
+const C=[
+ ['K1','Kleur zit in de waarnemer','Licht zelf heeft geen kleur. Kleur ontstaat in oog en brein, via drie soorten kegeltjes die licht van ongeveer 400 tot 700 nanometer opvangen.',''],
+ ['K1','Optellend en aftrekkend mengen','Licht mengt optellend: rood plus groen licht geeft geel. Verf mengt aftrekkend: meer verf geeft minder licht.',''],
+ ['K2','Helderheid','Hoe licht of donker een kleur is. Geel is van nature licht, blauw en violet donker. Het verschil in helderheid bepaalt vooral of een combinatie rustig of uitgesproken oogt.',''],
+ ['K3','NCS-code','S 2030-Y90R betekent 20% zwartheid, 30% kleurigheid en een kleurtoon geel met 90% rood. De rest, 50%, is witheid.',''],
+ ['K4','Harmonie volgens onderzoek','Mensen vinden verwante kleurtonen met verschil in helderheid het meest harmonieus (Schloss en Palmer, 2011).','Beperkt onderzoek'],
+ ['K5','Kwantiteitscontrast','Contrast door vlakverhouding: laat felle kleuren klein blijven tegenover rustige grote vlakken.','Ontwerpregel'],
+ ['K6','Simultaancontrast','Een kleur oogt anders door zijn buren: lichter op donker, donkerder op licht, en richting de tegenkleur van de omgeving. Het effect staat vast; hoe het in oog en brein ontstaat, is nog niet beslecht.','Niet beslecht'],
+ ['K7','Ondertoon','Bijna geen wit, grijs of beige is zuiver neutraal. Warme neutralen neigen naar rood, oranje of geel, koele naar groen, blauw of violet. Je ziet het pas door te vergelijken.',''],
+ ['K8','Metamerie','Twee kleuren kunnen onder het ene licht gelijk zijn en onder het andere verschillen.',''],
+ ['K8','LRV','Lichtreflectiewaarde: hoeveel licht een verf terugkaatst, van 0 (zwart) tot bijna 100 (wit).',''],
+ ['K9','Een licht plafond maakt de kamer hoger','Lichte oppervlakken laten een ruimte groter lijken; contrast tussen plafond en wand doet dat niet. Het effect is bescheiden: enkele centimeters.','Beperkt onderzoek'],
+ ['K9','"Warme kleuren komen naar voren"','In kamerproeven deed kleurtoon weinig voor de ervaren maat; lichtheid wel.','Zwak onderbouwd'],
+ ['K10','De regel 60-30-10','Geen aanwijsbare herkomst of onderzoek. Ontwerpers gebruiken hem als startpunt, niet als wet.','Vuistregel'],
+ ['K10','"Donkere wanden maken een wit plafond hoger"','Klopt niet: lichte wanden maken de kamer juist hoger.','Weerlegd'],
+ ['K11','Kleurassociaties','Mensen over de hele wereld verbinden kleuren op vergelijkbare manieren met emoties, zoals rood met liefde en woede. Een associatie is wel iets anders dan een effect op gedrag.','Onderbouwd'],
+ ['K11','Roze cellen','Baker-Miller pink zou agressie dempen. In een gecontroleerde proef met 59 gedetineerden maakte de celkleur geen verschil (Genschow e.a., 2014).','Weerlegd']
+];
+let ci=0;
+function renderCard(){
+  const done=C.filter(([k])=>level(k)),pool=done.length?done:C.filter(([k])=>k==='K1'),c=pool.at(ci%pool.length),[k,t,x,lab]=c;
+  const warn=['Weerlegd','Omstreden','Zwak onderbouwd'].includes(lab);
+  $('feat').innerHTML=`<p class="sub" style="margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.07em">Uitgelicht begrip${done.length?'':' · voorproefje'}</p><h3 style="margin:4px 0">${esc(t)}</h3><p style="margin:0 0 10px">${esc(x)}</p><div class="row">${lab?`<span class="lab2 ${warn?'warn':''}">${esc(lab)}</span>`:''}<span class="sub" style="font-size:14px">${k} · ${esc(lesName(k))}</span><span style="flex:1"></span><button id="featN">Volgend begrip</button></div>`;
+  $('featN').onclick=()=>{ci++;renderCard()};
+}
+
+/* ---------- views ---------- */
+let curDom=null;
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('show',x.id===v));scrollTo({top:0})}
+function goHome(){renderHome();show('vHome');if(location.hash)history.replaceState(null,'',location.pathname)}
+document.querySelectorAll('[data-home]').forEach(b=>b.onclick=goHome);
+
+function nextLes(){
+  const order=[recDom(),...ROUTE].filter(Boolean);
+  for(const id of order){const d=D.find(x=>x.id===id);if(!open(d))continue;const i=LL[id].findIndex(([k])=>!isL(level(k)));if(i>=0)return [id,i]}
+  return null;
+}
+function renderHome(){
+  const t=today();
+  const due=dueList(),k=Math.min(due.length,MAXR);
+  $('dueN').textContent=k;
+  const later=Object.values(S.items).filter(it=>it.due>t).map(it=>it.due);
+  $('dueTxt').textContent=due.length?`Vragen uit ${new Set(due.slice(0,MAXR).map(([,it])=>it.les)).size} lessen, door elkaar.${due.length>MAXR?` Daarna nog ${due.length-MAXR}.`:''}`:later.length?'Niets te herhalen. Nieuwe vragen verschijnen hier vanzelf.':'Nog niets. Na een les komen de vragen hier terug, met steeds langere tussenpozen.';
+  $('startRev').disabled=!due.length;renderCard();
+  {const nx=nextLes();
+   if(!nx){$('nxtK').textContent='Alles geleerd';$('nxtT').textContent='Alle open lessen zijn geleerd';$('nxtS').textContent='Herhaal om lessen te beheersen.';$('nxtB').hidden=true}
+   else{const [id,i]=nx,[k,n]=LL[id][i],v=level(k);$('nxtK').textContent=`Verder leren · ${domName(id)} · les ${k}`;$('nxtT').textContent=n;$('nxtS').textContent=v==='g'?'Theorie gezien, de toets staat nog open.':'Theorie en toets, ongeveer 15 minuten.';$('nxtB').hidden=false;$('nxtB').textContent=v==='g'?'Ga verder':'Open les';$('nxtB').onclick=()=>{curDom=id;openLes(k)}}}
+  {const lv=ALL.map(([k])=>level(k)),its=Object.values(S.items),n=ALL.length;
+   const rows=[['Gezien',lv.filter(v=>v).length,n,'var(--half)'],['Geleerd',lv.filter(isL).length,n,'var(--acc)'],['Beheerst',lv.filter(v=>v==='b').length,n,'var(--ok)'],['Vragen 3× goed herhaald',its.filter(it=>it.ok.length>=3).length,its.length,'var(--ok)']];
+   const dp=D.map(d=>{const l=domLevel(d.id).lv,m=l.length;return {g:l.filter(isL).length/m,b:l.filter(v=>v==='b').length/m}});
+   const pct=Math.round(100*dp.reduce((t,x)=>t+x.g,0)/D.length);
+   const whole=`<div class="all"><div class="bl"><span>Hele opleiding, ${D.length} domeinen</span><b>${pct}% geleerd</b></div><div class="dsegs">${D.map((d,i)=>`<span title="${esc(d.n)}"><i style="width:${100*dp[i].g}%"></i><u style="width:${100*dp[i].b}%"></u></span>`).join('')}</div></div>`;
+   $('tot').innerHTML=whole+`<p class="sub" style="margin:16px 0 6px">Alle lessen, ${n} in totaal</p>`+rows.map(([t,v,m,c])=>`<div class="bar"><div class="bl"><span>${t}</span><b>${v} van ${m}</b></div><div class="bt"><i style="width:${m?100*v/m:0}%;background:${c}"></i></div></div>`).join('');}
+  const M=[['Eerste les geleerd',Object.values(S.les).some(l=>l.learned!=null)],['Eerste les beheerst',ALL.some(([k])=>level(k)==='b')],['Eerste domein geleerd',D.some(d=>domLevel(d.id).learned)],...D.filter(d=>S.domB[d.id]).map(d=>['Domein '+d.n+' beheerst',true])];
+  $('mile').innerHTML=M.map(([m,g])=>`<span class="${g?'got':''}">${g?'✓ ':''}${esc(m)}</span>`).join('');
+  const rec=recDom();
+  $('map').innerHTML=D.map(d=>{
+    const o=open(d),dl=domLevel(d.id),n=dl.lv.length;
+    let st,segs='';
+    if(!o)st='Gaat open na: '+d.req.map(domName).join(', ');
+    else{segs=`<div class="segs">${dl.lv.map(v=>`<i class="${v}"></i>`).join('')}</div>`;const c=dl.lv.filter(v=>v==='b').length,g=dl.lv.filter(isL).length;st=S.domB[d.id]?'Domein beheerst':`${g} van ${n} geleerd · ${c} beheerst`}
+    return `<button class="dom ${o?'':'lock'} ${d.id===rec?'rec':''}" data-d="${d.id}" ${o?'':'aria-disabled="true"'}>${d.id===rec?`<span class="tag">${dl.lv.some(v=>v)?'Aanbevolen':'Hier begin je'}</span>`:''}<h3>${esc(d.n)}</h3>${segs}<span class="st">${esc(st)}</span></button>`;
+  }).join('');
+  document.querySelectorAll('.dom').forEach(b=>b.onclick=()=>{const d=D.find(x=>x.id===b.dataset.d);if(open(d))openDom(d.id)});
+}
+function openDom(id){curDom=id;renderDom();show('vDom')}
+
+function renderDom(){
+  const id=curDom,L=LL[id],dl=domLevel(id),n=L.length;
+  $('domName').textContent=domName(id);
+  $('domSub').textContent=`${n} lessen in vaste volgorde. Een les gaat open als de vorige geleerd is.`;
+  let html=L.map(([k,nm],i)=>{
+    const v=level(k),unlocked=!i||isL(level(L[i-1][0]));
+    return `<button class="les ${v} ${unlocked?'':'lockd'}" data-k="${k}" ${unlocked?'':'disabled'}><span class="k">${k}</span><span><b>${esc(nm)}</b><span class="sub" style="font-size:14px">${unlocked?'Theorie en toets':'Gaat open na '+L[i-1][0]}</span></span><span class="lv">${LV[v]}${v==='l'?'<br>'+beh(k):''}</span></button>`;
+  }).join('');
+  if(EXTRA[id])html+=EXTRA[id].map(([f,t,s])=>`<button class="les" data-f="${f}"><span class="k">≡</span><span><b>${esc(t)}</b><span class="sub" style="font-size:14px">${esc(s)}</span></span><span class="lv"></span></button>`).join('');
+  const canRound=dl.allB&&!S.domB[id];
+  html+=`<div class="qcard"><h3>Domeinronde ${esc(domName(id))}</h3><p class="sub">Een gemengde ronde met vragen uit alle lessen. Bij 80% of meer goed is het domein beheerst. Gaat open als alle ${n} lessen beheerst zijn.</p><div class="row"><button class="go" id="domRound" ${canRound?'':'disabled'}>${S.domB[id]?'Domein beheerst':'Start domeinronde'}</button></div></div>`;
+  $('path').innerHTML=html;
+  document.querySelectorAll('.les[data-k]').forEach(b=>{if(!b.disabled)b.onclick=()=>openLes(b.dataset.k)});
+  document.querySelectorAll('.les[data-f]').forEach(b=>b.onclick=()=>openFile(b.dataset.f,b.querySelector('b').textContent));
+  const r=$('domRound');if(r&&canRound)r.onclick=()=>startRound(id);
+}
+function beh(k){const its=(Q[k]||[]).map(x=>S.items[x.id]).filter(Boolean);if(!its.length)return '';const done=its.filter(it=>it.ok.length>=3).length;return `<span style="font-weight:400">${done} van ${its.length} vragen 3× goed herhaald</span>`}
+
+function openFile(f,info){
+  $('lesBack').textContent='← '+domName(curDom);
+  $('frame').src=f;$('lesInfo').textContent=info;show('vLes');
+}
+function openLes(k){if(!curDom)curDom=domOf(k).id;openFile(k.toLowerCase()+'.html',`Les ${k} · na de toets ga je terug met de knop hiernaast`)}
+const lesBack=()=>{$('frame').src='about:blank';renderDom();show('vDom')};
+$('lesBack').onclick=lesBack;
+/* links in een les: terugknop naar het overzicht gaat terug naar het domein; links naar andere lessen blijven in het kader */
+$('frame').addEventListener('load',()=>{
+  let doc;try{doc=$('frame').contentDocument}catch(e){return}
+  if(!doc)return;
+  doc.querySelectorAll('a[href^="index.html"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lesBack()}));
+});
+
+addEventListener('message',e=>{
+  const m=e.data;if(!m||m.app!=='leerapp'||e.source!==$('frame').contentWindow)return;
+  const l=S.les[m.les]=S.les[m.les]||{};
+  if(m.type==='seen')l.seen=true;
+  if(m.type==='learned'){l.seen=true;if(l.learned==null){l.learned=today();addItems(m.les,today())}}
+  save();
+});
+
+/* ---------- herhaalronde ---------- */
+let R=[],ri=0,rok=0,domRound=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const qById=id=>{const k=id.slice(0,id.lastIndexOf('-'));return Q[k].find(x=>x.id===id)};
+function startRound(dom){
+  domRound=dom||null;
+  R=dom?shuffle(LL[dom].flatMap(([k])=>(Q[k]||[]).map(x=>x.id))).slice(0,MAXR):shuffle(dueList().slice(0,MAXR).map(([id])=>id));
+  ri=0;rok=0;$('revTitle').textContent=dom?'Domeinronde '+domName(dom):'Herhaalronde';show('vRev');nextQ();
+}
+function nextQ(){
+  $('revBar').style.width=(100*ri/R.length)+'%';
+  if(ri>=R.length)return endRound();
+  const x=qById(R[ri]),k=x.les;
+  $('revBody').innerHTML=`<div class="qcard"><span class="from">${k} · ${esc(lesName(k))} · vraag ${ri+1} van ${R.length}</span>${x.vis||''}<p style="font-size:19px;margin:.5em 0 0"><b>${x.q}</b></p><div class="opts">${x.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" id="fb"></div></div>`;
+  const bs=document.querySelectorAll('#revBody .opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const ok=+b.dataset.i===x.a;bs.forEach(y=>{y.disabled=true;y.style.opacity=1});bs[x.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    let msg='';const t=today();
+    if(!domRound){const it=S.items[x.id];
+      if(ok){if(!it.ok.includes(t))it.ok.push(t);it.box=Math.min(it.box+1,IV.length-1);it.due=t+IV[it.box];msg='Je ziet deze vraag over een tijdje weer.'}
+      else{it.box=0;it.due=t+1;msg='Deze vraag komt snel terug. Je niveau blijft staan.'}
+      save();}
+    if(domRound&&!ok){const it=S.items[x.id]||(S.items[x.id]={les:k,box:0,due:t+1,ok:[],learned:t});it.box=0;it.due=t+1;msg='Deze vraag komt terug in je herhaling.';save()}
+    if(ok)rok++;
+    const w=!ok&&x.w&&x.w[+b.dataset.i];
+    $('fb').innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${w?`<p>${w}</p>`:''}<p>${x.e}</p><p class="note">${msg}</p><div class="row" style="margin-top:10px"><button class="go" id="nx">${ri<R.length-1?'Volgende':'Afronden'}</button></div>`;
+    $('nx').onclick=()=>{ri++;nextQ()};
+  });
+}
+function endRound(){
+  const pct=Math.round(100*rok/R.length);let extra='';
+  if(domRound){if(pct>=80){S.domB[domRound]=true;extra=`<p><b>Domein ${esc(domName(domRound))} beheerst.</b> De mijlpaal staat op de kaart.</p>`}else extra='<p>Onder de 80%. De vragen die fout gingen, komen terug in je herhaling; probeer de domeinronde later opnieuw.</p>'}
+  else{const up=ALL.filter(([k])=>level(k)==='b').map(([k])=>k);extra=up.length?`<p>Beheerst: ${up.join(', ')}.</p>`:''}
+  save();
+  $('revBody').innerHTML=`<div class="qcard"><span style="font:500 60px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)">${rok} / ${R.length}</span><p>goed (${pct}%).</p>${extra}<div class="row" style="margin-top:12px"><button class="go" id="toMap">Naar de kaart</button></div></div>`;
+  $('toMap').onclick=goHome;
+}
+$('startRev').onclick=()=>startRound(null);
+
+/* ---------- voortgang wissen ---------- */
+$('dReset').onclick=()=>{if($('dReset').dataset.sure){S=fresh();save();delete $('dReset').dataset.sure;$('dReset').textContent='Voortgang wissen';renderHome()}else{$('dReset').dataset.sure=1;$('dReset').textContent='Tik nog een keer om alles te wissen'}};
+
+/* index.html#LI opent direct het domein (terugknop van een los geopende les) */
+renderHome();
+const fromHash=()=>{const h=location.hash.slice(1).toUpperCase();if(h&&LL[h])openDom(h)};
+fromHash();addEventListener('hashchange',fromHash);
+}
+</script>
+</body>
+</html>

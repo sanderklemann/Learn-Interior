@@ -1,0 +1,50 @@
+
+/* ---------- lessen-rbb: plattegronden, casus, naslag ---------- */
+.plan{background:var(--card);border:2px solid var(--line);margin:12px 0 6px}
+.plan .rm{fill:var(--card);stroke:var(--ink);stroke-width:3;vector-effect:non-scaling-stroke}
+.plan .rm.z1{fill:color-mix(in srgb,var(--acc) 28%,var(--card))}
+.plan .gap{fill:var(--card)}
+.plan .rm.z2{fill:color-mix(in srgb,var(--terra) 16%,var(--card))}
+.plan .rm.z3{fill:color-mix(in srgb,var(--warn) 14%,var(--card))}
+.plan .wl{fill:var(--ink)}
+.plan .wd{fill:var(--mute)}
+.plan .wh{fill:url(#hatch)}
+.plan .fu{fill:color-mix(in srgb,var(--mute) 18%,var(--card));stroke:var(--mute);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .fu.hot{fill:color-mix(in srgb,var(--terra) 30%,var(--card));stroke:var(--terra)}
+.plan .fu.good{fill:color-mix(in srgb,var(--acc) 30%,var(--card));stroke:var(--acc)}
+.plan text{fill:var(--ink);font-family:Outfit,system-ui,sans-serif;font-weight:500;font-size:1em;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.plan .ft{font-size:.77em;fill:var(--ink)}
+.plan .sm{font-size:.7em;fill:var(--mute)}
+.plan .dr{fill:none;stroke:var(--mute);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .dm line{stroke:var(--terra);stroke-width:2;vector-effect:non-scaling-stroke}
+.plan .dm text{fill:var(--terra);font-size:.77em;font-weight:600}
+.plan .rt2{stroke:var(--terra);stroke-width:5;fill:none;stroke-dasharray:14 10;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.plan .rt3{stroke:var(--acc);stroke-width:5;fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.plan .zone{fill:color-mix(in srgb,var(--terra) 14%,transparent);stroke:var(--terra);stroke-dasharray:8 6;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .clr{fill:color-mix(in srgb,var(--acc) 14%,transparent);stroke:var(--acc);stroke-dasharray:8 6;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .ar{stroke:var(--terra);stroke-width:3;fill:none;vector-effect:non-scaling-stroke}
+.plan .ho{cursor:pointer}
+.plan .ho .hz{fill:transparent;stroke:transparent;stroke-width:4;vector-effect:non-scaling-stroke}
+.plan .ho:hover .hz{stroke:var(--acc);stroke-dasharray:6 5}
+.plan .ho.isok .hz{fill:color-mix(in srgb,var(--acc) 28%,transparent);stroke:var(--acc)}
+.plan .ho.isno .hz{fill:color-mix(in srgb,var(--terra) 28%,transparent);stroke:var(--terra)}
+.plan .ho.off{cursor:default}
+.qq{font-size:19px;margin:0 0 6px}
+.val{font:500 30px/1.2 'Cormorant Garamond',Georgia,serif;margin:6px 0 0;text-align:center}
+.casus{border:2px solid var(--terra);border-radius:20px;padding:20px 22px;background:color-mix(in srgb,var(--terra) 7%,var(--card))}
+.casus .lab{color:var(--terra);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.ref{background:var(--card);border:2px solid var(--acc);border-radius:20px;padding:20px 22px;margin-top:18px}
+.ref h3{margin-bottom:4px}
+.ref .lab{color:var(--acc);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+table.t td:last-child,table.t th:last-child{white-space:nowrap}
+.lamps button.play{flex:1 1 160px}
+.lamps button.play.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.meter{height:16px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lc{display:flex;flex-direction:column;gap:2px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--ink);min-height:120px}
+.lc b{color:var(--terra);font-size:14px;letter-spacing:.05em}
+.lc span{font:500 23px/1.2 'Cormorant Garamond',Georgia,serif}
+.lc small{color:var(--mute);font-size:14px;line-height:1.35}
+.sec{margin:20px 0 4px;font:500 26px/1.2 'Cormorant Garamond',Georgia,serif}
+.plan{max-height:78vh}

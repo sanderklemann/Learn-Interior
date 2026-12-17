@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les EP6: Ritme</title>
+<meta name="claude:search" content="Les uit een leerapp over interieurontwerp: ritme als ontwerpprincipe. Vijf vormen van ritme volgens de ontwerpleer: herhaling, gradatie, radiale opbouw, oppositie en overgang, en waarom het oog herhaalde elementen als groep ziet (Gestaltwetten van nabijheid en gelijkenis), met bronnen. Toets Ritmezoeker voor de tablet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul,ol{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small,.strip small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.3}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* toegevoegd voor K1-K11: stalen, rijen, kaarten */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;margin:14px 0 6px}
+.strip div{aspect-ratio:1;border-radius:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin:12px 0}
+.chip{aspect-ratio:1;border-radius:16px;border:4px solid var(--line);padding:0;min-height:0;position:relative}
+.chip.sel{border-color:var(--ink)}
+.chip.ok{border-color:var(--acc)}.chip.no{border-color:var(--terra)}
+.chip b{position:absolute;left:8px;top:6px;font-size:15px;color:#000a;background:#fffc;border-radius:8px;padding:0 7px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0;min-height:70px}
+.ladder div{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line)}
+.lamps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lamps button{flex:1 1 120px}
+.stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.stage svg,.room{width:100%;height:100%;display:block}
+.room{border-radius:20px;background:var(--card);height:auto}
+.room [data-o]{cursor:pointer}
+.room .hit{stroke:var(--acc);stroke-width:6;fill:none;opacity:0;transition:opacity .2s}
+.room .hit.show{opacity:1}
+.target{display:flex;gap:14px;align-items:center;margin:8px 0}
+.target i{width:64px;height:64px;border-radius:14px;display:block;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 24px;min-height:190px;display:grid;align-content:center;font:500 25px/1.35 'Cormorant Garamond',Georgia,serif;touch-action:pan-y;user-select:none;transition:transform .25s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three button{padding:0 8px;line-height:1.2}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}
+.bars div{height:100%}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab figure{margin:0}.ab figcaption{text-align:center;font-weight:600;margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}.ladder{gap:4px}.three button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div,.card{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug:active{transform:scale(.97)}
+/* foto met bron */
+figure.ph{margin:14px 0 8px}figure.ph img{width:100%;border-radius:14px;display:block;background:var(--line)}
+figure.ph figcaption{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+figure.ph figcaption a{color:inherit}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo figure.ph{margin:10px 0 4px}
+.priv{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--warn);color:var(--card)}
+figure.ph img{width:auto;max-width:100%;max-height:min(70vh,560px);margin:0 auto}
+/* toegevoegd voor EP, OT, MR */
+.fig{margin:10px 0}
+.fig svg,.ill svg{width:100%;height:auto;display:block;background:var(--card);border-radius:16px;border:2px solid var(--line)}
+.ab svg{width:100%;height:auto;display:block;background:var(--card);border-radius:16px;border:2px solid var(--line)}
+.ill{margin:12px 0 6px}.ill figcaption{color:var(--mute);font-size:14px;text-align:center;margin-top:4px}
+.val{font:500 34px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);text-align:center;margin:8px 0 0}
+.num{display:inline-block;min-width:1.8em;font-weight:700;color:var(--terra)}
+.opts button.on2{border-color:var(--terra)}
+.tapfig [data-o]{transition:opacity .2s}
+.tapfig .isok{stroke:#2f7d4a!important;stroke-width:6!important}
+.tapfig .isno{stroke:#c0392b!important;stroke-width:6!important}
+.tapfig .hint{pointer-events:none}
+svg text{font-family:Outfit,system-ui,sans-serif}
+.dark-ok{color:var(--ink)}
+.opts.three button{text-align:center}
+.tapfig g.isok>rect:first-child{stroke:#2f7d4a!important;stroke-width:5!important;fill:#2f7d4a26!important;rx:8}
+.tapfig g.isno>rect:first-child{stroke:#c0392b!important;stroke-width:5!important;fill:#c0392b1f!important;rx:8}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#EP">&larr; Overzicht Ontwerpelementen en -principes</a>
+<p class="sub">Ontwerpelementen en -principes · les EP6 · ongeveer 14 minuten</p>
+<h1>Ritme</h1>
+<p class="sub">Herhaling, gradatie, oppositie en overgang: hoe je het oog door een kamer leidt.</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<section class="part show" id="p1">
+
+<div class="sum">
+<h2>In het kort</h2>
+<ol>
+<li>Ritme is <q>a feeling of movement</q>: een ordening die het oog van het ene element naar het volgende leidt.</li>
+<li>De ontwerpleer kent vijf vormen: herhaling, gradatie (geleidelijk groter, kleiner of lichter), radiale opbouw, oppositie (lijnen die haaks op elkaar staan) en overgang (een vloeiende lijn die het oog meeneemt).</li>
+<li>Dat herhaalde dingen als één reeks gezien worden, verklaren de Gestaltwetten: wat dicht bij elkaar staat of op elkaar lijkt, hoort bij elkaar.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 6</span>
+<h3>Wat is ritme?</h3>
+<p>In muziek is ritme een patroon in de tijd. In een interieur is het een patroon in de ruimte. Oklahoma State University omschrijft het als <q>a feeling of movement as it directs your eye around the room</q>, bereikt door herhaling van vormen, kleuren, texturen of lijnen.</p>
+<p>Utah State University noemt het iets dat <q>creates a sense of movement in a design</q> en het oog van het ene onderdeel naar het andere leidt. Ritme is dus geen versiering maar een sturing van de blik.</p>
+<p>Een kamer zonder ritme oogt willekeurig: alles staat los. Een kamer met te strak ritme kan eentonig worden. Ritme werkt daarom samen met nadruk (EP7) en eenheid en variatie (EP8).</p>
+<p class="cite">Oklahoma State University 4-H · Utah State University Extension, Design Principles (2016)</p>
+<a class="more" href="https://extension.usu.edu/research/principles-of-design" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">2 van 6</span>
+<h3>Herhaling</h3>
+<figure class="ill"><svg viewBox="0 0 400 160" id="d6a"></svg><figcaption>Drie gelijke hanglampen boven een tafel, terugkerend terracotta</figcaption></figure>
+<p>De eenvoudigste vorm: een element komt meerdere keren terug. Utah State omschrijft het als <q>a pattern, line, shape, color, or texture repeated</q>.</p>
+<p>Herhaling kan letterlijk zijn (drie gelijke hanglampen, een rij gelijke stoelen) of losser: dezelfde kleur die in een kussen, een vaas en een schilderij terugkomt. Die tweede vorm verbindt delen van een kamer zonder dat het eentonig wordt.</p>
+<p>Waarom zie je de lampen als reeks? Volgens de Gestaltwetten groeperen we elementen die <b>dicht bij elkaar</b> staan (nabijheid) en elementen die <b>op elkaar lijken</b> in kleur, grootte of richting (gelijkenis). Die wetten komen uitgebreid in les EP8.</p>
+<p class="cite">Utah State University Extension, Design Principles (2016) · Wagemans e.a., Psychological Bulletin (2012)</p>
+<a class="more" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>The Secret to Flow in Your Home: Rhythm &amp; Harmony Explained</b>
+<span class="meta">kanaal The Interiorist · 13:55</span><br>
+<span class="chk">Interieurcursus, aflevering over ritme.</span><br>
+<a href="https://www.youtube.com/watch?v=h9QwznnynWs" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">3 van 6</span>
+<h3>Gradatie</h3>
+<figure class="ill"><svg viewBox="0 0 400 160" id="d6b"></svg><figcaption>Van groot naar klein en van donker naar licht</figcaption></figure>
+<p>Bij gradatie verandert een element <b>stap voor stap</b>: <q>gradually increases or decreases in size, shape, or color</q>. Denk aan:</p>
+<ul>
+<li>Een set potten of schalen van groot naar klein.</li>
+<li>Een kleurverloop van donker naar licht (ombre) in een gordijn of een wand.</li>
+<li>Traptreden die je ziet oplopen.</li>
+</ul>
+<p>Gradatie heeft een richting: het oog loopt mee van groot naar klein of van donker naar licht. Daarmee kun je een blik ergens naartoe leiden.</p>
+<p class="cite">Utah State University Extension, Design Principles (2016)</p>
+<a class="more" href="https://extension.usu.edu/research/principles-of-design" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq1"></div>
+
+<article class="blk">
+<span class="n">4 van 6</span>
+<h3>Radiaal, oppositie en overgang</h3>
+<div class="trio3" id="d6c"></div>
+<ul>
+<li><b>Radiale opbouw</b>: een patroon met <q>a central starting point</q>. Spaken van een wiel, stoelen rond een ronde tafel, een rozet in een plafond. Je zag het ook bij balans (EP5).</li>
+<li><b>Oppositie</b>: lijnen die <q>converging at a right angle</q> samenkomen. Een raam met roedes, een geruite stof, een kozijn waar verticale en horizontale delen elkaar raken. Het levert een stevig, statisch ritme.</li>
+<li><b>Overgang</b>: een vorm die het oog <q>at a more gradual pace</q> van het ene naar het andere deel leidt. Een boog, een gebogen trapleuning, een gordijn dat in een zachte bocht hangt.</li>
+</ul>
+<p>De lesbrief van Utah State gaat over kleding; de begrippen zijn dezelfde die in interieurontwerp gebruikt worden.</p>
+<p class="cite">Utah State University Extension, Design Principles (2016)</p>
+<a class="more" href="https://extension.usu.edu/research/principles-of-design" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">5 van 6</span>
+<h3>Hoeveel ritme? <span class="flag">Ontwerpregel</span></h3>
+<p>Er is weinig onderzoek naar ritme in kamers. De ontwerpleer geeft wel een paar richtlijnen:</p>
+<ul>
+<li><b>Herhaal met variatie.</b> Exact dezelfde herhaling overal maakt een kamer eentonig. Dezelfde kleur in verschillende vormen, of dezelfde vorm in verschillende maten, houdt het levendig.</li>
+<li><b>Geef het ritme een eindpunt.</b> Een reeks die ergens naartoe leidt (een gradatie die eindigt bij een raam of schilderij) is sterker dan een reeks die zomaar ophoudt.</li>
+<li><b>Gebruik bestaande lijnen.</b> Ramen, balken en kozijnen hebben vaak al een ritme. Meubels en lampen die daarop aansluiten, versterken het.</li>
+</ul>
+<p>Dit is ervaring uit de vakpraktijk. Of een kamer met meer of minder herhaling als prettiger wordt ervaren, hangt samen met de balans tussen orde en complexiteit; daarover gaat les EP8.</p>
+<p class="cite">Oklahoma State University 4-H · Utah State University Extension, Design Principles (2016)</p>
+<a class="more" href="https://4h.okstate.edu/projects/design-and-construction/site-files/files/project-guide-sheets/elements-and-principles-of-design/elements-principles-of-design-pulling-it-together.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">6 van 6</span>
+<h3>Wat betekent dit in huis?</h3>
+<ul>
+<li><b>Laat een accentkleur drie keer terugkomen</b>, verspreid over de kamer: een kussen, een vaas, een detail in een schilderij. Dan verbindt de kleur de delen.</li>
+<li><b>Hanglampen in een rij</b> boven een lange tafel maken herhaling en tegelijk een lijn.</li>
+<li><b>Gradatie</b> gebruik je om de blik te sturen: groepjes van groot naar klein, of een donkere wand die naar een licht raam toe leidt.</li>
+<li><b>Ruitjes en roedes</b> geven een stevig ritme (oppositie); een boog of gebogen leuning maakt het zachter (overgang).</li>
+</ul>
+<p class="cite">Toepassing van de bronnen hierboven</p>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<details>
+<summary>Verdieping: ritme en de wetten van groepering</summary>
+<div>
+<p>Max Wertheimer beschreef in 1923 hoe we losse elementen tot groepen ordenen. Nabijheid noemde hij als eerste principe. Wagemans en collega's (2012) laten zien dat later onderzoek deze principes ook gemeten en in formules gevat heeft. Zo is uitgerekend hoe sterk de neiging tot groeperen afneemt als de afstand tussen elementen groter wordt.</p>
+<p>Voor ritme betekent dit: herhaalde elementen worden pas als reeks gezien als ze dicht genoeg bij elkaar staan of genoeg op elkaar lijken. Drie gelijke vazen verspreid over drie kamers vormen geen ritme meer; drie op één dressoir wel.</p>
+<p class="cite">Wagemans e.a. (2012)</p>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Hale, E., Roueche, J. &amp; Shirley, L. (2016). <a href="https://extension.usu.edu/research/principles-of-design" target="_blank" rel="noopener">Design Principles</a>. Utah State University Extension.</li>
+<li>Oklahoma State University 4-H. <a href="https://4h.okstate.edu/projects/design-and-construction/site-files/files/project-guide-sheets/elements-and-principles-of-design/elements-principles-of-design-pulling-it-together.pdf" target="_blank" rel="noopener">Elements and principles of design: pulling it together</a>.</li>
+<li>Wagemans, J. e.a. (2012). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144" target="_blank" rel="noopener">A century of Gestalt psychology in visual perception I</a>. Psychological Bulletin 138(6), 1172-1217.</li>
+<li>The Interiorist. <a href="https://www.youtube.com/watch?v=h9QwznnynWs" target="_blank" rel="noopener">The Secret to Flow in Your Home: Rhythm &amp; Harmony Explained</a> (video).</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+<!-- ================= DEEL 2 TOETS ================= -->
+<section class="part" id="p2">
+<section id="g1">
+<div class="head"><h2>Ritmezoeker</h2><span class="step" id="s1"></span></div>
+<p id="q1" style="font-size:19px;margin:0 0 10px"></p>
+<div id="gb"></div>
+<div class="res" id="r1" hidden></div>
+</section>
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+</section>
+<p class="foot">Tekeningen in deze les zijn schematisch. Links openen de bron in een nieuw venster.</p>
+</div></main>
+
+<script>
+{
+const LES='EP6';
+const $=id=>document.getElementById(id);
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
+
+/* ---------- vraag-component (zelfde als K6) ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+/* ---------- kleurrekenen ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const gam=c=>{c=Math.max(0,Math.min(1,c));return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function fromLab([L,a,b]){
+  const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,ft=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);
+  const x=ft(fx)*.95047,y=ft(fy),z=ft(fz)*1.08883;
+  return [3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(gam);
+}
+const lch=(L,C,h)=>fromLab([L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)]);
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const Y=rgb=>{const [r,g,b]=rgb.map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`;
+const grey=rgb=>{const v=gam(Y(rgb)/100);return [v,v,v]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---------- kaartspel: tikken of vegen ---------- */
+function cards(el,items,labels,onDone){
+  let i=0,good=0;
+  function show(){
+    const it=items[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 8px">Kaart ${i+1} van ${items.length} · veeg naar links of rechts, of tik</p><div class="card" id="cd">${it.t}</div><div class="three">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><div class="res" id="cr" hidden></div>`;
+    const cd=el.querySelector('#cd');let x0=null;
+    cd.onpointerdown=e=>{x0=e.clientX};
+    cd.onpointermove=e=>{if(x0!==null)cd.style.transform=`translateX(${(e.clientX-x0)/3}px) rotate(${(e.clientX-x0)/40}deg)`};
+    cd.onpointerup=cd.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;cd.style.transform='';if(Math.abs(dx)>70)pick(dx<0?0:labels.length-1)};
+    el.querySelectorAll('.three button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  }
+  function pick(k){
+    const it=items[i],ok=k==it.a;if(ok)good++;
+    el.querySelectorAll('.three button').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j==it.a)b.classList.add('on')});
+    const r=el.querySelector('#cr');
+    r.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Het is: '+labels[it.a].toLowerCase()}</b><p>${it.e}</p><div class="row" style="margin-top:10px"><button class="go" id="cn">${i<items.length-1?'Volgende kaart':'Verder'}</button></div>`;
+    r.hidden=false;
+    el.querySelector('#cn').onclick=()=>{if(i<items.length-1){i++;show()}else onDone(good,items.length)};
+  }
+  show();
+}
+
+/* ---------- begripsvragen en eindscherm ---------- */
+let iq=0,score=0,order=[],seen=new Set();
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  tell({type:'learned',firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+
+/* ---------- spelmotor voor de basisdomeinen (EP, OT, MR) ----------
+   Elke ronde heeft een type t:
+   opts  : vis (svg/html) + knoppen o[], juiste index a
+   ab    : twee figuren A en B (svg-strings), ans 'a'|'b'|'n', optioneel n (label derde knop)
+   slide : draw(v) geeft svg, min,max,step,start, target, tol, unit, fmt(v)
+   tap   : svg met elementen data-o="id", ok = id of [ids]
+   order : items[] in juiste volgorde; worden geschud getoond, tik in volgorde
+   Alle rondes hebben q (vraag) en why (uitleg). */
+let GR=[],gi=0,ggood=0;
+function game(R){GR=R;gi=0;ggood=0;gload()}
+function gload(){
+  const r=GR[gi];
+  $('s1').textContent=`Ronde ${gi+1} van ${GR.length}`;
+  $('q1').innerHTML=r.q;$('r1').hidden=true;
+  const b=$('gb');b.innerHTML='';
+  GT[r.t||'opts'](b,r,gdone);
+}
+function gdone(ok,extra){
+  const r=GR[gi];if(ok)ggood++;
+  $('r1').innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Net niet'}</b>${extra||''}<p>${r.why}</p><div class="row" style="margin-top:10px"><button class="go" id="n1">${gi<GR.length-1?'Volgende ronde':'Naar de begripsvragen'}</button></div>`;
+  $('r1').hidden=false;
+  $('n1').onclick=()=>{if(gi<GR.length-1){gi++;gload();scrollTo({top:0})}else startQ()};
+}
+function lock(bs,right,picked){bs.forEach((y,j)=>{y.disabled=true;y.style.opacity=1;if(j==right)y.classList.add('right');else if(y==picked)y.classList.add('wrong')})}
+const GT={
+  opts(b,r,cb){
+    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${r.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div>`;
+    const bs=[...b.querySelectorAll('.opts button')];
+    bs.forEach(x=>x.onclick=()=>{lock(bs,r.a,x);cb(+x.dataset.i==r.a)});
+  },
+  ab(b,r,cb){
+    const sw=Math.random()<.5,A=sw?r.B:r.A,B=sw?r.A:r.B,right=r.ans=='n'?'n':((r.ans=='a')!=sw?'a':'b');
+    const ks=[['a','A'],['b','B']];if(r.n)ks.push(['n',r.n]);
+    b.innerHTML=`<div class="ab"><figure>${A}<figcaption>A</figcaption></figure><figure>${B}<figcaption>B</figcaption></figure></div><div class="opts three">${ks.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')}</div>`;
+    const bs=[...b.querySelectorAll('.opts button')];
+    bs.forEach(x=>x.onclick=()=>{lock(bs,ks.findIndex(k=>k[0]==right),x);cb(x.dataset.k==right)});
+  },
+  slide(b,r,cb){
+    const f=r.fmt||(v=>v+' '+(r.unit||''));
+    b.innerHTML=`<div class="fig" id="sv">${r.draw(r.start)}</div><p class="val" id="sval">${f(r.start)}</p><input type="range" id="sr" min="${r.min}" max="${r.max}" step="${r.step}" value="${r.start}" aria-label="schuif"><div class="row" style="justify-content:flex-end"><button class="go" id="sok">Kies deze waarde</button></div>`;
+    const s=$('sr');
+    s.oninput=()=>{const v=+s.value;$('sv').innerHTML=r.draw(v);$('sval').textContent=f(v)};
+    $('sok').onclick=()=>{const v=+s.value,ok=Math.abs(v-r.target)<=r.tol;s.disabled=true;$('sok').disabled=true;
+      $('sv').innerHTML=r.draw(v,r.target);
+      cb(ok,`<p>Jouw keuze: <b>${f(v)}</b> · richtwaarde: <b>${r.show||f(r.target)}</b></p>`)};
+  },
+  tap(b,r,cb){
+    b.innerHTML=`<div class="fig tapfig">${r.svg}</div>`;
+    const ok=[].concat(r.ok),els=[...b.querySelectorAll('[data-o]')];let done=false;
+    els.forEach(e=>{e.style.cursor='pointer';e.onclick=()=>{if(done)return;done=true;
+      const good=ok.includes(e.dataset.o);
+      els.forEach(x=>{if(ok.includes(x.dataset.o))x.classList.add('isok');else if(x==e)x.classList.add('isno')});
+      cb(good)}});
+  },
+  order(b,r,cb){
+    const idx=shuf(r.items.map((_,i)=>i));let seq=[];
+    b.innerHTML=`<p class="sub" style="margin:0 0 8px">Tik de stappen aan in de goede volgorde. Tik nog een keer om terug te nemen.</p><div class="opts" id="ol">${idx.map(i=>`<button data-i="${i}"><span class="num"></span>${r.items[i]}</button>`).join('')}</div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="go" id="ook" disabled>Controleer</button></div>`;
+    const bs=[...b.querySelectorAll('#ol button')];
+    const paint=()=>{bs.forEach(x=>{const p=seq.indexOf(+x.dataset.i);x.querySelector('.num').textContent=p<0?'':(p+1)+'.';x.classList.toggle('on2',p>=0)});$('ook').disabled=seq.length<r.items.length};
+    bs.forEach(x=>x.onclick=()=>{const i=+x.dataset.i,p=seq.indexOf(i);if(p<0)seq.push(i);else seq.splice(p,1);paint()});
+    $('ook').onclick=()=>{bs.forEach(x=>x.disabled=true);$('ook').disabled=true;
+      const good=seq.every((v,k)=>v==k);
+      bs.forEach(x=>{const i=+x.dataset.i;x.style.opacity=1;x.classList.add(seq.indexOf(i)==i?'right':'wrong')});
+      cb(good,good?'':`<p>De goede volgorde:</p><ol>${r.items.map(t=>`<li>${t}</li>`).join('')}</ol>`)};
+  }
+};
+
+/* ================= les EP6 ================= */
+const INK='#3b3a36',W='#efe9df',WD='#d9cfbf',WOOD='#8a7259',SAGE='#7f9283',TERRA='#c86d51',GLASS='#cfe0e8';
+const svg=(vb,s)=>`<svg viewBox="${vb}">${s}</svg>`;
+const bg=(w,h)=>`<rect width="${w}" height="${h}" fill="${W}"/>`;
+const pend=x=>`<path d="M${x} 0V40" stroke="${INK}" stroke-width="2"/><path d="M${x-22} 62Q${x} 30 ${x+22} 62Z" fill="${TERRA}"/>`;
+const rep=bg(400,160)+pend(130)+pend(200)+pend(270)+`<rect x="80" y="110" width="240" height="10" fill="${WOOD}"/><rect x="95" y="120" width="8" height="40" fill="${WOOD}"/><rect x="297" y="120" width="8" height="40" fill="${WOOD}"/>`;
+const grad=bg(400,160)+[60,46,34,24].map((r,i)=>`<ellipse cx="${70+i*85}" cy="${130-r}" rx="${r}" ry="${r}" fill="${TERRA}" opacity="${1-i*.2}"/>`).join('')+`<rect x="0" y="130" width="400" height="30" fill="${WD}"/>`;
+const radial=()=>{let s=bg(200,160);for(let i=0;i<12;i++){const a=i*Math.PI/6;s+=`<path d="M100 80L${100+60*Math.cos(a)} ${80+60*Math.sin(a)}" stroke="${WOOD}" stroke-width="5"/>`}return s+`<circle cx="100" cy="80" r="14" fill="${TERRA}"/>`};
+const oppo=()=>bg(200,160)+`<rect x="40" y="20" width="120" height="120" fill="${GLASS}" stroke="${INK}" stroke-width="6"/><path d="M100 20V140M40 60H160M40 100H160" stroke="${INK}" stroke-width="5"/>`;
+const trans=()=>bg(200,160)+`<path d="M30 150V70Q30 20 100 20Q170 20 170 70V150" fill="none" stroke="${WOOD}" stroke-width="10"/><path d="M20 150H180" stroke="${INK}" stroke-width="3"/>`;
+$('d6a').innerHTML=rep;$('d6b').innerHTML=grad;
+$('d6c').outerHTML=`<div class="ab" style="grid-template-columns:repeat(3,minmax(0,1fr))"><figure>${svg('0 0 200 160',radial())}<figcaption>Radiaal</figcaption></figure><figure>${svg('0 0 200 160',oppo())}<figcaption>Oppositie</figcaption></figure><figure>${svg('0 0 200 160',trans())}<figcaption>Overgang</figcaption></figure></div>`;
+
+quiz($('mq1'),{lab:'Even testen',
+  q:'Een set van vijf kandelaars van hoog naar laag op een vensterbank. Welk ritme is dat?',
+  o:['Herhaling','Gradatie','Oppositie'],a:1,
+  w:['Er is herhaling, maar het kenmerkende is dat de maat stap voor stap afneemt.',,'Oppositie gaat over lijnen die haaks samenkomen.'],
+  e:'Stap voor stap kleiner: gradatie. Het oog loopt mee in die richting.'});
+
+quiz($('mq2'),{lab:'Even testen',
+  q:'Waarom zie je drie gelijke vazen op één dressoir als reeks, maar niet als ze in drie kamers staan?',
+  o:['Nabijheid: elementen die dicht bij elkaar staan groeperen we','Omdat vazen in kamers anders van kleur worden','Omdat het oog maar drie dingen tegelijk ziet'],a:0,
+  w:[,'De kleur verandert niet.','Daar gaat het niet om.'],
+  e:'Volgens de Gestaltwet van nabijheid vormt dicht bij elkaar staan een groep.'});
+
+const ROUNDS=[
+ {t:'opts',q:'Welk soort ritme zie je?',vis:svg('0 0 400 160',rep),o:['Herhaling','Gradatie','Overgang'],a:0,
+  why:'Drie identieke lampen op gelijke afstand: herhaling.'},
+ {t:'opts',q:'Welk soort ritme zie je?',vis:svg('0 0 400 160',grad),o:['Herhaling','Gradatie','Radiaal'],a:1,
+  why:'De vormen worden stap voor stap kleiner en lichter: gradatie.'},
+ {t:'opts',q:'Welk soort ritme zie je?',vis:svg('0 0 200 160',oppo()),o:['Oppositie','Overgang','Gradatie'],a:0,
+  why:'Verticale en horizontale roedes die haaks op elkaar staan: oppositie.'},
+ {t:'opts',q:'Welk soort ritme zie je?',vis:svg('0 0 200 160',trans()),o:['Oppositie','Overgang','Herhaling'],a:1,
+  why:'Een boog leidt het oog vloeiend van de ene kant naar de andere: overgang.'},
+ {t:'opts',q:'Welk soort ritme zie je?',vis:svg('0 0 200 160',radial()),o:['Radiaal','Gradatie','Oppositie'],a:0,
+  why:'Alles straalt uit vanaf een middelpunt: radiale opbouw.'},
+ {t:'opts',q:'Terracotta komt terug in een kussen, een vaas en een detail in een schilderij, verspreid door de kamer. Wat doet dat volgens de ontwerpleer?',o:['Het verbindt de delen van de kamer via herhaling','Het maakt de kamer onrustig','Het heeft geen effect zolang de vormen verschillen'],a:0,
+  why:'Herhaling van een kleur in verschillende vormen is ritme met variatie: verbindend, maar niet eentonig.'}
+];
+
+const Q=[
+ {q:'Wat is ritme in een interieur?',
+  o:['Een ordening die het oog van element naar element leidt','Het aantal meubels in een kamer','Muziek die in de kamer klinkt'],a:0,
+  w:[,'Het gaat om ordening, niet om aantal.','Het begrip komt uit de muziek, maar hier gaat het om ruimte.'],
+  e:'Ritme geeft een gevoel van beweging en stuurt de blik.'},
+ {q:'Wat is gradatie?',
+  o:['Een element dat stap voor stap groter, kleiner of lichter wordt','Lijnen die haaks samenkomen','Een patroon rond een middelpunt'],a:0,
+  w:[,'Dat is oppositie.','Dat is radiaal.'],
+  e:'Gradatie heeft een richting: het oog loopt mee.'},
+ {q:'Een geruite stof is een voorbeeld van:',
+  o:['Oppositie','Overgang','Gradatie'],a:0,
+  w:[,'Overgang is vloeiend, zoals een boog.','Er verandert niets geleidelijk.'],
+  e:'Ruiten bestaan uit lijnen die haaks op elkaar staan.'},
+ {q:'Welke vorm van ritme leidt het oog vloeiend, zoals een gebogen trapleuning?',
+  o:['Overgang','Oppositie','Herhaling'],a:0,
+  w:[,'Oppositie is juist hoekig en statisch.','Een leuning herhaalt zich niet.'],
+  e:'Overgang: het oog beweegt geleidelijk mee.'},
+ {q:'Welke twee Gestaltwetten verklaren dat we herhaalde elementen als reeks zien?',
+  o:['Nabijheid en gelijkenis','Figuur en grond','Symmetrie en balans'],a:0,
+  w:[,'Dat gaat over wat voor- en achtergrond is.','Dat zijn ontwerpprincipes, geen groeperingswetten.'],
+  e:'Wat dicht bij elkaar staat of op elkaar lijkt, groeperen we.'},
+ {q:'Wat is het risico van exact dezelfde herhaling overal in een kamer?',
+  o:['Eentonigheid','Onbalans','Te weinig licht'],a:0,
+  w:[,'Herhaling maakt juist vaak evenwichtig.','Daar heeft het niets mee te maken.'],
+  e:'Herhaal met variatie: zelfde kleur in andere vormen of zelfde vorm in andere maten.'}
+];
+const TIP='Onthoud: ritme stuurt de blik. Herhaal met variatie en laat een reeks ergens naartoe leiden.';
+const SUMMARY=()=>`In het spel had je <b>${ggood} van ${GR.length}</b> goed.`;
+const RESET=()=>game(ROUNDS);
+game(ROUNDS);
+}
+</script>
+</body>
+</html>

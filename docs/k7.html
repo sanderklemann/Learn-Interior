@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les K7: Ondertonen van neutralen</title>
+<meta name="claude:search" content="Les uit een leerapp over interieurontwerp: ondertonen van neutrale kleuren zoals wit, grijs, beige en greige. Wat een ondertoon is, warme en koele witten, hoe je ondertonen ziet door te vergelijken, en hoe licht en buurkleuren ze verschuiven. Theorie met kleurdemo&#x27;s, bronnen en een video, daarna de toets Ondertoon raden (tik aan welke kleur een gebroken wit heeft) en Witte-verfwaaier (tik de koele witten aan). Gemaakt voor bediening op een tablet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul,ol{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small,.strip small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.3}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* toegevoegd voor K1-K11: stalen, rijen, kaarten */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;margin:14px 0 6px}
+.strip div{aspect-ratio:1;border-radius:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin:12px 0}
+.chip{aspect-ratio:1;border-radius:16px;border:4px solid var(--line);padding:0;min-height:0;position:relative}
+.chip.sel{border-color:var(--ink)}
+.chip.ok{border-color:var(--acc)}.chip.no{border-color:var(--terra)}
+.chip b{position:absolute;left:8px;top:6px;font-size:15px;color:#000a;background:#fffc;border-radius:8px;padding:0 7px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0;min-height:70px}
+.ladder div{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line)}
+.lamps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lamps button{flex:1 1 120px}
+.stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.stage svg,.room{width:100%;height:100%;display:block}
+.room{border-radius:20px;background:var(--card);height:auto}
+.room [data-o]{cursor:pointer}
+.room .hit{stroke:var(--acc);stroke-width:6;fill:none;opacity:0;transition:opacity .2s}
+.room .hit.show{opacity:1}
+.target{display:flex;gap:14px;align-items:center;margin:8px 0}
+.target i{width:64px;height:64px;border-radius:14px;display:block;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 24px;min-height:190px;display:grid;align-content:center;font:500 25px/1.35 'Cormorant Garamond',Georgia,serif;touch-action:pan-y;user-select:none;transition:transform .25s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three button{padding:0 8px;line-height:1.2}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}
+.bars div{height:100%}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab figure{margin:0}.ab figcaption{text-align:center;font-weight:600;margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}.ladder{gap:4px}.three button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div,.card{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug:active{transform:scale(.97)}
+/* foto met bron */
+figure.ph{margin:14px 0 8px}figure.ph img{width:100%;border-radius:14px;display:block;background:var(--line)}
+figure.ph figcaption{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+figure.ph figcaption a{color:inherit}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo figure.ph{margin:10px 0 4px}
+.priv{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--warn);color:var(--card)}
+figure.ph img{width:auto;max-width:100%;max-height:min(70vh,560px);margin:0 auto}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#K">&larr; Overzicht Kleur</a>
+<p class="sub">Kleur · les K7 · ongeveer 15 minuten</p>
+<h1>Ondertonen van neutralen</h1>
+<p class="sub">Waarom het ene wit geel oogt en het andere blauw.</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<!-- ================= DEEL 1 THEORIE ================= -->
+<section class="part show" id="p1">
+
+<div class="sum">
+<h2>In het kort</h2>
+<ol>
+<li>Wit, grijs, beige en greige zijn bijna nooit zuiver neutraal. Ze hebben een kleine hoeveelheid kleur: de <b>ondertoon</b>. Warme neutralen neigen naar rood, oranje of geel, koele naar groen, blauw of violet.</li>
+<li>Je ziet een ondertoon pas door te vergelijken: naast zuiver wit, naast andere neutralen, op een groot staal en in je eigen licht.</li>
+<li>In huis: kies de neutraal bij wat al vaststaat (vloer, keuken, bank) en test hem op de plek, overdag en 's avonds.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 6</span>
+<h3>Wat is een ondertoon?</h3>
+<p>Kleuradviseur Maria Killam definieert een ondertoon als <q>A colour applied under or seen through another colour.</q> Een gebroken wit is dan een wit waar een vleugje kleur "doorheen schemert".</p>
+<p>In de taal van les K2 en K3 is het eenvoudig: een neutraal is een kleur met een <b>heel lage chroma</b> of kleurigheid. Die kleine hoeveelheid kleur heeft toch een kleurtoon, en dat is de ondertoon. In NCS zie je het aan de code:</p>
+<table class="t">
+<tr><td><b>S 0500-N</b></td><td>wit zonder kleurtoon (N = neutraal)</td></tr>
+<tr><td><b>S 0502-Y</b></td><td>wit met 2% kleurigheid, kleurtoon geel: een gelige ondertoon</td></tr>
+<tr><td><b>S 0502-B</b></td><td>wit met 2% kleurigheid, kleurtoon blauw: een blauwige ondertoon</td></tr>
+</table>
+<p>Twee procent kleurigheid lijkt niets. Op een hele wand, naast andere kleuren, wordt het zichtbaar.</p>
+<p class="cite">Killam, What's an undertone · Wikipedia, Natural Color System</p>
+<a class="more" href="https://mariakillam.com/whats-an-undertone/" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">2 van 6</span>
+<h3>Warm en koel</h3>
+<p>Verffabrikant Benjamin Moore deelt witten in naar hun ondertoon. Warme witten hebben <q>red, orange, and yellow undertones</q>; koele witten hebben <q>hints of green, blue, and violet</q>.</p>
+<div class="strip" id="d7w"></div>
+<p class="cite" style="text-align:center">Van warm naar koel: rozig, gelig, neutraal, groenig, blauwig (sterk overdreven)</p>
+<p>Hetzelfde geldt voor grijzen en beiges. Benjamin Moore noemt bijvoorbeeld een grijs <q>a soothing cool gray with a touch of green</q>. Een "greige" (grijs-beige) kan naar roze, geel of groen neigen. Volgens het tijdschrift Livingetc is het juist daarom zo lastig de juiste greige te vinden.</p>
+<p>Let op: warm en koel zijn relatief. Killam benadrukt dat je een kleur pas warm of koel kunt noemen in vergelijking met een andere.</p>
+<p class="cite">Benjamin Moore, The Ultimate Guide to White and Off-White Paint Colours · Livingetc (2023) · Killam</p>
+<a class="more" href="https://benjaminmoore.com/en-ca/colour-overview/colour-palettes/colour-families/white-paint-colours" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">3 van 6</span>
+<h3>Zien door vergelijken</h3>
+<p>Een gebroken wit dat alleen hangt, zie je vaak als "gewoon wit". Je visuele systeem past zich aan en neemt het lichtste vlak als wit (kleuradaptatie, les K1). Vergelijken haalt de ondertoon tevoorschijn.</p>
+<div class="demo" id="d7a" style="grid-template-columns:1fr"><div style="background:#bdbcba;aspect-ratio:2/1;display:flex;gap:0;justify-content:center;align-items:center"><i id="d7x" style="width:30%;aspect-ratio:3/4;border-radius:4px 0 0 4px"></i><i id="d7y" style="width:30%;aspect-ratio:3/4;border-radius:0 4px 4px 0;background:#fff"></i></div></div>
+<button id="d7b">Haal het zuivere wit weg</button>
+<p>Drie manieren uit de praktijk:</p>
+<ul>
+<li><b>Naast een zuiver wit.</b> Charlotte Cosby van Farrow &amp; Ball: vergelijken met een helder wit <q>will reveal which pigments are the most noticeable in a neutral</q>.</li>
+<li><b>Naast andere neutralen.</b> Andrea Magno van Benjamin Moore: <q>By viewing white paint colours next to one another, the undertone will become more obvious.</q></li>
+<li><b>Binnen een kleurgroep.</b> Cosby raadt aan stalen uit dezelfde groep naast elkaar te zetten om de overheersende ondertoon te vinden.</li>
+</ul>
+<figure class="ph"><img src="img/k7-f1.jpg" alt="Grijzen op een kleurenkaart" loading="lazy"><figcaption>Grijzen op een kleurenkaart: pas naast elkaar zie je welke naar groen, blauw of rood neigen. Foto: brett jordan, CC BY 2.0, via <a href="https://commons.wikimedia.org/wiki/File:Farrow_%26_Ball_Colours_2012_(grey).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+<p class="cite">Livingetc, How to find the undertone of a paint colour (2023) · Benjamin Moore</p>
+<a class="more" href="https://livingetc.com/advice/how-to-find-the-undertone-of-a-paint-color" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq1"></div>
+
+<article class="blk">
+<span class="n">4 van 6</span>
+<h3>De omgeving verschuift de ondertoon</h3>
+<p>Ondertonen zijn klein, dus extra gevoelig voor hun omgeving.</p>
+<ul>
+<li><b>Buurkleuren.</b> Killam merkt op dat een ondertoon verschuift zodra je er een warmere of koelere kleur naast zet. Dat is simultaancontrast (les K6): naast een warm hout oogt een neutraal grijs koeler, naast een blauwe bank warmer.</li>
+<li><b>Licht.</b> Benjamin Moore waarschuwt dat wit <q>is especially prone to taking on different tonalities from morning to evening</q>. Test daarom onder daglicht én lamplicht (les K8).</li>
+<li><b>Inrichting.</b> Glidden-kleurexpert Ashley McCollum raadt aan stalen tegen je meubels en decoratie te houden, omdat die verschillende ondertonen naar boven halen.</li>
+</ul>
+<p class="cite">Killam · Benjamin Moore · Livingetc (2023)</p>
+<a class="more" href="https://livingetc.com/advice/how-to-find-the-undertone-of-a-paint-color" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>How to Find The Undertone of your Neutral Paint Colour</b>
+<span class="meta">Sharon Grech · kanaal Cityline (Canadese lifestyle-tv)</span><br>
+<span class="chk">Korte praktijkuitleg</span><br>
+<a href="https://www.youtube.com/watch?v=0lfsQa6Xi34" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">5 van 6</span>
+<h3>Testen zoals de vakmensen doen</h3>
+<ul>
+<li><b>Groot staal, twee lagen.</b> Cosby: <q>two coats of the sample onto a piece of card</q>, en beweeg dat door de kamer terwijl het licht verandert. Resene adviseerde in les K6 hetzelfde, op A2-formaat met een witte rand.</li>
+<li><b>Op verschillende momenten.</b> Bekijk het staal 's ochtends, 's middags en 's avonds bij lamplicht.</li>
+<li><b>Naast wat blijft.</b> Houd het staal tegen de vloer, het keukenblad, de tegels en de bank.</li>
+<li><b>Vergelijk minstens twee kandidaten.</b> Eén staal alleen laat zijn ondertoon slecht zien.</li>
+</ul>
+<p class="cite">Livingetc (2023) · Resene, Relatively speaking</p>
+<a class="more" href="https://www.resene.co.nz/blackwhitemag/09-relatively-speaking.htm" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">6 van 6</span>
+<h3>Wat betekent dit in huis?</h3>
+<ul>
+<li><b>Begin bij wat vaststaat.</b> Kies de neutraal pas als vloer, keuken en grote meubels bekend zijn, en kies een ondertoon die daarbij past.</li>
+<li><b>Warm bij warm, of bewust contrast.</b> Een gelige eikenvloer met een wit met gele ondertoon oogt samenhangend. Een blauwig wit ernaast maakt het contrast tussen vloer en wand groter.</li>
+<li><b>Eén wit voor al het houtwerk.</b> Benjamin Moore adviseert voor samenhang <q>paint all the trim in your home the same</q> wit. Een andere wit op de wand mag, als de twee bij elkaar passen.</li>
+<li><b>Verwacht verschuiving.</b> Een wit kan in de winkel neutraal ogen en thuis geel of grauw. Dat ligt aan licht en omgeving, niet aan de verf.</li>
+</ul>
+<p class="cite">Benjamin Moore · Livingetc (2023)</p>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<details>
+<summary>Verdieping: waarom zie je een ondertoon zo slecht?</summary>
+<div>
+<p>Je visuele systeem stelt steeds een nieuw "wit punt" in, aangepast aan het licht. Het U.S. Department of Energy beschrijft dat als het vermogen om <q>set a consistent white point and discount the illuminant</q>. Een licht gebroken wit wordt daardoor snel als wit gezien, zeker als het het lichtste vlak in je blikveld is.</p>
+<p>Pas als er een witter vlak naast komt, heeft je brein een nieuw referentiepunt en valt de ondertoon op. Daarom werkt vergelijken zo goed.</p>
+<p>Daarnaast liggen ondertonen dicht bij de grens van wat je onderscheidt. Uit les K6 weet je dat een kleurverschil van ongeveer ΔE 2,3 net zichtbaar is. Veel gebroken witten verschillen onderling maar een paar ΔE.</p>
+<p class="cite">U.S. Department of Energy, LED Color Characteristics (2016) · Wikipedia, Color difference</p>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Killam, M. <a href="https://mariakillam.com/whats-an-undertone/" target="_blank" rel="noopener">What's an undertone</a>.</li>
+<li>Benjamin Moore. <a href="https://benjaminmoore.com/en-ca/colour-overview/colour-palettes/colour-families/white-paint-colours" target="_blank" rel="noopener">The Ultimate Guide to White and Off-White Paint Colours</a>.</li>
+<li>Carroll, P. (2023). <a href="https://livingetc.com/advice/how-to-find-the-undertone-of-a-paint-color" target="_blank" rel="noopener">How do I identify a paint color's undertone?</a> Livingetc.</li>
+<li>Resene. <a href="https://www.resene.co.nz/blackwhitemag/09-relatively-speaking.htm" target="_blank" rel="noopener">Relatively speaking</a>, blackwhite 09.</li>
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Natural_Color_System" target="_blank" rel="noopener">Natural Color System</a>.</li>
+<li>U.S. Department of Energy (2016). <a href="https://www.energy.gov/sites/prod/files/2016/08/f33/led-color-characteristics-factsheet.pdf" target="_blank" rel="noopener">LED Color Characteristics</a>.</li>
+<li>Cityline, Grech, S. <a href="https://www.youtube.com/watch?v=0lfsQa6Xi34" target="_blank" rel="noopener">How to Find The Undertone of your Neutral Paint Colour</a>. YouTube.</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+
+<!-- ================= DEEL 2 TOETS ================= -->
+<section class="part" id="p2">
+
+<section id="g1">
+<div class="head"><h2 id="gt">Ondertoon raden</h2><span class="step" id="s1"></span></div>
+<p id="q1" style="font-size:19px;margin:0 0 10px"></p>
+<div id="ga"></div>
+<div class="res" id="r1" hidden></div>
+</section>
+
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+
+</section>
+<p class="foot">Ondertonen zijn op een scherm extra lastig te zien en elk scherm toont ze anders. Het spel traint het kijken; een echte keuze maak je met grote stalen in de ruimte zelf. Video's openen op YouTube.</p>
+</div></main>
+
+<script>
+{
+const LES='K7';
+const $=id=>document.getElementById(id);
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
+
+/* ---------- vraag-component (zelfde als K6) ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+/* ---------- kleurrekenen ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const gam=c=>{c=Math.max(0,Math.min(1,c));return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function fromLab([L,a,b]){
+  const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,ft=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);
+  const x=ft(fx)*.95047,y=ft(fy),z=ft(fz)*1.08883;
+  return [3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(gam);
+}
+const lch=(L,C,h)=>fromLab([L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)]);
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const Y=rgb=>{const [r,g,b]=rgb.map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`;
+const grey=rgb=>{const v=gam(Y(rgb)/100);return [v,v,v]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---------- kaartspel: tikken of vegen ---------- */
+function cards(el,items,labels,onDone){
+  let i=0,good=0;
+  function show(){
+    const it=items[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 8px">Kaart ${i+1} van ${items.length} · veeg naar links of rechts, of tik</p><div class="card" id="cd">${it.t}</div><div class="three">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><div class="res" id="cr" hidden></div>`;
+    const cd=el.querySelector('#cd');let x0=null;
+    cd.onpointerdown=e=>{x0=e.clientX};
+    cd.onpointermove=e=>{if(x0!==null)cd.style.transform=`translateX(${(e.clientX-x0)/3}px) rotate(${(e.clientX-x0)/40}deg)`};
+    cd.onpointerup=cd.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;cd.style.transform='';if(Math.abs(dx)>70)pick(dx<0?0:labels.length-1)};
+    el.querySelectorAll('.three button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  }
+  function pick(k){
+    const it=items[i],ok=k==it.a;if(ok)good++;
+    el.querySelectorAll('.three button').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j==it.a)b.classList.add('on')});
+    const r=el.querySelector('#cr');
+    r.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Het is: '+labels[it.a].toLowerCase()}</b><p>${it.e}</p><div class="row" style="margin-top:10px"><button class="go" id="cn">${i<items.length-1?'Volgende kaart':'Verder'}</button></div>`;
+    r.hidden=false;
+    el.querySelector('#cn').onclick=()=>{if(i<items.length-1){i++;show()}else onDone(good,items.length)};
+  }
+  show();
+}
+
+/* ---------- begripsvragen en eindscherm ---------- */
+let iq=0,score=0,order=[],seen=new Set();
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  tell({type:'learned',firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+
+/* ================= les K7 ================= */
+const UT={geel:[95,'Geel'],roze:[20,'Roze of rood'],groen:[160,'Groen'],blauw:[265,'Blauw of violet']};
+const offw=(k,C,L)=>css(lch(L||93.5,C,UT[k][0]));
+$('d7w').innerHTML=[['roze',9],['geel',9],[null,0],['groen',9],['blauw',9]].map(([k,C])=>`<div style="background:${k?offw(k,C,92):css(lch(92,0,0))};border:1px solid var(--line)"></div>`).join('');
+let d7=true;$('d7x').style.background=offw('geel',5);
+$('d7b').onclick=()=>{d7=!d7;$('d7y').style.visibility=d7?'visible':'hidden';$('d7b').textContent=d7?'Haal het zuivere wit weg':'Zet het zuivere wit terug'};
+
+quiz($('mq1'),{lab:'Even testen',
+  q:'Je bekijkt één los staal gebroken wit en het lijkt gewoon wit. Wat is de beste volgende stap?',
+  o:['Een kleiner staal nemen','Het naast een zuiver wit en naast andere witten leggen','Het onder een felle lamp houden'],a:1,
+  w:['Kleiner maakt het juist moeilijker.',,'Meer licht helpt niet; een referentie wel.'],
+  e:'Vergelijken met zuiver wit en met andere neutralen haalt de ondertoon tevoorschijn.'});
+
+quiz($('mq2'),{lab:'Even testen',
+  q:'Een neutraal grijs staat naast een warme eikenhouten kast. Hoe oogt het grijs waarschijnlijk?',
+  o:['Koeler, iets blauwiger','Warmer, iets geliger','Precies neutraal'],a:0,
+  w:[,'Een kleur schuift weg van zijn buur, niet ernaartoe (K6).','Kleine ondertonen zijn juist gevoelig voor hun omgeving.'],
+  e:'Simultaancontrast duwt het grijs naar de tegenkleur van warm oranjegeel: blauwig.'});
+
+/* ---------- spel 1: ondertoon raden ---------- */
+const R1=shuf([['geel',5],['roze',5],['groen',5],['blauw',5],['geel',3.5],['blauw',3.5]]);
+let i1=0,good1=0,cool=0,coolN=0;
+function load1(){
+  const [k,C]=R1[i1];
+  $('gt').textContent='Ondertoon raden';$('s1').textContent=`Spel 1 van 2 · ronde ${i1+1} van ${R1.length}`;
+  $('q1').textContent='Links een gebroken wit, rechts zuiver wit. Welke ondertoon heeft het linker vlak?';$('r1').hidden=true;
+  $('ga').innerHTML=`<div style="background:#b7b6b3;border-radius:20px;padding:5% 16%;display:grid;grid-template-columns:1fr 1fr"><div style="aspect-ratio:2/3;background:${offw(k,C)};border-radius:6px 0 0 6px"></div><div style="aspect-ratio:2/3;background:#fff;border-radius:0 6px 6px 0"></div></div><div class="chips" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(UT).map(u=>`<button data-u="${u}" style="min-height:60px">${UT[u][1]}</button>`).join('')}</div>`;
+  $('ga').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.u==k;if(ok)good1++;
+    $('ga').querySelectorAll('[data-u]').forEach(x=>{x.disabled=true;x.style.opacity=1;if(x.dataset.u==k)x.classList.add('on')});
+    const warm=k=='geel'||k=='roze';
+    $('r1').innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed gezien':'Het was '+UT[k][1].toLowerCase()}</b><p>Dit wit heeft een ${warm?'warme':'koele'} ondertoon. ${C<4?'Een erg kleine: het verschil met zuiver wit is maar een paar ΔE.':'Naast zuiver wit valt hij op; los gezien zou je hem snel missen.'}</p><div class="row" style="margin-top:10px"><button class="go" id="n1">${i1<R1.length-1?'Volgende ronde':'Naar spel 2'}</button></div>`;
+    $('r1').hidden=false;$('n1').onclick=()=>{if(i1<R1.length-1){i1++;load1()}else load2()};
+  });
+}
+/* ---------- spel 2: witte-verfwaaier ---------- */
+let W2=[];
+function load2(){
+  $('gt').textContent='Witte-verfwaaier';$('s1').textContent='Spel 2 van 2';
+  $('q1').textContent='Tik alle koele witten aan (groenig, blauwig of violet). Tik nog eens om een keuze terug te nemen.';$('r1').hidden=true;
+  W2=shuf([['geel',6],['roze',6],['geel',4],['groen',6],['blauw',6],['blauw',4]]).map(([k,C])=>({k,C,cool:k=='groen'||k=='blauw',sel:false}));
+  draw2();
+}
+function draw2(done){
+  $('ga').innerHTML=`<div style="background:#b7b6b3;border-radius:20px;padding:14px"><div class="chips" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0">${W2.map((w,j)=>`<button class="chip ${done?(w.cool?'ok':w.sel?'no':''):w.sel?'sel':''}" data-j="${j}" style="background:${offw(w.k,w.C)};aspect-ratio:3/4" aria-label="wit ${j+1}">${done?`<b>${w.cool?'koel':'warm'}</b>`:w.sel?'<b>koel</b>':''}</button>`).join('')}</div></div>${done?'':'<div class="row" style="margin-top:12px"><button class="go" id="w2d">Klaar</button></div>'}`;
+  if(done)return;
+  $('ga').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{W2[+b.dataset.j].sel=!W2[+b.dataset.j].sel;draw2()});
+  $('w2d').onclick=()=>{
+    cool=W2.filter(w=>w.sel==w.cool).length;coolN=W2.length;draw2(true);
+    $('r1').innerHTML=`<b class="big">${cool} van ${coolN} goed ingedeeld</b><p>De groene randen zijn de koele witten. Op een grijze achtergrond en naast elkaar zie je de ondertonen het best. Twee witten met dezelfde ondertoon maar minder kleurigheid zijn het lastigst.</p><div class="row" style="margin-top:10px"><button class="go" id="n2">Naar de begripsvragen</button></div>`;
+    $('r1').hidden=false;$('n2').onclick=startQ;
+  };
+}
+
+/* ---------- begripsvragen ---------- */
+const Q=[
+ {q:'Wat is een ondertoon, in termen van kleurdimensies?',
+  o:['De helderheid van een neutraal','De kleurtoon van een kleur met heel lage chroma','Een tweede verflaag'],a:1,
+  w:['Helderheid zegt hoe licht, niet welke kleur erdoorheen schemert.',,'Killam bedoelt het figuurlijk: kleur die door een andere heen schemert.'],
+  e:'Een neutraal heeft een klein beetje kleur. De kleurtoon daarvan is de ondertoon, zoals Y in NCS S 0502-Y.'},
+ {q:'Welke ondertonen gelden volgens Benjamin Moore als koel?',
+  o:['Rood, oranje en geel','Groen, blauw en violet','Grijs en zwart'],a:1,
+  w:['Dat zijn de warme.',,'Grijs en zwart zijn geen ondertonen.'],
+  e:'Warme witten neigen naar rood, oranje of geel; koele naar groen, blauw of violet.'},
+ {q:'Waarom zie je een ondertoon slecht als het staal alleen hangt?',
+  o:['Omdat je visuele systeem het lichtste vlak als wit gaat zien','Omdat ondertonen alleen bij daglicht bestaan','Omdat de verf nog nat is'],a:0,
+  w:[,'Ondertonen zijn er altijd; licht verandert alleen hoe ze ogen.','Dat speelt bij het drogen, niet bij het zien van de ondertoon.'],
+  e:'Kleuradaptatie: je brein stelt een wit punt in. Een tweede, witter vlak geeft een nieuw referentiepunt.'},
+ {q:'Een wit oogt in de winkel neutraal en thuis gelig. Wat is de meest waarschijnlijke verklaring?',
+  o:['De fabrikant leverde de verkeerde verf','Ander licht en andere buurkleuren laten de ondertoon anders uitkomen','Wit vergeelt in een paar uur'],a:1,
+  w:['Dat kan, maar eerst ligt licht en omgeving voor de hand.',,'Vergelen gaat niet zo snel.'],
+  e:'Ondertonen zijn klein en daardoor gevoelig voor licht (K8) en buurkleuren (K6).'},
+ {q:'Wat is de beste manier om een gebroken wit te testen?',
+  o:['Een klein vlakje direct op de oude muur','Twee lagen op een groot karton, door de kamer bewegen, op verschillende momenten','Een foto op je telefoon vergelijken'],a:1,
+  w:['Klein en direct op de oude kleur geeft een vertekend beeld.',,'Een foto past de witbalans aan en verandert de kleur.'],
+  e:'Groot, los van de oude wandkleur, in je eigen licht en naast je vaste elementen.'},
+ {q:'Een eikenhouten vloer met een gelige gloed. Welk wit oogt het meest samenhangend op de wand?',
+  o:['Een wit met een blauwe ondertoon','Een wit met een gelige ondertoon','Maakt niet uit, wit is wit'],a:1,
+  w:['Dat geeft juist meer contrast tussen vloer en wand.',,'Juist bij wit maakt de ondertoon het verschil.'],
+  e:'Een verwante ondertoon sluit aan bij de warme vloer. Een koel wit kan ook, maar dan kies je bewust voor contrast.'}
+];
+const TIP='Onthoud: een ondertoon zie je alleen door te vergelijken. Leg stalen naast zuiver wit, naast elkaar en naast wat in de kamer blijft.';
+const SUMMARY=()=>`Je raadde <b>${good1} van ${R1.length}</b> ondertonen goed en deelde <b>${cool} van ${coolN}</b> witten juist in als warm of koel.`;
+const RESET=()=>{i1=0;good1=0;load1()};
+load1();
+}
+</script>
+</body>
+</html>

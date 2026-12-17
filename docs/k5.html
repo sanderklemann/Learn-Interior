@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les K5: De zeven kleurcontrasten van Itten</title>
+<meta name="claude:search" content="Les uit een leerapp over interieurontwerp: de zeven kleurcontrasten van Johannes Itten (Bauhaus). Kleur tegen kleur, licht-donker, koud-warm, complementair, simultaan, kwaliteit en kwantiteit, met de vlakverhoudingen van Goethe. Theorie in korte blokken met kleurdemo&#x27;s, bronnen en een kritische lezing, daarna de toets Contrastdetective (tik aan welk contrast een kamer domineert) en Vlakverhouding (schuif geel tegen violet in balans). Gemaakt voor bediening op een tablet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul,ol{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small,.strip small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.3}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* toegevoegd voor K1-K11: stalen, rijen, kaarten */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;margin:14px 0 6px}
+.strip div{aspect-ratio:1;border-radius:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin:12px 0}
+.chip{aspect-ratio:1;border-radius:16px;border:4px solid var(--line);padding:0;min-height:0;position:relative}
+.chip.sel{border-color:var(--ink)}
+.chip.ok{border-color:var(--acc)}.chip.no{border-color:var(--terra)}
+.chip b{position:absolute;left:8px;top:6px;font-size:15px;color:#000a;background:#fffc;border-radius:8px;padding:0 7px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0;min-height:70px}
+.ladder div{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line)}
+.lamps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lamps button{flex:1 1 120px}
+.stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.stage svg,.room{width:100%;height:100%;display:block}
+.room{border-radius:20px;background:var(--card);height:auto}
+.room [data-o]{cursor:pointer}
+.room .hit{stroke:var(--acc);stroke-width:6;fill:none;opacity:0;transition:opacity .2s}
+.room .hit.show{opacity:1}
+.target{display:flex;gap:14px;align-items:center;margin:8px 0}
+.target i{width:64px;height:64px;border-radius:14px;display:block;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 24px;min-height:190px;display:grid;align-content:center;font:500 25px/1.35 'Cormorant Garamond',Georgia,serif;touch-action:pan-y;user-select:none;transition:transform .25s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three button{padding:0 8px;line-height:1.2}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}
+.bars div{height:100%}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab figure{margin:0}.ab figcaption{text-align:center;font-weight:600;margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}.ladder{gap:4px}.three button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div,.card{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug:active{transform:scale(.97)}
+/* foto met bron */
+figure.ph{margin:14px 0 8px}figure.ph img{width:100%;border-radius:14px;display:block;background:var(--line)}
+figure.ph figcaption{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+figure.ph figcaption a{color:inherit}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo figure.ph{margin:10px 0 4px}
+.priv{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--warn);color:var(--card)}
+figure.ph img{width:auto;max-width:100%;max-height:min(70vh,560px);margin:0 auto}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#K">&larr; Overzicht Kleur</a>
+<p class="sub">Kleur · les K5 · ongeveer 15 minuten</p>
+<h1>De zeven kleurcontrasten van Itten</h1>
+<p class="sub">Zeven manieren waarop kleuren tegen elkaar werken, en hoe je ze herkent in een kamer.</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<!-- ================= DEEL 1 THEORIE ================= -->
+<section class="part show" id="p1">
+
+<div class="sum">
+<h2>In het kort</h2>
+<ol>
+<li>Johannes Itten, docent aan het Bauhaus, beschreef zeven kleurcontrasten: kleur tegen kleur, licht-donker, koud-warm, complementair, simultaan, kwaliteit (verzadiging) en kwantiteit (vlakverhouding).</li>
+<li>De contrasten zijn een taal om te benoemen waarom een combinatie rustig of uitgesproken oogt. Ze overlappen en zijn een ontwerpgereedschap, geen gemeten natuurwetten.</li>
+<li>In huis: bepaal welk contrast je kamer draagt, en laat felle kleuren klein blijven tegenover rustige grote vlakken.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 6</span>
+<h3>Itten en het Bauhaus</h3>
+<p>De Zwitserse kunstenaar Johannes Itten gaf van 1919 tot 1922 de voorcursus aan het Bauhaus, de invloedrijke Duitse ontwerpschool. Kleur nam daarin een grote plaats in. In 1921 tekende hij zijn <b>kleurster</b>, een opengevouwen kleurbol met twaalf zuivere kleuren rond de evenaar. Over kleur schreef hij: <q>Each individual color is a universe in itself.</q></p>
+<p>Itten bouwde voort op zijn leermeester Adolf Hölzel, die al in 1904 kleurcontrasten had geordend. Ittens bijdrage was dat hij zeven contrasten systematisch uitwerkte, met een praktische oefening per contrast. Hij legde ze vast in <i>Kunst der Farbe</i> (1961), in het Engels <i>The Art of Color</i>. Volgens filmwetenschapper Bregt Lameris gelden ze nog steeds als standaard in de kleurtheorie.</p>
+<p class="cite">Getty Research Institute, Bauhaus: Color · Lameris, Colour Contrasts, Culture and Perception (Open Book Publishers, 2025, CC BY-NC) · Wikipedia, Johannes Itten</p>
+<a class="more" href="https://books.openbookpublishers.com/10.11647/obp.0380/ch2.xhtml" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">2 van 6</span>
+<h3>Kleur tegen kleur, licht-donker, koud-warm</h3>
+<div class="trio">
+<div><div class="pp" style="grid-template-columns:1fr 1fr 1fr"><div style="background:#d42a2d"></div><div style="background:#f4dc1e"></div><div style="background:#2258a6"></div></div><small>Kleur tegen kleur</small></div>
+<div><div class="pp" style="grid-template-columns:1fr 1fr 1fr"><div style="background:#f1ece2"></div><div style="background:#9c8f7c"></div><div style="background:#2f2a24"></div></div><small>Licht-donker</small></div>
+<div><div class="pp"><div style="background:#e0782e"></div><div style="background:#2f8c95"></div></div><small>Koud-warm</small></div>
+</div>
+<ul>
+<li><b>Kleur tegen kleur</b> (kleurtooncontrast): onvermengde, zuivere kleuren naast elkaar. Het sterkst bij geel, rood en blauw.</li>
+<li><b>Licht-donker:</b> verschil in helderheid (les K2). Werkt ook zonder kleur, zoals bij zwart, wit en grijs.</li>
+<li><b>Koud-warm:</b> warme kleuren (rood, oranje, geel) tegenover koude (blauw, groen, violet). Het werkt het zuiverst als beide kleuren ongeveer even licht zijn, zodat het licht-donkercontrast niet overheerst. Warm en koud zijn relatief: een groenig blauw oogt koeler dan een violet blauw.</li>
+</ul>
+<p class="cite">Miklitsch, Color Theory week 3, OLLI-DC (2024) · Killam, What's an undertone</p>
+<a class="more" href="https://www.olli-dc.org/uploads/PDFs/2024_Spring/599_Miklitsch/599colortheoryweek3handout.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">3 van 6</span>
+<h3>Complementair en simultaan</h3>
+<p><b>Complementair contrast</b> ontstaat tussen tegenkleuren. Itten gaf een praktische definitie: <q>We call two colors complementary if their pigments, mixed together, yield a neutral grayblack.</q> Naast elkaar versterken tegenkleuren elkaar; door elkaar gemengd doven ze elkaar uit.</p>
+<div class="stripes"><div style="background:linear-gradient(90deg,#d42a2d 50%,#2e9c44 50%)"></div><div style="background:linear-gradient(90deg,#d42a2d,#6b5a45,#2e9c44)"></div></div>
+<p class="cite" style="display:flex;justify-content:space-around"><span>Naast elkaar</span><span>Gemengd: grijsbruin in het midden</span></p>
+<p><b>Simultaancontrast</b> kende je al uit les K6: een kleur verschuift naar de tegenkleur van zijn omgeving. Itten nam dit over van Chevreul.</p>
+<p class="cite">Miklitsch, Color Theory week 3 (citaat Itten) · Wikipedia, Johannes Itten</p>
+<a class="more" href="https://en.wikipedia.org/wiki/Johannes_Itten" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq1"></div>
+
+<article class="blk">
+<span class="n">4 van 6</span>
+<h3>Kwaliteit en kwantiteit</h3>
+<p><b>Kwaliteitscontrast</b> (verzadigingscontrast): een zuivere, felle kleur tegenover een gedempte versie. Dempen kan met wit, zwart, grijs of de tegenkleur. Naast de doffe varianten gaat de zuivere kleur stralen.</p>
+<div class="strip" id="d5q"></div>
+<p><b>Kwantiteitscontrast</b> gaat over vlakverhouding: hoeveel van elke kleur. Itten nam lichtwaarden over van Goethe: geel 9, oranje 8, rood 6, groen 6, blauw 4, violet 3. Een lichte, krachtige kleur heeft volgens die gedachte minder oppervlak nodig om in balans te zijn met een donkere. Daaruit volgen deze verhoudingen:</p>
+<table class="t">
+<tr><th>Paar</th><th>Lichtwaarden</th><th>Vlakverhouding</th></tr>
+<tr><td>geel : violet</td><td>9 : 3</td><td>1 : 3</td></tr>
+<tr><td>oranje : blauw</td><td>8 : 4</td><td>1 : 2</td></tr>
+<tr><td>rood : groen</td><td>6 : 6</td><td>1 : 1</td></tr>
+</table>
+<p><span class="flag" style="margin-left:0">Ontwerpregel</span> Goethes getallen zijn schattingen op het oog, geen metingen. Gebruik de verhoudingen als richtlijn, niet als formule.</p>
+<p class="cite">Miklitsch, Color Theory week 3, OLLI-DC (2024) · Lameris (2025) over Goethes introspectieve methode</p>
+<a class="more" href="https://www.olli-dc.org/uploads/PDFs/2024_Spring/599_Miklitsch/599colortheoryweek3handout.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>ICD 2022: Itten's Seven Colour Contrasts – a Critical Review</b>
+<span class="meta">Robert Hirschler met Andreas Schwarz · kanaal The Colour Society of Australia</span><br>
+<span class="chk">Lezing op een kleurcongres: kritische blik</span><br>
+<a href="https://www.youtube.com/watch?v=dtcT2SkSomE" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">5 van 6</span>
+<h3>Contrasten overlappen</h3>
+<p>De zeven contrasten zijn geen losse vakjes. Een paar als oranje en blauw is tegelijk complementair, koud-warm en meestal ook licht-donker. Simultaancontrast speelt altijd mee. Bij het herkennen gaat het daarom om het contrast dat <b>overheerst</b>.</p>
+<p>Ook bronnen zijn het niet helemaal eens over de lijst. De tentoonstellingstekst van het Getty Research Institute noemt "analogous" waar de meeste bronnen "simultaneous" noemen. Lameris en Wikipedia volgen de lijst in deze les.</p>
+<p>Vraag je bij een kamer dus niet "welk contrast is dit?", maar "welk contrast maakt het verschil?". Haal je dat ene contrast weg, verandert dan het karakter van de kamer?</p>
+<p class="cite">Getty Research Institute · Lameris (2025) · Wikipedia, Johannes Itten</p>
+<a class="more" href="https://www.getty.edu/research/exhibitions_events/exhibitions/bauhaus/new_artist/form_color/color/" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">6 van 6</span>
+<h3>Wat betekent dit in huis?</h3>
+<ul>
+<li><b>Licht-donker draagt de meeste kamers.</b> Met weinig licht-donkercontrast oogt een kamer zacht en rustig; met veel contrast grafisch en uitgesproken. Controleer het met een grijsfoto (les K2).</li>
+<li><b>Laat felle kleuren klein blijven.</b> Kwantiteitscontrast: een fel accent op een klein vlak tegenover een groot rustig vlak geeft balans. Een grote felle wand vraagt om veel rust eromheen.</li>
+<li><b>Koud-warm geeft sfeer zonder fel te worden.</b> Een warme houten vloer tegen een koel blauwgrijze wand: contrast zonder hoge verzadiging.</li>
+<li><b>Kwaliteitscontrast voor diepte.</b> Eén zuivere kleur tussen gedempte varianten van dezelfde kleurtoon laat dat ene voorwerp oplichten.</li>
+<li><b>Complementair klein houden.</b> Tegenkleuren in gelijke grote vlakken vechten om aandacht (les K4).</li>
+</ul>
+<p class="cite">Toepassing van de bronnen hierboven en de lessen K2, K4 en K6</p>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<details>
+<summary>Verdieping: Itten als docent, niet als onderzoeker <span class="flag">Ontwerpregel</span></summary>
+<div>
+<p>Itten ontwikkelde zijn contrasten als lesmethode voor kunstenaars. Hij merkte dat elke student zich tot een bepaald contrast aangetrokken voelde, en deelde studenten in naar "types". Hij koppelde kleurpaletten ook aan vier persoonstypen, genoemd naar de seizoenen. Dat idee werd na zijn dood populair in de cosmetica.</p>
+<p>Zijn contrasten berusten op observatie en kunstpraktijk, niet op gecontroleerde experimenten. Het simultaancontrast is wel later uitgebreid gemeten (les K6). Voor de vlakverhoudingen geldt dat niet: die volgen uit Goethes schattingen.</p>
+<p>In de kritische lezing hierboven bespreekt kleurwetenschapper Robert Hirschler welke delen van Ittens systeem overeind blijven.</p>
+<p class="cite">Getty Research Institute · Wikipedia, Johannes Itten · Lameris (2025)</p>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Getty Research Institute. <a href="https://www.getty.edu/research/exhibitions_events/exhibitions/bauhaus/new_artist/form_color/color/" target="_blank" rel="noopener">Bauhaus: Color</a>.</li>
+<li>Lameris, B. (2025). <a href="https://books.openbookpublishers.com/10.11647/obp.0380/ch2.xhtml" target="_blank" rel="noopener">Colour Contrasts, Culture and Perception</a>. Open Book Publishers, CC BY-NC 4.0.</li>
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Johannes_Itten" target="_blank" rel="noopener">Johannes Itten</a>.</li>
+<li>Miklitsch (2024). <a href="https://www.olli-dc.org/uploads/PDFs/2024_Spring/599_Miklitsch/599colortheoryweek3handout.pdf" target="_blank" rel="noopener">Color Theory: Week 3</a>, cursusmateriaal OLLI-DC.</li>
+<li>Killam, M. <a href="https://mariakillam.com/whats-an-undertone/" target="_blank" rel="noopener">What's an undertone</a>.</li>
+<li>The Colour Society of Australia. <a href="https://www.youtube.com/watch?v=dtcT2SkSomE" target="_blank" rel="noopener">ICD 2022: Itten's Seven Colour Contrasts – a Critical Review</a>. YouTube.</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+
+<!-- ================= DEEL 2 TOETS ================= -->
+<section class="part" id="p2">
+
+<section id="g1">
+<div class="head"><h2 id="gt">Contrastdetective</h2><span class="step" id="s1"></span></div>
+<p id="q1" style="font-size:19px;margin:0 0 10px"></p>
+<div id="ga"></div>
+<div class="res" id="r1" hidden></div>
+</section>
+
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+
+</section>
+<p class="foot">Kleuren op een scherm zijn een benadering; elk scherm toont ze iets anders. Video's openen op YouTube.</p>
+</div></main>
+
+<script>
+{
+const LES='K5';
+const $=id=>document.getElementById(id);
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
+
+/* ---------- vraag-component (zelfde als K6) ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+/* ---------- kleurrekenen ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const gam=c=>{c=Math.max(0,Math.min(1,c));return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function fromLab([L,a,b]){
+  const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,ft=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);
+  const x=ft(fx)*.95047,y=ft(fy),z=ft(fz)*1.08883;
+  return [3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(gam);
+}
+const lch=(L,C,h)=>fromLab([L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)]);
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const Y=rgb=>{const [r,g,b]=rgb.map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`;
+const grey=rgb=>{const v=gam(Y(rgb)/100);return [v,v,v]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---------- kaartspel: tikken of vegen ---------- */
+function cards(el,items,labels,onDone){
+  let i=0,good=0;
+  function show(){
+    const it=items[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 8px">Kaart ${i+1} van ${items.length} · veeg naar links of rechts, of tik</p><div class="card" id="cd">${it.t}</div><div class="three">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><div class="res" id="cr" hidden></div>`;
+    const cd=el.querySelector('#cd');let x0=null;
+    cd.onpointerdown=e=>{x0=e.clientX};
+    cd.onpointermove=e=>{if(x0!==null)cd.style.transform=`translateX(${(e.clientX-x0)/3}px) rotate(${(e.clientX-x0)/40}deg)`};
+    cd.onpointerup=cd.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;cd.style.transform='';if(Math.abs(dx)>70)pick(dx<0?0:labels.length-1)};
+    el.querySelectorAll('.three button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  }
+  function pick(k){
+    const it=items[i],ok=k==it.a;if(ok)good++;
+    el.querySelectorAll('.three button').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j==it.a)b.classList.add('on')});
+    const r=el.querySelector('#cr');
+    r.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Het is: '+labels[it.a].toLowerCase()}</b><p>${it.e}</p><div class="row" style="margin-top:10px"><button class="go" id="cn">${i<items.length-1?'Volgende kaart':'Verder'}</button></div>`;
+    r.hidden=false;
+    el.querySelector('#cn').onclick=()=>{if(i<items.length-1){i++;show()}else onDone(good,items.length)};
+  }
+  show();
+}
+
+/* ---------- begripsvragen en eindscherm ---------- */
+let iq=0,score=0,order=[],seen=new Set();
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  tell({type:'learned',firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+
+/* ================= les K5 ================= */
+function room(el,c){ // wand, bank, accent, kleed/schilderij, vloer
+  el.innerHTML=`<rect width="400" height="160" fill="${c[0]}"/><rect y="160" width="400" height="70" fill="${c[4]||'#b89470'}"/>
+  <rect x="150" y="30" width="100" height="62" fill="${c[3]}" stroke="#3a322b" stroke-width="5"/>
+  <ellipse cx="200" cy="205" rx="150" ry="20" fill="${c[3]}"/>
+  <rect x="95" y="110" width="210" height="60" rx="14" fill="${c[1]}"/><rect x="80" y="125" width="36" height="55" rx="12" fill="${c[1]}"/><rect x="284" y="125" width="36" height="55" rx="12" fill="${c[1]}"/>
+  <rect x="120" y="118" width="42" height="36" rx="10" fill="${c[2]}"/><rect x="238" y="118" width="42" height="36" rx="10" fill="${c[2]}"/>`;
+}
+$('d5q').innerHTML=[[60,8],[60,20],[55,70],[60,20],[60,8]].map(([L,C])=>`<div style="background:${css(lch(L,C,40))}"></div>`).join('');
+
+quiz($('mq1'),{lab:'Even testen',
+  q:'Je mengt een rode en een groene verf door elkaar. Wat krijg je volgens Ittens definitie van complementair?',
+  o:['Een fel bruin-oranje','Een neutraal grijszwart','Een lichter rood'],a:1,
+  w:['Tegenkleuren doven elkaar juist uit.',,'Mengen met een tegenkleur maakt een kleur doffer, niet lichter.'],
+  e:'Itten definieerde complementair als: gemengd geven ze een neutraal grijszwart. Naast elkaar versterken ze elkaar.'});
+
+quiz($('mq2'),{lab:'Even testen',
+  q:'Volgens Ittens vlakverhouding: hoeveel geel past bij een violette wand voor balans?',
+  o:['Evenveel geel als violet','Een derde zoveel geel als violet','Drie keer zoveel geel als violet'],a:1,
+  w:['Dat geldt voor rood en groen, die volgens Goethe even licht zijn.',,'Andersom: geel is veel lichter, dus minder geel is genoeg.'],
+  e:'Geel 9 en violet 3 geeft een verhouding geel : violet = 1 : 3. Een ontwerpregel, geen meting.'});
+
+/* ---------- spel 1: contrastdetective ---------- */
+const CN={hue:'Kleur tegen kleur',ld:'Licht-donker',cw:'Koud-warm',comp:'Complementair',sim:'Simultaan',sat:'Kwaliteit (verzadiging)',qty:'Kwantiteit (vlakverhouding)'};
+const R1=[
+ {k:'ld',c:['#f3efe8','#2b2622','#f3efe8','#8a8175','#3a332d'],why:'Alles is wit, grijs of bijna zwart. Zonder kleur blijft alleen licht-donker over.'},
+ {k:'hue',c:['#f4dc1e','#2258a6','#d42a2d','#d42a2d','#2e9c44'],why:'Zuivere, onvermengde kleuren van verschillende kleurtoon naast elkaar: kleur tegen kleur.'},
+ {k:'cw',c:[css(lch(62,22,230)),css(lch(60,30,55)),css(lch(62,30,50)),css(lch(60,20,235)),css(lch(55,30,60))],why:'Een koel blauwgrijs en een warm terracotta, ongeveer even licht en gedempt. Het verschil zit in warm tegen koud.'},
+ {k:'sat',c:[css(lch(70,10,150)),css(lch(55,14,150)),css(lch(58,70,150)),css(lch(65,18,150)),css(lch(50,10,150))],why:'Eén kleurtoon (groen), bijna alles gedempt, met één zuivere versie in de kussens: kwaliteitscontrast.'},
+ {k:'qty',c:[css(lch(35,45,305)),css(lch(32,40,305)),'#f4dc1e',css(lch(38,40,305)),'#3a2f40'],why:'Een groot violet vlak met een klein beetje geel: het draait om de vlakverhouding.'},
+ {k:'comp',c:[css(lch(88,8,90)),'#2e9c44','#d42a2d',css(lch(86,6,90)),'#b89470'],why:'Een groene bank met rode kussens: tegenkleuren op de schilderscirkel.'}
+];
+let i1=0,good1=0,qtyVal=0;
+function load1(){
+  const r=R1[i1];
+  $('gt').textContent='Contrastdetective';$('s1').textContent=`Spel 1 van 2 · ronde ${i1+1} van ${R1.length}`;
+  $('q1').textContent='Welk contrast overheerst in deze kamer?';$('r1').hidden=true;
+  const opts=shuf([r.k,...shuf(Object.keys(CN).filter(x=>x!=r.k&&x!='sim')).slice(0,3)]);
+  $('ga').innerHTML=`<svg id="rm" class="room" viewBox="0 0 400 230" role="img" aria-label="Kamerschets"></svg><div class="opts">${opts.map(o=>`<button data-k="${o}">${CN[o]}</button>`).join('')}</div>`;
+  room($('rm'),r.c);
+  $('ga').querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.k==r.k;if(ok)good1++;
+    $('ga').querySelectorAll('.opts button').forEach(x=>{x.disabled=true;x.style.opacity=1;if(x.dataset.k==r.k)x.classList.add('right');else if(x==b)x.classList.add('wrong')});
+    $('r1').innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed gezien':'Het is '+CN[r.k].toLowerCase()}</b><p>${r.why}</p><div class="row" style="margin-top:10px"><button class="go" id="n1">${i1<R1.length-1?'Volgende ronde':'Naar spel 2'}</button></div>`;
+    $('r1').hidden=false;$('n1').onclick=()=>{if(i1<R1.length-1){i1++;load1()}else loadQty()};
+  });
+}
+/* ---------- spel 2: vlakverhouding ---------- */
+function loadQty(){
+  $('gt').textContent='Vlakverhouding';$('s1').textContent='Spel 2 van 2';
+  $('q1').textContent='Schuif tot geel en violet voor jouw gevoel in evenwicht zijn: geen van beide overheerst.';$('r1').hidden=true;
+  $('ga').innerHTML=`<div class="bars" id="qb" style="height:160px;border-radius:18px"><div id="qy" style="background:#f4dc1e"></div><div style="flex:1;background:#6c2f8f"></div></div><div class="slide"><label for="qs" class="sub">Meer violet ↔ meer geel</label><input type="range" id="qs" min="5" max="95" value="${Math.random()<.5?15+Math.round(Math.random()*5):60+Math.round(Math.random()*20)}"></div><div class="row"><button class="go" id="qd">Klaar, dit is in balans</button></div>`;
+  const upd=()=>{$('qy').style.width=$('qs').value+'%'};$('qs').oninput=upd;upd();
+  $('qd').onclick=()=>{
+    qtyVal=+$('qs').value;$('qs').disabled=true;$('qd').hidden=true;
+    $('ga').insertAdjacentHTML('beforeend',`<p class="sub" style="margin-top:14px">Ittens verhouding, geel : violet = 1 : 3</p><div class="bars" style="height:60px;border-radius:14px"><div style="width:25%;background:#f4dc1e"></div><div style="flex:1;background:#6c2f8f"></div></div>`);
+    $('r1').innerHTML=`<b class="big">Jij: ${qtyVal}% geel</b><p>Itten, naar Goethes lichtwaarden geel 9 en violet 3, komt uit op 25% geel. ${Math.abs(qtyVal-25)<=8?'Je zit er dicht bij.':qtyVal>25?'Jij gaf geel meer ruimte. Dat mag: de regel is een schatting op het oog, geen meting.':'Jij gaf geel nog minder ruimte. Dat mag: de regel is een schatting op het oog, geen meting.'}</p><p><b>Dit heet kwantiteitscontrast.</b> Een lichte, krachtige kleur heeft minder oppervlak nodig om op te wegen tegen een donkere.</p><div class="row" style="margin-top:10px"><button class="go" id="n2">Naar de begripsvragen</button></div>`;
+    $('r1').hidden=false;$('n2').onclick=startQ;
+  };
+}
+
+/* ---------- begripsvragen ---------- */
+const Q=[
+ {q:'Welk contrast blijft over als je een foto van een kamer in zwart-wit zet?',
+  o:['Koud-warm','Licht-donker','Complementair'],a:1,
+  w:['Warm en koud verdwijnen zonder kleur.',,'Tegenkleuren verdwijnen zonder kleur.'],
+  e:'Zonder kleur blijft alleen helderheid over: het licht-donkercontrast.'},
+ {q:'Wanneer zie je koud-warmcontrast het zuiverst?',
+  o:['Als de warme en koude kleur ongeveer even licht zijn','Als de warme kleur veel lichter is','Als beide kleuren grijs zijn'],a:0,
+  w:[,'Dan gaat licht-donker overheersen.','Grijs heeft geen temperatuur.'],
+  e:'Bij gelijke helderheid valt licht-donker weg en blijft het verschil in temperatuur over.'},
+ {q:'Een groen vlak tussen doffe groenen gaat stralen. Welk contrast is dat?',
+  o:['Kwaliteitscontrast','Kwantiteitscontrast','Kleur tegen kleur'],a:0,
+  w:[,'Kwantiteit gaat over hoeveel oppervlak, niet over zuiverheid.','Hier is er maar één kleurtoon.'],
+  e:'Kwaliteitscontrast is zuiver tegenover gedempt, vaak binnen één kleurtoon.'},
+ {q:'Waar komen de getallen achter Ittens vlakverhoudingen vandaan?',
+  o:['Uit metingen met een lichtmeter','Uit de lichtwaarden die Goethe op het oog schatte','Uit NCS-codes'],a:1,
+  w:['Er is niet gemeten; het zijn schattingen.',,'NCS bestond toen nog niet.'],
+  e:'Goethe gaf geel 9, oranje 8, rood en groen 6, blauw 4, violet 3. Itten maakte daar vlakverhoudingen van.'},
+ {q:'Een blauwe bank met een oranje plaid. Welke contrasten spelen er?',
+  o:['Alleen complementair','Complementair en koud-warm, en meestal ook licht-donker','Alleen kwantiteit'],a:1,
+  w:['Contrasten overlappen bijna altijd.',,'Kwantiteit speelt mee, maar is niet het enige.'],
+  e:'Oranje en blauw zijn tegenkleuren, warm tegen koud, en vaak verschillend van helderheid. Vraag je af welk contrast overheerst.'},
+ {q:'Hoe kun je Ittens contrasten het best gebruiken?',
+  o:['Als bewezen wetten van kleurwerking','Als taal om te benoemen en te sturen wat een combinatie doet','Alleen voor schilderijen, niet voor interieurs'],a:1,
+  w:['Behalve simultaancontrast zijn ze niet experimenteel getoetst.',,'Ze zijn juist bruikbaar om kamers te analyseren.'],
+  e:'Het zijn ontwerpgereedschappen uit de kunstpraktijk. Handig om te analyseren, geen natuurwetten.'}
+];
+const TIP='Onthoud: vraag bij elke kamer welk contrast het verschil maakt. Meestal is dat licht-donker.';
+const SUMMARY=()=>`Als contrastdetective had je <b>${good1} van ${R1.length}</b> goed. Jouw balans geel tegen violet: <b>${qtyVal}% geel</b> (Itten: 25%).`;
+const RESET=()=>{i1=0;good1=0;load1()};
+load1();
+}
+</script>
+</body>
+</html>

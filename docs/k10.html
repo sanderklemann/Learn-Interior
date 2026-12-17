@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les K10: Vuistregels voor kleur</title>
+<meta name="claude:search" content="Les uit een leerapp over interieurontwerp: vuistregels voor kleur, zoals 60-30-10, een licht plafond, groot testen en kleur kiezen bij het licht. Per regel wordt uitgezocht of hij onderbouwd is, alleen praktijkervaring is of weerlegd is. Theorie met bronnen, daarna de toets 60-30-10 herkennen (tik de kamer aan die de regel volgt) en een kaartspel: veeg of tik onderbouwd, vuistregel of weerlegd. Gemaakt voor bediening op een tablet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul,ol{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small,.strip small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.3}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* toegevoegd voor K1-K11: stalen, rijen, kaarten */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;margin:14px 0 6px}
+.strip div{aspect-ratio:1;border-radius:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin:12px 0}
+.chip{aspect-ratio:1;border-radius:16px;border:4px solid var(--line);padding:0;min-height:0;position:relative}
+.chip.sel{border-color:var(--ink)}
+.chip.ok{border-color:var(--acc)}.chip.no{border-color:var(--terra)}
+.chip b{position:absolute;left:8px;top:6px;font-size:15px;color:#000a;background:#fffc;border-radius:8px;padding:0 7px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0;min-height:70px}
+.ladder div{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line)}
+.lamps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lamps button{flex:1 1 120px}
+.stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.stage svg,.room{width:100%;height:100%;display:block}
+.room{border-radius:20px;background:var(--card);height:auto}
+.room [data-o]{cursor:pointer}
+.room .hit{stroke:var(--acc);stroke-width:6;fill:none;opacity:0;transition:opacity .2s}
+.room .hit.show{opacity:1}
+.target{display:flex;gap:14px;align-items:center;margin:8px 0}
+.target i{width:64px;height:64px;border-radius:14px;display:block;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 24px;min-height:190px;display:grid;align-content:center;font:500 25px/1.35 'Cormorant Garamond',Georgia,serif;touch-action:pan-y;user-select:none;transition:transform .25s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three button{padding:0 8px;line-height:1.2}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}
+.bars div{height:100%}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab figure{margin:0}.ab figcaption{text-align:center;font-weight:600;margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}.ladder{gap:4px}.three button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div,.card{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug:active{transform:scale(.97)}
+/* foto met bron */
+figure.ph{margin:14px 0 8px}figure.ph img{width:100%;border-radius:14px;display:block;background:var(--line)}
+figure.ph figcaption{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+figure.ph figcaption a{color:inherit}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo figure.ph{margin:10px 0 4px}
+.priv{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--warn);color:var(--card)}
+figure.ph img{width:auto;max-width:100%;max-height:min(70vh,560px);margin:0 auto}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#K">&larr; Overzicht Kleur</a>
+<p class="sub">Kleur · les K10 · ongeveer 15 minuten</p>
+<h1>Vuistregels voor kleur</h1>
+<p class="sub">60-30-10 en andere regels: welke zijn onderbouwd, welke zijn ervaring, en welke kloppen niet?</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<!-- ================= DEEL 1 THEORIE ================= -->
+<section class="part show" id="p1">
+
+<div class="sum">
+<h2>In het kort</h2>
+<ol>
+<li>Kleurvuistregels zijn handige startpunten, maar ze verschillen sterk in onderbouwing: sommige zijn door onderzoek bevestigd, sommige zijn alleen praktijkervaring, en sommige kloppen niet.</li>
+<li>De bekendste, <b>60-30-10</b>, heeft geen aanwijsbare herkomst of onderzoek. Ontwerpers zien hem als startpunt, niet als wet.</li>
+<li>In huis: gebruik een regel als begin, en weet waarop hij rust. Bij twijfel wint wat je ziet op de plek zelf.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 6</span>
+<h3>De regel 60-30-10</h3>
+<p>De regel: één hoofdkleur voor ongeveer <b>60%</b> van de kamer, een tweede kleur voor <b>30%</b> en een accent voor <b>10%</b>. Volgens het tijdschrift Livingetc <q>helps avoid overwhelming a room with color</q>.</p>
+<svg id="d10" class="room" viewBox="0 0 400 230" role="img" aria-label="Kamer volgens 60-30-10"></svg>
+<div class="bars"><div style="width:60%;background:#d9d2c3"></div><div style="width:30%;background:#4d6b73"></div><div style="width:10%;background:#d07a32"></div></div>
+<p class="cite" style="text-align:center">60% wand en vloerkleed, 30% bank, 10% kussens en schilderij</p>
+<p>Waar de regel vandaan komt, is onduidelijk. Livingetc noemt geen herkomst. Een verwante "6-3-1-regel" circuleert in herenmode, voor pak, overhemd en stropdas. Onderzoek naar de regel vond ik niet.</p>
+<p>Ontwerpers in hetzelfde artikel verschillen van mening. Rebecca Hughes noemt hem <q>a helpful starting point</q>, maar: <q>The key is balance rather than percentages.</q> Marcelina Janiszewska: <q>The best spaces don't feel formula-driven.</q></p>
+<p><span class="flag" style="margin-left:0">Vuistregel</span> Geen onderzoek bekend; bruikbaar als begin.</p>
+<p class="cite">Rampley-Clarke, Is the 60-30-10 rule outdated?, Livingetc (2026) · The Vou, The 6-3-1 colour rule for men</p>
+<a class="more" href="https://www.livingetc.com/us/advice/is-the-60-30-10-rule-outdated" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">2 van 6</span>
+<h3>Waarom 60-30-10 vaak werkt</h3>
+<p>Dat er geen onderzoek naar de regel is, betekent niet dat hij nergens op slaat. Hij sluit aan bij dingen die je in eerdere lessen leerde:</p>
+<ul>
+<li><b>Kwantiteitscontrast (K5).</b> Felle kleuren hebben weinig oppervlak nodig om mee te tellen. De regel geeft het accent bewust het kleinste deel.</li>
+<li><b>Simultaancontrast (K6).</b> Een klein accent in een groot vlak van een andere kleur valt extra op.</li>
+<li><b>Onderzoek naar harmonie (K4).</b> Eén dominante kleur met verwante tweede kleur sluit aan bij de bevinding dat verwante kleurtonen harmonieus worden gevonden.</li>
+</ul>
+<p>Dit is een uitleg achteraf, geen bewijs. De percentages zelf zijn willekeurig: 70-20-10 werkt ook. Wat telt is een duidelijke hiërarchie: één kleur draagt, één ondersteunt, één spreekt.</p>
+<p class="cite">Lessen K4, K5 en K6 · Livingetc (2026)</p>
+</article>
+
+<article class="blk">
+<span class="n">3 van 6</span>
+<h3>Regels die onderzoek bevestigt <span class="flag" style="background:var(--ok)">Onderbouwd</span></h3>
+<ul>
+<li><b>"Een licht plafond maakt een kamer hoger."</b> Bevestigd in experimenten: ongeveer 4,5 cm bij 3 meter. Lichte wanden helpen ook (K9).</li>
+<li><b>"Test verf groot en op de plek zelf."</b> Simultaancontrast is een van de best gedocumenteerde effecten in de kleurwaarneming (K6). Een klein staaltje in de winkel oogt anders dan een wand thuis.</li>
+<li><b>"Kies kleuren onder het licht van de ruimte."</b> Kleurtemperatuur, kleurweergave en metamerie zijn meetbaar (K8).</li>
+<li><b>"Kies lampen met een hoge kleurweergave."</b> Volgens het DOE geldt CRI 90 of hoger als uitstekend (K8).</li>
+</ul>
+<p class="cite">Oberfeld &amp; Hecht (2011) · U.S. Department of Energy (2016) · Grable, Architectural Record (2020)</p>
+<a class="more" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6124702" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq1"></div>
+
+<article class="blk">
+<span class="n">4 van 6</span>
+<h3>Regels die niet kloppen of zwak zijn</h3>
+<ul>
+<li><b>"Donkere wanden laten een wit plafond hoger lijken."</b> <span class="flag">Weerlegd</span> Oberfeld en Hecht vonden geen contrasteffect; lichte wanden maken de kamer juist hoger (K9).</li>
+<li><b>"Warme kleuren komen naar je toe, koele wijken."</b> <span class="flag">Zwak onderbouwd</span> Chromostereopsis bestaat, maar verschilt per persoon; in kamerproeven deed kleurtoon weinig (K9).</li>
+<li><b>"Blauw kalmeert, rood maakt actief."</b> <span class="flag">Omstreden</span> Het onderzoek naar zulke effecten is volgens een overzichtsstudie nog in een vroeg stadium (K11).</li>
+<li><b>"Complementaire kleuren zijn altijd harmonieus."</b> <span class="flag">Zwak onderbouwd</span> In het onderzoek van Schloss en Palmer werden sterk contrasterende kleurtonen juist niet harmonieus gevonden als paar (K4).</li>
+</ul>
+<p class="cite">Oberfeld &amp; Hecht (2011) · Song &amp; Brown (2024) · Schloss &amp; Palmer (2011) · Elliot (2015)</p>
+<a class="more" href="https://pubmed.ncbi.nlm.nih.gov/21830513/" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">5 van 6</span>
+<h3>Praktijkregels zonder onderzoek <span class="flag">Vuistregel</span></h3>
+<p>Veel advies komt uit de praktijk van ontwerpers en verffabrikanten. Niet getoetst, wel vaak logisch:</p>
+<ul>
+<li><b>"Kies de verf als laatste."</b> Stalen houd je tegen vloer, keuken en meubels die al vaststaan (K7). Verf is er in duizenden kleuren, een bank niet.</li>
+<li><b>"Al het houtwerk in hetzelfde wit."</b> Benjamin Moore adviseert dit voor samenhang (K7).</li>
+<li><b>"Kamer op het noorden: kies warmere kleuren."</b> Het licht op het noorden is diffuus en koel (noordelijk halfrond). Of een warme kleur dat "compenseert", is smaak, niet gemeten.</li>
+<li><b>"Kies kleuren met dezelfde ondertoon."</b> Logisch vanuit simultaancontrast en ondertonen (K6, K7), maar bewust contrast mag ook.</li>
+</ul>
+<p class="cite">Benjamin Moore · Grable, Architectural Record (2020) · Livingetc (2023)</p>
+<a class="more" href="https://continuingeducation.bnpmedia.com/courses/benjamin-moore/the-science-of-visible-light-and-its-impact-on-paint-specification/3" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">6 van 6</span>
+<h3>Zo beoordeel je een vuistregel</h3>
+<p>Kom je een nieuwe regel tegen, in een tijdschrift, video of winkel? Stel drie vragen:</p>
+<ol>
+<li><b>Waar komt hij vandaan?</b> Een onderzoek, een ontwerper, een verffabrikant? Fabrikanten weten veel, maar verkopen ook (les K3 en K8).</li>
+<li><b>Is hij getest?</b> Zo ja: met hoeveel mensen, in echte of virtuele ruimtes, en hoe groot was het effect?</li>
+<li><b>Onder welke omstandigheden?</b> Een regel uit de mode of grafisch ontwerp werkt niet vanzelf in een kamer met daglicht, materialen en meubels.</li>
+</ol>
+<p>En: een vuistregel volgen is nooit een fout. Een vuistregel als wet behandelen wel.</p>
+<p class="cite">Samenvatting van de lessen K1 tot en met K9</p>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<details>
+<summary>Verdieping: waarom ontwerpregels hardnekkig zijn</summary>
+<div>
+<p>Oberfeld en Hecht gaven hun artikel over plafondkleuren de titel <i>Fashion versus perception</i>. Ze vonden dat architectuurexperts en leken dezelfde onjuiste overtuiging hadden over contrast. Hun suggestie: esthetische voorkeuren kunnen het oordeel van experts over kleureffecten vertekenen.</p>
+<p>Een regel die in een mooie kamer wordt toegepast, lijkt te werken, ook als de kamer om andere redenen mooi is. Zonder vergelijking (dezelfde kamer zonder de regel) is dat niet te onderscheiden. Daarom zijn gecontroleerde proeven nodig, met variatie van één factor tegelijk.</p>
+<p class="cite">Oberfeld &amp; Hecht (2011)</p>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Rampley-Clarke, N. (2026). <a href="https://www.livingetc.com/us/advice/is-the-60-30-10-rule-outdated" target="_blank" rel="noopener">Is the 60-30-10 rule outdated?</a> Livingetc.</li>
+<li>The Vou. <a href="https://thevou.com/blog/golden-rule-of-colour-men/" target="_blank" rel="noopener">The 6-3-1 colour rule for men</a>.</li>
+<li>Oberfeld, D. &amp; Hecht, H. (2011). <a href="https://pubmed.ncbi.nlm.nih.gov/21830513/" target="_blank" rel="noopener">Fashion versus perception</a>. Human Factors 53(3).</li>
+<li>von Castell, C., Hecht, H. &amp; Oberfeld, D. (2018). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6124702" target="_blank" rel="noopener">Bright paint makes interior-space surfaces appear farther away</a>. PLoS ONE.</li>
+<li>Schloss, K.B. &amp; Palmer, S.E. (2011). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3037488" target="_blank" rel="noopener">Aesthetic response to color combinations</a>.</li>
+<li>Elliot, A.J. (2015). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4383146" target="_blank" rel="noopener">Color and psychological functioning</a>. Frontiers in Psychology 6, 368.</li>
+<li>U.S. Department of Energy (2016). <a href="https://www.energy.gov/sites/prod/files/2016/08/f33/led-color-characteristics-factsheet.pdf" target="_blank" rel="noopener">LED Color Characteristics</a>.</li>
+<li>Grable, J. (2020). <a href="https://continuingeducation.bnpmedia.com/courses/benjamin-moore/the-science-of-visible-light-and-its-impact-on-paint-specification/3" target="_blank" rel="noopener">The Science of Visible Light and Its Impact on Paint Specification</a>. Architectural Record.</li>
+<li>Benjamin Moore. <a href="https://benjaminmoore.com/en-ca/colour-overview/colour-palettes/colour-families/white-paint-colours" target="_blank" rel="noopener">The Ultimate Guide to White and Off-White Paint Colours</a>.</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+
+<!-- ================= DEEL 2 TOETS ================= -->
+<section class="part" id="p2">
+
+<section id="g1">
+<div class="head"><h2 id="gt">60-30-10 herkennen</h2><span class="step" id="s1"></span></div>
+<p id="q1" style="font-size:19px;margin:0 0 10px"></p>
+<div id="ga"></div>
+<div class="res" id="r1" hidden></div>
+</section>
+
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+
+</section>
+<p class="foot">De kamerschetsen zijn vereenvoudigd. Labels als onderbouwd, vuistregel en weerlegd zijn gebaseerd op de bronnen van deze en eerdere lessen.</p>
+</div></main>
+
+<script>
+{
+const LES='K10';
+const $=id=>document.getElementById(id);
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
+
+/* ---------- vraag-component (zelfde als K6) ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+/* ---------- kleurrekenen ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const gam=c=>{c=Math.max(0,Math.min(1,c));return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function fromLab([L,a,b]){
+  const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,ft=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);
+  const x=ft(fx)*.95047,y=ft(fy),z=ft(fz)*1.08883;
+  return [3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(gam);
+}
+const lch=(L,C,h)=>fromLab([L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)]);
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const Y=rgb=>{const [r,g,b]=rgb.map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`;
+const grey=rgb=>{const v=gam(Y(rgb)/100);return [v,v,v]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---------- kaartspel: tikken of vegen ---------- */
+function cards(el,items,labels,onDone){
+  let i=0,good=0;
+  function show(){
+    const it=items[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 8px">Kaart ${i+1} van ${items.length} · veeg naar links of rechts, of tik</p><div class="card" id="cd">${it.t}</div><div class="three">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><div class="res" id="cr" hidden></div>`;
+    const cd=el.querySelector('#cd');let x0=null;
+    cd.onpointerdown=e=>{x0=e.clientX};
+    cd.onpointermove=e=>{if(x0!==null)cd.style.transform=`translateX(${(e.clientX-x0)/3}px) rotate(${(e.clientX-x0)/40}deg)`};
+    cd.onpointerup=cd.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;cd.style.transform='';if(Math.abs(dx)>70)pick(dx<0?0:labels.length-1)};
+    el.querySelectorAll('.three button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  }
+  function pick(k){
+    const it=items[i],ok=k==it.a;if(ok)good++;
+    el.querySelectorAll('.three button').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j==it.a)b.classList.add('on')});
+    const r=el.querySelector('#cr');
+    r.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Het is: '+labels[it.a].toLowerCase()}</b><p>${it.e}</p><div class="row" style="margin-top:10px"><button class="go" id="cn">${i<items.length-1?'Volgende kaart':'Verder'}</button></div>`;
+    r.hidden=false;
+    el.querySelector('#cn').onclick=()=>{if(i<items.length-1){i++;show()}else onDone(good,items.length)};
+  }
+  show();
+}
+
+/* ---------- begripsvragen en eindscherm ---------- */
+let iq=0,score=0,order=[],seen=new Set();
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  tell({type:'learned',firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+
+/* ================= les K10 ================= */
+function room(el,c){ // wand, bank, accent, kleed
+  el.innerHTML=`<rect width="400" height="160" fill="${c[0]}"/><rect y="160" width="400" height="70" fill="#b89470"/>
+  <rect x="150" y="30" width="100" height="62" fill="${c[2]}" stroke="#3a322b" stroke-width="5"/>
+  <ellipse cx="200" cy="205" rx="150" ry="20" fill="${c[3]}"/>
+  <rect x="95" y="110" width="210" height="60" rx="14" fill="${c[1]}"/><rect x="80" y="125" width="36" height="55" rx="12" fill="${c[1]}"/><rect x="284" y="125" width="36" height="55" rx="12" fill="${c[1]}"/>
+  <rect x="120" y="118" width="42" height="36" rx="10" fill="${c[2]}"/><rect x="238" y="118" width="42" height="36" rx="10" fill="${c[2]}"/>`;
+}
+const P1=['#d9d2c3','#4d6b73','#d07a32'];
+room($('d10'),[P1[0],P1[1],P1[2],P1[0]]);
+
+quiz($('mq1'),{lab:'Even testen',
+  q:'Welke van deze regels is door experimenten bevestigd?',
+  o:['60-30-10','Een licht plafond laat een kamer hoger lijken','Donkere wanden tillen een wit plafond op'],a:1,
+  w:['Daar is geen onderzoek naar bekend.',,'Dat is juist weerlegd: lichte wanden maken de kamer hoger.'],
+  e:'Oberfeld en Hecht maten het: een licht plafond gaf ongeveer 4,5 cm extra hoogte.'});
+
+quiz($('mq2'),{lab:'Even testen',
+  q:'Een tijdschrift schrijft: "Oranje maakt hongerig, dus ideaal voor de eetkamer." Wat is de beste eerste vraag?',
+  o:['Welke oranje precies?','Waar komt dit vandaan en is het getest?','Past het bij de stoelen?'],a:1,
+  w:['Relevant, maar eerst wil je weten of het effect bestaat.',,'Goede ontwerpvraag, maar die gaat niet over de claim.'],
+  e:'Vraag eerst naar de herkomst en het bewijs. Claims over kleur en gedrag zijn vaak omstreden (K11).'});
+
+/* ---------- spel 1: 60-30-10 herkennen ---------- */
+const R1=[
+ {set:[[P1[0],P1[1],P1[2],P1[0]],[P1[1],P1[2],P1[0],P1[2]],[P1[2],P1[0],P1[1],P1[1]]],why:'In de goede kamer draagt de lichte kleur de wand en het kleed (ongeveer 60%), de blauwgroene bank ondersteunt (30%) en oranje is het accent (10%).'},
+ {set:[['#e9e4d8','#8b6f5a','#2f6f6a','#e9e4d8'],['#2f6f6a','#e9e4d8','#8b6f5a','#2f6f6a'],['#8b6f5a','#2f6f6a','#e9e4d8','#8b6f5a']],why:'Gebroken wit als hoofdkleur, bruin als tweede, petrol als klein accent. In de andere kamers is het felste kleur juist het grootste vlak.'},
+ {set:[['#c9d3c4','#5b6e57','#c9634a','#c9d3c4'],['#c9634a','#c9d3c4','#5b6e57','#c9634a'],['#5b6e57','#c9634a','#c9d3c4','#c9634a']],why:'Zachtgroen draagt, donkergroen ondersteunt, terracotta is het accent: verwante kleurtonen met één contrasterend accent.'}
+];
+let i1=0,good1=0,cGood=0,cN=0;
+function load1(){
+  const r=R1[i1],ord=shuf([0,1,2]);
+  $('gt').textContent='60-30-10 herkennen';$('s1').textContent=`Spel 1 van 2 · ronde ${i1+1} van ${R1.length}`;
+  $('q1').textContent='Welke kamer volgt de regel 60-30-10, met de felste kleur als klein accent?';$('r1').hidden=true;
+  $('ga').innerHTML=`<div class="chips" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${ord.map(j=>`<button class="chip" data-j="${j}" style="aspect-ratio:auto;padding:6px;background:var(--card)"><svg class="room" viewBox="0 0 400 230" id="c${j}"></svg></button>`).join('')}</div>`;
+  ord.forEach(j=>room($('c'+j),r.set[j]));
+  $('ga').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.j=='0';if(ok)good1++;
+    $('ga').querySelectorAll('.chip').forEach(x=>{x.disabled=true;x.style.opacity=1;if(x.dataset.j=='0')x.classList.add('ok');else if(x==b)x.classList.add('no')});
+    $('r1').innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Net niet'}</b><p>${r.why}</p><div class="row" style="margin-top:10px"><button class="go" id="n1">${i1<R1.length-1?'Volgende ronde':'Naar spel 2'}</button></div>`;
+    $('r1').hidden=false;$('n1').onclick=()=>{if(i1<R1.length-1){i1++;load1()}else load2()};
+  });
+}
+/* ---------- spel 2: kaartspel ---------- */
+const CARDS=shuf([
+ {t:'Een licht plafond laat een kamer hoger lijken.',a:0,e:'Onderbouwd: in experimenten ongeveer 4,5 cm hoger bij een kamer van 3 meter (K9).'},
+ {t:'Verdeel kleuren 60-30-10.',a:1,e:'Vuistregel: handig startpunt, maar geen bekende herkomst of onderzoek.'},
+ {t:'Donkere wanden laten een wit plafond hoger lijken.',a:2,e:'Weerlegd: er was geen contrasteffect; lichte wanden maken de kamer juist hoger (K9).'},
+ {t:'Beoordeel verf groot en op de plek zelf.',a:0,e:'Onderbouwd: simultaancontrast verandert hoe een kleur oogt door zijn omgeving (K6).'},
+ {t:'Schilder al het houtwerk in hetzelfde wit.',a:1,e:'Vuistregel: advies voor samenhang van Benjamin Moore, niet getoetst.'},
+ {t:'Lichte zijwanden laten een kamer breder lijken.',a:0,e:'Onderbouwd: ongeveer 8 cm breder in het onderzoek van von Castell (K9).'},
+ {t:'Complementaire kleurparen worden het harmonieust gevonden.',a:2,e:'Weerlegd door Schloss en Palmer: sterk contrasterende kleurtonen werden juist niet harmonieus gevonden (K4).'},
+ {t:'Kies verf pas als vloer en meubels vaststaan.',a:1,e:'Vuistregel uit de praktijk: logisch, want stalen beoordeel je naast wat blijft (K7).'}
+]);
+function load2(){
+  $('gt').textContent='Onderbouwd of niet?';$('s1').textContent='Spel 2 van 2';
+  $('q1').textContent='Veeg naar links voor onderbouwd, naar rechts voor weerlegd, of tik een knop.';$('r1').hidden=true;
+  cards($('ga'),CARDS,['Onderbouwd','Vuistregel','Weerlegd'],(g,n)=>{cGood=g;cN=n;startQ()});
+}
+
+/* ---------- begripsvragen ---------- */
+const Q=[
+ {q:'Wat weten we over de herkomst van de 60-30-10-regel?',
+  o:['Hij komt uit een onderzoek van Itten','Er is geen duidelijke herkomst of onderzoek bekend','Hij is wettelijk vastgelegd'],a:1,
+  w:['Itten beschreef kwantiteitscontrast, niet deze regel.',,'Er zijn geen regels over kleurverdeling in woningen.'],
+  e:'Livingetc noemt geen herkomst. Een verwante regel circuleert in herenmode. Het is een vuistregel.'},
+ {q:'Welke rol krijgt de felste kleur in 60-30-10?',
+  o:['De 60%','De 30%','De 10%'],a:2,
+  w:['Dan overheerst de felste kleur de kamer.','Dan is hij nog steeds een groot vlak.',],
+  e:'Het accent is klein. Dat sluit aan bij kwantiteitscontrast: felle kleuren tellen al mee op een klein oppervlak.'},
+ {q:'Welke regel is weerlegd door onderzoek?',
+  o:['Een licht plafond maakt een kamer hoger','Contrast tussen plafond en wanden maakt een kamer hoger','Groot testen geeft een betrouwbaarder beeld'],a:1,
+  w:['Die is juist bevestigd.',,'Die volgt uit simultaancontrast.'],
+  e:'Oberfeld en Hecht vonden geen contrasteffect. Plafond en wanden tellen los van elkaar op.'},
+ {q:'"Kamer op het noorden, dus warme kleuren." Hoe label je dit?',
+  o:['Onderbouwd: getest in kamers op het noorden','Vuistregel: het licht is wel koel, maar het effect van warme verf is niet gemeten','Weerlegd'],a:1,
+  w:['In de bronnen van deze lessen is dit niet getest.',,'Er is ook geen onderzoek dat het tegendeel aantoont.'],
+  e:'De lichtkwaliteit op het noorden is beschreven; dat warme verf dit "compenseert" is een smaakregel.'},
+ {q:'Wat is de eerste vraag bij een nieuwe kleurregel?',
+  o:['Vind ik hem mooi?','Waar komt hij vandaan en is hij getest?','Hoe oud is hij?'],a:1,
+  w:['Smaak telt, maar zegt niets over of de regel klopt.',,'Ouderdom zegt weinig over juistheid.'],
+  e:'Herkomst, toetsing en omstandigheden bepalen hoeveel waarde je aan een regel hecht.'},
+ {q:'Waarom kunnen ook ervaren ontwerpers een onjuiste kleurregel aanhouden?',
+  o:['Omdat ze nooit naar kamers kijken','Omdat een regel in een mooie kamer lijkt te werken, ook als de kamer om andere redenen mooi is','Omdat onderzoek geheim is'],a:1,
+  w:['Ze kijken juist veel; dat lost dit probleem niet op.',,'De onderzoeken zijn openbaar.'],
+  e:'Zonder vergelijking zie je niet wat een regel zelf doet. Oberfeld en Hecht noemden het "fashion versus perception".'}
+];
+const TIP='Onthoud: een vuistregel is een begin, geen wet. Vraag waar hij vandaan komt en of hij getest is.';
+const SUMMARY=()=>`Je herkende <b>${good1} van ${R1.length}</b> keer de 60-30-10-kamer en labelde <b>${cGood} van ${cN}</b> regels goed.`;
+const RESET=()=>{i1=0;good1=0;load1()};
+load1();
+}
+</script>
+</body>
+</html>

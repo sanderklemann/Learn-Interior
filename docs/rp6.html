@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les RP6: Keuken</title>
+<meta name="claude:search" content="Les uit een leerapp over interieurontwerp: de keuken. Casus met een koelkast ver van de spoelbak. Geschiedenis van de werkdriehoek (Lillian Gilbreth 1929, University of Illinois Small Homes Council 1946-1949), de regels (benen 1,2 tot 2,7 m, samen hoogstens 7,9 m), kritiek en werkzones, werkgang en aanrechtvlakken volgens de NKBA-richtlijnen, met naslagkaart. Toets met één schuif en knelpunten aantikken. Gemaakt voor bediening op een tablet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul,ol{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small,.strip small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.3}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* toegevoegd voor K1-K11: stalen, rijen, kaarten */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;margin:14px 0 6px}
+.strip div{aspect-ratio:1;border-radius:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin:12px 0}
+.chip{aspect-ratio:1;border-radius:16px;border:4px solid var(--line);padding:0;min-height:0;position:relative}
+.chip.sel{border-color:var(--ink)}
+.chip.ok{border-color:var(--acc)}.chip.no{border-color:var(--terra)}
+.chip b{position:absolute;left:8px;top:6px;font-size:15px;color:#000a;background:#fffc;border-radius:8px;padding:0 7px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0;min-height:70px}
+.ladder div{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line)}
+.lamps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lamps button{flex:1 1 120px}
+.stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.stage svg,.room{width:100%;height:100%;display:block}
+.room{border-radius:20px;background:var(--card);height:auto}
+.room [data-o]{cursor:pointer}
+.room .hit{stroke:var(--acc);stroke-width:6;fill:none;opacity:0;transition:opacity .2s}
+.room .hit.show{opacity:1}
+.target{display:flex;gap:14px;align-items:center;margin:8px 0}
+.target i{width:64px;height:64px;border-radius:14px;display:block;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 24px;min-height:190px;display:grid;align-content:center;font:500 25px/1.35 'Cormorant Garamond',Georgia,serif;touch-action:pan-y;user-select:none;transition:transform .25s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three button{padding:0 8px;line-height:1.2}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}
+.bars div{height:100%}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab figure{margin:0}.ab figcaption{text-align:center;font-weight:600;margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}.ladder{gap:4px}.three button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div,.card{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug:active{transform:scale(.97)}
+/* foto met bron */
+figure.ph{margin:14px 0 8px}figure.ph img{width:100%;border-radius:14px;display:block;background:var(--line)}
+figure.ph figcaption{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+figure.ph figcaption a{color:inherit}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo figure.ph{margin:10px 0 4px}
+.priv{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--warn);color:var(--card)}
+figure.ph img{width:auto;max-width:100%;max-height:min(70vh,560px);margin:0 auto}
+
+/* ---------- lessen-rbb: plattegronden, casus, naslag ---------- */
+.plan{background:var(--card);border:2px solid var(--line);margin:12px 0 6px}
+.plan .rm{fill:var(--card);stroke:var(--ink);stroke-width:3;vector-effect:non-scaling-stroke}
+.plan .rm.z1{fill:color-mix(in srgb,var(--acc) 28%,var(--card))}
+.plan .gap{fill:var(--card)}
+.plan .rm.z2{fill:color-mix(in srgb,var(--terra) 16%,var(--card))}
+.plan .rm.z3{fill:color-mix(in srgb,var(--warn) 14%,var(--card))}
+.plan .wl{fill:var(--ink)}
+.plan .wd{fill:var(--mute)}
+.plan .wh{fill:url(#hatch)}
+.plan .fu{fill:color-mix(in srgb,var(--mute) 18%,var(--card));stroke:var(--mute);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .fu.hot{fill:color-mix(in srgb,var(--terra) 30%,var(--card));stroke:var(--terra)}
+.plan .fu.good{fill:color-mix(in srgb,var(--acc) 30%,var(--card));stroke:var(--acc)}
+.plan text{fill:var(--ink);font-family:Outfit,system-ui,sans-serif;font-weight:500;font-size:1em;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.plan .ft{font-size:.77em;fill:var(--ink)}
+.plan .sm{font-size:.7em;fill:var(--mute)}
+.plan .dr{fill:none;stroke:var(--mute);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .dm line{stroke:var(--terra);stroke-width:2;vector-effect:non-scaling-stroke}
+.plan .dm text{fill:var(--terra);font-size:.77em;font-weight:600}
+.plan .rt2{stroke:var(--terra);stroke-width:5;fill:none;stroke-dasharray:14 10;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.plan .rt3{stroke:var(--acc);stroke-width:5;fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.plan .zone{fill:color-mix(in srgb,var(--terra) 14%,transparent);stroke:var(--terra);stroke-dasharray:8 6;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .clr{fill:color-mix(in srgb,var(--acc) 14%,transparent);stroke:var(--acc);stroke-dasharray:8 6;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.plan .ar{stroke:var(--terra);stroke-width:3;fill:none;vector-effect:non-scaling-stroke}
+.plan .ho{cursor:pointer}
+.plan .ho .hz{fill:transparent;stroke:transparent;stroke-width:4;vector-effect:non-scaling-stroke}
+.plan .ho:hover .hz{stroke:var(--acc);stroke-dasharray:6 5}
+.plan .ho.isok .hz{fill:color-mix(in srgb,var(--acc) 28%,transparent);stroke:var(--acc)}
+.plan .ho.isno .hz{fill:color-mix(in srgb,var(--terra) 28%,transparent);stroke:var(--terra)}
+.plan .ho.off{cursor:default}
+.qq{font-size:19px;margin:0 0 6px}
+.val{font:500 30px/1.2 'Cormorant Garamond',Georgia,serif;margin:6px 0 0;text-align:center}
+.casus{border:2px solid var(--terra);border-radius:20px;padding:20px 22px;background:color-mix(in srgb,var(--terra) 7%,var(--card))}
+.casus .lab{color:var(--terra);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.ref{background:var(--card);border:2px solid var(--acc);border-radius:20px;padding:20px 22px;margin-top:18px}
+.ref h3{margin-bottom:4px}
+.ref .lab{color:var(--acc);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+table.t td:last-child,table.t th:last-child{white-space:nowrap}
+.lamps button.play{flex:1 1 160px}
+.lamps button.play.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.meter{height:16px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lc{display:flex;flex-direction:column;gap:2px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--ink);min-height:120px}
+.lc b{color:var(--terra);font-size:14px;letter-spacing:.05em}
+.lc span{font:500 23px/1.2 'Cormorant Garamond',Georgia,serif}
+.lc small{color:var(--mute);font-size:14px;line-height:1.35}
+.sec{margin:20px 0 4px;font:500 26px/1.2 'Cormorant Garamond',Georgia,serif}
+.plan{max-height:78vh}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#RP">&larr; Overzicht Ruimtelijke planning</a>
+<p class="sub">Ruimtelijke planning · les RP6 · ongeveer 15 minuten</p>
+<h1>Keuken</h1>
+<p class="sub">De werkdriehoek: waar hij vandaan komt, wat hij zegt, waarom ontwerpers nu in zones denken, en de maten van een werkende keuken.</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<section class="part show" id="p1">
+
+<div class="casus">
+<span class="lab">Casus · probeer eerst zelf</span>
+<p>Een open keuken langs één lange wand met een kookeiland. Spoelbak en kookplaat liggen dicht bij elkaar; de koelkast staat in een hoge kast aan het eind, ruim 5 meter van de spoelbak.</p>
+<div id="cplan"></div>
+<div id="mq1"></div>
+</div>
+
+<div class="sum" style="margin-top:18px">
+<h2>In het kort</h2>
+<ol>
+<li>De <b>werkdriehoek</b> verbindt spoelbak, kookplaat en koelkast. Vuistregel: elk been 1,2 tot 2,7 m, samen hoogstens 7,9 m, en geen looproute erdoorheen.</li>
+<li>Hij komt uit het efficiëntie-onderzoek van de vorige eeuw: Lillian Gilbreth (1929) en de University of Illinois (1946-1949). Nu denken ontwerpers vaker in <b>werkzones</b>, omdat er meer apparaten en meer koks zijn.</li>
+<li>Wat blijft: een werkgang van <b>107 cm</b> (één kok) of <b>122 cm</b> (twee), en vrij aanrecht naast elk apparaat.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 5</span>
+<h3>Waar de driehoek vandaan komt</h3>
+<p>De industrieel psycholoog en ingenieur <b>Lillian Gilbreth</b> werkte vanaf de jaren twintig aan keukenindelingen voor de Brooklyn Borough Gas Company. Haar <i>Kitchen Practical</i> werd in 1929 getoond op een vrouwententoonstelling in New York. Ze noemde de L-vormige indeling “circular routing”: werken in een kringetje zonder onnodige stappen.</p>
+<p>Daarna ontwikkelde de <b>University of Illinois</b>, met de Small Homes Council, de werkdriehoek in een ontwerpstudie van 1946 tot 1949. Het doel was ook kostenbesparing, door de bouw te standaardiseren. Het denken kwam uit het tijd- en bewegingsonderzoek van fabrieken (taylorisme).</p>
+<p>Historica Barbara Penner (2018) laat zien dat de nadruk later verschoof van “de ene beste manier” naar <b>flexibiliteit</b>.</p>
+<figure class="ph"><img src="img/rp6-f1.jpg" alt="Een reconstructie van de Frankfurter Küche (Margarete Schütte-Lihotzky, 1926)" loading="lazy"><figcaption>Een reconstructie van de Frankfurter Küche (Margarete Schütte-Lihotzky, 1926): een kleine keuken ingericht op korte looplijnen, uit dezelfde efficiëntiegedachte als de werkdriehoek. Foto: Marion Halft, CC BY-SA 4.0, via <a href="https://commons.wikimedia.org/wiki/File:Festung_Ehrenbreitstein_Frankfurter_K%C3%BCche_(01).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+<p class="cite">Wikipedia, Kitchen work triangle · Penner, Places Journal (2018)</p>
+<a class="more" href="https://placesjournal.org/article/home-economics-and-flexible-design/" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>The Kitchen Work Triangle: Is It Still Relevant?</b>
+<span class="meta">kanaal Kitchinsider · 7:15</span><br>
+<span class="chk">Keukenontwerper over de werkdriehoek.</span><br>
+<a href="https://www.youtube.com/watch?v=D7KhBDig-hY" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">2 van 5</span>
+<h3>De regels <span class="flag">Vuistregel</span></h3>
+<div id="tri"></div>
+<ul>
+<li>Elk been, van midden tot midden van spoelbak, kookplaat en koelkast: <b>minstens 1,2 m en hoogstens 2,7 m</b>.</li>
+<li>De drie benen samen: <b>hoogstens 7,9 m</b> (26 voet).</li>
+<li>Een eiland of kast mag hoogstens <b>30 cm</b> in een been steken.</li>
+<li>Belangrijke looproutes horen niet door de driehoek te gaan.</li>
+</ul>
+<p>Te kort is ook een probleem: dan heb je geen werkvlak tussen de apparaten. Te lang betekent heen en weer lopen.</p>
+<p>Het is een vuistregel uit de vakpraktijk. Er is geen onderzoek dat aantoont dat een keuken binnen deze maten beter werkt dan daarbuiten.</p>
+<p class="cite">NKBA Kitchen Planning Guidelines · Wikipedia, Kitchen work triangle</p>
+<a class="more" href="https://kb.nkba.org/uploads/2022/05/Kitchen-Planning-Guidelines.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<article class="blk">
+<span class="n">3 van 5</span>
+<h3>Van driehoek naar zones</h3>
+<p>Waarom past de driehoek minder goed bij keukens van nu? Volgens vakblad <i>Kitchen &amp; Bath Business</i> (2023):</p>
+<ul>
+<li>Keukens hebben <b>grotere en meer apparaten</b>: tweede oven, losse vriezer, wijnkoeler.</li>
+<li>Er wordt vaker <b>samen</b> gekookt.</li>
+<li>De keuken is het <b>sociale hart</b> van het huis geworden, niet alleen een werkplek.</li>
+</ul>
+<p>In plaats van één driehoek denken ontwerpers in <b>werkzones</b>: voorbereiden, koken, afwassen, serveren, eten en werken (vaak aan het eiland) en een sociale zone die de keuken opent naar de woonkamer.</p>
+<p>Een keuken op één wand kan bovendien geen echte driehoek vormen. Ook daar telt hoe de drie centra geordend en verdeeld zijn.</p>
+<p class="cite">Clagett, Kitchen &amp; Bath Business (2023) · Wikipedia, Kitchen work triangle</p>
+<a class="more" href="https://kbbonline.com/kbb-collective/kitchen-work-zones-versus-the-kitchen-work-triangle/91305/" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>I&#x27;ve Changed The Kitchen Triangle. THIS Makes More Sense.</b>
+<span class="meta">kanaal Mark Tobin Kitchen Design · 9:17</span><br>
+<span class="chk">Keukenontwerper werkt met zones in plaats van de driehoek.</span><br>
+<a href="https://www.youtube.com/watch?v=p_FTJUbiHLI" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<article class="blk">
+<span class="n">4 van 5</span>
+<h3>Vrij aanrecht naast elk apparaat</h3>
+<p>Driehoek of zones: overal heb je <b>landingsruimte</b> nodig, een stuk aanrecht om iets neer te zetten. De NKBA-richtlijnen:</p>
+<table class="t">
+<tr><th>Waar</th><th>Vrij aanrecht</th></tr>
+<tr><td>Spoelbak</td><td>61 cm aan één kant, 46 cm aan de andere</td></tr>
+<tr><td>Kookplaat</td><td>30 cm aan één kant, 38 cm aan de andere</td></tr>
+<tr><td>Koelkast</td><td>38 cm naast de handgreep</td></tr>
+<tr><td>Magnetron, oven</td><td>38 cm</td></tr>
+<tr><td>Snijvlak naast de spoelbak</td><td>91 cm breed, 61 cm diep, doorlopend</td></tr>
+<tr><td>Vaatwasser</td><td>binnen 91 cm van de spoelbak</td></tr>
+<tr><td>Totaal aanrecht</td><td>401 cm</td></tr>
+</table>
+<p class="cite">NKBA Kitchen Planning Guidelines</p>
+<a class="more" href="https://kb.nkba.org/uploads/2022/05/Kitchen-Planning-Guidelines.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<div class="ref">
+<span class="lab">Naslagkaart</span>
+<h3>Keuken in maten</h3>
+<table class="t">
+<tr><th>Wat</th><th>Maat</th></tr>
+<tr><td>Been werkdriehoek</td><td>1,2 – 2,7 m</td></tr>
+<tr><td>Werkdriehoek totaal</td><td>≤ 7,9 m</td></tr>
+<tr><td>Werkgang, één kok</td><td>107 cm</td></tr>
+<tr><td>Werkgang, meer koks</td><td>122 cm</td></tr>
+<tr><td>Tussen de armen van een U-keuken</td><td>152 cm</td></tr>
+<tr><td>Looproute</td><td>91 cm</td></tr>
+<tr><td>Vrij naast spoelbak</td><td>61 + 46 cm</td></tr>
+<tr><td>Vrij naast kookplaat</td><td>30 + 38 cm</td></tr>
+<tr><td>Vrij naast koelkast</td><td>38 cm</td></tr>
+<tr><td>Snijvlak</td><td>91 × 61 cm</td></tr>
+<tr><td>Vaatwasser tot spoelbak</td><td>≤ 91 cm</td></tr>
+<tr><td>Kookplaat tot kast erboven</td><td>61 cm (aanbevolen)</td></tr>
+</table>
+<p class="cite">NKBA Kitchen Planning Guidelines</p>
+</div>
+
+<article class="blk">
+<span class="n">5 van 5</span>
+<h3>Wat betekent dit in huis?</h3>
+<ul>
+<li><b>Hoge kast met koelkast</b> aan het eind van een lange wand: controleer het been naar de spoelbak. Ruim boven 2,7 m is veel lopen.</li>
+<li><b>Kookplaat in een hoek</b> zonder aanrecht ernaast: geen plek voor een pan. Minstens 30 en 38 cm vrij.</li>
+<li><b>Kookeiland</b>: let op de werkgang. 107 cm voor één kok, 122 cm als je samen kookt.</li>
+<li><b>Samen koken of grote keuken</b>: denk in zones, elk met eigen werkvlak, en laat de routes van de woonkamer naar de koelkast buiten de kookzone lopen.</li>
+</ul>
+<p class="cite">Toepassing van de bronnen hierboven</p>
+</article>
+
+<div class="mq" id="mq3"></div>
+
+<details>
+<summary>Verdieping: wie bedacht de driehoek?</summary>
+<div>
+<p>Bronnen verschillen in wie de eer krijgt. Wikipedia beschrijft Gilbreths “circular routing” als voorloper en schrijft de eigenlijke werkdriehoek toe aan de studie van de University of Illinois in 1946-1949. Penner noemt Gilbreth als degene die de werkdriehoek introduceerde, met een maximum van 26 voet.</p>
+<p>Wat vaststaat: het idee komt uit het efficiëntie-onderzoek van de eerste helft van de twintigste eeuw, en de maten zijn sindsdien vooral in de vakpraktijk doorgegeven, onder meer via de NKBA.</p>
+<p class="cite">Wikipedia, Kitchen work triangle · Penner (2018)</p>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>NKBA. <a href="https://kb.nkba.org/uploads/2022/05/Kitchen-Planning-Guidelines.pdf" target="_blank" rel="noopener">Kitchen Planning Guidelines</a>.</li>
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Kitchen_work_triangle" target="_blank" rel="noopener">Kitchen work triangle</a>.</li>
+<li>Penner, B. (2018). <a href="https://placesjournal.org/article/home-economics-and-flexible-design/" target="_blank" rel="noopener">The Flexible Heart of the Home</a>. Places Journal.</li>
+<li>Clagett, L. (2023). <a href="https://kbbonline.com/kbb-collective/kitchen-work-zones-versus-the-kitchen-work-triangle/91305/" target="_blank" rel="noopener">Kitchen Work Zones Versus the Kitchen Work Triangle</a>. Kitchen &amp; Bath Business.</li>
+<li>Kitchinsider. <a href="https://www.youtube.com/watch?v=D7KhBDig-hY" target="_blank" rel="noopener">The Kitchen Work Triangle: Is It Still Relevant?</a> (video).</li>
+<li>Mark Tobin Kitchen Design. <a href="https://www.youtube.com/watch?v=p_FTJUbiHLI" target="_blank" rel="noopener">I&#x27;ve Changed The Kitchen Triangle. THIS Makes More Sense.</a> (video).</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+
+<section class="part" id="p2">
+<section id="g1">
+<div class="head"><h2>Keuken op orde</h2><span class="step" id="s1"></span></div>
+<div id="game"></div>
+</section>
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+</section>
+<p class="foot">Maten zijn vuistregels en richtlijnen uit de vakpraktijk, geen wettelijke eisen. Plattegronden zijn schematisch.</p>
+</div></main>
+
+<script>
+{
+const LES='RP6';
+const $=id=>document.getElementById(id);
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
+
+/* ---------- vraag-component (zelfde als K6) ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+/* ---------- kleurrekenen ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const gam=c=>{c=Math.max(0,Math.min(1,c));return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function fromLab([L,a,b]){
+  const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,ft=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);
+  const x=ft(fx)*.95047,y=ft(fy),z=ft(fz)*1.08883;
+  return [3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(gam);
+}
+const lch=(L,C,h)=>fromLab([L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)]);
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const Y=rgb=>{const [r,g,b]=rgb.map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`;
+const grey=rgb=>{const v=gam(Y(rgb)/100);return [v,v,v]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---------- kaartspel: tikken of vegen ---------- */
+function cards(el,items,labels,onDone){
+  let i=0,good=0;
+  function show(){
+    const it=items[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 8px">Kaart ${i+1} van ${items.length} · veeg naar links of rechts, of tik</p><div class="card" id="cd">${it.t}</div><div class="three">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><div class="res" id="cr" hidden></div>`;
+    const cd=el.querySelector('#cd');let x0=null;
+    cd.onpointerdown=e=>{x0=e.clientX};
+    cd.onpointermove=e=>{if(x0!==null)cd.style.transform=`translateX(${(e.clientX-x0)/3}px) rotate(${(e.clientX-x0)/40}deg)`};
+    cd.onpointerup=cd.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;cd.style.transform='';if(Math.abs(dx)>70)pick(dx<0?0:labels.length-1)};
+    el.querySelectorAll('.three button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  }
+  function pick(k){
+    const it=items[i],ok=k==it.a;if(ok)good++;
+    el.querySelectorAll('.three button').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j==it.a)b.classList.add('on')});
+    const r=el.querySelector('#cr');
+    r.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Het is: '+labels[it.a].toLowerCase()}</b><p>${it.e}</p><div class="row" style="margin-top:10px"><button class="go" id="cn">${i<items.length-1?'Volgende kaart':'Verder'}</button></div>`;
+    r.hidden=false;
+    el.querySelector('#cn').onclick=()=>{if(i<items.length-1){i++;show()}else onDone(good,items.length)};
+  }
+  show();
+}
+
+/* ---------- begripsvragen en eindscherm ---------- */
+let iq=0,score=0,order=[],seen=new Set();
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  tell({type:'learned',firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+
+/* ---------- plattegrond-tekenhulp (eenheden: cm) ---------- */
+const PL={
+  room:(x,y,w,h,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="rm${c?' '+c:''}"/>`+(t?`<text x="${x+w/2}" y="${y+h/2}" class="rt">${t}</text>`:''),
+  f:(x,y,w,h,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="fu${c?' '+c:''}"/>`+(t?`<text x="${x+w/2}" y="${y+h/2}" class="ft">${t}</text>`:''),
+  wall:(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c||'wl'}"/>`,
+  door:(x,y,r,a)=>`<g transform="translate(${x} ${y}) rotate(${a||0})"><rect x="2" y="-6" width="${r-4}" height="12" class="gap"/><path d="M0 0 L0 ${-r} M${r} 0 A${r} ${r} 0 0 0 0 ${-r}" class="dr"/></g>`,
+  dim:(x1,y1,x2,y2,t)=>{const mx=(x1+x2)/2,my=(y1+y2)/2,v=x1==x2;return `<g class="dm"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line x1="${x1-(v?12:0)}" y1="${y1-(v?0:12)}" x2="${x1+(v?12:0)}" y2="${y1+(v?0:12)}"/><line x1="${x2-(v?12:0)}" y1="${y2-(v?0:12)}" x2="${x2+(v?12:0)}" y2="${y2+(v?0:12)}"/><text x="${mx+(v?14:0)}" y="${my-(v?0:10)}" ${v?'text-anchor="start"':''}>${t}</text></g>`},
+  txt:(x,y,t,c)=>`<text x="${x}" y="${y}" class="${c||'rt'}">${t}</text>`,
+  hit:(id,inner)=>`<g data-o="${id}" class="ho">${inner}</g>`,
+  svg:(vb,inner,c)=>`<svg class="room plan${c?' '+c:''}" viewBox="${vb}" style="font-size:${(26*(+vb.split(/\s+/)[2])/860).toFixed(1)}px">${inner}</svg>`
+};
+
+/* ---------- spel 1: tik aan op een tekening ---------- */
+function tapRounds(el,R,done){
+  let i=0,good=0;
+  function load(){
+    const r=R[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 6px">Ronde ${i+1} van ${R.length} · tik aan</p><p class="qq">${r.q}</p>${PL.svg(r.vb,r.svg)}<div class="res" hidden></div>`;
+    el.querySelectorAll('[data-o]').forEach(g=>g.onclick=()=>pick(g.dataset.o));
+  }
+  function pick(o){
+    const r=R[i],ok=[].concat(r.a).includes(o);if(ok)good++;
+    el.querySelectorAll('[data-o]').forEach(g=>{g.onclick=null;g.classList.add('off');if([].concat(r.a).includes(g.dataset.o))g.classList.add('isok');else if(g.dataset.o==o)g.classList.add('isno')});
+    const res=el.querySelector('.res');
+    res.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Net niet'}</b>${!ok&&r.w&&r.w[o]?`<p>${r.w[o]}</p>`:''}<p>${r.why}</p><div class="row" style="margin-top:10px"><button class="go" id="next1">${i<R.length-1?'Volgende ronde':'Verder'}</button></div>`;
+    res.hidden=false;
+    el.querySelector('#next1').onclick=()=>{if(i<R.length-1){i++;load();scrollTo({top:el.offsetTop-10})}else done(good,R.length)};
+  }
+  load();
+}
+
+/* ---------- spel 2: één grote schuif ---------- */
+function slideRounds(el,R,done){
+  let i=0,good=0;
+  function load(){
+    const r=R[i],f=r.fmt||(v=>v+' cm');
+    el.innerHTML=`<p class="step" style="margin:0 0 6px">Ronde ${i+1} van ${R.length} · schuif en controleer</p><p class="qq">${r.q}</p><div class="sv"></div><p class="val"></p><div class="slide"><input type="range" min="${r.min}" max="${r.max}" step="${r.step||1}" value="${r.v0}" aria-label="${r.lab||'waarde'}"></div><div class="row"><button class="go" id="chk">Controleer</button></div><div class="res" hidden></div>`;
+    const s=el.querySelector('input'),sv=el.querySelector('.sv'),val=el.querySelector('.val');
+    const draw=()=>{sv.innerHTML=PL.svg(r.vb,r.draw(+s.value));val.textContent=(r.lab?r.lab+': ':'')+f(+s.value)};
+    s.oninput=draw;draw();
+    el.querySelector('#chk').onclick=()=>{
+      const v=+s.value,ok=v>=r.ok[0]&&v<=r.ok[1];if(ok)good++;
+      s.disabled=true;el.querySelector('#chk').disabled=true;
+      const res=el.querySelector('.res');
+      res.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':(v<r.ok[0]?(r.lo||'Te krap'):(r.hi||'Te ruim'))}</b><p>Jouw keuze: ${f(v)}. Goed is ${f(r.ok[0])}${r.ok[1]!=r.ok[0]?' tot '+f(r.ok[1]):''}.</p><p>${r.why}</p><div class="row" style="margin-top:10px"><button class="go" id="next1">${i<R.length-1?'Volgende ronde':'Verder'}</button></div>`;
+      res.hidden=false;
+      el.querySelector('#next1').onclick=()=>{if(i<R.length-1){i++;load()}else done(good,R.length)};
+    };
+  }
+  load();
+}
+
+/* ---------- spel 3: kaarten vegen, dan verder ---------- */
+function cardRounds(el,items,labels,done){cards(el,items,labels,done)}
+
+/* ---------- reeks spellen achter elkaar ---------- */
+function chain(el,parts,onEnd){
+  let k=0,good=0,tot=0;
+  function next(){
+    if(k>=parts.length){onEnd(good,tot);return}
+    const p=parts[k++];
+    $('s1').textContent=p.title||'';
+    p.run(el,(g,t)=>{good+=g;tot+=t;next()});
+  }
+  next();
+}
+
+
+/* ================= les RP6 ================= */
+const APP=(x,y,t,c)=>PL.f(x,y,60,60,t,c);
+$('cplan').innerHTML=PL.svg('-30 -30 760 400',PL.room(0,0,700,340,'')+PL.f(0,0,700,62,'')+APP(120,0,'spoel')+APP(260,0,'kook')+PL.f(640,0,60,62,'koel','hot')+PL.f(200,190,280,90,'eiland')+
+ `<path d="M150 30 L290 30 L670 30" style="stroke:var(--terra);stroke-width:3;fill:none;stroke-dasharray:6 6"/>`+PL.dim(150,110,670,110,'≈ 5,2 m'));
+quiz($('mq1'),{
+  q:'Wat is het knelpunt in deze keuken?',
+  o:['Het eiland staat te dicht bij het aanrecht','De koelkast staat te ver van spoelbak en kookplaat','De kookplaat staat te dicht bij de spoelbak'],a:1,
+  w:['De werkgang van ongeveer 130 cm is ruim genoeg.',,'1,4 m tussen spoelbak en kookplaat valt binnen de vuistregel.'],
+  e:'Het been van spoelbak naar koelkast is ruim 5 meter: bijna twee keer de 2,7 m van de vuistregel. Wie kookt, loopt steeds heen en weer. Lees verder over de werkdriehoek.'});
+
+$('tri').innerHTML=PL.svg('0 0 760 330',PL.f(20,20,700,60,'')+PL.f(20,80,60,220,'')+APP(160,20,'spoel')+APP(500,20,'kook')+APP(20,220,'koel')+
+ `<path d="M190 50 L530 50 L50 250 Z" style="fill:color-mix(in srgb,var(--acc) 14%,transparent);stroke:var(--acc);stroke-width:3"/><text x="360" y="110" class="ft">1,2 – 2,7 m per been</text><text x="320" y="200" class="ft">samen ≤ 7,9 m</text>`);
+
+quiz($('mq2'),{lab:'Even testen',
+  q:'Spoelbak tot kookplaat 1,0 m, kookplaat tot koelkast 2,5 m, koelkast tot spoelbak 2,0 m. Klopt de driehoek?',
+  o:['Ja, alles klopt','Nee: één been is korter dan 1,2 m','Nee: het totaal is te groot'],a:1,
+  w:['Kijk naar het kortste been.',,'5,5 m totaal is ruim onder de 7,9 m.'],
+  e:'1,0 m is te kort: dan is er weinig werkvlak tussen spoelbak en kookplaat.'});
+
+quiz($('mq3'),{lab:'Variant op de casus',
+  q:'De bewoners zetten de koelkast in het eiland, tegenover de spoelbak. Wat moet je nu controleren?',
+  o:['Of de werkgang tussen aanrecht en eiland breed genoeg is, ook met de koelkastdeur open','Of de koelkast de goede kleur heeft','Niets: de driehoek is nu kort genoeg'],a:0,
+  w:[,'Kleur is geen planningsvraag.','Korter is beter hier, maar de gang wordt nu een werkplek met een deur erin.'],
+  e:'Met de koelkast in het eiland wordt de werkgang de plek waar iemand voor een open deur staat. Reken op 107 tot 122 cm.'});
+
+/* ---------- spel ---------- */
+function legs(v){return PL.f(20,20,720,60,'')+APP(100,20,'spoel')+APP(100+v*1.4,20,'kook')+PL.f(20,80,60,200,'')+APP(20,220,'koel')+
+ `<line x1="130" y1="110" x2="${130+v*1.4}" y2="110" class="ar"/><text x="${130+v*0.7}" y="140" style="fill:var(--terra);font-weight:600">${v} cm</text>`}
+const S=[
+ {q:'Schuif de kookplaat tot het been spoelbak–kookplaat binnen de vuistregel valt.',min:60,max:400,step:5,v0:80,vb:'0 0 760 300',draw:legs,ok:[120,270],why:'Elk been 1,2 tot 2,7 m. Korter: geen werkvlak; langer: veel lopen.'}
+];
+function kit(extra,hits){return PL.room(0,0,700,360,'')+PL.f(0,0,700,62,'')+PL.f(0,62,62,298,'')+extra+hits}
+const T=[
+ {q:'Tik het apparaat zonder genoeg vrij aanrecht ernaast.',vb:'-30 -30 760 420',
+  svg:kit('',PL.hit('kook',APP(0,62,'kook')+`<rect class="hz" x="-5" y="57" width="72" height="72"/>`)+PL.hit('spoel',APP(300,0,'spoel')+`<rect class="hz" x="295" y="-5" width="72" height="72"/>`)+PL.hit('koel',PL.f(640,0,60,62,'koel')+`<rect class="hz" x="635" y="-5" width="70" height="72"/>`)),
+  a:'kook',w:{spoel:'De spoelbak heeft aan beide kanten ruim aanrecht.',koel:'Naast de koelkast is ruim 38 cm vrij.'},
+  why:'De kookplaat staat in de hoek: aan één kant de wand, aan de andere maar een stukje. NKBA: 30 en 38 cm vrij.'},
+ {q:'Welk apparaat staat te ver weg?',vb:'-30 -30 760 420',
+  svg:kit(APP(120,0,'spoel')+APP(300,0,'kook')+PL.f(640,0,60,62,'koel'),PL.hit('vw',APP(0,280,'vaat')+`<rect class="hz" x="-5" y="275" width="72" height="72"/>`)+PL.hit('ov',APP(0,140,'oven')+`<rect class="hz" x="-5" y="135" width="72" height="72"/>`)),
+  a:'vw',w:{ov:'De oven heeft geen afstandsregel tot de spoelbak; landingsruimte ernaast is wel nodig.'},
+  why:'De vaatwasser hoort binnen 91 cm van de spoelbak. Hier is het ruim 2,5 m: druppelend servies door de keuken.'},
+ {q:'Welke looproute hoort hier niet?',vb:'-30 -30 760 420',
+  svg:kit(APP(120,0,'spoel')+APP(300,0,'kook')+PL.f(0,200,62,62,'koel')+PL.f(250,200,250,90,'eiland'),
+   PL.hit('a',`<path class="rt2" d="M690 330 L 200 120 L 60 120"/><path class="hz" d="M690 330 L 200 120 L 60 120" style="stroke-width:34"/>`)+
+   PL.hit('b',`<path class="rt3" d="M690 340 L 560 340 L 560 150"/><path class="hz" d="M690 340 L 560 340 L 560 150" style="stroke-width:34"/>`)),
+  a:'a',w:{b:'Deze route komt alleen bij de rand van de werkplek.'},
+  why:'Route A loopt dwars door de driehoek van spoelbak, kookplaat en koelkast. Looproutes horen erbuiten.'}
+];
+let good1=0,tot1=0;
+function startGame(){chain($('game'),[
+  {title:'Schuiven',run:(el,d)=>slideRounds(el,S,d)},
+  {title:'Knelpunten',run:(el,d)=>tapRounds(el,T,d)}],(g,t)=>{good1=g;tot1=t;startQ()})}
+
+const Q=[
+ {q:'Welke drie punten verbindt de werkdriehoek?',o:['Spoelbak, kookplaat, koelkast','Oven, magnetron, vaatwasser','Deur, raam, eettafel'],a:0,
+  w:[,'Dat zijn apparaten, maar niet de drie werkcentra.','Dat is geen keukenregel.'],
+  e:'Opslag (koelkast), voorbereiden en afwassen (spoelbak), koken (kookplaat).'},
+ {q:'Hoe lang mag één been van de driehoek zijn?',o:['0,5 tot 1,5 m','1,2 tot 2,7 m','3 tot 5 m'],a:1,
+  w:['Te kort: geen werkvlak.',,'Te veel lopen.'],
+  e:'Minstens 1,2 m, hoogstens 2,7 m; samen hoogstens 7,9 m.'},
+ {q:'Welk label past bij de werkdriehoek?',o:['Onderbouwd: herhaald onderzoek','Vuistregel: vakpraktijk, niet onderzocht','Weerlegd'],a:1,
+  w:['Er is geen onderzoek dat hem bewijst.',,'Hij is ook niet weerlegd; hij past alleen niet bij elke keuken.'],
+  e:'De driehoek komt uit efficiëntiestudies van 1929 en 1946-1949 en wordt via de vakpraktijk doorgegeven.'},
+ {q:'Waarom denken ontwerpers nu vaker in zones?',o:['Meer apparaten, vaker samen koken, de keuken als sociaal hart','Omdat driehoeken lelijk zijn','Omdat koelkasten kleiner werden'],a:0,
+  w:[,'Het gaat om gebruik, niet om vorm.','Koelkasten werden juist groter.'],
+  e:'Kitchen &amp; Bath Business (2023): zones voor voorbereiden, koken, afwassen, serveren, eten en ontmoeten.'},
+ {q:'Hoe ver mag de vaatwasser van de spoelbak?',o:['Hoogstens 91 cm','Maakt niet uit','Minstens 2 m'],a:0,
+  w:[,'Dan loop je met druppelend servies door de keuken.','Juist dichtbij.'],
+  e:'NKBA: de dichtstbijzijnde rand binnen 91 cm van de spoelbak.'}
+];
+const TIP='Onthoud: benen 1,2 tot 2,7 m, samen ≤ 7,9 m; werkgang 107 of 122 cm; vrij aanrecht naast elk apparaat.';
+const SUMMARY=()=>`In het keukenspel had je <b>${good1} van ${tot1}</b> goed.`;
+const RESET=()=>{startGame()};
+startGame();
+}
+</script>
+</body>
+</html>

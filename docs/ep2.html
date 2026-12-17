@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les EP2: Vorm en ruimte</title>
+<meta name="claude:search" content="Les uit een leerapp over interieurontwerp: vorm en ruimte als ontwerpelementen. Vlak en volume, geometrische en organische vormen, positieve en negatieve ruimte, figuur en grond volgens de Gestaltpsychologie (klein, omsloten, convex en symmetrisch gebied wordt figuur), met bronnen. Toets Vorm en leegte voor de tablet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834);--ok:light-dark(#3E4C42,#C9D6CC);--half:light-dark(#CBD5CD,#4A564D);--warn:light-dark(#8a5a00,#f3c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:500 clamp(39px,6.9vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font:500 clamp(28px,3.9vw,34px)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+h3{font:500 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}
+p{margin:.5em 0}
+ul,ol{margin:.5em 0;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+button:disabled{opacity:.45;cursor:default}
+.part{display:none}.part.show{display:block}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 24px}
+.sum h2{font-size:22px;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.3em}.sum li{margin:.35em 0}
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:18px}
+.blk .n{color:var(--mute);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+q{font-style:italic}
+.cite{color:var(--mute);font-size:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);margin-top:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:14px 0 10px;transition:background-color .8s}
+.demo>div{aspect-ratio:4/3;display:grid;place-items:center;transition:background-color .8s}
+.demo i{display:block;width:34%;aspect-ratio:1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.trio .pp{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}
+.trio .pp div{aspect-ratio:1;display:grid;place-items:center}
+.trio .pp i{display:block;width:40%;aspect-ratio:1;border-radius:3px}
+.trio small,.strip small{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.3}
+.mq{border:2px dashed var(--terra);border-radius:18px;padding:18px 20px;margin-top:18px}
+.mq .lab{color:var(--terra);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
+.opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.fb{margin-top:12px}
+.fb b.big{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin-bottom:4px}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#161616;color:#eee;border-radius:18px;padding:16px;margin-top:18px}
+.vid .pl{aspect-ratio:16/9;border-radius:10px;background:#2b2b2b;display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:22px solid #eee;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid b{display:block;line-height:1.3}
+.vid .meta{color:#b9b9b9;font-size:14px}
+.vid .chk{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1b1b1c;background:#f3c25b;border-radius:8px;padding:2px 8px}
+.vid a{color:#E39A80;font-weight:600;font-size:15px}
+.stripes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.stripes div{aspect-ratio:4/3;border-radius:12px}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--warn);border-radius:8px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-top:18px}
+summary{cursor:pointer;padding:18px 24px;font:500 23px/1.3 'Cormorant Garamond',Georgia,serif;min-height:52px}
+details>div{padding:0 24px 20px}
+.src li{margin:.6em 0}
+.next{margin-top:26px;display:flex;justify-content:flex-end}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{color:var(--mute);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;transition:background-color .9s}
+.patch{width:38%;aspect-ratio:1;border-radius:6px}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+.slide{margin:20px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--acc);border:4px solid var(--card);margin-top:-19px;box-shadow:0 2px 6px #0004}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.res b.big{font:500 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);display:block;margin-bottom:6px}
+.res .tip{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.score{font:500 53px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* toegevoegd voor K1-K11: stalen, rijen, kaarten */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;margin:14px 0 6px}
+.strip div{aspect-ratio:1;border-radius:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin:12px 0}
+.chip{aspect-ratio:1;border-radius:16px;border:4px solid var(--line);padding:0;min-height:0;position:relative}
+.chip.sel{border-color:var(--ink)}
+.chip.ok{border-color:var(--acc)}.chip.no{border-color:var(--terra)}
+.chip b{position:absolute;left:8px;top:6px;font-size:15px;color:#000a;background:#fffc;border-radius:8px;padding:0 7px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0;min-height:70px}
+.ladder div{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line)}
+.lamps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lamps button{flex:1 1 120px}
+.stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.stage svg,.room{width:100%;height:100%;display:block}
+.room{border-radius:20px;background:var(--card);height:auto}
+.room [data-o]{cursor:pointer}
+.room .hit{stroke:var(--acc);stroke-width:6;fill:none;opacity:0;transition:opacity .2s}
+.room .hit.show{opacity:1}
+.target{display:flex;gap:14px;align-items:center;margin:8px 0}
+.target i{width:64px;height:64px;border-radius:14px;display:block;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 24px;min-height:190px;display:grid;align-content:center;font:500 25px/1.35 'Cormorant Garamond',Georgia,serif;touch-action:pan-y;user-select:none;transition:transform .25s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three button{padding:0 8px;line-height:1.2}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}
+.bars div{height:100%}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ab figure{margin:0}.ab figcaption{text-align:center;font-weight:600;margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}.ladder{gap:4px}.three button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div,.card{transition:none}}
+/*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+
+/* terugknop */
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug:active{transform:scale(.97)}
+/* foto met bron */
+figure.ph{margin:14px 0 8px}figure.ph img{width:100%;border-radius:14px;display:block;background:var(--line)}
+figure.ph figcaption{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+figure.ph figcaption a{color:inherit}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo figure.ph{margin:10px 0 4px}
+.priv{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--warn);color:var(--card)}
+figure.ph img{width:auto;max-width:100%;max-height:min(70vh,560px);margin:0 auto}
+/* toegevoegd voor EP, OT, MR */
+.fig{margin:10px 0}
+.fig svg,.ill svg{width:100%;height:auto;display:block;background:var(--card);border-radius:16px;border:2px solid var(--line)}
+.ab svg{width:100%;height:auto;display:block;background:var(--card);border-radius:16px;border:2px solid var(--line)}
+.ill{margin:12px 0 6px}.ill figcaption{color:var(--mute);font-size:14px;text-align:center;margin-top:4px}
+.val{font:500 34px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);text-align:center;margin:8px 0 0}
+.num{display:inline-block;min-width:1.8em;font-weight:700;color:var(--terra)}
+.opts button.on2{border-color:var(--terra)}
+.tapfig [data-o]{transition:opacity .2s}
+.tapfig .isok{stroke:#2f7d4a!important;stroke-width:6!important}
+.tapfig .isno{stroke:#c0392b!important;stroke-width:6!important}
+.tapfig .hint{pointer-events:none}
+svg text{font-family:Outfit,system-ui,sans-serif}
+.dark-ok{color:var(--ink)}
+.opts.three button{text-align:center}
+.tapfig g.isok>rect:first-child{stroke:#2f7d4a!important;stroke-width:5!important;fill:#2f7d4a26!important;rx:8}
+.tapfig g.isno>rect:first-child{stroke:#c0392b!important;stroke-width:5!important;fill:#c0392b1f!important;rx:8}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="terug" href="index.html#EP">&larr; Overzicht Ontwerpelementen en -principes</a>
+<p class="sub">Ontwerpelementen en -principes · les EP2 · ongeveer 15 minuten</p>
+<h1>Vorm en ruimte</h1>
+<p class="sub">Vlak en volume, geometrisch en organisch, en de lege ruimte die net zo belangrijk is als wat er staat.</p>
+<div class="tabs" role="tablist">
+<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
+<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<section class="part show" id="p1">
+
+<div class="sum">
+<h2>In het kort</h2>
+<ol>
+<li>Een vlak (shape) is plat, een volume (form) heeft lengte, breedte en diepte. In een kamer werk je met beide: een kleed is een vlak, een fauteuil een volume.</li>
+<li>Positieve ruimte is wat gevuld is, negatieve ruimte is wat leeg blijft. De lege vloer en de lucht tussen meubels zijn ook ontwerp.</li>
+<li>Wat het oog als "ding" ziet en wat als achtergrond, volgt vaste regels uit de waarnemingspsychologie: kleine, omsloten, bolle en symmetrische vlakken worden figuur.</li>
+</ol>
+</div>
+
+<article class="blk">
+<span class="n">1 van 6</span>
+<h3>Vlak en volume</h3>
+<figure class="ill"><svg viewBox="0 0 400 150" id="d2a"></svg><figcaption>Links een vlak, rechts een volume</figcaption></figure>
+<p>Ontwerpleer maakt onderscheid tussen twee begrippen die in het Nederlands allebei "vorm" heten:</p>
+<ul>
+<li><b>Vlak</b> (Engels <i>shape</i>): <q>two-dimensional and appears flat</q>. Een vloerkleed van bovenaf, een raam in de gevel, een spiegel tegen de wand.</li>
+<li><b>Volume</b> (Engels <i>form</i>): <q>three-dimensional with length, width, and depth</q>. Een bank, een kast, een hanglamp, maar ook de kamer zelf.</li>
+</ul>
+<p>Hetzelfde voorwerp kan in de ene blik vlak zijn en in de andere volume. Een kast die je recht van voren ziet, leest als rechthoek. Kijk je schuin, dan zie je een blok. Ontwerpers tekenen daarom zowel aanzichten (vlakken) als ruimtelijke schetsen (volumes); dat leer je in les OT3 en OT6.</p>
+<p class="cite">Oklahoma State University 4-H, Elements and principles of design</p>
+<a class="more" href="https://4h.okstate.edu/projects/design-and-construction/site-files/files/project-guide-sheets/elements-and-principles-of-design/elements-principles-of-design-pulling-it-together.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">2 van 6</span>
+<h3>Geometrisch en organisch</h3>
+<figure class="ill"><svg viewBox="0 0 400 140" id="d2b"></svg><figcaption>Geometrisch (links) en organisch (rechts)</figcaption></figure>
+<p>Vormen worden in twee families ingedeeld:</p>
+<ul>
+<li><b>Geometrisch</b>: opgebouwd uit rechte lijnen, rechte hoeken, cirkels en regelmatige bogen. Je kunt ze met een liniaal en passer tekenen. Kasten, deuren, de meeste kamers.</li>
+<li><b>Organisch</b>: vrije, onregelmatige vormen zoals in de natuur. Een niervormige salontafel, een boomstamkruk, een kiezelvormig kussen.</li>
+</ul>
+<p>Een cirkel is dus geometrisch, ook al is hij rond: hij is regelmatig. Organisch gaat over <b>onregelmatigheid</b>, niet over rondheid.</p>
+<p>Woningen zijn bouwkundig bijna altijd geometrisch. Organische vormen komen dus meestal binnen via meubels, verlichting, planten en textiel. Of mensen ronde vormen echt prettiger vinden, is onderzocht; dat komt in les MR6.</p>
+<p class="cite">Utah State University Extension, Elements of Design (2010): lijnen zijn recht, gebogen of grillig</p>
+<a class="more" href="https://extension.usu.edu/research/elements-of-design" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">3 van 6</span>
+<h3>Positieve en negatieve ruimte</h3>
+<div class="ab"><figure><svg viewBox="0 0 200 160" id="d2c"></svg><figcaption>Veel gevuld</figcaption></figure><figure><svg viewBox="0 0 200 160" id="d2d"></svg><figcaption>Meer leegte</figcaption></figure></div>
+<p>Ruimte is <q>a continuous expanse of distance without forms</q>. De ruimte die door voorwerpen wordt ingenomen heet <b>positief</b>, de lege ruimte eromheen <b>negatief</b>.</p>
+<p>In een interieur is negatieve ruimte niet "over". Ze doet drie dingen:</p>
+<ul>
+<li>Ze maakt <b>bewegen</b> mogelijk: looproutes en ruimte om een stoel naar achteren te schuiven. Hoeveel je nodig hebt, komt bij Mens en ruimte (MR2) en Ruimtelijke planning.</li>
+<li>Ze geeft <b>lucht</b> rond een voorwerp, waardoor je het als los ding ziet en het kan opvallen (les EP7).</li>
+<li>Ze bepaalt mee hoe <b>vol of leeg</b> een kamer oogt. Een meubel op poten laat vloer zien; een meubel dat tot de grond doorloopt, verbergt die.</li>
+</ul>
+<p class="cite">Utah State University Extension, Elements of Design (2010, naar Nielson &amp; Taylor 2011)</p>
+<a class="more" href="https://extension.usu.edu/research/elements-of-design" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+<div class="vid"><div class="pl" aria-hidden="true"></div><div>
+<b>What is Negative Space? Why It Matters in Art, Design, and Photography</b>
+<span class="meta">kanaal Dans Le Gris · 9:32</span><br>
+<span class="chk">Gaat over kunst en grafisch ontwerp, niet over kamers. Het principe is hetzelfde.</span><br>
+<a href="https://www.youtube.com/watch?v=xiQsS-dsc_g" target="_blank" rel="noopener">Bekijk op YouTube</a>
+</div></div>
+
+<div class="mq" id="mq1"></div>
+
+<article class="blk">
+<span class="n">4 van 6</span>
+<h3>Figuur en grond <span class="flag">Onderbouwd</span></h3>
+<figure class="ill"><svg viewBox="0 0 400 200" id="d2e"></svg><figcaption>Vaas of twee gezichten? Wat figuur is, wisselt.</figcaption></figure>
+<p>Het oog verdeelt elk beeld in <b>figuur</b> (het ding waar je naar kijkt) en <b>grond</b> (wat erachter doorloopt). De Deense psycholoog Edgar Rubin beschreef in het begin van de 20e eeuw hoe dit kan omslaan: in zijn bekende plaatje zie je een vaas of twee gezichten, nooit beide tegelijk.</p>
+<p>Een overzichtsartikel van Wagemans en collega's (2012) over honderd jaar onderzoek noemt vier klassieke eigenschappen die een vlak tot figuur maken:</p>
+<ul>
+<li><b>Klein</b>: het kleinere gebied wordt eerder figuur.</li>
+<li><b>Omsloten</b>: een gebied dat door een ander gebied omringd wordt, is figuur.</li>
+<li><b>Bol</b> (convex): bolle vormen worden eerder figuur dan holle.</li>
+<li><b>Symmetrisch</b>: symmetrische vlakken worden eerder figuur.</li>
+</ul>
+<p>Daarom lees je een bank tegen een grote wand als figuur, en de wand als grond. Een schilderij in een grote lege wand is extra duidelijk figuur: klein en omsloten.</p>
+<p class="cite">Wagemans e.a., Psychological Bulletin 138(6), 1172-1217 (2012) · Wikipedia, Figure–ground (perception)</p>
+<a class="more" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">5 van 6</span>
+<h3>De kamer als volume</h3>
+<p>De belangrijkste vorm in een interieur is de kamer zelf. Ontwerpers kijken naar:</p>
+<ul>
+<li><b>De verhoudingen</b> van lengte, breedte en hoogte. Een smalle lange kamer vraagt iets anders dan een vierkante (les EP4).</li>
+<li><b>Uitsparingen en uitbouwen</b>: een erker, een nis, een schuin dak. Dat zijn plekken die vanzelf een functie of nadruk krijgen.</li>
+<li><b>Open en gesloten</b>: een open keuken maakt van twee volumes één. Je ziet dan meer negatieve ruimte, maar verliest wanden om meubels tegen te zetten.</li>
+</ul>
+<p>Hoe licht en kleur een volume groter of kleiner laten lijken, heb je gezien in les K9 (kleur en ruimtewerking).</p>
+<p class="cite">Oklahoma State University 4-H: <q>Space is the area between and around objects and the area that the object occupies.</q></p>
+<a class="more" href="https://4h.okstate.edu/projects/design-and-construction/site-files/files/project-guide-sheets/elements-and-principles-of-design/elements-principles-of-design-pulling-it-together.pdf" target="_blank" rel="noopener">Verder lezen</a>
+</article>
+
+<article class="blk">
+<span class="n">6 van 6</span>
+<h3>Wat betekent dit in huis?</h3>
+<ul>
+<li><b>Laat lucht om wat je wilt laten zien.</b> Een mooie stoel valt meer op met lege wand en vloer eromheen dan tussen andere meubels: klein, omsloten, dus figuur.</li>
+<li><b>Te vol?</b> Kijk naar de negatieve ruimte, niet naar de meubels. Vaak helpt één meubel minder meer dan een ander meubel.</li>
+<li><b>Te streng?</b> Een geometrische kamer krijgt zachtheid door een paar organische vormen: een plant, een ovale tafel, een kleed met onregelmatige rand.</li>
+<li><b>Zichtbare vloer.</b> Meubels op poten laten meer vloer zien; dat is meer zichtbare negatieve ruimte.</li>
+<li><b>Denk in volumes.</b> Een kast is ook een blok in de ruimte, niet alleen een rechthoek op een plattegrond.</li>
+</ul>
+<p class="cite">Toepassing van de bronnen hierboven</p>
+</article>
+
+<div class="mq" id="mq2"></div>
+
+<details>
+<summary>Verdieping: figuur en grond zijn niet alleen "onderaan" in het brein</summary>
+<div>
+<p>Lang werd gedacht dat het brein eerst figuur en grond scheidt en daarna pas herkent wat iets is. Wagemans en collega's beschrijven onderzoek van onder anderen Mary Peterson waaruit blijkt dat herkenning ook meespeelt: een vlak met de vorm van een bekend voorwerp wordt eerder figuur.</p>
+<p>Ook <b>symmetrie</b> en <b>bolheid</b> wegen niet altijd even zwaar; ze werken samen met andere aanwijzingen zoals kleurcontrast en diepte. De klassieke Gestaltregels beschrijven dus neigingen, geen wetten die altijd winnen.</p>
+<p class="cite">Wagemans e.a. (2012)</p>
+</div>
+</details>
+
+<details>
+<summary>Alle bronnen</summary>
+<div><ul class="src">
+<li>Oklahoma State University 4-H. <a href="https://4h.okstate.edu/projects/design-and-construction/site-files/files/project-guide-sheets/elements-and-principles-of-design/elements-principles-of-design-pulling-it-together.pdf" target="_blank" rel="noopener">Elements and principles of design: pulling it together</a>.</li>
+<li>Roueche, J. &amp; Shirley, L. (2010). <a href="https://extension.usu.edu/research/elements-of-design" target="_blank" rel="noopener">Elements of Design</a>. Utah State University Extension.</li>
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Figure%E2%80%93ground_(perception)" target="_blank" rel="noopener">Figure–ground (perception)</a>.</li>
+<li>Wagemans, J., Elder, J.H., Kubovy, M., Palmer, S.E., Peterson, M.A., Singh, M. &amp; von der Heydt, R. (2012). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144" target="_blank" rel="noopener">A century of Gestalt psychology in visual perception I: perceptual grouping and figure-ground organization</a>. Psychological Bulletin 138(6), 1172-1217.</li>
+<li>Dans Le Gris. <a href="https://www.youtube.com/watch?v=xiQsS-dsc_g" target="_blank" rel="noopener">What is Negative Space? Why It Matters in Art, Design, and Photography</a> (video).</li>
+</ul></div>
+</details>
+
+<div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</section>
+<!-- ================= DEEL 2 TOETS ================= -->
+<section class="part" id="p2">
+<section id="g1">
+<div class="head"><h2>Vorm en leegte</h2><span class="step" id="s1"></span></div>
+<p id="q1" style="font-size:19px;margin:0 0 10px"></p>
+<div id="gb"></div>
+<div class="res" id="r1" hidden></div>
+</section>
+<section id="g2" hidden>
+<div class="head"><h2>Begripsvragen</h2><span class="step" id="s2"></span></div>
+<div id="qa"></div>
+</section>
+</section>
+<p class="foot">Tekeningen in deze les zijn schematisch. Links openen de bron in een nieuw venster.</p>
+</div></main>
+
+<script>
+{
+const LES='EP2';
+const $=id=>document.getElementById(id);
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+
+/* ---------- tabs ---------- */
+function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+i).classList.toggle('on',i==n);$('t'+i).setAttribute('aria-selected',i==n)});scrollTo({top:0})}
+$('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
+
+/* ---------- vraag-component (zelfde als K6) ---------- */
+function quiz(el,q,onDone){
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  const bs=el.querySelectorAll('.opts button');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i==q.a;
+    bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
+    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const fb=el.querySelector('.fb');
+    fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
+    fb.hidden=false;if(onDone)onDone(ok,fb);
+  });
+}
+
+/* ---------- kleurrekenen ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const gam=c=>{c=Math.max(0,Math.min(1,c));return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab(rgb){
+  const [r,g,b]=rgb.map(lin);
+  let x=(.4124*r+.3576*g+.1805*b)/.95047,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  x=f(x);y=f(y);z=f(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function fromLab([L,a,b]){
+  const fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200,ft=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);
+  const x=ft(fx)*.95047,y=ft(fy),z=ft(fz)*1.08883;
+  return [3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(gam);
+}
+const lch=(L,C,h)=>fromLab([L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)]);
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const Y=rgb=>{const [r,g,b]=rgb.map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0),f(8),f(4)].map(v=>v*255)}
+const css=a=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`;
+const grey=rgb=>{const v=gam(Y(rgb)/100);return [v,v,v]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---------- kaartspel: tikken of vegen ---------- */
+function cards(el,items,labels,onDone){
+  let i=0,good=0;
+  function show(){
+    const it=items[i];
+    el.innerHTML=`<p class="step" style="margin:0 0 8px">Kaart ${i+1} van ${items.length} · veeg naar links of rechts, of tik</p><div class="card" id="cd">${it.t}</div><div class="three">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><div class="res" id="cr" hidden></div>`;
+    const cd=el.querySelector('#cd');let x0=null;
+    cd.onpointerdown=e=>{x0=e.clientX};
+    cd.onpointermove=e=>{if(x0!==null)cd.style.transform=`translateX(${(e.clientX-x0)/3}px) rotate(${(e.clientX-x0)/40}deg)`};
+    cd.onpointerup=cd.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;cd.style.transform='';if(Math.abs(dx)>70)pick(dx<0?0:labels.length-1)};
+    el.querySelectorAll('.three button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  }
+  function pick(k){
+    const it=items[i],ok=k==it.a;if(ok)good++;
+    el.querySelectorAll('.three button').forEach((b,j)=>{b.disabled=true;b.style.opacity=1;if(j==it.a)b.classList.add('on')});
+    const r=el.querySelector('#cr');
+    r.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Het is: '+labels[it.a].toLowerCase()}</b><p>${it.e}</p><div class="row" style="margin-top:10px"><button class="go" id="cn">${i<items.length-1?'Volgende kaart':'Verder'}</button></div>`;
+    r.hidden=false;
+    el.querySelector('#cn').onclick=()=>{if(i<items.length-1){i++;show()}else onDone(good,items.length)};
+  }
+  show();
+}
+
+/* ---------- begripsvragen en eindscherm ---------- */
+let iq=0,score=0,order=[],seen=new Set();
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+function loadQ(){
+  const qi=order[iq],again=seen.has(qi);seen.add(qi);
+  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
+  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
+    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+    const last=iq>=order.length-1;
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
+  });
+}
+function end(){
+  $('s2').textContent='Klaar';
+  tell({type:'learned',firstTry:score,total:Q.length});
+  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
+  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);
+}
+
+/* ---------- spelmotor voor de basisdomeinen (EP, OT, MR) ----------
+   Elke ronde heeft een type t:
+   opts  : vis (svg/html) + knoppen o[], juiste index a
+   ab    : twee figuren A en B (svg-strings), ans 'a'|'b'|'n', optioneel n (label derde knop)
+   slide : draw(v) geeft svg, min,max,step,start, target, tol, unit, fmt(v)
+   tap   : svg met elementen data-o="id", ok = id of [ids]
+   order : items[] in juiste volgorde; worden geschud getoond, tik in volgorde
+   Alle rondes hebben q (vraag) en why (uitleg). */
+let GR=[],gi=0,ggood=0;
+function game(R){GR=R;gi=0;ggood=0;gload()}
+function gload(){
+  const r=GR[gi];
+  $('s1').textContent=`Ronde ${gi+1} van ${GR.length}`;
+  $('q1').innerHTML=r.q;$('r1').hidden=true;
+  const b=$('gb');b.innerHTML='';
+  GT[r.t||'opts'](b,r,gdone);
+}
+function gdone(ok,extra){
+  const r=GR[gi];if(ok)ggood++;
+  $('r1').innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Net niet'}</b>${extra||''}<p>${r.why}</p><div class="row" style="margin-top:10px"><button class="go" id="n1">${gi<GR.length-1?'Volgende ronde':'Naar de begripsvragen'}</button></div>`;
+  $('r1').hidden=false;
+  $('n1').onclick=()=>{if(gi<GR.length-1){gi++;gload();scrollTo({top:0})}else startQ()};
+}
+function lock(bs,right,picked){bs.forEach((y,j)=>{y.disabled=true;y.style.opacity=1;if(j==right)y.classList.add('right');else if(y==picked)y.classList.add('wrong')})}
+const GT={
+  opts(b,r,cb){
+    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${r.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div>`;
+    const bs=[...b.querySelectorAll('.opts button')];
+    bs.forEach(x=>x.onclick=()=>{lock(bs,r.a,x);cb(+x.dataset.i==r.a)});
+  },
+  ab(b,r,cb){
+    const sw=Math.random()<.5,A=sw?r.B:r.A,B=sw?r.A:r.B,right=r.ans=='n'?'n':((r.ans=='a')!=sw?'a':'b');
+    const ks=[['a','A'],['b','B']];if(r.n)ks.push(['n',r.n]);
+    b.innerHTML=`<div class="ab"><figure>${A}<figcaption>A</figcaption></figure><figure>${B}<figcaption>B</figcaption></figure></div><div class="opts three">${ks.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')}</div>`;
+    const bs=[...b.querySelectorAll('.opts button')];
+    bs.forEach(x=>x.onclick=()=>{lock(bs,ks.findIndex(k=>k[0]==right),x);cb(x.dataset.k==right)});
+  },
+  slide(b,r,cb){
+    const f=r.fmt||(v=>v+' '+(r.unit||''));
+    b.innerHTML=`<div class="fig" id="sv">${r.draw(r.start)}</div><p class="val" id="sval">${f(r.start)}</p><input type="range" id="sr" min="${r.min}" max="${r.max}" step="${r.step}" value="${r.start}" aria-label="schuif"><div class="row" style="justify-content:flex-end"><button class="go" id="sok">Kies deze waarde</button></div>`;
+    const s=$('sr');
+    s.oninput=()=>{const v=+s.value;$('sv').innerHTML=r.draw(v);$('sval').textContent=f(v)};
+    $('sok').onclick=()=>{const v=+s.value,ok=Math.abs(v-r.target)<=r.tol;s.disabled=true;$('sok').disabled=true;
+      $('sv').innerHTML=r.draw(v,r.target);
+      cb(ok,`<p>Jouw keuze: <b>${f(v)}</b> · richtwaarde: <b>${r.show||f(r.target)}</b></p>`)};
+  },
+  tap(b,r,cb){
+    b.innerHTML=`<div class="fig tapfig">${r.svg}</div>`;
+    const ok=[].concat(r.ok),els=[...b.querySelectorAll('[data-o]')];let done=false;
+    els.forEach(e=>{e.style.cursor='pointer';e.onclick=()=>{if(done)return;done=true;
+      const good=ok.includes(e.dataset.o);
+      els.forEach(x=>{if(ok.includes(x.dataset.o))x.classList.add('isok');else if(x==e)x.classList.add('isno')});
+      cb(good)}});
+  },
+  order(b,r,cb){
+    const idx=shuf(r.items.map((_,i)=>i));let seq=[];
+    b.innerHTML=`<p class="sub" style="margin:0 0 8px">Tik de stappen aan in de goede volgorde. Tik nog een keer om terug te nemen.</p><div class="opts" id="ol">${idx.map(i=>`<button data-i="${i}"><span class="num"></span>${r.items[i]}</button>`).join('')}</div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="go" id="ook" disabled>Controleer</button></div>`;
+    const bs=[...b.querySelectorAll('#ol button')];
+    const paint=()=>{bs.forEach(x=>{const p=seq.indexOf(+x.dataset.i);x.querySelector('.num').textContent=p<0?'':(p+1)+'.';x.classList.toggle('on2',p>=0)});$('ook').disabled=seq.length<r.items.length};
+    bs.forEach(x=>x.onclick=()=>{const i=+x.dataset.i,p=seq.indexOf(i);if(p<0)seq.push(i);else seq.splice(p,1);paint()});
+    $('ook').onclick=()=>{bs.forEach(x=>x.disabled=true);$('ook').disabled=true;
+      const good=seq.every((v,k)=>v==k);
+      bs.forEach(x=>{const i=+x.dataset.i;x.style.opacity=1;x.classList.add(seq.indexOf(i)==i?'right':'wrong')});
+      cb(good,good?'':`<p>De goede volgorde:</p><ol>${r.items.map(t=>`<li>${t}</li>`).join('')}</ol>`)};
+  }
+};
+
+/* ================= les EP2 ================= */
+const INK='#3b3a36',W='#efe9df',WD='#d9cfbf',WOOD='#8a7259',SAGE='#7f9283';
+const kidney=`<path d="M40 70C30 30 90 20 120 40S170 30 175 70 140 120 100 105 50 110 40 70Z" fill="${WOOD}"/>`;
+const blob2=`<path d="M60 30C110 10 170 40 160 80S120 140 80 125 20 50 60 30Z" fill="${SAGE}"/>`;
+const svg=(vb,s)=>`<svg viewBox="${vb}">${s}</svg>`;
+$('d2a').innerHTML=`<rect x="40" y="55" width="110" height="70" fill="${SAGE}"/><g transform="translate(230 30)"><path d="M0 40L40 10H140L100 40Z" fill="#a9b8ac"/><path d="M100 40L140 10V70L100 100Z" fill="#5f7364"/><rect x="0" y="40" width="100" height="60" fill="${SAGE}"/></g>`;
+$('d2b').innerHTML=`<rect x="20" y="30" width="70" height="80" fill="${SAGE}"/><circle cx="140" cy="70" r="40" fill="${WOOD}"/><g transform="translate(200 0)">${kidney}</g><g transform="translate(300 0) scale(.6)">${blob2}</g>`;
+function plan(items){let s=`<rect x="5" y="5" width="190" height="150" fill="${W}" stroke="${INK}" stroke-width="4"/>`;items.forEach(r=>s+=`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="4" fill="${WOOD}"/>`);return s}
+const full=[[12,12,80,30],[100,12,90,30],[12,60,40,80],[70,60,60,40],[140,60,50,85],[65,115,60,32]],airy=[[12,12,90,30],[80,80,60,40],[160,100,30,45]];
+$('d2c').innerHTML=plan(full);$('d2d').innerHTML=plan(airy);
+const rubin=`<rect x="100" y="10" width="200" height="180" fill="${INK}"/><path d="M160 10C150 40 175 55 168 75S140 95 165 112 150 150 160 190H240C250 150 235 130 235 112S260 95 232 75 250 40 240 10Z" fill="${W}"/>`;
+$('d2e').innerHTML=rubin;
+
+quiz($('mq1'),{lab:'Even testen',
+  q:'Een ronde eettafel: geometrisch of organisch?',
+  o:['Geometrisch','Organisch','Allebei'],a:0,
+  w:[,'Een cirkel is rond maar regelmatig, en dus geometrisch.','Een cirkel is regelmatig: geometrisch.'],
+  e:'Organisch gaat over onregelmatige, vrije vormen. Een cirkel teken je met een passer: geometrisch.'});
+
+quiz($('mq2'),{lab:'Even testen',
+  q:'Welk gebied ziet het oog het eerst als figuur?',
+  o:['Een klein vlak dat door een groter vlak omsloten wordt','Het grootste vlak in beeld','Het vlak aan de rand van het beeld'],a:0,
+  w:[,'Het grotere vlak wordt juist eerder grond.','Randvlakken lopen meestal door als achtergrond.'],
+  e:'Klein, omsloten, bol en symmetrisch: dat zijn de klassieke kenmerken van figuur.'});
+
+const shapeCard=s=>svg('0 0 200 150',`<rect width="200" height="150" fill="${W}"/>${s}`);
+const sofa=legs=>svg('0 0 200 130',`<rect width="200" height="130" fill="${W}"/><rect x="0" y="118" width="200" height="12" fill="${WD}"/>${legs?`<rect x="30" y="50" width="140" height="45" rx="8" fill="${SAGE}"/><rect x="40" y="95" width="6" height="23" fill="${INK}"/><rect x="154" y="95" width="6" height="23" fill="${INK}"/>`:`<rect x="30" y="50" width="140" height="68" rx="8" fill="${SAGE}"/>`}`);
+const ROUNDS=[
+ {t:'opts',q:'Geometrisch of organisch?',vis:shapeCard(`<g transform="translate(5 10)">${kidney}</g>`),o:['Geometrisch','Organisch'],a:1,
+  why:'Een niervorm is vrij en onregelmatig: organisch.'},
+ {t:'opts',q:'Geometrisch of organisch?',vis:shapeCard(`<ellipse cx="100" cy="75" rx="70" ry="45" fill="${WOOD}"/>`),o:['Geometrisch','Organisch'],a:0,
+  why:'Een ovaal is rond maar regelmatig: je kunt hem exact construeren. Geometrisch.'},
+ {t:'opts',q:'Een vloerkleed, recht van bovenaf gezien. Vlak of volume?',vis:shapeCard(`<rect x="30" y="30" width="140" height="90" fill="#c9a98a"/>`),o:['Vlak','Volume'],a:0,
+  why:'Van bovenaf heeft een kleed vrijwel geen diepte: een vlak (shape).'},
+ {t:'ab',q:'In welke kamer is meer negatieve ruimte?',A:svg('0 0 200 160',plan(airy)),B:svg('0 0 200 160',plan(full)),ans:'a',n:'Evenveel',
+  why:'Negatieve ruimte is de lege ruimte tussen en rond de voorwerpen. In deze kamer is minder vloer bezet.'},
+ {t:'ab',q:'Bij welke bank zie je meer vloer, en dus meer negatieve ruimte?',A:sofa(true),B:sofa(false),ans:'a',n:'Geen verschil',
+  why:'Een bank op poten laat de vloer eronder zien. Dat is zichtbare negatieve ruimte.'},
+ {t:'opts',q:'Een klein schilderij in het midden van een grote lege wand. Wat is hier figuur?',vis:svg('0 0 400 220',`<rect width="400" height="220" fill="${W}"/><rect x="170" y="70" width="60" height="70" fill="${WOOD}" stroke="${INK}" stroke-width="3"/><rect x="0" y="200" width="400" height="20" fill="${WD}"/>`),o:['Het schilderij','De wand','Beide even sterk'],a:0,
+  why:'Het schilderij is klein en omsloten door de wand. Beide kenmerken maken het tot figuur, de wand wordt grond.'}
+];
+
+const Q=[
+ {q:'Wat is het verschil tussen een vlak (shape) en een volume (form)?',
+  o:['Een vlak is plat, een volume heeft ook diepte','Een vlak is altijd rechthoekig','Een volume is altijd rond'],a:0,
+  w:[,'Een vlak kan elke omtrek hebben.','Een volume kan elke vorm hebben.'],
+  e:'Vlak: twee dimensies. Volume: lengte, breedte en diepte.'},
+ {q:'Waarom is een cirkel een geometrische vorm?',
+  o:['Omdat hij regelmatig is en exact te construeren','Omdat hij rond is','Omdat hij in de natuur voorkomt'],a:0,
+  w:[,'Rond zegt niets: ook organische vormen kunnen rond zijn.','Dat zou eerder bij organisch passen.'],
+  e:'Geometrisch betekent regelmatig, met liniaal en passer te tekenen.'},
+ {q:'Wat is negatieve ruimte in een kamer?',
+  o:['De lege ruimte tussen en rond de voorwerpen','Ruimte met donkere kleuren','Een kamer zonder ramen'],a:0,
+  w:[,'Het gaat om leeg tegenover gevuld, niet om kleur.','Daar gaat het niet om.'],
+  e:'Positieve ruimte is gevuld, negatieve ruimte blijft leeg. Beide zijn ontwerp.'},
+ {q:'Welke vier eigenschappen maken een vlak volgens het Gestaltonderzoek eerder tot figuur?',
+  o:['Klein, omsloten, bol en symmetrisch','Groot, open, hol en asymmetrisch','Donker, glanzend, hoog en breed'],a:0,
+  w:[,'Dat zijn juist eigenschappen van grond.','Kleur en glans spelen mee, maar dit zijn niet de klassieke vier.'],
+  e:'Wagemans e.a. (2012) noemen klein gebied, omslotenheid, bolheid en symmetrie.'},
+ {q:'Wat liet Edgar Rubin zien met zijn vaas-gezichtenplaatje?',
+  o:['Dat figuur en grond kunnen omslaan','Dat mensen vazen mooier vinden dan gezichten','Dat zwart altijd figuur is'],a:0,
+  w:[,'Het ging niet om voorkeur.','Je kunt de witte vaas of de zwarte gezichten als figuur zien.'],
+  e:'Je ziet de vaas of de gezichten, nooit beide tegelijk. Wat figuur is, wisselt.'},
+ {q:'Je wilt dat een bijzondere stoel opvalt. Wat helpt volgens deze les?',
+  o:['Lege ruimte eromheen laten','Hem tussen andere stoelen zetten','Hem tegen een drukke wand zetten'],a:0,
+  w:[,'Dan wordt hij deel van een groep.','Een drukke achtergrond concurreert met de stoel.'],
+  e:'Met lucht eromheen is de stoel klein en omsloten: figuur.'}
+];
+const TIP='Onthoud: wat leeg blijft is ook ontwerp. Klein en omsloten wordt figuur.';
+const SUMMARY=()=>`In het spel had je <b>${ggood} van ${GR.length}</b> goed.`;
+const RESET=()=>game(ROUNDS);
+game(ROUNDS);
+}
+</script>
+</body>
+</html>
