@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les OT3: Plattegrond, doorsnede en aanzicht</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5C6F62">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="Les uit een leerapp over interieurontwerp: tekeningen lezen. Orthogonale projectie, de plattegrond als horizontale doorsnede op ongeveer 1,2 meter hoogte, de verticale doorsnede, het (wand)aanzicht, gestippelde lijnen voor wat boven de snede ligt, en hoe je de drie tekeningen samen leest, met bronnen. Toets Welke tekening? voor de tablet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -547,5 +555,6 @@ const RESET=()=>game(ROUNDS);
 game(ROUNDS);
 }
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>

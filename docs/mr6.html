@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les MR6: Ruimtevorm en beleving</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5C6F62">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="Les uit een leerapp over interieurontwerp: ruimtevorm en beleving. Kathedraaleffect (Meyers-Levy en Zhu 2007, plafond 2,4 vs 3 m, abstract vs concreet denken), voorkeur plafondhoogte (Baird 1978), hoge plafonds mooier (Vartanian 2015), ronde vormen vaker mooi gevonden (Vartanian 2013 PNAS, 18 deelnemers, geen effect op willen binnengaan), licht plafond lijkt hoger (Oberfeld 2010), met bronnen en label beperkt onderzoek. Toets Welke kamer met A/B-keuzes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -530,5 +538,6 @@ const RESET=()=>game(ROUNDS);
 game(ROUNDS);
 }
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>

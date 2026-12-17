@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les ST9: De grote tijdlijn</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5C6F62">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="Les uit een leerapp over interieurontwerp: herhaling stijlgeschiedenis. Tijdlijn van renaissance, barok, rococo, neoclassicisme, biedermeier, neostijlen, Thonet, Arts and Crafts, art nouveau, Wiener Werkstätte, De Stijl, Bauhaus, art deco, midcentury, Scandinavisch design, postmodernisme en Memphis. Overzichtstabel met kenmerken. Spellen: Op volgorde (beelden), Welke stijl (beeld), Kenmerk bij stijl (kaarten). Beelden uit open collecties van het Metropolitan Museum, Cleveland Museum of Art en Art Institute of Chicago. Gemaakt voor de tablet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -490,5 +498,6 @@ const TIP='Onthoud de grote lijn: renaissance, barok, rococo, neoclassicisme, 19
 runGames();
 }
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>
