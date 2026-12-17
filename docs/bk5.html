@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les BK5: Frisse lucht: CO₂, vocht, koken en planten</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5C6F62">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="Les uit een leerapp over interieurontwerp: binnenluchtkwaliteit in woningen. CO₂ als maat voor ventilatie en de onzekere effecten boven 1000 ppm, relatieve luchtvochtigheid 40-60% en schimmel vanaf 75-80%, stikstofdioxide van gaskoken en de afzuigkap (Knibbs 2018), kamerplanten zuiveren de lucht niet merkbaar (Cummings en Waring 2019). Toets: schuiven en kaarten vegen. Gemaakt voor bediening op een tablet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -585,5 +593,6 @@ const RESET=()=>{startGame()};
 startGame();
 }
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>

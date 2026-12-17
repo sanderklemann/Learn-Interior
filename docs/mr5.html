@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les MR5: Prospect, schuilplek en natuur</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5C6F62">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="Les uit een leerapp over interieurontwerp: prospect-refuge-theorie (Appleton 1975), overzicht en beschutting, meta-analyse Dosen en Ostwald 2016 (36 steunende, 34 neutrale, 12 tegengestelde bevindingen, inconsistent bewijs), biofilie en planten binnenshuis (review Grinde en Patil 2009: gemengde resultaten, korte studies, publicatiebias), uitzicht op natuur, met bronnen en labels niet beslecht en beperkt onderzoek. Toets Waar ga je zitten met aantikken.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -532,5 +540,6 @@ const RESET=()=>game(ROUNDS);
 game(ROUNDS);
 }
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>

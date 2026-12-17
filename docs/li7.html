@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les LI7: Licht, dag-nachtritme en slaap</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5C6F62">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="Les uit een leerapp over interieurontwerp: licht en het dag-nachtritme. Melanopsine en ipRGC-cellen in het oog, melatonine-onderdrukking door kamerlicht in de avond (Gooley 2011), de consensusrichtwaarden voor melanopische EDI overdag, &#x27;s avonds en &#x27;s nachts (Brown 2022), en wat nog niet beslecht is. Theorie met bronnen en labels, daarna de spellen Klopt dit (kaarten vegen) en Lichtstand kiezen. Gemaakt voor de tablet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -524,5 +532,6 @@ const TIP='Onthoud: dag licht, avond warm en laag, nacht donker. Het effect op m
 runGames();
 }
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>
