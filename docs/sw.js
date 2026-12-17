@@ -1,5 +1,5 @@
 // Gemaakt door tools/pwa.py, niet met de hand aanpassen
-const V='li-12af5dd231';
+const V='li-fcaf43e236';
 const PRE=["./", "bk1.html", "bk2.html", "bk3.html", "bk4.html", "bk5.html", "bw1.html", "bw2.html", "bw3.html", "bw4.html", "bw5.html", "ep1.html", "ep2.html", "ep3.html", "ep4.html", "ep5.html", "ep6.html", "ep7.html", "ep8.html", "index.html", "k1.html", "k10.html", "k11.html", "k2.html", "k3.html", "k4.html", "k5.html", "k6.html", "k7.html", "k8.html", "k9.html", "li1.html", "li2.html", "li3.html", "li4.html", "li5.html", "li6.html", "li7.html", "li8.html", "ma1.html", "ma2.html", "ma3.html", "ma4.html", "ma5.html", "ma6.html", "ma7.html", "ma8.html", "mr1.html", "mr2.html", "mr3.html", "mr4.html", "mr5.html", "mr6.html", "naslag.html", "ot1.html", "ot2.html", "ot3.html", "ot4.html", "ot5.html", "ot6.html", "rp1.html", "rp2.html", "rp3.html", "rp4.html", "rp5.html", "rp6.html", "rp7.html", "st1.html", "st2.html", "st3.html", "st4.html", "st5.html", "st6.html", "st7.html", "st8.html", "st9.html", "manifest.webmanifest", "apple-touch-icon.png", "favicon-32.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "icon-maskable.svg", "icon.svg"];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(V).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()));
