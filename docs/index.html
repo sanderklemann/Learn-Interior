@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interieur leren</title>
+<title>Learn Interior</title>
+<meta name="apple-mobile-web-app-title" content="Learn Interior">
+<meta name="application-name" content="Learn Interior">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -98,7 +100,7 @@ td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
 
 <section class="view show" id="vHome">
 <div class="top">
-<div style="display:flex;gap:16px;align-items:center"><svg width="56" height="56" viewBox="0 0 60 60" aria-hidden="true" style="flex:none"><rect width="60" height="60" rx="14" fill="#5C6F62"/><path d="M16 44V16h28v28H31" fill="none" stroke="#F8F7F4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 44a13 13 0 0 0-13-13" fill="none" stroke="#F8F7F4" stroke-width="2.5" stroke-linecap="round"/><path d="M18 44h0" stroke="#F8F7F4" stroke-width="2.5" stroke-linecap="round"/><circle cx="37" cy="23" r="2.6" fill="#C86D51"/></svg><div><p class="sub" style="margin:0">Interieurontwerp</p><h1>Interieur leren</h1></div></div>
+<div style="display:flex;gap:16px;align-items:center"><svg width="56" height="56" viewBox="0 0 60 60" aria-hidden="true" style="flex:none"><rect width="60" height="60" rx="14" fill="#5C6F62"/><path d="M16 44V16h28v28H31" fill="none" stroke="#F8F7F4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 44a13 13 0 0 0-13-13" fill="none" stroke="#F8F7F4" stroke-width="2.5" stroke-linecap="round"/><path d="M18 44h0" stroke="#F8F7F4" stroke-width="2.5" stroke-linecap="round"/><circle cx="37" cy="23" r="2.6" fill="#C86D51"/></svg><div><p class="sub" style="margin:0">Interieurontwerp</p><h1>Learn Interior</h1></div></div>
 </div>
 <div class="hero">
 <div class="left">
@@ -144,7 +146,7 @@ td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
 <script>
 {
 const $=id=>document.getElementById(id);
-const DAY=864e5,IV=[1,3,7,21,60,150],MAXR=15;
+const DAY=864e5,WAIT=7,MAXR=15; /* elke vraag komt één keer terug, WAIT dagen na de les */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
 /* ---------- domeinen (lessen en vragen komen uit tools/maak_app.py) ---------- */
@@ -1454,24 +1456,26 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY)+S.off;
 
-function addItems(k,day){(Q[k]||[]).forEach(x=>{if(!S.items[x.id])S.items[x.id]={les:k,box:0,due:day+1,ok:[],learned:day}})}
+function addItems(k,day){(Q[k]||[]).forEach(x=>{if(!S.items[x.id])S.items[x.id]={les:k,due:day+WAIT,ok:[],learned:day}})}
 function level(k){
   const l=S.les[k]||{};
   if(l.learned==null)return l.seen?'g':'';
   const its=(Q[k]||[]).map(x=>S.items[x.id]).filter(Boolean);
   if(l.forceB)return 'b';
-  if(its.length&&its.every(it=>it.ok.length>=3&&Math.max(...it.ok)>=l.learned+21))return 'b';
+  /* beheerst: alle vragen van de les herhaald en minstens 80% goed */
+  if(its.length&&its.every(it=>it.done)&&its.filter(it=>it.ok.length).length>=0.8*its.length)return 'b';
   return 'l';
 }
 const LV={'':'Niet begonnen',g:'Gezien',l:'Geleerd',b:'Beheerst'};
 const isL=v=>v==='l'||v==='b';
 function domLevel(id){
   const lv=LL[id].map(([k])=>level(k));
-  return {learned:lv.every(isL),allB:lv.every(v=>v==='b'),lv};
+  const rev=LL[id].every(([k])=>isL(level(k))&&(Q[k]||[]).every(x=>S.items[x.id]&&S.items[x.id].done));
+  return {learned:lv.every(isL),rev,lv};
 }
 const open=d=>d.req.every(r=>domLevel(r).learned);
 const recDom=()=>{const r=ROUTE.map(id=>D.find(d=>d.id===id)).find(d=>open(d)&&!domLevel(d.id).learned);return r?r.id:null};
-function dueList(){const t=today();return Object.entries(S.items).filter(([,it])=>it.due<=t).sort((a,b)=>a[1].due-b[1].due)}
+function dueList(){const t=today();return Object.entries(S.items).filter(([,it])=>!it.done&&it.due<=t).sort((a,b)=>a[1].due-b[1].due)}
 
 const C=[
  ['K1','Kleur zit in de waarnemer','Licht zelf heeft geen kleur. Kleur ontstaat in oog en brein, via drie soorten kegeltjes die licht van ongeveer 400 tot 700 nanometer opvangen.',''],
@@ -1514,20 +1518,31 @@ function renderHome(){
   const t=today();
   const due=dueList(),k=Math.min(due.length,MAXR);
   $('dueN').textContent=k;
-  const later=Object.values(S.items).filter(it=>it.due>t).map(it=>it.due);
-  $('dueTxt').textContent=due.length?`Vragen uit ${new Set(due.slice(0,MAXR).map(([,it])=>it.les)).size} lessen, door elkaar.${due.length>MAXR?` Daarna nog ${due.length-MAXR}.`:''}`:later.length?'Niets te herhalen. Nieuwe vragen verschijnen hier vanzelf.':'Nog niets. Na een les komen de vragen hier terug, met steeds langere tussenpozen.';
+  const later=Object.values(S.items).filter(it=>!it.done&&it.due>t).map(it=>it.due);
+  $('dueTxt').textContent=due.length?`Vragen uit ${new Set(due.slice(0,MAXR).map(([,it])=>it.les)).size} lessen, door elkaar.${due.length>MAXR?` Daarna nog ${due.length-MAXR}.`:''}`:later.length?'Niets te herhalen. Nieuwe vragen verschijnen hier vanzelf.':'Nog niets. Na een les komen de vragen hier terug, een week later, elke vraag één keer.';
   $('startRev').disabled=!due.length;renderCard();
   {const nx=nextLes();
    if(!nx){$('nxtK').textContent='Alles geleerd';$('nxtT').textContent='Alle open lessen zijn geleerd';$('nxtS').textContent='Herhaal om lessen te beheersen.';$('nxtB').hidden=true}
    else{const [id,i]=nx,[k,n]=LL[id][i],v=level(k);$('nxtK').textContent=`Verder leren · ${domName(id)} · les ${k}`;$('nxtT').textContent=n;$('nxtS').textContent=v==='g'?'Theorie gezien, de toets staat nog open.':'Theorie en toets, ongeveer 15 minuten.';$('nxtB').hidden=false;$('nxtB').textContent=v==='g'?'Ga verder':'Open les';$('nxtB').onclick=()=>{curDom=id;openLes(k)}}}
   {const lv=ALL.map(([k])=>level(k)),its=Object.values(S.items),n=ALL.length;
-   const rows=[['Gezien',lv.filter(v=>v).length,n,'var(--half)'],['Geleerd',lv.filter(isL).length,n,'var(--acc)'],['Beheerst',lv.filter(v=>v==='b').length,n,'var(--ok)'],['Vragen 3× goed herhaald',its.filter(it=>it.ok.length>=3).length,its.length,'var(--ok)']];
+   const rows=[['Gezien',lv.filter(v=>v).length,n,'var(--half)'],['Geleerd',lv.filter(isL).length,n,'var(--acc)'],['Beheerst',lv.filter(v=>v==='b').length,n,'var(--ok)'],['Begrippen geleerd',its.filter(it=>it.ok.length).length,its.length,'var(--ok)']];
    const dp=D.map(d=>{const l=domLevel(d.id).lv,m=l.length;return {g:l.filter(isL).length/m,b:l.filter(v=>v==='b').length/m}});
    const pct=Math.round(100*dp.reduce((t,x)=>t+x.g,0)/D.length);
    const whole=`<div class="all"><div class="bl"><span>Hele opleiding, ${D.length} domeinen</span><b>${pct}% geleerd</b></div><div class="dsegs">${D.map((d,i)=>`<span title="${esc(d.n)}"><i style="width:${100*dp[i].g}%"></i><u style="width:${100*dp[i].b}%"></u></span>`).join('')}</div></div>`;
    $('tot').innerHTML=whole+`<p class="sub" style="margin:16px 0 6px">Alle lessen, ${n} in totaal</p>`+rows.map(([t,v,m,c])=>`<div class="bar"><div class="bl"><span>${t}</span><b>${v} van ${m}</b></div><div class="bt"><i style="width:${m?100*v/m:0}%;background:${c}"></i></div></div>`).join('');}
-  const M=[['Eerste les geleerd',Object.values(S.les).some(l=>l.learned!=null)],['Eerste les beheerst',ALL.some(([k])=>level(k)==='b')],['Eerste domein geleerd',D.some(d=>domLevel(d.id).learned)],...D.filter(d=>S.domB[d.id]).map(d=>['Domein '+d.n+' beheerst',true])];
-  $('mile').innerHTML=M.map(([m,g])=>`<span class="${g?'got':''}">${g?'✓ ':''}${esc(m)}</span>`).join('');
+  /* mijlpalen: per reeks de gehaalde plus de eerstvolgende; geen tijd of reeksen van dagen */
+  {const nL=ALL.filter(([k])=>isL(level(k))).length,nT=ALL.length,nQ=Object.values(Q).flat().length,
+     nB=Object.values(S.items).filter(it=>it.ok.length).length;
+   const reeks=(stappen,v,txt)=>{const r=[];for(const s of stappen){r.push([txt(s),v>=s]);if(v<s)break}return r};
+   const M=[
+     ...reeks([1,5,10,25,50],nL,s=>s===1?'Eerste toets gehaald':s+' toetsen gehaald'),
+     ...reeks([25,50,75,100],Math.floor(100*nL/nT),p=>p+'% van alle lessen geleerd'),
+     ...reeks([10,50,100,200,nQ],nB,s=>s===nQ?'Alle '+nQ+' begrippen geleerd':s+' begrippen geleerd'),
+     ['Eerste les beheerst',ALL.some(([k])=>level(k)==='b')],
+     ['Eerste domein geleerd',D.some(d=>domLevel(d.id).learned)],
+     ...D.filter(d=>S.domB[d.id]).map(d=>['Domein '+d.n+' beheerst',true])];
+   $('mile').innerHTML=M.map(([m,g])=>`<span class="${g?'got':''}">${g?'✓ ':''}${esc(m)}</span>`).join('')+
+     '<p class="note" style="margin:6px 0 0;width:100%">Een toets is gehaald als je de les hebt afgerond. Een begrip is geleerd als je de vraag erover in de herhaling goed hebt.</p>';}
   const rec=recDom();
   $('map').innerHTML=D.map(d=>{
     const o=open(d),dl=domLevel(d.id),n=dl.lv.length;
@@ -1549,14 +1564,14 @@ function renderDom(){
     return `<button class="les ${v} ${unlocked?'':'lockd'}" data-k="${k}" ${unlocked?'':'disabled'}><span class="k">${k}</span><span><b>${esc(nm)}</b><span class="sub" style="font-size:14px">${unlocked?'Theorie en toets':'Gaat open na '+L[i-1][0]}</span></span><span class="lv">${LV[v]}${v==='l'?'<br>'+beh(k):''}</span></button>`;
   }).join('');
   if(EXTRA[id])html+=EXTRA[id].map(([f,t,s])=>`<button class="les" data-f="${f}"><span class="k">≡</span><span><b>${esc(t)}</b><span class="sub" style="font-size:14px">${esc(s)}</span></span><span class="lv"></span></button>`).join('');
-  const canRound=dl.allB&&!S.domB[id];
-  html+=`<div class="qcard"><h3>Domeinronde ${esc(domName(id))}</h3><p class="sub">Een gemengde ronde met vragen uit alle lessen. Bij 80% of meer goed is het domein beheerst. Gaat open als alle ${n} lessen beheerst zijn.</p><div class="row"><button class="go" id="domRound" ${canRound?'':'disabled'}>${S.domB[id]?'Domein beheerst':'Start domeinronde'}</button></div></div>`;
+  const canRound=dl.rev&&!S.domB[id];
+  html+=`<div class="qcard"><h3>Domeinronde ${esc(domName(id))}</h3><p class="sub">Een gemengde ronde met vragen uit alle lessen. Bij 80% of meer goed is het domein beheerst. Gaat open als alle ${n} lessen geleerd en herhaald zijn.</p><div class="row"><button class="go" id="domRound" ${canRound?'':'disabled'}>${S.domB[id]?'Domein beheerst':'Start domeinronde'}</button></div></div>`;
   $('path').innerHTML=html;
   document.querySelectorAll('.les[data-k]').forEach(b=>{if(!b.disabled)b.onclick=()=>openLes(b.dataset.k)});
   document.querySelectorAll('.les[data-f]').forEach(b=>b.onclick=()=>openFile(b.dataset.f,b.querySelector('b').textContent));
   const r=$('domRound');if(r&&canRound)r.onclick=()=>startRound(id);
 }
-function beh(k){const its=(Q[k]||[]).map(x=>S.items[x.id]).filter(Boolean);if(!its.length)return '';const done=its.filter(it=>it.ok.length>=3).length;return `<span style="font-weight:400">${done} van ${its.length} vragen 3× goed herhaald</span>`}
+function beh(k){const its=(Q[k]||[]).map(x=>S.items[x.id]).filter(Boolean);if(!its.length)return '';const done=its.filter(it=>it.done).length,ok=its.filter(it=>it.ok.length).length;return `<span style="font-weight:400">${done<its.length?`herhaling: ${done} van ${its.length} vragen`:`herhaald, ${ok} van ${its.length} goed`}</span>`}
 
 function openFile(f,info){
   $('lesBack').textContent='← '+domName(curDom);
@@ -1599,10 +1614,9 @@ function nextQ(){
     const ok=+b.dataset.i===x.a;bs.forEach(y=>{y.disabled=true;y.style.opacity=1});bs[x.a].classList.add('right');if(!ok)b.classList.add('wrong');
     let msg='';const t=today();
     if(!domRound){const it=S.items[x.id];
-      if(ok){if(!it.ok.includes(t))it.ok.push(t);it.box=Math.min(it.box+1,IV.length-1);it.due=t+IV[it.box];msg='Je ziet deze vraag over een tijdje weer.'}
-      else{it.box=0;it.due=t+1;msg='Deze vraag komt snel terug. Je niveau blijft staan.'}
+      it.done=t;if(ok){it.ok=[t];msg='Begrip geleerd. Deze vraag komt niet meer terug in de herhaling.'}
+      else{msg='Deze vraag komt niet meer terug in de herhaling. Lees de uitleg hierboven nog eens.'}
       save();}
-    if(domRound&&!ok){const it=S.items[x.id]||(S.items[x.id]={les:k,box:0,due:t+1,ok:[],learned:t});it.box=0;it.due=t+1;msg='Deze vraag komt terug in je herhaling.';save()}
     if(ok)rok++;
     const w=!ok&&x.w&&x.w[+b.dataset.i];
     $('fb').innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${w?`<p>${w}</p>`:''}<p>${x.e}</p><p class="note">${msg}</p><div class="row" style="margin-top:10px"><button class="go" id="nx">${ri<R.length-1?'Volgende':'Afronden'}</button></div>`;
@@ -1611,7 +1625,7 @@ function nextQ(){
 }
 function endRound(){
   const pct=Math.round(100*rok/R.length);let extra='';
-  if(domRound){if(pct>=80){S.domB[domRound]=true;extra=`<p><b>Domein ${esc(domName(domRound))} beheerst.</b> De mijlpaal staat op de kaart.</p>`}else extra='<p>Onder de 80%. De vragen die fout gingen, komen terug in je herhaling; probeer de domeinronde later opnieuw.</p>'}
+  if(domRound){if(pct>=80){S.domB[domRound]=true;extra=`<p><b>Domein ${esc(domName(domRound))} beheerst.</b> De mijlpaal staat op de kaart.</p>`}else extra='<p>Onder de 80%. Lees de lessen met fouten nog eens en probeer de domeinronde later opnieuw.</p>'}
   else{const up=ALL.filter(([k])=>level(k)==='b').map(([k])=>k);extra=up.length?`<p>Beheerst: ${up.join(', ')}.</p>`:''}
   save();
   $('revBody').innerHTML=`<div class="qcard"><span style="font:500 60px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)">${rok} / ${R.length}</span><p>goed (${pct}%).</p>${extra}<div class="row" style="margin-top:12px"><button class="go" id="toMap">Naar de kaart</button></div></div>`;
