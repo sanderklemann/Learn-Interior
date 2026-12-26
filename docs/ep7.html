@@ -365,13 +365,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -488,9 +495,9 @@ function gdone(ok,extra){
 function lock(bs,right,picked){bs.forEach((y,j)=>{y.disabled=true;y.style.opacity=1;if(j==right)y.classList.add('right');else if(y==picked)y.classList.add('wrong')})}
 const GT={
   opts(b,r,cb){
-    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${r.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div>`;
+    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${husel(r.o).map(i=>`<button data-i="${i}">${r.o[i]}</button>`).join('')}</div>`;
     const bs=[...b.querySelectorAll('.opts button')];
-    bs.forEach(x=>x.onclick=()=>{lock(bs,r.a,x);cb(+x.dataset.i==r.a)});
+    bs.forEach(x=>x.onclick=()=>{lock(bs,bs.findIndex(y=>+y.dataset.i==r.a),x);cb(+x.dataset.i==r.a)});
   },
   ab(b,r,cb){
     const sw=Math.random()<.5,A=sw?r.B:r.A,B=sw?r.A:r.B,right=r.ans=='n'?'n':((r.ans=='a')!=sw?'a':'b');
@@ -578,23 +585,23 @@ const Q=[
   w:[,'Daar heeft aandacht niets mee te maken.','Een felle kleur valt niet op tussen andere felle kleuren.'],
   e:'Het verschil met de omgeving telt, niet de sterkte op zichzelf.'},
  {q:'Op welke kenmerken werkt dit contrast in hun model?',
-  o:['Kleur, lichtheid en richting','Alleen kleur','Geur en geluid'],a:0,
+  o:['Kleur, lichtheid en richting','Alleen kleur, en dan vooral rood','Geur en geluid'],a:0,
   w:[,'Ook lichtheid en richting (oriëntatie) tellen.','Het gaat om visuele aandacht.'],
   e:'Het model gebruikt kaarten voor kleur, lichtheid en oriëntatie.'},
  {q:'Wat is inhibition of return?',
-  o:['Na de opvallendste plek schuift de aandacht door naar de volgende','Je kijkt steeds terug naar hetzelfde punt','Je ziet niets meer na een tijdje'],a:0,
+  o:['Na de opvallendste plek schuift de aandacht door naar de volgende','Je blik keert steeds vanzelf terug naar het punt dat het eerst opviel','Je ziet niets meer na een tijdje'],a:0,
   w:[,'Juist niet: een bekeken plek wordt tijdelijk "uitgezet".','Daar gaat het niet om.'],
   e:'Zo ontstaat een kijkvolgorde langs de opvallendste plekken.'},
  {q:'Welk middel is GEEN middel voor nadruk?',
-  o:['Hetzelfde element overal even sterk herhalen','Contrast','Isolatie'],a:0,
+  o:['Hetzelfde element overal even sterk herhalen','Een sterk verschil in kleur of lichtheid met de omgeving','Isolatie'],a:0,
   w:[,'Contrast is het belangrijkste middel.','Lege ruimte rond iets maakt het tot figuur.'],
   e:'Gelijke sterkte overal is het tegendeel van nadruk.'},
  {q:'Waarom concurreren twee sterke blikvangers vlak bij elkaar?',
-  o:['Als veel dingen contrasteren, valt geen enkel ding meer op','Omdat het oog maar één kleur tegelijk ziet','Omdat het dan te donker wordt'],a:0,
+  o:['Als veel dingen contrasteren, valt geen enkel ding meer op','Omdat het oog maar één kleur tegelijk kan zien en de rest grijs wordt','Omdat het dan te donker wordt'],a:0,
   w:[,'Dat is niet zo.','Daar heeft het niets mee te maken.'],
   e:'Opvallen is relatief: één uitschieter valt op, twee verdelen de aandacht.'},
  {q:'Wat is top-down aandacht?',
-  o:['Aandacht gestuurd door wat je zoekt of van plan bent','Aandacht voor het plafond','De snelste vorm van aandacht'],a:0,
+  o:['Aandacht gestuurd door wat je zoekt of van plan bent','Aandacht voor het plafond','De snelste vorm van aandacht, die vanzelf gaat'],a:0,
   w:[,'Het woord gaat niet over richting in de kamer.','Bewuste aandacht is juist trager, 200 ms of meer.'],
   e:'Wat je zoekt, zie je eerder. De functie van een kamer stuurt de blik mee.'}
 ];

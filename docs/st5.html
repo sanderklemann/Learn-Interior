@@ -333,13 +333,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -454,12 +461,15 @@ function pickGame(R,opt={}){return done=>{
   let i=0,good=0;const R2=opt.shuffle===false?R:R;
   function load(){
     const r=R2[i];stepTxt(i,R2.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    /* tegels A, B, C: de beelden wisselen van plek, en de letters in de uitleg gaan mee */
+    const ABC='ABCD',abc=r.opts.every((o,k)=>o.t===ABC[k]),volg=husel(r.opts.map(o=>abc?'':o.t||''));
+    const letters=t=>abc?t.replace(/\b[A-D]\b/g,l=>ABC[volg.indexOf(ABC.indexOf(l))]||l):t;
     const cols=r.cols||opt.cols||Math.min(r.opts.length,r.opts.some(o=>o.img||o.svg||o.sw)?2:1);
-    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${r.opts.map((o,k)=>`<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${o.t||''}</span></button>`).join('')}</div>`;
+    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${volg.map((k,j)=>{const o=r.opts[k];return `<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${abc?ABC[j]:o.t||''}</span></button>`}).join('')}</div>`;
     $('ga').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
       const k=+b.dataset.a,ok=k==r.a;if(ok)good++;
-      $('ga').querySelectorAll('.tile').forEach((x,j)=>{x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
-      feedback(ok,ok?'Goed':'Niet helemaal',((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
+      $('ga').querySelectorAll('.tile').forEach(x=>{const j=+x.dataset.a;x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
+      feedback(ok,ok?'Goed':'Niet helemaal',letters(((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why)+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
     });
   }
   load();
@@ -572,11 +582,11 @@ const G2=swipeGame(shuf([
 const GAMES=[{t:'Welke is De Stijl?',run:G1},{t:'De Stijl of Bauhaus?',run:G2}];
 
 const Q=[
- {q:'Welke lijnen gebruikte De Stijl?',o:['Alleen horizontale en verticale','Golvende','Diagonale en ronde'],a:0,w:[,'Dat is art nouveau.','Juist niet.'],e:'Met rechthoekige vlakken.'},
- {q:'Wat is bijzonder aan de rood-blauwe stoel van Rietveld?',o:['Hij is van gebogen hout','Vlakken en latten doorsnijden elkaar niet maar liggen over elkaar','Hij is rijk gesneden'],a:1,w:['Dat is Thonet.',,'Juist niet.'],e:'Een driedimensionale versie van de De Stijl-beeldtaal.'},
+ {q:'Welke lijnen gebruikte De Stijl?',o:['Alleen horizontale en verticale','Golvende lijnen uit de natuur','Diagonale en ronde'],a:0,w:[,'Dat is art nouveau.','Juist niet.'],e:'Met rechthoekige vlakken.'},
+ {q:'Wat is bijzonder aan de rood-blauwe stoel van Rietveld?',o:['Hij is gemaakt van met stoom gebogen beukenhout uit één stuk','Vlakken en latten doorsnijden elkaar niet maar liggen over elkaar','Hij is rijk gesneden'],a:1,w:['Dat is Thonet.',,'Juist niet.'],e:'Een driedimensionale versie van de De Stijl-beeldtaal.'},
  {q:'Wie richtte het Bauhaus op?',o:['Walter Gropius','Piet Mondriaan','William Morris'],a:0,w:[,'De Stijl.','Arts and Crafts.'],e:'In 1919 in Weimar.'},
- {q:'Wat wilde het Bauhaus?',o:['Terug naar handwerk zonder machines','Kunst, ambacht en techniek verenigen, met oog voor massaproductie','Oude stijlen nieuw leven inblazen'],a:1,w:['Dat is Arts and Crafts.',,'Dat zijn de neostijlen.'],e:'Ontwerp voor functie en productie.'},
- {q:'Wat veranderde rond 1900 in het denken over machines, volgens het Met?',o:['Machines werden verboden','Ze werden gezien als nodig om goed ontwerp voor veel mensen bereikbaar te maken','Niets'],a:1,w:['Nee.',,'Er veranderde juist veel.'],e:'Een breuk met de Arts and Crafts-gedachte.'},
+ {q:'Wat wilde het Bauhaus?',o:['Terug naar het handwerk en de gilden, met afkeer van machines en fabrieken','Kunst, ambacht en techniek verenigen, met oog voor massaproductie','Oude stijlen nieuw leven inblazen'],a:1,w:['Dat is Arts and Crafts.',,'Dat zijn de neostijlen.'],e:'Ontwerp voor functie en productie.'},
+ {q:'Wat veranderde rond 1900 in het denken over machines, volgens het Met?',o:['Machines werden gezien als bedreiging, en ontwerpers keerden terug naar handwerk','Ze werden gezien als nodig om goed ontwerp voor veel mensen bereikbaar te maken','Niets'],a:1,w:['Nee.',,'Er veranderde juist veel.'],e:'Een breuk met de Arts and Crafts-gedachte.'},
  {q:'Hoe kwamen Bauhausideeën in de VS?',o:['Door emigratie na 1933','Door een tentoonstelling in 1925','Via Thonet'],a:0,w:[,'Dat is art deco.','Nee.'],e:'Onder meer via Mies van der Rohe in Chicago.'},
  {"q": "Welke stoel is Bauhaus?", "a": 2, "o": ["<img src=\"img/st5-f4.jpg\" alt=\"Stoel van een rode en een blauwe plank tussen zwarte latten\">", "<img src=\"img/bv-thonet-arm.jpg\" alt=\"Armstoel van licht hout met ronde krullen in de rug en een rieten zitting\">", "<img src=\"img/st5-f2.jpg\" alt=\"Stoelen van stalen buis met rode banen stof\">", "<img src=\"img/bv-artnouveau.jpg\" alt=\"Houten stoel waarvan rug en poten als takken in elkaar overlopen\">"], "w": ["Dit is de rood-blauwe stoel van Gerrit Rietveld, ontwerp 1918 (De Stijl).", "Dit is een armstoel van Michael Thonet, ontwerp 1848/50 (gebogen hout).", null, "Dit is een stoel uit Parijs, ca. 1900 (art nouveau)."], "e": "Marcel Breuer gebruikte gebogen stalen buis: een industrieel materiaal, zonder ornament.</p><p class=\"cite\">De rood-blauwe stoel van Gerrit Rietveld, ontwerp 1918 (De Stijl). Foto: Daderot, CC0, via <a href=\"https://commons.wikimedia.org/wiki/File:Red-Blue_Armchair_by_Gerrit_Thomas_Rietveld,_1918_(this_example_1960s),_wood_-_Montreal_Museum_of_Fine_Arts_-_Montreal,_Canada_-_DSC08989.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a> · Een armstoel van Michael Thonet, ontwerp 1848/50 (gebogen hout). <a href=\"https://www.artic.edu/artworks/33047\" target=\"_blank\" rel=\"noopener\">Art Institute of Chicago</a>, CC0 · De Wassily-stoel van Marcel Breuer, 1925-26 (Bauhaus). Foto: Kai &#x27;Oswald&#x27; Seidler from Berlin, Germany, CC BY 2.0, via <a href=\"https://commons.wikimedia.org/wiki/File:Bauhaus_building_-_Wassily_Chairs_by_Marcel_Breuer_(1925_26)_(3925088681).jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a> · Een stoel uit Parijs, ca. 1900 (art nouveau). <a href=\"https://www.clevelandart.org/art/1982.4\" target=\"_blank\" rel=\"noopener\">Cleveland Museum of Art</a>, CC0"},
  {"q": "Welk ontwerp is van De Stijl?", "a": 1, "o": ["<img src=\"img/st5-f3.jpg\" alt=\"Lage fauteuils met lichte kussens op een gekruist metalen onderstel\">", "<img src=\"img/st5-f4.jpg\" alt=\"Stoel van een rode en een blauwe plank tussen zwarte latten\">", "<img src=\"img/bv-ac-stoel.jpg\" alt=\"Donkere eikenhouten armstoel met brede gebogen rug en zonder snijwerk\">", "<img src=\"img/st-feher.jpg\" alt=\"Metalen kamerscherm met een gouden figuur tussen strakke patronen\">"], "w": ["Dit is de Barcelonastoel van Ludwig Mies van der Rohe, 1929.", null, "Dit is een armstoel van J.S. Ford, Johnson and Company, Chicago, 1904-05 (Arts and Crafts).", "Dit is het kamerscherm Muse with Violin van Paul Fehér, 1930 (art deco)."], "e": "Losse vlakken en latten, alleen rechte lijnen, en rood, blauw en geel met zwart.</p><p class=\"cite\">De Barcelonastoel van Ludwig Mies van der Rohe, 1929. Foto: Yuichi, CC BY-SA 2.0, via <a href=\"https://commons.wikimedia.org/wiki/File:Pavelle%C3%B3_Mies_van_del_Rohe_-_Barcelona_Chair.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a> · De rood-blauwe stoel van Gerrit Rietveld, ontwerp 1918 (De Stijl). Foto: Daderot, CC0, via <a href=\"https://commons.wikimedia.org/wiki/File:Red-Blue_Armchair_by_Gerrit_Thomas_Rietveld,_1918_(this_example_1960s),_wood_-_Montreal_Museum_of_Fine_Arts_-_Montreal,_Canada_-_DSC08989.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a> · Een armstoel van J.S. Ford, Johnson and Company, Chicago, 1904-05 (Arts and Crafts). <a href=\"https://www.artic.edu/artworks/136996\" target=\"_blank\" rel=\"noopener\">Art Institute of Chicago</a>, CC0 · Het kamerscherm Muse with Violin van Paul Fehér, 1930 (art deco). Cleveland Museum of Art, CC0"}

@@ -136,12 +136,12 @@ const G2=pickGame([
 const GAMES=[{t:'Gehard of gelaagd?',run:G1},{t:'Welke tegel, welk glas?',run:G2}];
 
 const Q=[
- {q:'Wanneer heet een tegel porselein (ANSI A137.1)?',o:['Als hij wit is','Als hij hoogstens 0,5% water opneemt','Als hij geglazuurd is'],a:1,w:['Kleur doet er niet toe.',,'Glazuur doet er niet toe.'],e:'De wateropname bepaalt het.'},
- {q:'Waar komt de rode kleur van terracotta vandaan?',o:['Uit ijzeroxide in de klei','Uit verf','Uit het glazuur'],a:0,w:[,'Nee.','Terracotta is vaak juist ongeglazuurd.'],e:'Het ijzer reageert in de oven met zuurstof.'},
- {q:'Waarom is porselein dichter dan terracotta?',o:['Het wordt heter gebakken; een deel smelt tot glas','Het wordt geïmpregneerd','Het is dikker'],a:0,w:[,'Dat is een nabehandeling.','Dikte is niet de oorzaak.'],e:'Rond 1200 °C smelt de veldspaat tot een glasfase.'},
- {q:'Wat is het voordeel van een doorgekleurde tegel?',o:['Hij is goedkoper','Een beschadiging valt minder op','Hij is minder glad'],a:1,w:['Niet per se.',,'Daar gaat het niet om.'],e:'De kleur zit door de hele dikte.'},
+ {q:'Wanneer heet een tegel porselein (ANSI A137.1)?',o:['Als hij wit is','Als hij hoogstens 0,5% water opneemt','Als er een laag glazuur op de bovenkant zit'],a:1,w:['Kleur doet er niet toe.',,'Glazuur doet er niet toe.'],e:'De wateropname bepaalt het.'},
+ {q:'Waar komt de rode kleur van terracotta vandaan?',o:['Uit ijzeroxide in de klei','Uit verf','Uit het glazuur dat erop zit'],a:0,w:[,'Nee.','Terracotta is vaak juist ongeglazuurd.'],e:'Het ijzer reageert in de oven met zuurstof.'},
+ {q:'Waarom is porselein dichter dan terracotta?',o:['Het wordt heter gebakken; een deel smelt tot glas','Het wordt na het bakken geïmpregneerd met een hars','Het is dikker'],a:0,w:[,'Dat is een nabehandeling.','Dikte is niet de oorzaak.'],e:'Rond 1200 °C smelt de veldspaat tot een glasfase.'},
+ {q:'Wat is het voordeel van een doorgekleurde tegel?',o:['Hij is goedkoper','Een beschadiging valt minder op','Hij is minder glad als hij nat is'],a:1,w:['Niet per se.',,'Daar gaat het niet om.'],e:'De kleur zit door de hele dikte.'},
  {q:'Hoe breekt gehard glas?',o:['In grote scherpe scherven','In kleine korrels','Het blijft hangen aan een folie'],a:1,w:['Dat is gewoon glas.',,'Dat is gelaagd glas.'],e:'Het is ongeveer vier keer sterker dan gewoon glas.'},
- {q:'Waarom gebruik je gelaagd glas boven je hoofd?',o:['Het is sterker dan gehard glas','Het blijft na breuk op zijn plek','Het is goedkoper'],a:1,w:['Dat is niet het punt.',,'Meestal niet.'],e:'De tussenlaag houdt de stukken vast.'}
+ {q:'Waarom gebruik je gelaagd glas boven je hoofd?',o:['Het is sterker dan gehard glas en kan niet breken','Het blijft na breuk op zijn plek','Het is goedkoper'],a:1,w:['Dat is niet het punt.',,'Meestal niet.'],e:'De tussenlaag houdt de stukken vast.'}
 ];
 const TIP='Onthoud: hoe heter gebakken, hoe dichter de tegel. Gehard glas is sterk en breekt in korrels; gelaagd glas blijft hangen.';
 runGames();

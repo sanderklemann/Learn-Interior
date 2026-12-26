@@ -138,12 +138,12 @@ const G2=pickGame([
 const GAMES=[{t:'Hoeveel toeren?',run:G1},{t:'Welke vezel?',run:G2}];
 
 const Q=[
- {q:'Wat meet de Martindale-test?',o:['Hoeveel toeren schuren een stof kan hebben','Hoe snel een stof verbleekt','Hoe brandbaar een stof is'],a:0,w:[,'Dat is lichtechtheid.','Dat is een andere test.'],e:'De stof wordt geschuurd tot er draden doorslijten.'},
+ {q:'Wat meet de Martindale-test?',o:['Hoeveel toeren schuren een stof kan hebben','Hoe snel de kleur van een stof in de zon verbleekt','Hoe brandbaar een stof is'],a:0,w:[,'Dat is lichtechtheid.','Dat is een andere test.'],e:'De stof wordt geschuurd tot er draden doorslijten.'},
  {q:'Welk bereik geeft Kvadrat voor woonmeubels?',o:['5.000-10.000','15.000-30.000','50.000-100.000'],a:1,w:['Te laag.',,'Dat is ruim meer dan nodig.'],e:'Lichter gebruik 10.000-15.000, zwaar gebruik 30.000 en meer.'},
  {q:'Welke vezel is gevoelig voor motten?',o:['Polyester','Wol','Olefin'],a:1,w:['Nee.',,'Nee.'],e:'Tenzij speciaal behandeld.'},
- {q:'Wat zegt een lichtechtheid van 8?',o:['De kleur verbleekt snel','De kleur houdt zich uitstekend','Je hebt 8 jaar garantie'],a:1,w:['Dat is 1.',,'Nee.'],e:'Kvadrat hanteert minimaal 5.'},
- {q:'Waardoor ontstaat het gevlekte patroon van crushed velvet?',o:['De kleur loopt uit','De pool is in verschillende richtingen gedrukt','Het pilt'],a:1,w:['Nee.',,'Dat is iets anders.'],e:'De richting van de pool bepaalt glans en kleurdiepte.'},
- {q:'Wat telt naast de vezel voor slijtage?',o:['De kleur','De dichtheid van het weefsel','Het gewicht van de rol'],a:1,w:['Nee.',,'Nee.'],e:'Dicht geweven stof slijt langzamer dan losse weefsels of satijn.'}
+ {q:'Wat zegt een lichtechtheid van 8?',o:['De kleur verbleekt snel','De kleur houdt zich uitstekend','De fabrikant geeft 8 jaar garantie'],a:1,w:['Dat is 1.',,'Nee.'],e:'Kvadrat hanteert minimaal 5.'},
+ {q:'Waardoor ontstaat het gevlekte patroon van crushed velvet?',o:['De kleurstof is tijdens het verven uitgelopen','De pool is in verschillende richtingen gedrukt','Het pilt'],a:1,w:['Nee.',,'Dat is iets anders.'],e:'De richting van de pool bepaalt glans en kleurdiepte.'},
+ {q:'Wat telt naast de vezel voor slijtage?',o:['De kleur','De dichtheid van het weefsel','Het gewicht van de hele rol stof'],a:1,w:['Nee.',,'Nee.'],e:'Dicht geweven stof slijt langzamer dan losse weefsels of satijn.'}
 ];
 const TIP='Onthoud: kies op vezel én weefsel, en lees de stofkaart: Martindale voor schuren, pilling 4-5, lichtechtheid 5 of hoger.';
 runGames();

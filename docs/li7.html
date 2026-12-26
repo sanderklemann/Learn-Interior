@@ -358,13 +358,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -479,12 +486,15 @@ function pickGame(R,opt={}){return done=>{
   let i=0,good=0;const R2=opt.shuffle===false?R:R;
   function load(){
     const r=R2[i];stepTxt(i,R2.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    /* tegels A, B, C: de beelden wisselen van plek, en de letters in de uitleg gaan mee */
+    const ABC='ABCD',abc=r.opts.every((o,k)=>o.t===ABC[k]),volg=husel(r.opts.map(o=>abc?'':o.t||''));
+    const letters=t=>abc?t.replace(/\b[A-D]\b/g,l=>ABC[volg.indexOf(ABC.indexOf(l))]||l):t;
     const cols=r.cols||opt.cols||Math.min(r.opts.length,r.opts.some(o=>o.img||o.svg||o.sw)?2:1);
-    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${r.opts.map((o,k)=>`<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${o.t||''}</span></button>`).join('')}</div>`;
+    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${volg.map((k,j)=>{const o=r.opts[k];return `<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${abc?ABC[j]:o.t||''}</span></button>`}).join('')}</div>`;
     $('ga').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
       const k=+b.dataset.a,ok=k==r.a;if(ok)good++;
-      $('ga').querySelectorAll('.tile').forEach((x,j)=>{x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
-      feedback(ok,ok?'Goed':'Niet helemaal',((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
+      $('ga').querySelectorAll('.tile').forEach(x=>{const j=+x.dataset.a;x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
+      feedback(ok,ok?'Goed':'Niet helemaal',letters(((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why)+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
     });
   }
   load();
@@ -594,12 +604,12 @@ const G2=sceneGame([
 const GAMES=[{t:'Klopt dit?',run:G1},{t:'Lichtstand kiezen',run:G2}];
 
 const Q=[
- {q:'Welke cellen in het oog sturen vooral de biologische klok?',o:['Kegeltjes','Cellen met melanopsine (ipRGC\'s)','Staafjes'],a:1,w:['Kegeltjes zijn voor kleur en scherp zien.',,'Staafjes zijn voor zien bij weinig licht.'],e:'De ipRGC\'s met melanopsine sturen klok en alertheid.'},
- {q:'Wat is melanopische EDI?',o:['De hoeveelheid daglicht-lux met hetzelfde effect op melanopsine','Het aantal lumen van een lamp','De kleurtemperatuur'],a:0,w:[,'Lumen gaat over het zien.','Kleurtemperatuur is iets anders (les K8).'],e:'Het wordt gemeten bij het oog, verticaal (CIE S 026:2018).'},
- {q:'Wat is de avondrichtwaarde van Brown e.a.?',o:['Hoogstens 10 lux melanopische EDI, vanaf 3 uur voor bedtijd','Minstens 250 lux','Hoogstens 1 lux de hele avond'],a:0,w:[,'Dat is de waarde voor overdag.','1 lux geldt voor de slaapkamer \'s nachts.'],e:'Warm, gedimd licht haalt dat vaak al.'},
+ {q:'Welke cellen in het oog sturen vooral de biologische klok?',o:['De kegeltjes, waarmee je kleuren ziet','Cellen met melanopsine (ipRGC\'s)','Staafjes'],a:1,w:['Kegeltjes zijn voor kleur en scherp zien.',,'Staafjes zijn voor zien bij weinig licht.'],e:'De ipRGC\'s met melanopsine sturen klok en alertheid.'},
+ {q:'Wat is melanopische EDI?',o:['De hoeveelheid daglicht-lux met hetzelfde effect op melanopsine','Het totale aantal lumen dat een lamp in alle richtingen uitstraalt','De kleurtemperatuur'],a:0,w:[,'Lumen gaat over het zien.','Kleurtemperatuur is iets anders (les K8).'],e:'Het wordt gemeten bij het oog, verticaal (CIE S 026:2018).'},
+ {q:'Wat is de avondrichtwaarde van Brown e.a.?',o:['Hoogstens 10 lux melanopische EDI, vanaf 3 uur voor bedtijd','Minstens 250 lux','Hoogstens 1 lux melanopische EDI, vanaf het moment dat de zon ondergaat'],a:0,w:[,'Dat is de waarde voor overdag.','1 lux geldt voor de slaapkamer \'s nachts.'],e:'Warm, gedimd licht haalt dat vaak al.'},
  {q:'Met hoeveel werd de melatonineperiode korter onder kamerlicht bij Gooley e.a.?',o:['Ongeveer 10 minuten','Ongeveer 90 minuten','Ongeveer 6 uur'],a:1,w:['Het effect was groter.',,'Zo groot was het niet.'],e:'Ongeveer 90 minuten, vergeleken met gedimd licht.'},
- {q:'Voor wie gelden de richtwaarden van Brown e.a.?',o:['Voor iedereen, ook nachtwerkers','Voor gezonde volwassenen van 18 tot 55 met een gewoon dagritme','Alleen voor kinderen'],a:1,w:['Nachtdiensten vallen er uitdrukkelijk buiten.',,'Kinderen vallen buiten de doelgroep.'],e:'De auteurs beperken de doelgroep en noemen grote verschillen tussen mensen.'},
- {q:'Waarom is daglicht overdag de makkelijkste manier om de dagrichtwaarde te halen?',o:['Omdat kantoorverlichting van 500 lux vaak minder dan 200 lux melanopisch geeft','Omdat daglicht warm is','Omdat lampen geen kortgolvig licht kunnen geven'],a:0,w:[,'Daglicht is juist rijk aan kortgolvig licht.','Lampen kunnen dat wel, maar zelden genoeg bij het oog.'],e:'Brown e.a.: gewone binnenverlichting haalt de 250 lux melanopisch bij het oog vaak niet.'}
+ {q:'Voor wie gelden de richtwaarden van Brown e.a.?',o:['Voor iedereen, ook voor kinderen, ouderen en nachtwerkers','Voor gezonde volwassenen van 18 tot 55 met een gewoon dagritme','Alleen voor kinderen'],a:1,w:['Nachtdiensten vallen er uitdrukkelijk buiten.',,'Kinderen vallen buiten de doelgroep.'],e:'De auteurs beperken de doelgroep en noemen grote verschillen tussen mensen.'},
+ {q:'Waarom is daglicht overdag de makkelijkste manier om de dagrichtwaarde te halen?',o:['Omdat kantoorverlichting van 500 lux vaak minder dan 200 lux melanopisch geeft','Omdat daglicht warm is','Omdat ledlampen helemaal geen kortgolvig licht kunnen geven, en daglicht als enige wel'],a:0,w:[,'Daglicht is juist rijk aan kortgolvig licht.','Lampen kunnen dat wel, maar zelden genoeg bij het oog.'],e:'Brown e.a.: gewone binnenverlichting haalt de 250 lux melanopisch bij het oog vaak niet.'}
 ];
 const TIP='Onthoud: dag licht, avond warm en laag, nacht donker. Het effect op melatonine staat vast; de gevolgen op lange termijn niet.';
 runGames();

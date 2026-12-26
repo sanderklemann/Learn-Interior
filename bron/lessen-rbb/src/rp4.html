@@ -213,10 +213,10 @@ function startGame(){chain($('game'),[
   {title:'Gesprek',run:(el,d)=>tapRounds(el,T,d)}],(g,t)=>{good1=g;tot1=t;startQ()})}
 
 const Q=[
- {q:'Wat beschreef Edward T. Hall?',o:['Afstandszones die mensen tussen elkaar houden','De ideale grootte van een woonkamer','Kijkhoeken voor tv'],a:0,
+ {q:'Wat beschreef Edward T. Hall?',o:['Afstandszones die mensen tussen elkaar houden','De ideale grootte van een woonkamer per aantal bewoners','Kijkhoeken voor tv'],a:0,
   w:[,'Hall ging over mensen, niet over kamers.','Kijkhoeken komen van SMPTE en THX.'],
   e:'Proxemiek: intiem, persoonlijk, sociaal, publiek.'},
- {q:'Waarom krijgt Hall hier het label “Beperkt onderzoek”?',o:['De zones zijn beschrijvend en verschillen per cultuur','Hall is weerlegd','Het is een wettelijke norm'],a:0,
+ {q:'Waarom krijgt Hall hier het label “Beperkt onderzoek”?',o:['De zones zijn beschrijvend en verschillen per cultuur','De zones van Hall zijn later door ander onderzoek weerlegd','Het is een wettelijke norm'],a:0,
   w:[,'Hij is niet weerlegd; de afstanden variëren alleen sterk.','Het is geen regelgeving.'],
   e:'Hall bedoelde ze niet als harde regels; Amerikanen en Europeanen houden andere gespreksafstanden aan.'},
  {q:'Hoe ver staat de salontafel van de bank?',o:['15 cm','35 tot 46 cm','80 cm'],a:1,
@@ -225,7 +225,7 @@ const Q=[
  {q:'Een tv met 100 cm diagonaal. Welke afstand hoort bij 30 graden kijkhoek?',o:['Ongeveer 1,6 m','Ongeveer 3,5 m','Ongeveer 0,8 m'],a:0,
   w:[,'Dat is ruim twee keer zo ver.','Dat is dichter dan 40 graden.'],
   e:'1,6 × de diagonaal. Voor 40 graden (THX) is het 1,2 ×.'},
- {q:'Waarom geven SMPTE en THX een hoek in plaats van een afstand?',o:['Omdat wat je ervaart afhangt van hoe groot het beeld in je blikveld is','Omdat kamers verschillen in hoogte','Omdat hoeken makkelijker te meten zijn'],a:0,
+ {q:'Waarom geven SMPTE en THX een hoek in plaats van een afstand?',o:['Omdat wat je ervaart afhangt van hoe groot het beeld in je blikveld is','Omdat kamers in hoogte verschillen en het scherm daardoor hoger of lager komt te hangen','Omdat hoeken makkelijker te meten zijn'],a:0,
   w:[,'Hoogte speelt geen rol in deze regel.','Het gaat om de ervaring, niet om meetgemak.'],
   e:'Een groot scherm ver weg en een klein scherm dichtbij kunnen even groot lijken.'}
 ];

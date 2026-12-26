@@ -355,13 +355,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -476,12 +483,15 @@ function pickGame(R,opt={}){return done=>{
   let i=0,good=0;const R2=opt.shuffle===false?R:R;
   function load(){
     const r=R2[i];stepTxt(i,R2.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    /* tegels A, B, C: de beelden wisselen van plek, en de letters in de uitleg gaan mee */
+    const ABC='ABCD',abc=r.opts.every((o,k)=>o.t===ABC[k]),volg=husel(r.opts.map(o=>abc?'':o.t||''));
+    const letters=t=>abc?t.replace(/\b[A-D]\b/g,l=>ABC[volg.indexOf(ABC.indexOf(l))]||l):t;
     const cols=r.cols||opt.cols||Math.min(r.opts.length,r.opts.some(o=>o.img||o.svg||o.sw)?2:1);
-    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${r.opts.map((o,k)=>`<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${o.t||''}</span></button>`).join('')}</div>`;
+    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${volg.map((k,j)=>{const o=r.opts[k];return `<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${abc?ABC[j]:o.t||''}</span></button>`}).join('')}</div>`;
     $('ga').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
       const k=+b.dataset.a,ok=k==r.a;if(ok)good++;
-      $('ga').querySelectorAll('.tile').forEach((x,j)=>{x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
-      feedback(ok,ok?'Goed':'Niet helemaal',((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
+      $('ga').querySelectorAll('.tile').forEach(x=>{const j=+x.dataset.a;x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
+      feedback(ok,ok?'Goed':'Niet helemaal',letters(((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why)+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
     });
   }
   load();
@@ -595,11 +605,11 @@ const G2=sliderGame([
 const GAMES=[{t:'Welk licht werkt hier?',run:G1},{t:'Waar komt de lamp?',run:G2}];
 
 const Q=[
- {q:'Wat is strijklicht (grazing)?',o:['Licht dat dicht langs een wand scheert en textuur laat zien','Licht dat de wand gelijkmatig aanlicht','Licht van achter een object'],a:0,w:[,'Dat is wandverlichting (washing).','Dat is tegenlicht.'],e:'Armaturen dicht tegen een wand met textuur geven strijklicht: elk reliëf werpt een schaduwtje.'},
- {q:'Wat was de belangrijkste kritiek van Veitch (2001) op het onderzoek van Flynn?',o:['Te weinig proefpersonen en nooit onafhankelijk herhaald','Het was in een woning gedaan','Er werd gelogen'],a:0,w:[,'Het was juist één vergaderzaal.','Daar is geen sprake van.'],e:'96 deelnemers voor 34 schalen is te weinig, en de bevindingen zijn nooit onafhankelijk herhaald.'},
- {q:'Wat vonden von Castell en collega\'s (2018) over heldere wanden?',o:['Ze lieten een kamer een paar meter groter lijken','Ze lieten een kamer een paar centimeter dieper of breder lijken','Geen enkel effect'],a:1,w:['Het effect was veel kleiner.',,'Er was een klein, meetbaar effect.'],e:'Gemiddeld 7 tot 8 cm, in gesimuleerde kamers.'},
- {q:'Welke spiegelverlichting raadt licht.de aan?',o:['Eén spot erboven','Lampen links en rechts van de spiegel','Een lamp achter je'],a:1,w:['Dat geeft schaduw onder ogen en neus.',,'Dan sta je in tegenlicht.'],e:'Lijnvormige lampen aan beide kanten geven schaduwvrij licht op het gezicht.'},
- {q:'Waarom vermijd je strijklicht op een oneffen gestucte wand?',o:['Omdat het elke bult zichtbaar maakt','Omdat het te weinig licht geeft','Omdat het verboden is'],a:0,w:[,'Het gaat om de schaduwen, niet om de hoeveelheid.','Het is een ontwerpkeuze.'],e:'Kies daar licht van verder weg, dat de wand gelijkmatig aanlicht.'},
+ {q:'Wat is strijklicht (grazing)?',o:['Licht dat dicht langs een wand scheert en textuur laat zien','Licht van verder weg dat een wand gelijkmatig aanlicht','Licht van achter een object'],a:0,w:[,'Dat is wandverlichting (washing).','Dat is tegenlicht.'],e:'Armaturen dicht tegen een wand met textuur geven strijklicht: elk reliëf werpt een schaduwtje.'},
+ {q:'Wat was de belangrijkste kritiek van Veitch (2001) op het onderzoek van Flynn?',o:['Te weinig proefpersonen en nooit onafhankelijk herhaald','Het was in woningen gedaan in plaats van in een vergaderzaal','Er werd gelogen'],a:0,w:[,'Het was juist één vergaderzaal.','Daar is geen sprake van.'],e:'96 deelnemers voor 34 schalen is te weinig, en de bevindingen zijn nooit onafhankelijk herhaald.'},
+ {q:'Wat vonden von Castell en collega\'s (2018) over heldere wanden?',o:['Ze lieten een kamer een paar meter dieper en breder lijken dan hij was','Ze lieten een kamer een paar centimeter dieper of breder lijken','Geen enkel effect'],a:1,w:['Het effect was veel kleiner.',,'Er was een klein, meetbaar effect.'],e:'Gemiddeld 7 tot 8 cm, in gesimuleerde kamers.'},
+ {q:'Welke spiegelverlichting raadt licht.de aan?',o:['Eén felle spot recht boven de spiegel','Lampen links en rechts van de spiegel','Een lamp achter je'],a:1,w:['Dat geeft schaduw onder ogen en neus.',,'Dan sta je in tegenlicht.'],e:'Lijnvormige lampen aan beide kanten geven schaduwvrij licht op het gezicht.'},
+ {q:'Waarom vermijd je strijklicht op een oneffen gestucte wand?',o:['Omdat het elke bult zichtbaar maakt','Omdat het te weinig licht op de wand geeft','Omdat het verboden is'],a:0,w:[,'Het gaat om de schaduwen, niet om de hoeveelheid.','Het is een ontwerpkeuze.'],e:'Kies daar licht van verder weg, dat de wand gelijkmatig aanlicht.'},
  {q:'Waarom licht je met wandverlichting geen ramen of spiegels aan?',o:['Je ziet de lampen erin terug','Glas wordt warm','Het licht gaat verloren naar buiten'],a:0,w:[,'Daar gaat het niet om.','Ook dat, maar het LRC noemt de spiegeling.'],e:'Spiegelende vlakken tonen het spiegelbeeld van de lampen: gereflecteerde verblinding (les LI5).'}
 ];
 const TIP='Onthoud: wanden licht maakt helder (en misschien ruimer), strijklicht toont textuur, spiegel van opzij, werkvlak van voren.';

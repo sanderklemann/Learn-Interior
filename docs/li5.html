@@ -357,13 +357,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -478,12 +485,15 @@ function pickGame(R,opt={}){return done=>{
   let i=0,good=0;const R2=opt.shuffle===false?R:R;
   function load(){
     const r=R2[i];stepTxt(i,R2.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    /* tegels A, B, C: de beelden wisselen van plek, en de letters in de uitleg gaan mee */
+    const ABC='ABCD',abc=r.opts.every((o,k)=>o.t===ABC[k]),volg=husel(r.opts.map(o=>abc?'':o.t||''));
+    const letters=t=>abc?t.replace(/\b[A-D]\b/g,l=>ABC[volg.indexOf(ABC.indexOf(l))]||l):t;
     const cols=r.cols||opt.cols||Math.min(r.opts.length,r.opts.some(o=>o.img||o.svg||o.sw)?2:1);
-    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${r.opts.map((o,k)=>`<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${o.t||''}</span></button>`).join('')}</div>`;
+    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${volg.map((k,j)=>{const o=r.opts[k];return `<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${abc?ABC[j]:o.t||''}</span></button>`}).join('')}</div>`;
     $('ga').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
       const k=+b.dataset.a,ok=k==r.a;if(ok)good++;
-      $('ga').querySelectorAll('.tile').forEach((x,j)=>{x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
-      feedback(ok,ok?'Goed':'Niet helemaal',((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
+      $('ga').querySelectorAll('.tile').forEach(x=>{const j=+x.dataset.a;x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
+      feedback(ok,ok?'Goed':'Niet helemaal',letters(((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why)+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
     });
   }
   load();
@@ -603,12 +613,12 @@ const G2=swipeGame(shuf([
 const GAMES=[{t:'Waar zit de verblinding?',run:G1},{t:'Direct of gereflecteerd?',run:G2}];
 
 const Q=[
- {q:'Wat is psychologische verblinding (discomfort glare)?',o:['Je ziet minder','Je ziet nog alles, maar het licht is onaangenaam en vermoeiend','Je ziet kleuren verkeerd'],a:1,w:['Dat is fysiologische verblinding.',,'Dat is een kwestie van kleurweergave.'],e:'In huis gaat het meestal om deze sluipende hinder.'},
- {q:'Wat doet een afschermhoek?',o:['Hij voorkomt dat je vanuit de normale kijkrichting in de lamp kijkt','Hij maakt het licht warmer','Hij verhoogt het aantal lumen'],a:0,w:[,'Afscherming verandert de kleur niet.','Afscherming kost eerder wat licht.'],e:'Hoe feller het lichtgevende deel, hoe groter de afschermhoek moet zijn: 15° tot 30° volgens licht.de.'},
- {q:'Welke drie remedies noemt licht.de tegen gereflecteerde verblinding?',o:['Licht van opzij, matte oppervlakken, geschikte armaturen','Meer lampen, fellere lampen, hoogglans','Koeler licht, minder ramen, donkere wanden'],a:0,w:[,'Dat maakt spiegelingen erger.','Die hebben geen of een averechts effect.'],e:'Licht van opzij valt niet in je spiegelbeeld, mat verstrooit het licht.'},
+ {q:'Wat is psychologische verblinding (discomfort glare)?',o:['Je ziet door het felle licht daadwerkelijk minder details','Je ziet nog alles, maar het licht is onaangenaam en vermoeiend','Je ziet kleuren verkeerd'],a:1,w:['Dat is fysiologische verblinding.',,'Dat is een kwestie van kleurweergave.'],e:'In huis gaat het meestal om deze sluipende hinder.'},
+ {q:'Wat doet een afschermhoek?',o:['Hij voorkomt dat je vanuit de normale kijkrichting in de lamp kijkt','Hij maakt het licht warmer van kleur, zodat felle lampen zachter ogen','Hij verhoogt het aantal lumen'],a:0,w:[,'Afscherming verandert de kleur niet.','Afscherming kost eerder wat licht.'],e:'Hoe feller het lichtgevende deel, hoe groter de afschermhoek moet zijn: 15° tot 30° volgens licht.de.'},
+ {q:'Welke drie remedies noemt licht.de tegen gereflecteerde verblinding?',o:['Licht van opzij, matte oppervlakken, geschikte armaturen','Meer lampen, fellere lampen, hoogglans','Koeler licht, minder ramen en donkere wanden in de kamer'],a:0,w:[,'Dat maakt spiegelingen erger.','Die hebben geen of een averechts effect.'],e:'Licht van opzij valt niet in je spiegelbeeld, mat verstrooit het licht.'},
  {q:'Welke reflectie raadt licht.de aan voor plafonds?',o:['0,2 - 0,4','0,5 - 0,8','0,7 - 0,9'],a:2,w:['Dat is voor vloeren.','Dat is voor wanden.',],e:'Een licht plafond verzacht contrasten en verdeelt het licht.'},
- {q:'Waarom zijn spots in het plafond boven het bad een slecht idee?',o:['Ze zijn te duur','Wie in bad ligt, kijkt er recht in','Ze geven te weinig licht'],a:1,w:['Het gaat om verblinding, niet om kosten.',,'Het probleem is juist het felle punt in je zicht.'],e:'licht.de: vermijd spots in het zicht vanuit het bad; kies indirect of opaal licht.'},
- {q:'Een raam in een donkere wand voelt verblindend, ook zonder zon. Waarom?',o:['Het helderheidsverschil met de wand is te groot','Glas geeft UV-licht','Het raam is te klein'],a:0,w:[,'Daar gaat het niet om.','Grootte is niet de oorzaak.'],e:'Te sterke contrasten in het gezichtsveld geven hinder. Een lichtere wand rond het raam verkleint het verschil.'}
+ {q:'Waarom zijn spots in het plafond boven het bad een slecht idee?',o:['Ze zijn te duur','Wie in bad ligt, kijkt er recht in','Ze geven te weinig licht om je bij te wassen'],a:1,w:['Het gaat om verblinding, niet om kosten.',,'Het probleem is juist het felle punt in je zicht.'],e:'licht.de: vermijd spots in het zicht vanuit het bad; kies indirect of opaal licht.'},
+ {q:'Een raam in een donkere wand voelt verblindend, ook zonder zon. Waarom?',o:['Het helderheidsverschil met de wand is te groot','Vensterglas laat vooral blauwachtig licht door','Het raam is te klein'],a:0,w:[,'Daar gaat het niet om.','Grootte is niet de oorzaak.'],e:'Te sterke contrasten in het gezichtsveld geven hinder. Een lichtere wand rond het raam verkleint het verschil.'}
 ];
 const TIP='Onthoud: kijk vanaf elke zit- en ligplek. Zie je een kale lamp of zijn spiegelbeeld, dan is er werk te doen.';
 runGames();

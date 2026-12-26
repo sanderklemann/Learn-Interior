@@ -356,13 +356,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -477,12 +484,15 @@ function pickGame(R,opt={}){return done=>{
   let i=0,good=0;const R2=opt.shuffle===false?R:R;
   function load(){
     const r=R2[i];stepTxt(i,R2.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    /* tegels A, B, C: de beelden wisselen van plek, en de letters in de uitleg gaan mee */
+    const ABC='ABCD',abc=r.opts.every((o,k)=>o.t===ABC[k]),volg=husel(r.opts.map(o=>abc?'':o.t||''));
+    const letters=t=>abc?t.replace(/\b[A-D]\b/g,l=>ABC[volg.indexOf(ABC.indexOf(l))]||l):t;
     const cols=r.cols||opt.cols||Math.min(r.opts.length,r.opts.some(o=>o.img||o.svg||o.sw)?2:1);
-    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${r.opts.map((o,k)=>`<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${o.t||''}</span></button>`).join('')}</div>`;
+    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${volg.map((k,j)=>{const o=r.opts[k];return `<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${abc?ABC[j]:o.t||''}</span></button>`}).join('')}</div>`;
     $('ga').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
       const k=+b.dataset.a,ok=k==r.a;if(ok)good++;
-      $('ga').querySelectorAll('.tile').forEach((x,j)=>{x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
-      feedback(ok,ok?'Goed':'Niet helemaal',((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
+      $('ga').querySelectorAll('.tile').forEach(x=>{const j=+x.dataset.a;x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
+      feedback(ok,ok?'Goed':'Niet helemaal',letters(((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why)+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
     });
   }
   load();
@@ -596,11 +606,11 @@ const G2=swipeGame(shuf([
 const GAMES=[{t:'Welke plaat zie je?',run:G1},{t:'Welke plaat kies je?',run:G2}];
 
 const Q=[
- {q:'Waarvan wordt MDF gemaakt?',o:['Houtspaanders','Fijne houtvezels met lijm','Lagen fineer'],a:1,w:['Dat is spaanplaat.',,'Dat is multiplex.'],e:'Het hout wordt eerst tot losse vezels vermalen.'},
- {q:'Waarom is spaanplaat minder geschikt onder dunne folie?',o:['Het is te zwaar','De spaanders tekenen zich af','Folie hecht niet op hout'],a:1,w:['Gewicht is niet het probleem.',,'Folie hecht prima op een gladde plaat.'],e:'Onder dunne lagen zie je oneffenheden terug. Daar is MDF beter.'},
- {q:'Waarom heeft multiplex meestal een oneven aantal lagen?',o:['Zodat de plaat in balans is en niet krom trekt','Omdat het goedkoper is','Voor de kleur van de rand'],a:0,w:[,'Het gaat om balans.','Dat heeft er niets mee te maken.'],e:'Rond de middelste laag liggen de lagen dan symmetrisch.'},
- {q:'Wat is fineer?',o:['Een kunststof houtprint','Een dun plakje echt hout op een plaat','Een soort lak'],a:1,w:['Dat is een print of folie.',,'Fineer is hout.'],e:'Zo krijg je het beeld van een dure houtsoort met weinig van dat hout.'},
- {q:'In welke platen zit volgens de EPA formaldehyde in de lijm?',o:['Alleen in spaanplaat','Multiplex van loofhout, MDF en spaanplaat','Alleen in geïmporteerde platen'],a:1,w:['Ook in MDF en multiplex.',,'Het gaat om het type lijm, niet om de herkomst.'],e:'Formaldehyde kan ogen, neus en keel irriteren; daarom gelden grenzen aan de uitstoot.'},
+ {q:'Waarvan wordt MDF gemaakt?',o:['Grove houtspaanders met lijm','Fijne houtvezels met lijm','Lagen fineer'],a:1,w:['Dat is spaanplaat.',,'Dat is multiplex.'],e:'Het hout wordt eerst tot losse vezels vermalen.'},
+ {q:'Waarom is spaanplaat minder geschikt onder dunne folie?',o:['Het is te zwaar','De spaanders tekenen zich af','De lijm in de folie hecht niet op hout'],a:1,w:['Gewicht is niet het probleem.',,'Folie hecht prima op een gladde plaat.'],e:'Onder dunne lagen zie je oneffenheden terug. Daar is MDF beter.'},
+ {q:'Waarom heeft multiplex meestal een oneven aantal lagen?',o:['Zodat de plaat in balans is en niet krom trekt','Omdat er dan minder lijm nodig is en de plaat goedkoper wordt','Voor de kleur van de rand'],a:0,w:[,'Het gaat om balans.','Dat heeft er niets mee te maken.'],e:'Rond de middelste laag liggen de lagen dan symmetrisch.'},
+ {q:'Wat is fineer?',o:['Een kunststof laagje met een gedrukte houtprint','Een dun plakje echt hout op een plaat','Een soort lak'],a:1,w:['Dat is een print of folie.',,'Fineer is hout.'],e:'Zo krijg je het beeld van een dure houtsoort met weinig van dat hout.'},
+ {q:'In welke platen zit volgens de EPA formaldehyde in de lijm?',o:['Alleen in spaanplaat','Multiplex van loofhout, MDF en spaanplaat','Alleen in platen die van buiten Europa of de VS komen'],a:1,w:['Ook in MDF en multiplex.',,'Het gaat om het type lijm, niet om de herkomst.'],e:'Formaldehyde kan ogen, neus en keel irriteren; daarom gelden grenzen aan de uitstoot.'},
  {q:'Wat bepaalt sterk hoe goed een plaat schroeven vasthoudt?',o:['De kleur','De dichtheid','De dikte van de toplaag'],a:1,w:['Kleur speelt geen rol.',,'De toplaag doet weinig voor de schroef.'],e:'Bij hogere dichtheid zijn spaanplaat en MDF sterker en schroefvaster.'},
  {"q": "Op welke foto zie je een vezelplaat?", "a": 2, "o": ["<img class=\"vul\" src=\"img/plaat-multiplex.jpg\" alt=\"Houten kast met een gestreepte rand\">", "<img class=\"vul\" src=\"img/hout-grenen.jpg\" alt=\"Geel hout met een ronde donkere kwast\">", "<img class=\"vul\" src=\"img/plaat-hardboard.jpg\" alt=\"Gebroken bruine plaat\">", "<img class=\"vul\" src=\"img/hout-berken.jpg\" alt=\"Licht, egaal hout\">"], "w": ["Dit is berken multiplex.", "Dit is grenen.", null, "Dit is berken."], "e": "De breukrand is egaal en vezelig: je ziet geen nerf en geen lagen. Hardboard en MDF zijn allebei van houtvezels gemaakt.</p><p class=\"cite\">Berken multiplex. Foto: Lutzeputz, CC BY-SA 3.0 (verkleind) · Grenen. Foto: Anonimski, CC0 (uitsnede) · Hardboard, een vezelplaat. Foto: Андрей Перцев, CC0 · Berken. Foto: Anonimski, CC0 (uitsnede)"}
 ];

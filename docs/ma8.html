@@ -347,13 +347,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -468,12 +475,15 @@ function pickGame(R,opt={}){return done=>{
   let i=0,good=0;const R2=opt.shuffle===false?R:R;
   function load(){
     const r=R2[i];stepTxt(i,R2.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    /* tegels A, B, C: de beelden wisselen van plek, en de letters in de uitleg gaan mee */
+    const ABC='ABCD',abc=r.opts.every((o,k)=>o.t===ABC[k]),volg=husel(r.opts.map(o=>abc?'':o.t||''));
+    const letters=t=>abc?t.replace(/\b[A-D]\b/g,l=>ABC[volg.indexOf(ABC.indexOf(l))]||l):t;
     const cols=r.cols||opt.cols||Math.min(r.opts.length,r.opts.some(o=>o.img||o.svg||o.sw)?2:1);
-    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${r.opts.map((o,k)=>`<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${o.t||''}</span></button>`).join('')}</div>`;
+    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${volg.map((k,j)=>{const o=r.opts[k];return `<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${abc?ABC[j]:o.t||''}</span></button>`}).join('')}</div>`;
     $('ga').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
       const k=+b.dataset.a,ok=k==r.a;if(ok)good++;
-      $('ga').querySelectorAll('.tile').forEach((x,j)=>{x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
-      feedback(ok,ok?'Goed':'Niet helemaal',((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
+      $('ga').querySelectorAll('.tile').forEach(x=>{const j=+x.dataset.a;x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
+      feedback(ok,ok?'Goed':'Niet helemaal',letters(((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why)+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
     });
   }
   load();
@@ -584,11 +594,11 @@ const G2=pickGame([
 const GAMES=[{t:'Wat zegt het bewijs?',run:G1},{t:'Wat doe je?',run:G2}];
 
 const Q=[
- {q:'Hoeveel hoger is de concentratie van veel organische stoffen binnen gemiddeld, volgens de EPA?',o:['Gelijk','2 tot 5 keer','100 keer'],a:1,w:['Nee.',,'Alleen bij klussen zoals afbijten loopt het extreem op.'],e:'Bij verf afbijten tot 1000 keer.'},
+ {q:'Hoeveel hoger is de concentratie van veel organische stoffen binnen gemiddeld, volgens de EPA?',o:['Gelijk','2 tot 5 keer','Gemiddeld 100 keer'],a:1,w:['Nee.',,'Alleen bij klussen zoals afbijten loopt het extreem op.'],e:'Bij verf afbijten tot 1000 keer.'},
  {q:'Wat is het verschil in opzet tussen FSC en PEFC volgens de NBvT?',o:['FSC van bovenaf, PEFC van onderaf','FSC alleen tropisch, PEFC alleen Europees','Er is geen verschil'],a:0,w:[,'Dat staat er niet.','De bond ziet wel een verschil in opzet.'],e:'Over de inhoud zijn bond en milieuorganisaties het oneens.'},
- {q:'Wat deed Greenpeace International in 2018?',o:['Het werd lid van PEFC','Het zegde het FSC-lidmaatschap op, maar bleef FSC 100% aanraden','Het riep op tot een houtboycot'],a:1,w:['Nee, het raadt PEFC af.',,'Nee.'],e:'Reden: ongelijke uitvoering van FSC.'},
+ {q:'Wat deed Greenpeace International in 2018?',o:['Het werd lid van PEFC en raadde sindsdien alleen nog hout met dat keurmerk aan','Het zegde het FSC-lidmaatschap op, maar bleef FSC 100% aanraden','Het riep op tot een houtboycot'],a:1,w:['Nee, het raadt PEFC af.',,'Nee.'],e:'Reden: ongelijke uitvoering van FSC.'},
  {q:'Wat vond de Nature-studie (2024) bij kleine zoogdieren?',o:['Ook veel meer in FSC-gebieden','Geen verschil','Minder in FSC-gebieden'],a:1,w:['Het verschil zat bij de grote dieren.',,'Nee.'],e:'De onderzoekers verklaren het verschil bij grote dieren uit de maatregelen tegen stroperij.'},
- {q:'Waarom krijgt de FSC-studie het label beperkt onderzoek?',o:['Ze is slecht uitgevoerd','Het is één studie in één regio','Ze is door FSC betaald'],a:1,w:['Ze is groot en goed opgezet.',,'De studie werd gesteund door WWF en WCS.'],e:'Of het elders ook geldt, laat ze niet zien.'},
+ {q:'Waarom krijgt de FSC-studie het label beperkt onderzoek?',o:['Ze is slecht uitgevoerd, met te weinig foto\'s','Het is één studie in één regio','Ze is door FSC betaald'],a:1,w:['Ze is groot en goed opgezet.',,'De studie werd gesteund door WWF en WCS.'],e:'Of het elders ook geldt, laat ze niet zien.'},
  {q:'Wat maakt recycling van vloeren lastig volgens Milieu Centraal?',o:['De kleur','De lijm','Het gewicht'],a:1,w:['Nee.',,'Nee.'],e:'Massief hout is juist goed tweedehands te gebruiken.'}
 ];
 const TIP='Onthoud: ventileren na een klus, eerst hergebruiken, en bij keurmerken weten wie wat beweert.';

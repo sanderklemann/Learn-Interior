@@ -141,16 +141,16 @@ function startGame(){chain($('game'),[
   {title:'Kaarten',run:(el,d)=>cards(el,K,LAB,d)}],(g,t)=>{good1=g;tot1=t;startQ()})}
 
 const Q=[
- {q:'Wat is krachtenafdracht?',o:['De weg die het gewicht van een gebouw naar de fundering volgt','De sterkte van een muur','De windkracht op een gevel'],a:0,
+ {q:'Wat is krachtenafdracht?',o:['De weg die het gewicht van een gebouw naar de fundering volgt','De sterkte van een muur','De kracht waarmee de wind op een gevel duwt'],a:0,
   w:[,'Sterkte is een eigenschap; afdracht is een route.','Wind is een van de krachten, niet de route.'],
   e:'Dak, vloeren, wanden of kolommen, fundering, grond.'},
  {q:'Wat draagt een niet-dragende wand?',o:['Alleen zichzelf','De vloer erboven','Het dak'],a:0,
   w:[,'Dat doet een dragende wand.','Dat doet de dragende constructie.'],
   e:'Hij scheidt ruimtes, maar brengt geen last van boven naar beneden.'},
- {q:'Wat doet een stabiliteitswand (shear wall)?',o:['Hij weerstaat krachten in zijn eigen vlak, zoals wind','Hij isoleert geluid','Hij draagt altijd het dak'],a:0,
+ {q:'Wat doet een stabiliteitswand (shear wall)?',o:['Hij weerstaat krachten in zijn eigen vlak, zoals wind','Hij isoleert geluid','Hij draagt altijd het gewicht van het dak en de verdiepingen'],a:0,
   w:[,'Dat is een andere functie.','Dat kan, maar is niet wat hem stabiliserend maakt.'],
   e:'Zoals de achterwand van een boekenkast voorkomt dat hij scheef zakt.'},
- {q:'Een wand draagt niets van boven. Mag hij dan zeker weg?',o:['Ja, altijd','Niet zeker: hij kan nodig zijn voor de stabiliteit','Nee, nooit'],a:1,
+ {q:'Een wand draagt niets van boven. Mag hij dan zeker weg?',o:['Ja: wat geen gewicht draagt, heeft geen functie in het gebouw','Niet zeker: hij kan nodig zijn voor de stabiliteit','Nee, nooit'],a:1,
   w:['Dragen en stabiliseren zijn aparte vragen.',,'Veel niet-dragende wanden kunnen wel weg.'],
   e:'Laat het beoordelen door een constructeur.'}
 ];
