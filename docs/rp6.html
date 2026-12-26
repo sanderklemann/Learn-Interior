@@ -188,10 +188,31 @@ table.t td:last-child,table.t th:last-child{white-space:nowrap}
 .sec{margin:20px 0 4px;font:500 26px/1.2 'Cormorant Garamond',Georgia,serif}
 .plan{max-height:78vh}
 </style>
+<style id="mobiel">
+body:has(#p2.show) header .wrap>p.sub{display:none}
+body:has(#p2.show) header h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:2px 0 0}
+body:has(#p2.show) .tabs{margin-top:10px}
+@media (max-width:700px),(max-height:520px){
+ header.band{padding-top:10px;padding-bottom:10px}
+ .terug{min-height:40px;padding:4px 14px;font-size:15px;margin:0 0 8px}
+ header .wrap>p.sub:first-of-type{font-size:12px;margin:0}
+ header h1{font-size:30px;line-height:1.08}
+ header .wrap>p.sub{font-size:15px;line-height:1.45}
+ .tabs{margin-top:12px;gap:8px}
+ .tabs button{min-height:44px;padding:0 16px;font-size:16px}
+ body:has(#p2.show) header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+ body:has(#p2.show) header h1{display:none}
+ body:has(#p2.show) .terug{margin:0;padding:4px 12px}
+ body:has(#p2.show) .tabs{margin:0}
+ body:has(#p2.show) .tabs button{padding:0 12px}
+ main.band h2{margin-bottom:6px}
+}
+@media (max-width:440px){.terug .dn{display:none}}
+</style>
 </head>
 <body>
 <header class="band"><div class="wrap">
-<a class="terug" href="index.html#RP">&larr; Overzicht Ruimtelijke planning</a>
+<a class="terug" href="index.html#RP">&larr; Overzicht<span class="dn"> Ruimtelijke planning</span></a>
 <p class="sub">Ruimtelijke planning · les RP6 · ongeveer 15 minuten</p>
 <h1>Keuken</h1>
 <p class="sub">De werkdriehoek: waar hij vandaan komt, wat hij zegt, waarom ontwerpers nu in zones denken, en de maten van een werkende keuken.</p>

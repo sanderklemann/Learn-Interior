@@ -98,6 +98,8 @@ td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
 .lab button{min-height:46px;font-size:15px;padding:0 16px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .view{display:none}.view.show{display:block}
+/* les open: het kader vult het hele scherm, de les heeft zelf een terugknop */
+#vLes.show{position:fixed;inset:0;z-index:20;background:var(--bg)}#vLes>.row{display:none}#vLes .frame{height:100vh;height:100dvh;min-height:0;border-radius:0}body:has(#vLes.show){overflow:hidden}
 .note{font-size:14px;color:var(--mute)}
 @media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.week span{width:30px;height:30px}}
 /*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
