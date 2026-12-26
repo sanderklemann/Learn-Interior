@@ -21,6 +21,10 @@ Leerapp (Nederlands) over de vakkennis van interieurontwerp: theorie en best pra
 
 De startpagina (`docs/index.html`) toont een kaart met de domeinen. Een domein gaat open als de voorkennis voltooid is, lessen gaan op volgorde open. Een week na een les komen de drie belangrijkste vragen (`bron/app/herhaling.json`) één keer terug in een herhaalronde. De antwoorden staan elke keer in een andere volgorde (`husel()`); schrijf foute antwoorden daarom ongeveer even lang als het goede. In de toets komt een foute vraag aan het eind één keer terug; daarna is de les klaar, ongeacht de score. Met "Voltooi les" ga je via een vink-animatie terug naar het domein. Met "Toets overslaan" naast de tabbladen voltooi je de les zonder toets; de drie herhaalvragen komen dan ook. Een begrip is geleerd als de vraag in de herhaling goed is; een les is beheerst als daarvan minstens 2 van de 3 goed zijn. Voortgang staat alleen in de browser (localStorage).
 
+## Kamers beoordelen
+
+Als alle lessen van een domein voltooid zijn, gaat onderaan het domein "Beoordeel de kamer" open: een getekende kamer (bij OT een plattegrond, bij BW een doorsnede) met acht onderdelen, waarvan vier fout. Per stip geef je een oordeel; een fout wordt daarna in de tekening verbeterd. De normen komen uit de lessen. De kamer is geen voorwaarde om verder te gaan. Bron: `bron/kamers/` (één bestand per domein, `teken.js` voor tekenhulp, `kamer.html` voor de bediening). Klikproef: `node bron/kamers/test.js`.
+
 ## Openen
 
 De app is statische HTML zonder buildstap in de browser. Open `docs/index.html`, of zet GitHub Pages aan met bron `main` / map `/docs`.
