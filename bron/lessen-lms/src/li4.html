@@ -11,7 +11,7 @@ foot: Richtwaarden zijn afgerond van foot-candles naar lux (1 fc ≈ 10,8 lux). 
 <div class="sum">
 <h2>In het kort</h2>
 <ol>
-<li>Verschillende bezigheden vragen verschillend veel licht: rond <b>100-200 lux</b> om te ontspannen, <b>300-500 lux</b> om te lezen en <b>500 lux of meer</b> op het aanrecht.</li>
+<li>Verschillende bezigheden vragen verschillend veel licht: rond <b>100-200 lux</b> om te ontspannen, <b>200-500 lux</b> om te lezen en <b>500 lux of meer</b> op het aanrecht.</li>
 <li>Ouderen hebben veel meer licht nodig dan jongeren en zijn gevoeliger voor verblinding. Schattingen lopen uiteen van twee tot vier keer zoveel.</li>
 <li>In huis: plan licht per plek en per bezigheid, maak het dimbaar, en reken op meer licht voor oudere bewoners.</li>
 </ol>
@@ -128,7 +128,7 @@ quiz($('mq1'),{lab:'Even testen',q:'Waar heb je in huis het meeste licht nodig?'
 quiz($('mq2'),{lab:'Even testen',q:'Een keuken van 10 m² moet 300 lux krijgen. Is 3000 lumen aan lampen genoeg?',o:['Ja, precies','Nee, er is meer nodig','Nee, er is veel minder nodig'],a:1,w:['Dat zou alleen kloppen als al het licht verliesvrij op het werkvlak viel.',,'Er gaat juist licht verloren.'],e:'Een deel van het licht valt op wanden en plafond, en lampen en armaturen verliezen licht door veroudering en stof. Daarom rekent de lumenmethode met een benuttings- en een verliesfactor.'});
 
 const plek=(n,c)=>()=>`<div style="display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px"><span style="font-size:44px;line-height:1">${c}</span><b style="font:500 28px/1.2 'Cormorant Garamond',serif">${n}</b></div>`;
-const R1=[['Hal en entree','·',50,200,'De IES-richtwaarde is 50-200 lux: genoeg om veilig te lopen en iemand te herkennen.'],['Woonkamer, algemeen licht','·',100,200,'De IES-richtwaarde is 100-200 lux als algemeen licht; leeslicht komt er apart bij.'],['Aanrecht tijdens het snijden','·',500,1000,'licht.de: minstens 500 lux op het werkvlak; de IES noemt 500-1000 lux voor aanrecht en kookplaat.'],['Badkamer, algemeen licht','·',300,500,'licht.de: minstens 300 lux; de IES noemt 200-500 lux.'],['Thuiswerkplek','·',300,500,'licht.de: 300-500 lux voor de thuiswerkplek; 500 lux is de waarde voor kantoren.']];
+const R1=[['Hal en entree','·',50,200,'De IES-richtwaarde is 50-200 lux: genoeg om veilig te lopen en iemand te herkennen.'],['Woonkamer, algemeen licht','·',100,200,'De IES-richtwaarde is 100-200 lux als algemeen licht; leeslicht komt er apart bij.'],['Aanrecht tijdens het snijden','·',500,1000,'licht.de: minstens 500 lux op het werkvlak; de IES noemt 500-1000 lux voor aanrecht en kookplaat.'],['Badkamer, algemeen licht','·',200,500,'De IES-richtwaarde is 200-500 lux; licht.de noemt minstens 300 lux.'],['Thuiswerkplek','·',200,500,'De IES-richtwaarde is 200-500 lux; licht.de noemt 300-500 lux. 500 lux is de waarde voor kantoren.']];
 const G1=sliderGame(shuf(R1).map(([n,c,a,b,w])=>({q:`Hoeveel lux hoort volgens de richtwaarden bij deze plek? Kies een waarde binnen het bereik.`,vis:plek(n,''),min:0,max:1000,step:25,start:500,unit:'lux',range:[a,b],ans:(a+b)/2,ansTxt:`het bereik is ${a}-${b} lux`,why:w})));
 const G2=pickGame([
  {q:'Een 20-jarige en een 65-jarige lezen hetzelfde boek. Hoeveel licht heeft de 65-jarige volgens de bronnen ongeveer nodig?',opts:[{t:'Evenveel'},{t:'Twee tot vier keer zoveel'},{t:'Tien keer zoveel'}],a:1,why:'licht.de en Natural Resources Canada noemen ongeveer twee keer; een andere uitgave van licht.de noemt vier keer. De richting staat vast, de factor niet.'},
@@ -146,6 +146,6 @@ const Q=[
  {q:'Een donkere kamer en een lichte kamer krijgen dezelfde lampen. Welke heeft de hoogste lux op tafel?',o:['De donkere','De lichte','Geen verschil'],a:1,w:['Donkere oppervlakken nemen licht op.',,'Licht via wanden en plafond telt mee.'],e:'Lichte oppervlakken kaatsen licht terug naar het werkvlak; dat verhoogt de benuttingsfactor.'},
  {q:'Hoe ziet Penn State de richtwaarden?',o:['Als harde eis','Als vertrekpunt; lichtniveau is ook een kwestie van voorkeur','Als verouderd'],a:1,w:['Het zijn richtwaarden, geen wettelijke eisen.',,'Ze worden nog steeds gebruikt.'],e:'Dimbaar licht maakt het mogelijk om per persoon en per moment bij te stellen.'}
 ];
-const TIP='Onthoud: hal 50-200, woonkamer 100-200, lezen 300-500, aanrecht 500+. En ouder betekent meer licht, maar zonder verblinding.';
+const TIP='Onthoud: hal 50-200, woonkamer 100-200, lezen 200-500, aanrecht 500+. En ouder betekent meer licht, maar zonder verblinding.';
 runGames();
 </script>

@@ -60,7 +60,7 @@ foot: De lichtkegels in het spel zijn vereenvoudigd: de berekening gaat uit van 
 <tr><td>900-1100 lm</td><td>gloeilamp 75 W</td></tr>
 <tr><td>meer dan 1300 lm</td><td>gloeilamp 100 W</td></tr>
 </table>
-<p>Watt zegt dus niets meer over hoe licht een lamp is: het is het stroomverbruik. Een ledlamp van 806 lumen gebruikt een fractie van de 60 watt van de gloeilamp die hij vervangt. De verhouding lumen per watt heet de <b>lichtopbrengst</b> (efficacy) van een lamp.</p>
+<p>Watt zegt dus niets meer over hoe licht een lamp is: het is het vermogen, dus hoeveel energie de lamp per seconde gebruikt. Een ledlamp van 806 lumen gebruikt een fractie van de 60 watt van de gloeilamp die hij vervangt. De verhouding lumen per watt heet de <b>lichtopbrengst</b> (efficacy) van een lamp.</p>
 <p class="cite">licht.de, licht.wissen 01 (2016), p. 7 en 17 · Milieu Centraal en doe het zelf doe het duurzaam, Kluswijzer ledlampen (2023) · Lighting Research Center, Lighting Patterns for Homes</p>
 <a class="more" href="https://prod-v8-www.energielabel.nl/media/pnsluw15/kluswijzer-ledlampen.pdf" target="_blank" rel="noopener">Verder lezen</a>
 </article>
@@ -155,9 +155,9 @@ $('d1').innerHTML=[1,2,3].map(d=>{const v=Math.round(400/d/d);return `<div style
 $('d2').innerHTML=[['#f4f1ea','Witte wand',85],['#c9a27a','Licht hout',50],['#9b4a33','Rode baksteen',25]].map(([c,n,r])=>`<div style="display:grid;grid-template-columns:48px minmax(0,1fr) 120px;gap:10px;align-items:center;margin:6px 0"><i style="display:block;width:48px;height:32px;border-radius:8px;background:${c};border:1px solid var(--line)"></i><div class="bars" style="height:18px;margin:0;background:var(--line)"><div style="width:${r}%;background:var(--ink)"></div></div><span>tot ${r}%</span></div>`).join('');
 
 quiz($('mq1'),{lab:'Even testen',q:'Op een doosje staat "806 lm, 7,5 W". Wat zegt de 7,5 W?',
- o:['Hoe helder de lamp is','Hoeveel stroom de lamp gebruikt','Hoeveel lux hij geeft'],a:1,
+ o:['Hoe helder de lamp is','Hoeveel energie de lamp per seconde gebruikt','Hoeveel lux hij geeft'],a:1,
  w:['De helderheid staat in lumen: 806 lm.',,'Lux hangt af van waar het licht op valt en hoe ver weg dat is; dat staat niet op de doos.'],
- e:'Watt is het stroomverbruik. 806 lumen is ongeveer de lichtstroom van een oude gloeilamp van 60 W.'});
+ e:'Watt is het vermogen: hoeveel energie de lamp per seconde gebruikt. 806 lumen is ongeveer de lichtstroom van een oude gloeilamp van 60 W.'});
 quiz($('mq2'),{lab:'Even testen',q:'Op een witte en een donkerrode wand valt precies 200 lux. Welke oogt helderder?',
  o:['Allebei even helder, want de lux is gelijk','De witte wand','De rode wand'],a:1,
  w:['Lux is wat er op valt; wat je ziet is wat terugkaatst (luminantie).',,'Rood kaatst juist minder terug.'],

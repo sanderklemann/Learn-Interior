@@ -22,8 +22,8 @@ search: Les uit een leerapp over interieurontwerp: binnenluchtkwaliteit in wonin
 <span class="n">1 van 5</span>
 <h3>CO₂: meetlat voor ventilatie <span class="flag">Niet beslecht</span></h3>
 <div id="co2"></div>
-<p>Mensen ademen CO₂ uit. Hoe minder verse lucht binnenkomt, hoe meer het oploopt. Daarom wordt de CO₂-concentratie binnen <q>widely used as an indicator of ventilation performance</q>.</p>
-<p>Of CO₂ zelf een probleem is, ligt anders. Er zijn mogelijke effecten op het denkwerk boven 1000 ppm, vooral bij ingewikkelde taken, maar <q>the evidence remains subject to uncertainty</q>. Een CO₂-meter vertelt je dus vooral of er genoeg geventileerd wordt.</p>
+<p>Mensen ademen CO₂ uit. Hoe minder verse lucht binnenkomt, hoe meer het oploopt. Daarom wordt de CO₂-concentratie binnen veel gebruikt als maat voor hoe goed er geventileerd wordt.</p>
+<p>Of CO₂ zelf een probleem is, ligt anders. Er zijn mogelijke effecten op het denkwerk boven 1000 ppm, vooral bij ingewikkelde taken, maar het bewijs daarvoor is onzeker. Een CO₂-meter vertelt je dus vooral of er genoeg geventileerd wordt.</p>
 <p class="cite">Wikipedia, Indoor air quality</p>
 <a class="more" href="https://en.wikipedia.org/wiki/Indoor_air_quality" target="_blank" rel="noopener">Verder lezen</a>
 </article>
@@ -38,7 +38,7 @@ search: Les uit een leerapp over interieurontwerp: binnenluchtkwaliteit in wonin
 <span class="n">2 van 5</span>
 <h3>Vocht en schimmel <span class="flag">Onderbouwd</span></h3>
 <p>Schimmel groeit waar het vochtig genoeg is. Je remt hem door oppervlakken ver van condensatie te houden. In de praktijk betekent dat meestal een relatieve luchtvochtigheid <b>onder 60%</b>, in lijn met richtlijnen die 40-60% aanraden.</p>
-<p>Sommige soorten groeien al bij een relatieve vochtigheid <q>as low as 75–80%</q> aan het oppervlak. Koude plekken, zoals een buitenhoek of achter een kast tegen een koude buitenmuur, worden vochtiger dan de lucht in de kamer.</p>
+<p>Sommige soorten groeien al bij een relatieve vochtigheid van 75-80% aan het oppervlak. Koude plekken, zoals een buitenhoek of achter een kast tegen een koude buitenmuur, worden vochtiger dan de lucht in de kamer.</p>
 <p class="cite">Wikipedia, Indoor air quality</p>
 <a class="more" href="https://en.wikipedia.org/wiki/Indoor_air_quality" target="_blank" rel="noopener">Verder lezen</a>
 </article>
@@ -70,7 +70,7 @@ search: Les uit een leerapp over interieurontwerp: binnenluchtkwaliteit in wonin
 <span class="n">4 van 5</span>
 <h3>Kamerplanten <span class="flag">Weerlegd</span></h3>
 <div id="pl"></div>
-<p>Het idee dat planten de lucht zuiveren, komt uit NASA-proeven uit 1989 in kleine, afgesloten kamers. Die resultaten <q>suffered from poor replication</q> en zijn niet toepasbaar op gewone gebouwen.</p>
+<p>Het idee dat planten de lucht zuiveren, komt uit NASA-proeven uit 1989 in kleine, afgesloten kamers. Die resultaten bleken slecht herhaalbaar en zijn niet toepasbaar op gewone gebouwen.</p>
 <p>Cummings en Waring (Drexel University, 2019) zetten 196 proefresultaten uit 12 studies om naar hoeveel schone lucht een plant per uur levert. Mediaan: 0,023 m³ per uur per plant. Om dezelfde zuivering te halen als gewone ventilatie al geeft, zijn <b>10 tot 1000 planten per m²</b> vloer nodig. Hun titel: <q>Potted plants do not improve indoor air quality</q>.</p>
 <p>Planten kunnen om andere redenen waardevol zijn; luchtzuivering is het niet.</p>
 <p class="cite">Cummings &amp; Waring, J Expo Sci Environ Epidemiol 2020 · Wikipedia, Indoor air quality</p>
@@ -132,7 +132,7 @@ quiz($('mq1'),{lab:'Even testen',
   q:'Je hygrometer wijst 70% aan. Wat zegt de bron?',
   o:['Te hoog: houd het onder 60%','Prima: 40-80% is goed','Te laag'],a:0,
   w:[,'De richtlijn is 40-60%.','70% is juist hoog.'],
-  e:'Onder 60% remt schimmelgroei; sommige soorten groeien al bij 75-80% aan het oppervlak.'});
+  e:'Onder 60% rem je schimmelgroei; sommige soorten groeien al bij 75-80% aan het oppervlak.'});
 quiz($('mq2'),{lab:'Even testen',
   q:'Hoeveel planten per m² zijn volgens Cummings en Waring nodig om te zuiveren zoals ventilatie al doet?',
   o:['10 tot 1000','1 tot 2','Eén per kamer'],a:0,
@@ -144,7 +144,7 @@ const S=[
  {q:'Zet de luchtvochtigheid op een waarde volgens de richtlijn.',min:20,max:90,step:1,v0:78,vb:'0 0 860 150',
   lab:'Relatieve vochtigheid',fmt:v=>v+'%',ok:[40,60],lo:'Te droog',hi:'Te vochtig',
   draw:v=>`<rect x="40" y="50" width="780" height="40" rx="12" style="fill:var(--line)"/><rect x="${40+780*(40-20)/70}" y="50" width="${780*20/70}" height="40" style="fill:var(--acc);opacity:.45"/><rect x="${40+780*(75-20)/70}" y="50" width="${780*15/70}" height="40" style="fill:var(--terra);opacity:.35"/><circle cx="${40+780*(v-20)/70}" cy="70" r="16" style="fill:var(--ink)"/><text x="${40+780*50/70}" y="125" class="sm">40-60%</text><text x="${40+780*62.5/70}" y="125" class="sm">schimmel kan groeien</text>`,
-  why:'De richtlijn is 40-60%; onder 60% remt schimmel.'}
+  why:'De richtlijn is 40-60%; onder 60% rem je schimmel.'}
 ];
 const LAB=['Helpt','Helpt nauwelijks'];
 const K=[
