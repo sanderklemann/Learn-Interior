@@ -232,8 +232,8 @@ body:has(#p2.show) .tabs{margin-top:10px}
 <span class="n">2 van 6</span>
 <h3>NCS: zes oerkleuren</h3>
 <p>Het <b>Natural Colour System</b> komt uit Zweden. Het is gebaseerd op de tegenkleurentheorie van Ewald Hering (les K1): we zien kleur in de tegenstellingen wit-zwart, geel-blauw en rood-groen. De huidige versie werd vanaf 1964 ontwikkeld door de Zweedse Stichting Kleurcentrum, met onderzoekers Anders Hård, Lars Sivik en Gunnar Tonnquist.</p>
-<p>NCS gaat uit van zes <b>elementaire kleuren</b>: <q>white, black, yellow, red, blue and green</q>. Die zie je als "zuiver": een zuiver geel heeft geen spoor van rood of groen. Elke andere kleur beschrijf je als een mengverhouding van deze zes, zoals je hem ziet.</p>
-<p>NCS werd in 1979 de nationale kleurnorm van Zweden, later ook van Noorwegen (1984), Spanje (1994) en Zuid-Afrika (2004). De standaardwaaier telt 1950 kleuren.</p>
+<p>NCS gaat uit van zes <b>elementaire kleuren</b>: wit, zwart, geel, rood, blauw en groen. Die zie je als "zuiver": een zuiver geel heeft geen spoor van rood of groen. Elke andere kleur beschrijf je als een mengverhouding van deze zes, zoals je hem ziet.</p>
+<p>NCS werd in 1979 de nationale kleurnorm van Zweden, later ook van Noorwegen (1984), Spanje (1994) en Zuid-Afrika (2004). De standaardwaaier telt sinds 2022 2050 kleuren (daarvoor 1950).</p>
 <figure class="ph"><img src="img/k3-f1.jpg" alt="Een NCS-kleurwaaier van het Skandinaviska Färginstitutet, de organisatie achter het systeem" loading="lazy"><figcaption>Een NCS-kleurwaaier van het Skandinaviska Färginstitutet, de organisatie achter het systeem. Foto: Albert Schäferle from Italia, CC BY-SA 2.0, via <a href="https://commons.wikimedia.org/wiki/File:Color_Index,_Natural_Color_System,_Skandinaviska_F%C3%A4rginstitutet_AB.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
 <p class="cite">Wikipedia, Natural Color System · NCS Colour, The system</p>
 <a class="more" href="https://ncscolour.com/pages/the-system" target="_blank" rel="noopener">Verder lezen</a>
@@ -288,7 +288,7 @@ body:has(#p2.show) .tabs{margin-top:10px}
 </div>
 <p class="cite" style="text-align:center">1 geel · 2 oranje · 3 rood · 4 violet · 5 blauw · 6 groen · 7 grijs · 8 bruin · 9 wit en zwart</p>
 <p>RAL Classic is een <b>verzameling</b>, geen systeem: de nummers zeggen niets over hoe licht of sterk een kleur is. Het nieuwere RAL Design System (1993) is wel systematisch. Een code als RAL 210 50 15 betekent kleurtoonhoek 210, lichtheid 50 en chroma 15, gemeten in CIELAB.</p>
-<p><b>RGB en hex</b> (zoals #C2410C) zijn recepten voor een scherm: hoeveel rood, groen en blauw licht. MDN waarschuwt: <q>sRGB is device-dependent</q>. Dezelfde waarde oogt op elk scherm iets anders. <b>CIELAB</b> is wel onafhankelijk van een apparaat: <q>The distance between two colors in Lab space is designed to map to perceptual distance.</q> Daarom rekende les K6 kleurverschillen uit in ΔE, een afstand in CIELAB.</p>
+<p><b>RGB en hex</b> (zoals #C2410C) zijn recepten voor een scherm: hoeveel rood, groen en blauw licht. MDN waarschuwt dat sRGB apparaatafhankelijk is. Dezelfde waarde oogt op elk scherm iets anders. <b>CIELAB</b> is wel onafhankelijk van een apparaat: <q>The distance between two colors in Lab space is designed to map to perceptual distance.</q> Daarom rekende les K6 kleurverschillen uit in ΔE, een afstand in CIELAB.</p>
 <p class="cite">RAL Farben, History · Wikipedia, RAL colour standard · Gurtovaia, MDN (2025)</p>
 <a class="more" href="https://www.ral-farben.de/en/history" target="_blank" rel="noopener">Verder lezen</a>
 </article>
@@ -507,9 +507,9 @@ quiz($('mq2'),{lab:'Even testen',
 
 /* ---------- spel: code naar kleur ---------- */
 const R1=[
- {t:[10,20,'Y'],d:[[20,10,'Y'],[10,20,'B'],[40,20,'Y']],why:'Weinig zwart (10), weinig kleur (20), dus veel wit (70): een lichte, zachte geel.'},
+ {t:[10,20,'Y'],d:[[20,10,'Y'],[10,20,'B'],[40,20,'Y']],why:'Weinig zwart (10), weinig kleur (20), dus veel wit (70): een licht, zacht geel.'},
  {t:[20,30,'Y90R'],d:[[20,30,'Y10R'],[30,20,'Y90R'],[50,30,'Y90R']],why:'Y90R is geel met 90% rood: bijna rood. Y10R zou juist bijna geel zijn.'},
- {t:[50,10,'B'],d:[[10,50,'B'],[50,10,'Y'],[20,10,'B']],why:'Zwartheid 50 met weinig kleurigheid: een donker, grijzig blauw. 1050 zou juist een heldere blauw zijn.'},
+ {t:[50,10,'B'],d:[[10,50,'B'],[50,10,'Y'],[20,10,'B']],why:'Zwartheid 50 met weinig kleurigheid: een donker, grijzig blauw. 1050 zou juist een helder blauw zijn.'},
  {t:[5,60,'G10Y'],d:[[5,60,'B10G'],[60,5,'G10Y'],[30,60,'G10Y']],why:'Bijna geen zwart, veel kleurigheid: een helder, fris groen met een vleugje geel.'},
  {t:[30,0,'N'],d:[[0,30,'Y'],[70,0,'N'],[10,0,'N']],why:'-N betekent zonder kleurtoon. Zwartheid 30 en geen kleur: een middelgrijs.'},
  {t:[40,40,'R10B'],d:[[40,40,'G10Y'],[10,40,'R10B'],[40,10,'R10B']],why:'Even veel zwart als kleur, met kleurtoon rood met 10% blauw: een diep, iets koel rood.'}

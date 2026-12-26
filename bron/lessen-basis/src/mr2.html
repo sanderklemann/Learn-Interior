@@ -4,14 +4,14 @@ title: Maten in huis
 sub: Hoe hoog een tafel, stoel, werkblad en kookplaat horen te zijn, en hoe je dat uit je eigen lichaam afleidt.
 duur: 14
 game: Hoe hoog hoort dit?
-search: Les uit een leerapp over interieurontwerp: ergonomische maten in de woning. Werkhoogte ten opzichte van ellebooghoogte (HSE), eettafelhoogte 73-76 cm en zithoogte 45-48 cm, ruimte tussen zitting en blad, standaard werkbladhoogte 90 cm en de ellebogenregel, kookplaat lager, spoelbak, oven op schouderhoogte, reikzones in de keuken, met bronnen. Toets Hoe hoog hoort dit met één schuif.
+search: Les uit een leerapp over interieurontwerp: ergonomische maten in de woning. Werkhoogte ten opzichte van ellebooghoogte (HSE), eettafelhoogte 73-76 cm en zithoogte 45-48 cm, ruimte tussen zitting en blad, standaard werkbladhoogte 90 cm en de elleboogregel, kookplaat lager, spoelbak, oven op schouderhoogte, reikzones in de keuken, met bronnen. Toets Hoe hoog hoort dit met één schuif.
 -->
 <section class="part show" id="p1">
 
 <div class="sum">
 <h2>In het kort</h2>
 <ol>
-<li>De beste werkhoogte volgt uit je <b>ellebooghoogte</b>, niet uit een vaste maat. Voor de meeste handwerk ligt het werkvlak 5 tot 10 cm onder de elleboog; voor schrijven en precisiewerk erboven.</li>
+<li>De beste werkhoogte volgt uit je <b>ellebooghoogte</b>, niet uit een vaste maat. Voor het meeste handwerk ligt het werkvlak 5 tot 10 cm onder de elleboog; voor schrijven en precisiewerk erboven.</li>
 <li>Eettafels zijn meestal 73-76 cm hoog, zittingen 45-48 cm. Tussen zitting en tafelblad hoort 24-30 cm ruimte.</li>
 <li>Een keukenwerkblad is standaard 90 cm, maar beter is ellebooghoogte min 10 tot 15 cm. De kookplaat mag lager, de oven op schouderhoogte.</li>
 </ol>
@@ -23,8 +23,8 @@ search: Les uit een leerapp over interieurontwerp: ergonomische maten in de woni
 <figure class="ill"><svg viewBox="0 0 400 180" id="m2a"></svg><figcaption>Werkvlak ten opzichte van de elleboog, per soort taak</figcaption></figure>
 <p>De Britse arbeidsinspectie HSE geeft een regel die voor zitten en staan geldt. Je meet vanaf je <b>ellebooghoogte</b>, met je bovenarm ontspannen langs je lichaam:</p>
 <ul>
-<li><b>Gewone handwerk</b> met wat kracht en precisie (snijden, schillen): werkvlak <q>50-100 mm below elbow height</q>.</li>
-<li><b>Precisiewerk</b>, ook schrijven: werkvlak <q>50-100 mm above elbow height</q>.</li>
+<li><b>Gewoon handwerk</b> met wat kracht en precisie (snijden, schillen): werkvlak 5 tot 10 cm onder de elleboog.</li>
+<li><b>Precisiewerk</b>, ook schrijven: werkvlak 5 tot 10 cm boven de elleboog.</li>
 <li><b>Zwaar werk</b> met druk naar beneden (deeg kneden): werkvlak 0 tot 250 mm onder de elleboog.</li>
 </ul>
 <p>HSE raadt verstelbare werkvlakken aan waar dat kan, omdat ellebooghoogtes sterk verschillen.</p>
@@ -173,7 +173,7 @@ const ROUNDS=[
   why:'Een eettafel is meestal 73-76 cm hoog.'},
  {t:'slide',q:'De tafel is 75 cm. Hoe hoog hoort de zitting van de stoel?',draw:(v,t)=>scene('stoel',v,t),min:30,max:65,step:1,start:60,target:47,tol:2,fmt:v=>v+' cm',show:'45-48 cm (24-30 cm onder het blad)',
   why:'Zittingen zijn meestal 45-48 cm. Met 75 cm tafelhoogte blijft er dan 27-30 cm over voor je benen.'},
- {t:'slide',q:'Ellebooghoogte 108 cm. Schuif het werkblad op de hoogte volgens de ellebogenregel (min 10 tot 15 cm).',draw:(v,t)=>scene('blad',v,t),min:80,max:110,step:1,start:84,target:95,tol:3,fmt:v=>v+' cm',show:'93-98 cm',
+ {t:'slide',q:'Ellebooghoogte 108 cm. Schuif het werkblad op de hoogte volgens de elleboogregel (min 10 tot 15 cm).',draw:(v,t)=>scene('blad',v,t),min:80,max:110,step:1,start:84,target:95,tol:3,fmt:v=>v+' cm',show:'93-98 cm',
   why:'108 min 10 à 15 cm: 93 tot 98 cm. De standaard van 90 cm is voor deze persoon te laag.'},
  {t:'slide',q:'Zittend is je ellebooghoogte 70 cm. Je gebruikt het bureau vooral om te <b>schrijven</b>. Schuif het blad (HSE: precisiewerk 5-10 cm boven de elleboog).',draw:(v,t)=>scene('bureau',v,t),min:55,max:90,step:1,start:60,target:77,tol:3,fmt:v=>v+' cm',show:'75-80 cm',
   why:'Voor precisiewerk, ook schrijven, ligt het werkvlak 5 tot 10 cm boven de elleboog: 75-80 cm.'},
@@ -198,7 +198,7 @@ const Q=[
   e:'90 cm. Beter: ellebooghoogte min 10 tot 15 cm.'},
  {q:'Waar ligt het werkvlak voor schrijven ten opzichte van de elleboog?',
   o:['5-10 cm erboven','5-10 cm eronder','25 cm eronder'],a:0,
-  w:[,'Dat is voor gewone handwerk.','Dat is voor zwaar werk.'],
+  w:[,'Dat is voor gewoon handwerk.','Dat is voor zwaar werk.'],
   e:'Precisiewerk, ook schrijven: 50-100 mm boven de elleboog (HSE).'},
  {q:'Waar komt de bovenkant van een oven in een hoge kast?',
   o:['Ongeveer op schouderhoogte','Op vloerhoogte','Op ooghoogte plus 20 cm'],a:0,

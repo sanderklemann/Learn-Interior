@@ -257,7 +257,7 @@ body:has(#p2.show) .tabs{margin-top:10px}
 <ol>
 <li>Woningvloeren zijn meestal een <b>houten balklaag</b> (vooral oudere woningen) of beton: <b>kanaalplaat</b>, <b>breedplaat</b> of gestort.</li>
 <li>Een kanaalplaat is hol. De wapening zit in de <b>dammen</b> tussen de kanalen. Een gat tot 25 mm boor je <b>in het hart van een kanaal</b>, nooit in een dam.</li>
-<li>Een breedplaat is een dunne prefab plaat met <b>tralieliggers</b> en een op de bouw gestorte laag; leidingen zitten er al in.</li>
+<li>Een breedplaat is een dunne prefab plaat met <b>tralieliggers</b> en een op de bouw gestorte laag; er lopen vaak leidingen door het beton.</li>
 <li>Een <b>zwevende vloer</b> ligt los van de ondergrond en de wanden, zodat trillingen minder worden doorgegeven.</li>
 </ol>
 </div>
@@ -266,7 +266,7 @@ body:has(#p2.show) .tabs{margin-top:10px}
 <span class="n">1 van 5</span>
 <h3>De houten balklaag</h3>
 <div id="bal"></div>
-<p>Een vloerbalk is <q>a horizontal structural member used in framing to span an open space</q>: hij overspant de ruimte tussen twee dragende wanden. Daarop ligt een vloer van planken of platen.</p>
+<p>Een vloerbalk is een horizontaal deel van de draagconstructie: hij overspant de ruimte tussen twee dragende wanden. Daarop ligt een vloer van planken of platen.</p>
 <p>Hoe verder de balken uit elkaar liggen, hoe hoger ze moeten zijn om doorbuiging te beperken. Dwarse verbindingen tussen de balken voorkomen dat ze kantelen.</p>
 <p>In oude vloeren zit soms vulling tussen de balken, in het Engels <i>pugging</i>, die werd gebruikt om geluid te dempen en brand te vertragen. Houten begane grondvloeren zijn gangbaar in woningen tot 1945 (les BW3).</p>
 <p class="cite">Wikipedia, Joist · RVO (2022)</p>
@@ -319,7 +319,7 @@ body:has(#p2.show) .tabs{margin-top:10px}
 <div id="bp"></div>
 <p>Een breedplaatvloer begint als een dunne prefab betonplaat <q>met daarin doorlopende tralieliggers</q>: driehoekige staalconstructies die boven de plaat uitsteken. Op de bouw wordt er een laag beton overheen gestort, de <b>druklaag</b>; samen vormen ze de vloer.</p>
 <p>Omdat de plaat in de fabriek wordt gemaakt, <q>kunnen er meerdere voorzieningen in worden gestort, zoals leidingen</q>. De platen worden met een minimale naad gelegd, wat een egaal plafond geeft.</p>
-<p>Voor een interieur betekent dat: leidingen en lichtpunten liggen al vast in de vloer. Wie later een lamp wil verplaatsen, moet weten waar die leidingen lopen.</p>
+<p>Voor een interieur betekent dat: leidingen en lichtpunten liggen al vast in het beton, in de plaat of in de druklaag erboven. Wie later een lamp wil verplaatsen, moet weten waar die leidingen lopen.</p>
 <p class="cite">Werkspot, Breedplaatvloer of kanaalplaatvloer · Rijksoverheid, Stappenplan breedplaatvloeren (2022)</p>
 <a class="more" href="https://www.werkspot.nl/blog/breedplaatvloer-of-kanaalplaatvloer" target="_blank" rel="noopener">Verder lezen</a>
 </article>
@@ -330,7 +330,7 @@ body:has(#p2.show) .tabs{margin-top:10px}
 <span class="n">5 van 5</span>
 <h3>De zwevende vloer</h3>
 <p>Een <b>zwevende vloer</b> wordt niet vastgespijkerd of gelijmd aan de ondervloer. Hij ligt op een dunne ondervloer of schuimlaag. De term staat ook voor een vloer die geluid of trilling moet verminderen.</p>
-<p>Langs de wanden blijft een kier, <q>to decouple them and allow for expansion</q>. Plinten dekken die af. Een laag van glasvezel, vilt of kurk dempt het geluid.</p>
+<p>Langs de wanden blijft een kier, zodat vloer en wand los van elkaar zijn en de vloer kan uitzetten. Plinten dekken die af. Een laag van glasvezel, vilt of kurk dempt het geluid.</p>
 <p>Les BK3 legt uit waarom ontkoppelen tegen geluid werkt.</p>
 <p class="cite">Wikipedia, Floating floor</p>
 <a class="more" href="https://en.wikipedia.org/wiki/Floating_floor" target="_blank" rel="noopener">Verder lezen</a>
@@ -564,7 +564,7 @@ quiz($('mq2'),{lab:'Even testen',
   q:'Je wilt een lamp ophangen aan een breedplaatvloer, op een plek zonder lichtpunt. Wat moet je eerst weten?',
   o:['Waar de ingestorte leidingen lopen','Hoe breed de kanalen zijn','Of de vloer van hout is'],a:0,
   w:[,'Breedplaat heeft geen kanalen.','Breedplaat is beton.'],
-  e:'In breedplaat zijn leidingen al in de fabriek ingestort.'});
+  e:'In een breedplaatvloer lopen vaak leidingen door het beton, in de plaat of in de druklaag.'});
 
 /* ---------- spel ---------- */
 const T=[
@@ -597,12 +597,12 @@ const Q=[
   e:'Prefab plaat en druklaag vormen samen de breedplaatvloer.'},
  {q:'Waarom laat je bij een zwevende vloer een kier langs de wand?',o:['Om vloer en wand te ontkoppelen en uitzetten mogelijk te maken','Voor ventilatie','Om leidingen te leggen'],a:0,
   w:[,'Dat is niet het doel.','Daar is de kier niet voor.'],
-  e:'Wikipedia: de kier is er to decouple them and allow for expansion.'},
+  e:'De kier houdt vloer en wand los van elkaar en geeft de vloer ruimte om uit te zetten.'},
  {q:'Waarom moeten balken hoger zijn als ze verder uit elkaar liggen?',o:['Om spanning en doorbuiging te beperken','Om het plafond te verlagen','Voor de isolatie'],a:0,
   w:[,'Dat is een gevolg, geen reden.','Niet de reden.'],
   e:'Meer afstand betekent meer last per balk.'}
 ];
-const TIP='Onthoud: kanaalplaat = boren in het kanaal, niet in de dam; breedplaat = leidingen al erin; zwevend = los van wand.';
+const TIP='Onthoud: kanaalplaat = boren in het kanaal, niet in de dam; breedplaat = let op leidingen in het beton; zwevend = los van wand.';
 const SUMMARY=()=>`In het spel had je <b>${good1} van ${tot1}</b> goed.`;
 const RESET=()=>{startGame()};
 startGame();

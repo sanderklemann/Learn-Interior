@@ -22,7 +22,7 @@ search: Les uit een leerapp over interieurontwerp: dragende wanden herkennen. Aa
 <p>Vakman Tom Silva van het Amerikaanse televisieprogramma <i>This Old House</i> noemt deze tekenen:</p>
 <ol>
 <li><b>Gevels</b> zijn meestal dragend.</li>
-<li><b>Haaks op de balken</b>: <q>If the wall is perpendicular to where we see these joists, it's gonna be load-bearing, probably.</q> Wanden evenwijdig aan de balken zijn meestal scheidingswanden.</li>
+<li><b>Haaks op de balken</b>: staat een wand haaks op de vloerbalken, dan is hij waarschijnlijk dragend. Wanden evenwijdig aan de balken zijn meestal scheidingswanden.</li>
 <li><b>Boven elkaar</b>: de last gaat verdieping voor verdieping naar beneden, dus een dragende wand beneden heeft vaak een wand recht erboven.</li>
 <li><b>Iets eronder</b>: een wand direct boven een hoofdbalk, funderingsmuur, stalen balk of betonwand in de kelder.</li>
 <li><b>Middenwand</b> in oudere huizen met een eenvoudig dak.</li>
@@ -54,7 +54,7 @@ search: Les uit een leerapp over interieurontwerp: dragende wanden herkennen. Aa
 <article class="blk">
 <span class="n">3 van 4</span>
 <h3>In Nederlandse woningen</h3>
-<p>Het overheidsrapport <i>Voorbeeldwoningen bestaande bouw</i> (RVO, 2022) beschrijft hoe woningen per periode gebouwd zijn. Voor veel vrijstaande woningen van 1965 tot 1974 en de meeste van 1992 tot 2005: <q>traditioneel gebouwd met kalkzandsteen dragende wanden en beton vloeren</q>. Rijwoningen uit 1975 tot 1991 hebben vaak wanden van prefab beton of gietbouw.</p>
+<p>Het overheidsrapport <i>Voorbeeldwoningen bestaande bouw</i> (RVO, 2022) beschrijft hoe woningen per periode gebouwd zijn. Voor veel vrijstaande woningen van 1965 tot 1974 en de meeste van 1992 tot 2005: traditioneel gebouwd met dragende wanden van kalkzandsteen en vloeren van beton. Rijwoningen uit 1975 tot 1991 hebben vaak wanden van prefab beton of gietbouw.</p>
 <p>Daarmee weet je welke wanden vaak steenachtig en dragend zijn. Maar elke woning is anders: in les BW3 zie je de bouwmethoden per periode.</p>
 <p class="cite">RVO, Voorbeeldwoningen bestaande bouw 2022</p>
 <a class="more" href="https://www.rvo.nl/sites/default/files/2023-01/brochure-voorbeeldwoningen-bestaande-bouw-2022.pdf" target="_blank" rel="noopener">Verder lezen</a>
@@ -136,7 +136,7 @@ function startGame(){chain($('game'),[{title:'',run:(el,d)=>tapRounds(el,T,d)}],
 const Q=[
  {q:'Een wand staat haaks op de balken erboven. Wat betekent dat waarschijnlijk?',o:['Hij is dragend','Hij is niet-dragend','Hij is een gevel'],a:0,
   w:[,'Evenwijdige wanden zijn meestal niet-dragend.','Dat staat los van de richting.'],
-  e:'Silva: “perpendicular to the joists, it\'s gonna be load-bearing, probably.”'},
+  e:'Volgens Silva is een wand die haaks op de balken staat waarschijnlijk dragend.'},
  {q:'Wat tonen de pijlen op een legplan van een kanaalplaatvloer?',o:['De draagrichting van de platen','De looproute','De richting van leidingen'],a:0,
   w:[,'Een legplan gaat over de vloer zelf.','Leidingen staan op een installatietekening.'],
   e:'Alle pijlen in een vloerveld wijzen dezelfde kant op; de platen liggen op de wanden aan de uiteinden.'},
@@ -148,7 +148,7 @@ const Q=[
   e:'Laat het beoordelen door een constructeur, zegt ook Silva.'},
  {q:'Wat beschrijft RVO als gangbare bouwwijze van veel woningen van 1965-1974 en 1992-2005?',o:['Kalkzandsteen dragende wanden en betonvloeren','Houtskelet met houten vloeren','Staalskelet met glasgevels'],a:0,
   w:[,'Houtskeletbouw nam pas later toe en bleef kleiner.','Niet in woningbouw.'],
-  e:'“Traditioneel gebouwd met kalkzandsteen dragende wanden en beton vloeren.”'}
+  e:'Traditioneel gebouwd, met dragende wanden van kalkzandsteen en vloeren van beton.'}
 ];
 const TIP='Onthoud: lees de draagrichting, zoek wanden haaks erop en wanden die boven elkaar staan.';
 const SUMMARY=()=>`Op de plattegronden had je <b>${good1} van ${tot1}</b> goed.`;
