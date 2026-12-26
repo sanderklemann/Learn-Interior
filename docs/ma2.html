@@ -168,6 +168,15 @@ button.klaar{display:block;width:100%;min-height:64px;margin-top:16px;font-size:
 @keyframes vak{from{transform:scaleY(.3)}50%{transform:scaleY(1.9)}}
 @keyframes goed{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}to{box-shadow:0 0 0 16px transparent}}
 @keyframes op{from{opacity:0;transform:translateY(12px)}}
+/* beeldvragen: foto's als antwoord, twee naast elkaar */
+.opts:has(img){display:grid;grid-template-columns:1fr 1fr;max-width:600px}
+.opts button:has(img){padding:6px;border-radius:16px}
+.opts button img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;display:block;background:#fff}
+/* materialen vullen het vlak, meubels en gebouwen blijven heel in beeld */
+.opts button img.vul{object-fit:cover}
+figure.ph.bv{margin:4px 0 12px}
+figure.ph.bv img{width:auto;max-width:100%;max-height:min(42vh,380px);margin:0 auto;border-radius:14px;display:block}
+.fb .cite{font-size:13px;line-height:1.35}
 </style>
 <style id="mobiel">
 body:has(#p2.show) header .wrap>p.sub{display:none}
@@ -592,7 +601,8 @@ const Q=[
  {q:'Waarom heeft multiplex meestal een oneven aantal lagen?',o:['Zodat de plaat in balans is en niet krom trekt','Omdat het goedkoper is','Voor de kleur van de rand'],a:0,w:[,'Het gaat om balans.','Dat heeft er niets mee te maken.'],e:'Rond de middelste laag liggen de lagen dan symmetrisch.'},
  {q:'Wat is fineer?',o:['Een kunststof houtprint','Een dun plakje echt hout op een plaat','Een soort lak'],a:1,w:['Dat is een print of folie.',,'Fineer is hout.'],e:'Zo krijg je het beeld van een dure houtsoort met weinig van dat hout.'},
  {q:'In welke platen zit volgens de EPA formaldehyde in de lijm?',o:['Alleen in spaanplaat','Multiplex van loofhout, MDF en spaanplaat','Alleen in geïmporteerde platen'],a:1,w:['Ook in MDF en multiplex.',,'Het gaat om het type lijm, niet om de herkomst.'],e:'Formaldehyde kan ogen, neus en keel irriteren; daarom gelden grenzen aan de uitstoot.'},
- {q:'Wat bepaalt sterk hoe goed een plaat schroeven vasthoudt?',o:['De kleur','De dichtheid','De dikte van de toplaag'],a:1,w:['Kleur speelt geen rol.',,'De toplaag doet weinig voor de schroef.'],e:'Bij hogere dichtheid zijn spaanplaat en MDF sterker en schroefvaster.'}
+ {q:'Wat bepaalt sterk hoe goed een plaat schroeven vasthoudt?',o:['De kleur','De dichtheid','De dikte van de toplaag'],a:1,w:['Kleur speelt geen rol.',,'De toplaag doet weinig voor de schroef.'],e:'Bij hogere dichtheid zijn spaanplaat en MDF sterker en schroefvaster.'},
+ {"q": "Op welke foto zie je een vezelplaat?", "a": 2, "o": ["<img class=\"vul\" src=\"img/plaat-multiplex.jpg\" alt=\"Houten kast met een gestreepte rand\">", "<img class=\"vul\" src=\"img/hout-grenen.jpg\" alt=\"Geel hout met een ronde donkere kwast\">", "<img class=\"vul\" src=\"img/plaat-hardboard.jpg\" alt=\"Gebroken bruine plaat\">", "<img class=\"vul\" src=\"img/hout-berken.jpg\" alt=\"Licht, egaal hout\">"], "w": ["Dit is berken multiplex.", "Dit is grenen.", null, "Dit is berken."], "e": "De breukrand is egaal en vezelig: je ziet geen nerf en geen lagen. Hardboard en MDF zijn allebei van houtvezels gemaakt.</p><p class=\"cite\">Berken multiplex. Foto: Lutzeputz, CC BY-SA 3.0 (verkleind) · Grenen. Foto: Anonimski, CC0 (uitsnede) · Hardboard, een vezelplaat. Foto: Андрей Перцев, CC0 · Berken. Foto: Anonimski, CC0 (uitsnede)"}
 ];
 const TIP='Onthoud: glad en frezen is MDF, dik beleggen kan op spaanplaat, sterk met mooie rand is multiplex.';
 runGames();

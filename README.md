@@ -32,6 +32,10 @@ De app is statische HTML zonder buildstap in de browser. Open `docs/index.html`,
 - `bron/prototypes/structuur/k6.html`: les K6, die geen eigen bouwscript heeft.
 - `tools/maak_app.py`: zet de gebouwde lessen (de `out/`-mappen van elke reeks) en de startpagina samen in `docs/`.
 
+## Beeldvragen
+
+Bij Stijl (ST1-ST9) en Materialen (MA1-MA6) staan achter de gewone begripsvragen 1 tot 3 vragen met foto's. Ze staan in `bron/lessen-lms/beeldvragen.json`: `beelden` (alt-tekst, naam, bron) en `vragen` per les, met `fotos` (foto's als antwoord) of `beeld` (één foto met tekstantwoorden). `build.py` voegt ze toe aan `Q` en kopieert de foto's uit `bron/lessen-lms/img/`. De eerste beeldvraag van elke les zit ook in de herhaling. Zet nieuwe gewone vragen in deze lessen niet in `Q` zonder `herhaling.json` na te lopen: de beeldvragen schuiven dan op.
+
 ## Beeldmateriaal
 
-Alle foto's komen van Wikimedia Commons; de licentie en maker staan in het onderschrift bij elke foto. Beelden zonder vrije licentie worden gemarkeerd met "alleen privégebruik" (`span.priv`, `figure[data-priv]`); in deze versie zijn dat er nul.
+De foto's komen van Wikimedia Commons en uit de open collecties van The Metropolitan Museum of Art, het Cleveland Museum of Art en het Art Institute of Chicago; de licentie en maker staan in het onderschrift bij elke foto. Beelden zonder vrije licentie worden gemarkeerd met "alleen privégebruik" (`span.priv`, `figure[data-priv]`); in deze versie zijn dat er nul.

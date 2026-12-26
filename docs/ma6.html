@@ -168,6 +168,15 @@ button.klaar{display:block;width:100%;min-height:64px;margin-top:16px;font-size:
 @keyframes vak{from{transform:scaleY(.3)}50%{transform:scaleY(1.9)}}
 @keyframes goed{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}to{box-shadow:0 0 0 16px transparent}}
 @keyframes op{from{opacity:0;transform:translateY(12px)}}
+/* beeldvragen: foto's als antwoord, twee naast elkaar */
+.opts:has(img){display:grid;grid-template-columns:1fr 1fr;max-width:600px}
+.opts button:has(img){padding:6px;border-radius:16px}
+.opts button img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;display:block;background:#fff}
+/* materialen vullen het vlak, meubels en gebouwen blijven heel in beeld */
+.opts button img.vul{object-fit:cover}
+figure.ph.bv{margin:4px 0 12px}
+figure.ph.bv img{width:auto;max-width:100%;max-height:min(42vh,380px);margin:0 auto;border-radius:14px;display:block}
+.fb .cite{font-size:13px;line-height:1.35}
 </style>
 <style id="mobiel">
 body:has(#p2.show) header .wrap>p.sub{display:none}
@@ -592,7 +601,8 @@ const Q=[
  {q:'Welke vezel is gevoelig voor motten?',o:['Polyester','Wol','Olefin'],a:1,w:['Nee.',,'Nee.'],e:'Tenzij speciaal behandeld.'},
  {q:'Wat zegt een lichtechtheid van 8?',o:['De kleur verbleekt snel','De kleur houdt zich uitstekend','Je hebt 8 jaar garantie'],a:1,w:['Dat is 1.',,'Nee.'],e:'Kvadrat hanteert minimaal 5.'},
  {q:'Waardoor ontstaat het gevlekte patroon van crushed velvet?',o:['De kleur loopt uit','De pool is in verschillende richtingen gedrukt','Het pilt'],a:1,w:['Nee.',,'Dat is iets anders.'],e:'De richting van de pool bepaalt glans en kleurdiepte.'},
- {q:'Wat telt naast de vezel voor slijtage?',o:['De kleur','De dichtheid van het weefsel','Het gewicht van de rol'],a:1,w:['Nee.',,'Nee.'],e:'Dicht geweven stof slijt langzamer dan losse weefsels of satijn.'}
+ {q:'Wat telt naast de vezel voor slijtage?',o:['De kleur','De dichtheid van het weefsel','Het gewicht van de rol'],a:1,w:['Nee.',,'Nee.'],e:'Dicht geweven stof slijt langzamer dan losse weefsels of satijn.'},
+ {"q": "Waardoor is deze stof op de ene plek lichter dan op de andere?", "a": 0, "vis": "<figure class=\"ph bv\"><img class=\"vul\" src=\"img/textiel-fluweel.jpg\" alt=\"Groene stof met plooien, op de ene plek licht en op de andere donker\"></figure>", "o": ["De pool ligt in verschillende richtingen", "De kleur is door zonlicht verbleekt", "De stof is door gebruik gaan pillen"], "w": [null, "Verbleken gaat geleidelijk en volgt niet de plooien.", "Pillen geeft kleine pluisbolletjes."], "e": "Dit is fluweel. Afhankelijk van de richting van de pool zie je meer glans of een diepere kleur.</p><p class=\"cite\">Fluweel. Foto: Shiva Theerthagiri, CC BY 4.0 (uitsnede)"}
 ];
 const TIP='Onthoud: kies op vezel én weefsel, en lees de stofkaart: Martindale voor schuren, pilling 4-5, lichtechtheid 5 of hoger.';
 runGames();

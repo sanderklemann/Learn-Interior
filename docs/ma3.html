@@ -168,6 +168,15 @@ button.klaar{display:block;width:100%;min-height:64px;margin-top:16px;font-size:
 @keyframes vak{from{transform:scaleY(.3)}50%{transform:scaleY(1.9)}}
 @keyframes goed{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}to{box-shadow:0 0 0 16px transparent}}
 @keyframes op{from{opacity:0;transform:translateY(12px)}}
+/* beeldvragen: foto's als antwoord, twee naast elkaar */
+.opts:has(img){display:grid;grid-template-columns:1fr 1fr;max-width:600px}
+.opts button:has(img){padding:6px;border-radius:16px}
+.opts button img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;display:block;background:#fff}
+/* materialen vullen het vlak, meubels en gebouwen blijven heel in beeld */
+.opts button img.vul{object-fit:cover}
+figure.ph.bv{margin:4px 0 12px}
+figure.ph.bv img{width:auto;max-width:100%;max-height:min(42vh,380px);margin:0 auto;border-radius:14px;display:block}
+.fb .cite{font-size:13px;line-height:1.35}
 </style>
 <style id="mobiel">
 body:has(#p2.show) header .wrap>p.sub{display:none}
@@ -579,7 +588,8 @@ const Q=[
  {q:'Wat is de hoofdgrondstof van linoleum?',o:['Pvc','Lijnolie','Rubber'],a:1,w:['Dat is vinyl.',,'Nee.'],e:'De naam komt ervan: linseed oil.'},
  {q:'Waarom raadt men linoleum af in een badkamer?',o:['Het is te glad','Het is gevoeliger voor water dan pvc','Het is te koud'],a:1,w:['Daar gaat het niet om.',,'Daar gaat het niet om.'],e:'Pvc kan beter tegen water.'},
  {q:'Welke vloer is erg geschikt bij vloerverwarming?',o:['Dik tapijt','Massief hout','Tegels'],a:2,w:['Gaat niet goed samen met vloerverwarming.','Minder goed te combineren.',],e:'Tegels, steen en beton noemt Milieu Centraal erg geschikt.'},
- {q:'Waarom zijn parket en laminaat lastiger te recyclen dan massief hout?',o:['Door de lijm','Door de kleur','Door het gewicht'],a:0,w:[,'Nee.','Nee.'],e:'Lijm verbindt verschillende materialen; massief hout is juist goed tweedehands te gebruiken.'}
+ {q:'Waarom zijn parket en laminaat lastiger te recyclen dan massief hout?',o:['Door de lijm','Door de kleur','Door het gewicht'],a:0,w:[,'Nee.','Nee.'],e:'Lijm verbindt verschillende materialen; massief hout is juist goed tweedehands te gebruiken.'},
+ {"q": "Welk materiaal is linoleum?", "a": 1, "o": ["<img class=\"vul\" src=\"img/steen-terrazzo.jpg\" alt=\"Vlak met losse stukjes in rood, blauw en geel\">", "<img class=\"vul\" src=\"img/vloer-linoleum.jpg\" alt=\"Vlak met een zwart-groen blokpatroon\">", "<img class=\"vul\" src=\"img/steen-graniet.jpg\" alt=\"Vlak met losse grijze, witte en zwarte korrels\">", "<img class=\"vul\" src=\"img/hout-eiken.jpg\" alt=\"Bruin hout met korte donkere streepjes\">"], "w": ["Dit is terrazzo.", null, "Dit is gepolijst graniet.", "Dit is eiken."], "e": "Dit oude linoleum heeft een blokpatroon. De kleur loopt door tot de rug van jute.</p><p class=\"cite\">Terrazzo. Foto: Bpierreb, CC BY-SA 3.0 (verkleind) · Oud linoleum met blokpatroon. Foto: Downtowngal, publiek domein (verkleind) · Gepolijst graniet. Foto: The stone gate, CC BY-SA 4.0 (verkleind) · Eiken. Foto: Anonimski, CC0 (uitsnede)"}
 ];
 const TIP='Onthoud: water vraagt tegels of pvc, vloerverwarming vraagt steen, tegels, verlijmd parket, linoleum of pvc, en echt hout en linoleum kun je opknappen, pvc en laminaat niet.';
 runGames();

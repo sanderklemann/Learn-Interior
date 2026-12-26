@@ -168,6 +168,15 @@ button.klaar{display:block;width:100%;min-height:64px;margin-top:16px;font-size:
 @keyframes vak{from{transform:scaleY(.3)}50%{transform:scaleY(1.9)}}
 @keyframes goed{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}to{box-shadow:0 0 0 16px transparent}}
 @keyframes op{from{opacity:0;transform:translateY(12px)}}
+/* beeldvragen: foto's als antwoord, twee naast elkaar */
+.opts:has(img){display:grid;grid-template-columns:1fr 1fr;max-width:600px}
+.opts button:has(img){padding:6px;border-radius:16px}
+.opts button img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;display:block;background:#fff}
+/* materialen vullen het vlak, meubels en gebouwen blijven heel in beeld */
+.opts button img.vul{object-fit:cover}
+figure.ph.bv{margin:4px 0 12px}
+figure.ph.bv img{width:auto;max-width:100%;max-height:min(42vh,380px);margin:0 auto;border-radius:14px;display:block}
+.fb .cite{font-size:13px;line-height:1.35}
 </style>
 <style id="mobiel">
 body:has(#p2.show) header .wrap>p.sub{display:none}
@@ -591,7 +600,8 @@ const Q=[
  {q:'Waarom is porselein dichter dan terracotta?',o:['Het wordt heter gebakken; een deel smelt tot glas','Het wordt geïmpregneerd','Het is dikker'],a:0,w:[,'Dat is een nabehandeling.','Dikte is niet de oorzaak.'],e:'Rond 1200 °C smelt de veldspaat tot een glasfase.'},
  {q:'Wat is het voordeel van een doorgekleurde tegel?',o:['Hij is goedkoper','Een beschadiging valt minder op','Hij is minder glad'],a:1,w:['Niet per se.',,'Daar gaat het niet om.'],e:'De kleur zit door de hele dikte.'},
  {q:'Hoe breekt gehard glas?',o:['In grote scherpe scherven','In kleine korrels','Het blijft hangen aan een folie'],a:1,w:['Dat is gewoon glas.',,'Dat is gelaagd glas.'],e:'Het is ongeveer vier keer sterker dan gewoon glas.'},
- {q:'Waarom gebruik je gelaagd glas boven je hoofd?',o:['Het is sterker dan gehard glas','Het blijft na breuk op zijn plek','Het is goedkoper'],a:1,w:['Dat is niet het punt.',,'Meestal niet.'],e:'De tussenlaag houdt de stukken vast.'}
+ {q:'Waarom gebruik je gelaagd glas boven je hoofd?',o:['Het is sterker dan gehard glas','Het blijft na breuk op zijn plek','Het is goedkoper'],a:1,w:['Dat is niet het punt.',,'Meestal niet.'],e:'De tussenlaag houdt de stukken vast.'},
+ {"q": "Welk soort glas is hier gebroken?", "a": 1, "vis": "<figure class=\"ph bv\"><img class=\"vul\" src=\"img/ma5-f1.jpg\" alt=\"Glas dat in duizenden kleine stukjes is gebroken\"></figure>", "o": ["Gewoon glas", "Gehard glas", "Gelaagd glas"], "w": ["Gewoon glas breekt in grote, scherpe scherven.", null, "Bij gelaagd glas blijven de stukken aan een folie hangen, vaak in een spinnenwebpatroon."], "e": "Het glas is in duizenden kleine korrels uiteengevallen.</p><p class=\"cite\">Gebroken gehard glas. Foto: Zhangyenkong, CC BY-SA 3.0, via <a href=\"https://commons.wikimedia.org/wiki/File:GD_Guangdong_Zhaoqing_City_%E5%BB%A3%E6%9D%B1_%E8%82%87%E6%85%B6_Zhaoqing_%E4%B8%83%E6%98%9F%E5%B2%A9_Seven_Star_Crags_Park_glass_pattern_July-2012.JPG\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"}
 ];
 const TIP='Onthoud: hoe heter gebakken, hoe dichter de tegel. Gehard glas is sterk en breekt in korrels; gelaagd glas blijft hangen.';
 runGames();

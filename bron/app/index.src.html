@@ -75,6 +75,16 @@ button:disabled{opacity:.45;cursor:default}
 .opts button{text-align:left;padding:12px 18px;font-weight:400;line-height:1.35}
 .opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
 .opts button.wrong{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+/* beeldvragen: foto's als antwoord, twee naast elkaar */
+.opts:has(img){display:grid;grid-template-columns:1fr 1fr;max-width:600px}
+.opts button:has(img){padding:6px;border-radius:16px}
+.opts button img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;display:block;background:#fff}
+/* materialen vullen het vlak, meubels en gebouwen blijven heel in beeld */
+.opts button img.vul{object-fit:cover}
+figure.ph.bv{margin:4px 0 12px}
+figure.ph.bv img{width:auto;max-width:100%;max-height:min(42vh,380px);margin:0 auto;border-radius:14px;display:block}
+.fb .cite{color:var(--mute);font-size:13px;line-height:1.35}
+.fb .cite a{color:inherit}
 .fb b.big{font:500 28px/1.1 'Cormorant Garamond',Georgia,serif;display:block;margin:12px 0 4px}
 .bar{margin:8px 0}.bl{display:flex;justify-content:space-between;font-size:15px}.bl b{font-weight:600}.bt{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin-top:4px}.bt i{display:block;height:100%;border-radius:7px;transition:width .6s}
 @media(prefers-reduced-motion:reduce){.bt i{transition:none}}
@@ -235,7 +245,11 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY)+S.off;
 
 /* eerder klaargezette vragen buiten de drie vervallen; al herhaalde vragen blijven meetellen */
-for(const id in S.items)if(!inH.has(id)&&!S.items[id].done)delete S.items[id];
+for(const id in S.items)if(!inH.has(id)&&!S.items[id].done){
+  const {les,due,learned}=S.items[id];delete S.items[id];
+  /* is er een andere vraag gekozen (herhaling.json), dan komt die op dezelfde dag */
+  (H[les]||[]).forEach(x=>{if(!S.items[x.id])S.items[x.id]={les,due,ok:[],learned}});
+}
 
 function addItems(k,day){H[k].forEach(x=>{if(!S.items[x.id])S.items[x.id]={les:k,due:day+WAIT,ok:[],learned:day}})}
 const items=k=>Q[k].map(x=>S.items[x.id]).filter(Boolean);
@@ -252,7 +266,7 @@ const LV={'':'Niet begonnen',g:'Gezien',l:'Voltooid',b:'Beheerst'};
 const isL=v=>v==='l'||v==='b';
 function domLevel(id){
   const lv=LL[id].map(([k])=>level(k));
-  const rev=LL[id].every(([k])=>isL(level(k))&&H[k].every(x=>S.items[x.id]&&S.items[x.id].done));
+  const rev=LL[id].every(([k])=>isL(level(k))&&items(k).length>=H[k].length&&items(k).every(it=>it.done));
   return {learned:lv.every(isL),rev,lv};
 }
 const open=d=>d.req.every(r=>domLevel(r).learned);

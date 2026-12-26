@@ -168,6 +168,15 @@ button.klaar{display:block;width:100%;min-height:64px;margin-top:16px;font-size:
 @keyframes vak{from{transform:scaleY(.3)}50%{transform:scaleY(1.9)}}
 @keyframes goed{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}to{box-shadow:0 0 0 16px transparent}}
 @keyframes op{from{opacity:0;transform:translateY(12px)}}
+/* beeldvragen: foto's als antwoord, twee naast elkaar */
+.opts:has(img){display:grid;grid-template-columns:1fr 1fr;max-width:600px}
+.opts button:has(img){padding:6px;border-radius:16px}
+.opts button img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;display:block;background:#fff}
+/* materialen vullen het vlak, meubels en gebouwen blijven heel in beeld */
+.opts button img.vul{object-fit:cover}
+figure.ph.bv{margin:4px 0 12px}
+figure.ph.bv img{width:auto;max-width:100%;max-height:min(42vh,380px);margin:0 auto;border-radius:14px;display:block}
+.fb .cite{font-size:13px;line-height:1.35}
 </style>
 <style id="mobiel">
 body:has(#p2.show) header .wrap>p.sub{display:none}
@@ -593,7 +602,9 @@ const Q=[
  {q:'Wat doet impregneren?',o:['Het maakt de steen vlekvrij','Het remt het opnemen van vlekken','Het beschermt tegen zuur'],a:1,w:['Dat beloven sommige verkopers, maar het klopt niet.',,'Zuur reageert met de steen zelf.'],e:'Impregneren is onderhoud, geen garantie.'},
  {q:'Waaruit bestaat terrazzo?',o:['Stukjes steen of glas in cement of hars, glad geslepen','Gegoten beton zonder toeslag','Geperst marmerpoeder met lijm'],a:0,w:[,'Dan mis je de stukjes.','Nee.'],e:'Het wordt na uitharden geslepen en gepolijst.'},
  {q:'Wat maakt kwartscomposiet weinig poreus?',o:['De polyesterhars','Het pigment','Het polijsten'],a:0,w:[,'Pigment geeft kleur.','Polijsten doet weinig aan poreusheid.'],e:'Diezelfde hars maakt het blad gevoelig voor hitte.'},
- {q:'Hoeveel kristallijn silica kan kwartscomposiet volgens NIOSH bevatten?',o:['Tot 10%','Minder dan 45%','Tot 93%'],a:2,w:['Veel meer.','Dat is graniet.',],e:'Daarom is zagen en slijpen ervan riskant voor werkers.'}
+ {q:'Hoeveel kristallijn silica kan kwartscomposiet volgens NIOSH bevatten?',o:['Tot 10%','Minder dan 45%','Tot 93%'],a:2,w:['Veel meer.','Dat is graniet.',],e:'Daarom is zagen en slijpen ervan riskant voor werkers.'},
+ {"q": "Op welke foto zie je terrazzo?", "a": 1, "o": ["<img class=\"vul\" src=\"img/steen-graniet.jpg\" alt=\"Vlak met losse grijze, witte en zwarte korrels\">", "<img class=\"vul\" src=\"img/steen-terrazzo.jpg\" alt=\"Vlak met losse stukjes in rood, blauw en geel\">", "<img class=\"vul\" src=\"img/steen-marmer.jpg\" alt=\"Licht vlak met schuine aders\">", "<img class=\"vul\" src=\"img/vloer-linoleum.jpg\" alt=\"Vlak met een zwart-groen blokpatroon\">"], "w": ["Dit is gepolijst graniet.", null, "Dit is marmer.", "Dit is oud linoleum met blokpatroon."], "e": "Je ziet losse stukjes steen of glas in een effen bindmiddel. Graniet heeft ook korrels, maar die sluiten op elkaar aan.</p><p class=\"cite\">Gepolijst graniet. Foto: The stone gate, CC BY-SA 4.0 (verkleind) · Terrazzo. Foto: Bpierreb, CC BY-SA 3.0 (verkleind) · Marmer. Foto: Ambadyanands, CC0 (uitsnede) · Oud linoleum met blokpatroon. Foto: Downtowngal, publiek domein (verkleind)"},
+ {"q": "Op dit aanrechtblad valt citroensap. Wat gebeurt er?", "a": 0, "vis": "<figure class=\"ph bv\"><img class=\"vul\" src=\"img/steen-marmer.jpg\" alt=\"Licht vlak met schuine aders\"></figure>", "o": ["Er ontstaat een doffe etsvlek", "Er gebeurt niets met het blad", "Het blad trekt langzaam krom"], "w": [null, "Dat geldt voor graniet. Dit is marmer.", "Kromtrekken hoort bij hout en plaatmateriaal."], "e": "Dit lichte blad met aders is van marmer. Marmer bestaat uit kalk, en zuur tast kalk aan.</p><p class=\"cite\">Marmer. Foto: Ambadyanands, CC0 (uitsnede)"}
 ];
 const TIP='Onthoud: kalk etst, kiezel niet. Impregneren remt vlekken maar stopt geen zuur. Composiet is gevoelig voor hitte.';
 runGames();
