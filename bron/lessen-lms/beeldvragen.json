@@ -1,0 +1,109 @@
+{
+"beelden":{
+ "bv-neostoel":{"alt": "Stoel met gele bekleding, een gebogen rugplank en slanke poten", "naam": "een neoclassicistische stoel uit Philadelphia, ca. 1816", "bron": "<a href=\"https://www.artic.edu/artworks/34215\" target=\"_blank\" rel=\"noopener\">Art Institute of Chicago</a>, CC0"},
+ "bv-kamer-xv":{"alt": "Kamer met lichte lambrisering, krullend lijstwerk en een rode bank", "naam": "een Frans boudoir in de stijl van 1740-60 (rococo), nagebouwd als miniatuur ca. 1937", "bron": "<a href=\"https://www.artic.edu/artworks/43751\" target=\"_blank\" rel=\"noopener\">Art Institute of Chicago</a>, CC0"},
+ "bv-kamer-xvi":{"alt": "Kamer met grijsgroene wanden, rechthoekige panelen, ronde medaillons en hoge ramen", "naam": "een Franse salon in de stijl van ca. 1780 (neoclassicisme), nagebouwd als miniatuur ca. 1937", "bron": "<a href=\"https://www.artic.edu/artworks/43764\" target=\"_blank\" rel=\"noopener\">Art Institute of Chicago</a>, CC0"},
+ "bv-globe":{"alt": "Bolvormig houten tafeltje op drie dunne zwarte poten, met opengeschoven bovenkant", "naam": "een werktafel in de vorm van een globe uit Wenen, ca. 1820 (biedermeier)", "bron": "<a href=\"https://www.artic.edu/artworks/109317\" target=\"_blank\" rel=\"noopener\">Art Institute of Chicago</a>, CC0"},
+ "bv-burges":{"alt": "Beschilderde kast met figuren in nissen en puntige bogen", "naam": "een buffetkast van William Burges, 1859 (neogotiek)", "bron": "<a href=\"https://www.artic.edu/artworks/152018\" target=\"_blank\" rel=\"noopener\">Art Institute of Chicago</a>, CC0"},
+ "bv-belter":{"alt": "Donkere houten stoel met opengewerkte, gesneden rug en gele zitting", "naam": "een stoel van John Henry Belter & Co., New York, 1851-67 (neorococo)", "bron": "<a href=\"https://www.artic.edu/artworks/61582\" target=\"_blank\" rel=\"noopener\">Art Institute of Chicago</a>, CC0"},
+ "bv-thonet-arm":{"alt": "Armstoel van licht hout met ronde krullen in de rug en een rieten zitting", "naam": "een armstoel van Michael Thonet, ontwerp 1848/50 (gebogen hout)", "bron": "<a href=\"https://www.artic.edu/artworks/33047\" target=\"_blank\" rel=\"noopener\">Art Institute of Chicago</a>, CC0"},
+ "bv-kohn":{"alt": "Schommelstoel van dunne ronde houten stangen met rieten zitting en rug", "naam": "een schommelstoel van Jacob en Josef Kohn, Wenen, ca. 1881 (gebogen beukenhout)", "bron": "<a href=\"https://www.artic.edu/artworks/33053\" target=\"_blank\" rel=\"noopener\">Art Institute of Chicago</a>, CC0"},
+ "bv-ac-stoel":{"alt": "Donkere eikenhouten armstoel met brede gebogen rug en zonder snijwerk", "naam": "een armstoel van J.S. Ford, Johnson and Company, Chicago, 1904-05 (Arts and Crafts)", "bron": "<a href=\"https://www.artic.edu/artworks/136996\" target=\"_blank\" rel=\"noopener\">Art Institute of Chicago</a>, CC0"},
+ "bv-rohlfs":{"alt": "Zwarte eikenhouten stoel met een smalle, zeer hoge rug", "naam": "een halstoel van Charles Rohlfs, Buffalo, ca. 1900 (Arts and Crafts)", "bron": "<a href=\"https://www.artic.edu/artworks/149777\" target=\"_blank\" rel=\"noopener\">Art Institute of Chicago</a>, CC0"},
+ "bv-barokstoel":{"alt": "Armstoel met hoge rechthoekige rug, gebloemde bekleding en een kruis tussen de poten", "naam": "een Franse armstoel van voor 1717 (late barok)", "bron": "<a href=\"https://www.clevelandart.org/art/1947.183.5\" target=\"_blank\" rel=\"noopener\">Cleveland Museum of Art</a>, CC0"},
+ "bv-boulle":{"alt": "Zwart kabinet met inlegwerk in goudkleurig metaal en zware vergulde ornamenten", "naam": "een kabinet van André-Charles Boulle, ca. 1690 (barok)", "bron": "<a href=\"https://www.clevelandart.org/art/1949.539\" target=\"_blank\" rel=\"noopener\">Cleveland Museum of Art</a>, CC0"},
+ "bv-rococostoel":{"alt": "Vergulde armstoel met golvende omtrek en paarse bekleding", "naam": "een armstoel van Nicolas Heurtaut, ca. 1755 (rococo)", "bron": "<a href=\"https://www.clevelandart.org/art/1989.160\" target=\"_blank\" rel=\"noopener\">Cleveland Museum of Art</a>, CC0"},
+ "bv-rococokast":{"alt": "Roodbruine ladekast met bol front en krullend verguld beslag", "naam": "een commode van Jean-Pierre Latz, ca. 1750 (rococo)", "bron": "<a href=\"https://www.clevelandart.org/art/1942.497\" target=\"_blank\" rel=\"noopener\">Cleveland Museum of Art</a>, CC0"},
+ "bv-neokast":{"alt": "Rechthoekige ladekast met strakke lijsten en korte ronde poten", "naam": "een commode van Claude-Charles Saunier, ca. 1775-92 (neoclassicisme)", "bron": "<a href=\"https://www.clevelandart.org/art/1942.599\" target=\"_blank\" rel=\"noopener\">Cleveland Museum of Art</a>, CC0"},
+ "bv-renstoel":{"alt": "IJzeren vouwstoel met gekruiste poten en rode stof", "naam": "een Italiaanse vouwstoel, ca. 1450-1500 (renaissance)", "bron": "<a href=\"https://www.clevelandart.org/art/1949.201\" target=\"_blank\" rel=\"noopener\">Cleveland Museum of Art</a>, CC0"},
+ "bv-artnouveau":{"alt": "Houten stoel waarvan rug en poten als takken in elkaar overlopen", "naam": "een stoel uit Parijs, ca. 1900 (art nouveau)", "bron": "<a href=\"https://www.clevelandart.org/art/1982.4\" target=\"_blank\" rel=\"noopener\">Cleveland Museum of Art</a>, CC0"},
+ "bv-breuer-b5":{"alt": "Stoel van glanzende stalen buis met een grijze stoffen zitting en rug", "naam": "stoel B5 van Marcel Breuer, ontwerp 1926-27 (Bauhaus)", "bron": "Foto: Sailko, CC BY-SA 3.0 (verkleind), via <a href=\"https://commons.wikimedia.org/wiki/File:Marcel_breuer,_sedia_b5,_disegnato_1926-27.JPG\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"},
+ "bv-proust":{"alt": "Grote krullende fauteuil die van hout tot stof met gekleurde stippen is bedekt", "naam": "de Poltrona di Proust van Alessandro Mendini voor Studio Alchimia, 1978 (postmodernisme)", "bron": "Foto: Sailko, CC BY-SA 4.0 (verkleind), via <a href=\"https://commons.wikimedia.org/wiki/File:Alessandro_Mendini_per_Studio_Alchimia,_poltrona_di_Proust,_1978.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"},
+ "bv-skyscraper":{"alt": "Donkere kast met rode vakken die trapsgewijs omhoog loopt", "naam": "de boekenkast Skyscraper van Paul Frankl, ca. 1926 (art deco)", "bron": "Foto: Wmpearl, CC0 (verkleind), via <a href=\"https://commons.wikimedia.org/wiki/File:Bookcase,_%27Skyscraper%27,_Paul_Theodore_Frankl,_c._1926,_Wolfsonian-FIU_Museum.JPG\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"},
+ "st-cuvillies":{"alt": "Lichte ladekast met vergulde krullen en gebogen poten", "naam": "een commode naar ontwerp van Jean François Cuvilliés, ca. 1735-40 (rococo)", "bron": "The Met, publiek domein"},
+ "st-majorelle":{"alt": "Kast met twee deuren, een vlammend houtpatroon en vergulde hoeken", "naam": "een kast van Louis Majorelle, ca. 1910 (art nouveau)", "bron": "Cleveland Museum of Art, CC0"},
+ "st-herter":{"alt": "Hoog donker kabinet met veel vakjes en inlegwerk", "naam": "een kabinet van Herter Brothers, New York, 1879-82", "bron": "The Met, publiek domein"},
+ "st-feher":{"alt": "Metalen kamerscherm met een gouden figuur tussen strakke patronen", "naam": "het kamerscherm Muse with Violin van Paul Fehér, 1930 (art deco)", "bron": "Cleveland Museum of Art, CC0"},
+ "st5-f1":{"alt": "Huis van witte en grijze vlakken met gekleurde lijnen", "naam": "het Rietveld Schröderhuis in Utrecht, 1924 (De Stijl)", "bron": "Foto: Sailko, CC BY 3.0, via <a href=\"https://commons.wikimedia.org/wiki/File:Casa_Rietveld_Schr%C3%B6der_02.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"},
+ "st5-f2":{"alt": "Stoelen van stalen buis met rode banen stof", "naam": "de Wassily-stoel van Marcel Breuer, 1925-26 (Bauhaus)", "bron": "Foto: Kai &#x27;Oswald&#x27; Seidler from Berlin, Germany, CC BY 2.0, via <a href=\"https://commons.wikimedia.org/wiki/File:Bauhaus_building_-_Wassily_Chairs_by_Marcel_Breuer_(1925_26)_(3925088681).jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"},
+ "st5-f3":{"alt": "Lage fauteuils met lichte kussens op een gekruist metalen onderstel", "naam": "de Barcelonastoel van Ludwig Mies van der Rohe, 1929", "bron": "Foto: Yuichi, CC BY-SA 2.0, via <a href=\"https://commons.wikimedia.org/wiki/File:Pavelle%C3%B3_Mies_van_del_Rohe_-_Barcelona_Chair.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"},
+ "st5-f4":{"alt": "Stoel van een rode en een blauwe plank tussen zwarte latten", "naam": "de rood-blauwe stoel van Gerrit Rietveld, ontwerp 1918 (De Stijl)", "bron": "Foto: Daderot, CC0, via <a href=\"https://commons.wikimedia.org/wiki/File:Red-Blue_Armchair_by_Gerrit_Thomas_Rietveld,_1918_(this_example_1960s),_wood_-_Montreal_Museum_of_Fine_Arts_-_Montreal,_Canada_-_DSC08989.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"},
+ "st6-f1":{"alt": "Kamer met blauwgroene wanden, een ronde spiegel en glanzende houten meubels", "naam": "een interieur met meubels van Émile-Jacques Ruhlmann (art deco)", "bron": "Foto: Unknown, publiek domein, via <a href=\"https://commons.wikimedia.org/wiki/File:Art_Deco_interior_with_furniture_by_%C3%89mile-Jacques_Ruhlmann.png\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"},
+ "st7-f1":{"alt": "Leren fauteuil met voetenbank in houten schalen", "naam": "de Eames Lounge Chair, 1956 (midcentury)", "bron": "Foto: sailko, CC BY 2.5, via <a href=\"https://commons.wikimedia.org/wiki/File:Ngv_design,_charles_eames_and_herman_miller,_lounge_chair_670,_1956.JPG\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"},
+ "st7-f2":{"alt": "Gele kuipstoel uit één stuk op dunne metalen poten", "naam": "een kuipstoel van fiberglas van Charles en Ray Eames, 1950-53 (midcentury)", "bron": "Foto: Charles and Ray Eames, CC BY 3.0, via <a href=\"https://commons.wikimedia.org/wiki/File:Charles_and_Ray_Eames_-_Plastic_Chair_1950-53.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"},
+ "st7-f4":{"alt": "Fauteuil met een doorlopende gebogen zitting tussen twee houten lussen", "naam": "de Paimiostoel van Alvar Aalto, 1932", "bron": "Foto: Daderot, CC0, via <a href=\"https://commons.wikimedia.org/wiki/File:Armchair,_Model_379,_Paimio,_designed_by_Alvar_Aalto,_O.y._Huonekalu-ja_Rakennuslyllehdas_A.b.,_Turku,_Finland,_1932,_bent_plywood,_wood_-_Museum_f%C3%BCr_Angewandte_Kunst_K%C3%B6ln_-_Cologne,_Germany_-_DSC09542.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"},
+ "st7-f5":{"alt": "Lage houten stoel met losse gebogen zitting en rug", "naam": "de LCW van Charles en Ray Eames, 1945-46 (midcentury)", "bron": "Foto: Eames, Charles Ormand, Jr., 1907-1978, geen bekende beperkingen, via <a href=\"https://commons.wikimedia.org/wiki/File:First_Generation_LCW_Plywood_Lounge_Chair_attributed_to_Charles_Eames_-_DPLA_-_389a3892a7537afebd0de7fa37b2f371_(page_5).jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"},
+ "st8-f2":{"alt": "Gebouw met kleine vierkante ramen en grote gekleurde zuilvormen", "naam": "het Portland Building van Michael Graves, 1982 (postmodernisme)", "bron": "Foto: Steve Morgan, CC BY-SA 3.0, via <a href=\"https://commons.wikimedia.org/wiki/File:Portland_Building_1982.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"},
+ "st4-f1":{"alt": "Bakstenen huis met steile daken", "naam": "Red House van Philip Webb voor William Morris, 1859-60 (Arts and Crafts)", "bron": "Foto: Ethan Doyle White, CC BY-SA 3.0, via <a href=\"https://commons.wikimedia.org/wiki/File:Philip_Webb%27s_Red_House_in_Upton.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"},
+ "hout-eiken":{"alt": "Bruin hout met korte donkere streepjes", "naam": "eiken", "bron": "Foto: Anonimski, CC0 (uitsnede)"},
+ "hout-grenen":{"alt": "Geel hout met een ronde donkere kwast", "naam": "grenen", "bron": "Foto: Anonimski, CC0 (uitsnede)"},
+ "hout-berken":{"alt": "Licht, egaal hout", "naam": "berken", "bron": "Foto: Anonimski, CC0 (uitsnede)"},
+ "hout-kersen":{"alt": "Roodbruin hout met fijne nerf", "naam": "kersen", "bron": "Foto: Anonimski, CC0 (uitsnede)"},
+ "plaat-multiplex":{"alt": "Houten kast met een gestreepte rand", "naam": "berken multiplex", "bron": "Foto: Lutzeputz, CC BY-SA 3.0 (verkleind)"},
+ "plaat-hardboard":{"alt": "Gebroken bruine plaat", "naam": "hardboard, een vezelplaat", "bron": "Foto: Андрей Перцев, CC0"},
+ "vloer-linoleum":{"alt": "Vlak met een zwart-groen blokpatroon", "naam": "oud linoleum met blokpatroon", "bron": "Foto: Downtowngal, publiek domein (verkleind)"},
+ "steen-graniet":{"alt": "Vlak met losse grijze, witte en zwarte korrels", "naam": "gepolijst graniet", "bron": "Foto: The stone gate, CC BY-SA 4.0 (verkleind)"},
+ "steen-marmer":{"alt": "Licht vlak met schuine aders", "naam": "marmer", "bron": "Foto: Ambadyanands, CC0 (uitsnede)"},
+ "steen-terrazzo":{"alt": "Vlak met losse stukjes in rood, blauw en geel", "naam": "terrazzo", "bron": "Foto: Bpierreb, CC BY-SA 3.0 (verkleind)"},
+ "ma5-f1":{"alt": "Glas dat in duizenden kleine stukjes is gebroken", "naam": "gebroken gehard glas", "bron": "Foto: Zhangyenkong, CC BY-SA 3.0, via <a href=\"https://commons.wikimedia.org/wiki/File:GD_Guangdong_Zhaoqing_City_%E5%BB%A3%E6%9D%B1_%E8%82%87%E6%85%B6_Zhaoqing_%E4%B8%83%E6%98%9F%E5%B2%A9_Seven_Star_Crags_Park_glass_pattern_July-2012.JPG\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"},
+ "textiel-fluweel":{"alt": "Groene stof met plooien, op de ene plek licht en op de andere donker", "naam": "fluweel", "bron": "Foto: Shiva Theerthagiri, CC BY 4.0 (uitsnede)"}
+},
+"vragen":{
+ "ST1":[
+  {"q": "Welke stoel is rococo?", "fotos": ["bv-renstoel", "bv-barokstoel", "bv-rococostoel", "bv-neostoel"], "a": 2, "e": "Het frame is één golvende lijn: de gebogen poten lopen over in de zitting, en het snijwerk is verguld."},
+  {"q": "Uit welke stijl komt dit kabinet?", "beeld": "bv-boulle", "o": ["Renaissance", "Barok", "Rococo"], "a": 1, "w": ["Renaissancemeubels hebben een rustiger opbouw.", null, "Bij rococo zou de kast golven en op gebogen poten staan."], "e": "De vorm is recht en zwaar, en het oppervlak is rijk versierd. Het kabinet is van ca. 1690, uit de tijd van Lodewijk XIV."}
+ ],
+ "ST2":[
+  {"q": "Welke kast is neoclassicistisch?", "fotos": ["bv-rococokast", "bv-neokast", "st-majorelle", "st-cuvillies"], "a": 1, "e": "De kast is een strakke rechthoek met rechte, ronde poten. De versiering volgt de rechte lijnen."},
+  {"q": "In welke kamer zie je het neoclassicisme?", "fotos": ["bv-kamer-xv", "bv-kamer-xvi"], "a": 1, "e": "De panelen zijn rechthoekig en symmetrisch, met ronde medaillons. In de andere kamer krult het lijstwerk: dat is rococo."}
+ ],
+ "ST3":[
+  {"q": "Welk meubel is neogotisch?", "fotos": ["bv-belter", "st-herter", "bv-burges", "bv-thonet-arm"], "a": 2, "e": "Je ziet spitse bogen en figuren in nissen. Volgens het Art Institute of Chicago zijn de patronen ontleend aan het maaswerk en het glas-in-lood van gotische kathedralen."},
+  {"q": "Deze stoel is tussen 1851 en 1867 in New York gemaakt. Welke stijl is het?", "beeld": "bv-belter", "o": ["Rococo", "Neorococo", "Neogotiek"], "a": 1, "w": ["De krullen lijken erop, maar de rococo was rond 1760 voorbij.", null, "Dan zou je spitse bogen zien, geen krullen."], "e": "De gebogen poten en krullen komen uit de 18e eeuw, maar de stoel is 19e-eeuws. Het is dus een neostijl."}
+ ],
+ "ST4":[
+  {"q": "Welke stoel is art nouveau?", "fotos": ["bv-belter", "bv-ac-stoel", "bv-neostoel", "bv-artnouveau"], "a": 3, "e": "Rug, zitting en poten lopen als takken in elkaar over. Die golvende lijn is kenmerkend voor art nouveau."},
+  {"q": "Bij welke beweging hoort deze Amerikaanse stoel van rond 1900?", "beeld": "bv-rohlfs", "o": ["Arts and Crafts", "Art nouveau", "Neorococo"], "a": 0, "w": [null, "Dan zouden de lijnen golven als een plant. Deze stoel is vooral recht.", "Dan zou je gebogen poten en krullen zien."], "e": "De stoel is van eikenhout en recht van vorm. Charles Rohlfs maakte hem in Buffalo; het Art Institute of Chicago rekent hem tot Arts and Crafts."}
+ ],
+ "ST5":[
+  {"q": "Welke stoel is Bauhaus?", "fotos": ["st5-f4", "bv-thonet-arm", "bv-breuer-b5", "bv-artnouveau"], "a": 2, "e": "Marcel Breuer gebruikte gebogen stalen buis: een industrieel materiaal, zonder ornament. De armstoel van Thonet is ook gebogen, maar van hout."},
+  {"q": "Welk ontwerp is van De Stijl?", "fotos": ["st5-f3", "st5-f4", "bv-ac-stoel", "st-feher"], "a": 1, "e": "Losse vlakken en latten, alleen rechte lijnen, en rood, blauw en geel met zwart."}
+ ],
+ "ST6":[
+  {"q": "Welk meubel is art deco?", "fotos": ["st-majorelle", "bv-burges", "bv-boulle", "bv-skyscraper"], "a": 3, "e": "De vorm is geometrisch en loopt trapsgewijs omhoog, als een wolkenkrabber. Zo heet de kast ook: Skyscraper."},
+  {"q": "Uit welke stijl komt dit interieur?", "beeld": "st6-f1", "o": ["Art nouveau", "Art deco", "Neoclassicisme"], "a": 1, "w": ["Dan zouden de lijnen golven als planten.", null, "Dan zou je zuilen, urnen en gecanneleerde poten verwachten."], "e": "Vereenvoudigde vormen, glanzend hout en een geometrisch patroon op de vloer. De meubels zijn van Émile-Jacques Ruhlmann."}
+ ],
+ "ST7":[
+  {"q": "Welke stoel is midcentury modern?", "fotos": ["st7-f2", "st5-f2", "st5-f4", "bv-kohn"], "a": 0, "e": "De kuip is van fiberglas en uit één stuk gevormd, zonder versiering. Charles en Ray Eames maakten hem in 1950-53."},
+  {"q": "Welke stoel is van Alvar Aalto?", "fotos": ["st7-f1", "st7-f5", "st7-f4", "bv-thonet-arm"], "a": 2, "e": "Zitting en rug zijn één doorlopende baan gebogen berkenmultiplex, opgehangen tussen twee houten lussen."}
+ ],
+ "ST8":[
+  {"q": "Welke stoel is postmodern?", "fotos": ["bv-rococostoel", "bv-proust", "st7-f1", "bv-belter"], "a": 1, "e": "De krullen verwijzen naar oude stijlen, maar de hele stoel is met gekleurde stippen bedekt. Zo'n overdreven citaat met humor past bij het postmodernisme. De echte rococostoel en de neorococostoel hebben die knipoog niet."},
+  {"q": "Welk gebouw is postmodern?", "fotos": ["st5-f1", "st8-f2", "st4-f1"], "a": 1, "e": "Michael Graves zette vergrote klassieke vormen, zoals pilasters en een sluitsteen, in kleur op de gevel."}
+ ],
+ "ST9":[
+  {"q": "Welke stoel is het oudst?", "fotos": ["bv-rococostoel", "bv-belter", "bv-barokstoel", "bv-artnouveau"], "a": 2, "e": "De hoge, rechte rug en de verbinding tussen de poten horen bij de late barok, van voor 1717. Daarna volgen rococo (ca. 1755), neorococo (1851-67) en art nouveau (ca. 1900)."},
+  {"q": "Uit welke stijl komt deze werktafel?", "beeld": "bv-globe", "o": ["Biedermeier", "Art deco", "Rococo"], "a": 0, "w": [null, "Art deco is een eeuw jonger en heeft geometrische patronen en glans.", "Bij rococo zou je asymmetrische krullen en schelpen zien."], "e": "De werktafel komt uit Wenen, ca. 1820: een klassieke drievoet, fraai hout en een vernuftige bol die opengaat."},
+  {"q": "Welke stoel is van massief, gebogen hout?", "fotos": ["st7-f4", "bv-ac-stoel", "bv-kohn", "bv-rococostoel"], "a": 2, "e": "De schommelstoel is van gebogen stangen massief beukenhout, zoals bij Thonet. De stoel van Aalto is ook gebogen, maar dat is multiplex: dunne lagen hout met lijm."}
+ ],
+ "MA1":[
+  {"q": "Op welke foto zie je grenen?", "fotos": ["hout-eiken", "hout-kersen", "hout-grenen", "hout-berken"], "a": 2, "e": "Grenen is geel naaldhout met duidelijke jaarringen en vaak donkere kwasten."}
+ ],
+ "MA2":[
+  {"q": "Op welke foto zie je een vezelplaat?", "fotos": ["plaat-multiplex", "hout-grenen", "plaat-hardboard", "hout-berken"], "a": 2, "e": "De breukrand is egaal en vezelig: je ziet geen nerf en geen lagen. Hardboard en MDF zijn allebei van houtvezels gemaakt."}
+ ],
+ "MA3":[
+  {"q": "Welk materiaal is linoleum?", "fotos": ["steen-terrazzo", "vloer-linoleum", "steen-graniet", "hout-eiken"], "a": 1, "e": "Dit oude linoleum heeft een blokpatroon. De kleur loopt door tot de rug van jute."}
+ ],
+ "MA4":[
+  {"q": "Op welke foto zie je terrazzo?", "fotos": ["steen-graniet", "steen-terrazzo", "steen-marmer", "vloer-linoleum"], "a": 1, "e": "Je ziet losse stukjes steen of glas in een effen bindmiddel. Graniet heeft ook korrels, maar die sluiten op elkaar aan."},
+  {"q": "Op dit aanrechtblad valt citroensap. Wat gebeurt er?", "beeld": "steen-marmer", "o": ["Er ontstaat een doffe etsvlek", "Er gebeurt niets met het blad", "Het blad trekt langzaam krom"], "a": 0, "w": [null, "Dat geldt voor graniet. Dit is marmer.", "Kromtrekken hoort bij hout en plaatmateriaal."], "e": "Dit lichte blad met aders is van marmer. Marmer bestaat uit kalk, en zuur tast kalk aan."}
+ ],
+ "MA5":[
+  {"q": "Welk soort glas is hier gebroken?", "beeld": "ma5-f1", "o": ["Gewoon glas", "Gehard glas", "Gelaagd glas"], "a": 1, "w": ["Gewoon glas breekt in grote, scherpe scherven.", null, "Bij gelaagd glas blijven de stukken aan een folie hangen, vaak in een spinnenwebpatroon."], "e": "Het glas is in duizenden kleine korrels uiteengevallen."}
+ ],
+ "MA6":[
+  {"q": "Waardoor is deze stof op de ene plek lichter dan op de andere?", "beeld": "textiel-fluweel", "o": ["De pool ligt in verschillende richtingen", "De kleur is door zonlicht verbleekt", "De stof is door gebruik gaan pillen"], "a": 0, "w": [null, "Verbleken gaat geleidelijk en volgt niet de plooien.", "Pillen geeft kleine pluisbolletjes."], "e": "Dit is fluweel. Afhankelijk van de richting van de pool zie je meer glans of een diepere kleur."}
+ ]
+}
+}

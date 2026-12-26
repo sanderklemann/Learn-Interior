@@ -168,6 +168,15 @@ button.klaar{display:block;width:100%;min-height:64px;margin-top:16px;font-size:
 @keyframes vak{from{transform:scaleY(.3)}50%{transform:scaleY(1.9)}}
 @keyframes goed{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}to{box-shadow:0 0 0 16px transparent}}
 @keyframes op{from{opacity:0;transform:translateY(12px)}}
+/* beeldvragen: foto's als antwoord, twee naast elkaar */
+.opts:has(img){display:grid;grid-template-columns:1fr 1fr;max-width:600px}
+.opts button:has(img){padding:6px;border-radius:16px}
+.opts button img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;display:block;background:#fff}
+/* materialen vullen het vlak, meubels en gebouwen blijven heel in beeld */
+.opts button img.vul{object-fit:cover}
+figure.ph.bv{margin:4px 0 12px}
+figure.ph.bv img{width:auto;max-width:100%;max-height:min(42vh,380px);margin:0 auto;border-radius:14px;display:block}
+.fb .cite{font-size:13px;line-height:1.35}
 </style>
 <style id="kaartstijl">
 .kort{margin:0 0 30px}
@@ -667,7 +676,8 @@ const Q=[
  {q:'Wat gebeurt er met een houten vloer als de lucht in huis in de winter droger wordt?',o:['Hij zwelt op','Hij krimpt, vooral in de breedte','Er gebeurt niets als hij gelakt is'],a:1,w:['Droge lucht onttrekt vocht; dan krimpt hout.',,'Lak remt de vochtuitwisseling, maar houdt haar niet tegen.'],e:'Bij 30% luchtvochtigheid zakt hout naar ongeveer 6% vocht, bij 60% stijgt het naar 11%.'},
  {q:'Waarom is kwartiers gezaagd hout duurder dan dosse?',o:['Het komt altijd van een hardere en zeldzamere houtsoort','Het levert smallere planken en meer afval op','Het moet langer drogen'],a:1,w:['De soort is dezelfde; het gaat om de zaagwijze.',,'Daar gaat het niet om.'],e:'Wel werkt het minder in de breedte en blijft het vlakker.'},
  {q:'Wat zijn de spiegels in eikenhout?',o:['Houtstralen die op kwartiers gezaagd hout zichtbaar worden','Glanzende lak','Kwasten: plekken waar een zijtak uit de stam groeide'],a:0,w:[,'Ze zitten in het hout zelf.','Kwasten zijn de donkere ronde plekken, zoals in grenen.'],e:'Op de kopse kant zie je dezelfde stralen als lijnen van het hart naar buiten.'},
- {q:'Bij welk vochtgehalte raadt het FPL aan binnenhout te verwerken in verwarmde huizen?',o:['Ongeveer 8%','Ongeveer 15%','Ongeveer 25%'],a:0,w:[,'Dan krimpt het daarna nog flink.','Dat is bijna het vezelverzadigingspunt.'],e:'Hout dat op het vocht van de woning wordt verwerkt, werkt daarna het minst.'}
+ {q:'Bij welk vochtgehalte raadt het FPL aan binnenhout te verwerken in verwarmde huizen?',o:['Ongeveer 8%','Ongeveer 15%','Ongeveer 25%'],a:0,w:[,'Dan krimpt het daarna nog flink.','Dat is bijna het vezelverzadigingspunt.'],e:'Hout dat op het vocht van de woning wordt verwerkt, werkt daarna het minst.'},
+ {"q": "Op welke foto zie je grenen?", "a": 2, "o": ["<img class=\"vul\" src=\"img/hout-eiken.jpg\" alt=\"Bruin hout met korte donkere streepjes\">", "<img class=\"vul\" src=\"img/hout-kersen.jpg\" alt=\"Roodbruin hout met fijne nerf\">", "<img class=\"vul\" src=\"img/hout-grenen.jpg\" alt=\"Geel hout met een ronde donkere kwast\">", "<img class=\"vul\" src=\"img/hout-berken.jpg\" alt=\"Licht, egaal hout\">"], "w": ["Dit is eiken.", "Dit is kersen.", null, "Dit is berken."], "e": "Grenen is geel naaldhout met duidelijke jaarringen en vaak donkere kwasten.</p><p class=\"cite\">Eiken. Foto: Anonimski, CC0 (uitsnede) · Kersen. Foto: Anonimski, CC0 (uitsnede) · Grenen. Foto: Anonimski, CC0 (uitsnede) · Berken. Foto: Anonimski, CC0 (uitsnede)"}
 ];
 const TIP='Onthoud: hout werkt in de breedte, nauwelijks in de lengte. Kies op hardheid en zaagwijze, niet op de woorden hardwood en softwood.';
 runGames();

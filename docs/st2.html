@@ -168,6 +168,15 @@ button.klaar{display:block;width:100%;min-height:64px;margin-top:16px;font-size:
 @keyframes vak{from{transform:scaleY(.3)}50%{transform:scaleY(1.9)}}
 @keyframes goed{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}to{box-shadow:0 0 0 16px transparent}}
 @keyframes op{from{opacity:0;transform:translateY(12px)}}
+/* beeldvragen: foto's als antwoord, twee naast elkaar */
+.opts:has(img){display:grid;grid-template-columns:1fr 1fr;max-width:600px}
+.opts button:has(img){padding:6px;border-radius:16px}
+.opts button img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;display:block;background:#fff}
+/* materialen vullen het vlak, meubels en gebouwen blijven heel in beeld */
+.opts button img.vul{object-fit:cover}
+figure.ph.bv{margin:4px 0 12px}
+figure.ph.bv img{width:auto;max-width:100%;max-height:min(42vh,380px);margin:0 auto;border-radius:14px;display:block}
+.fb .cite{font-size:13px;line-height:1.35}
 </style>
 <style id="kaartstijl">
 .kort{margin:0 0 30px}
@@ -604,7 +613,9 @@ const Q=[
  {q:'Wat was de Grand Tour?',o:['Een reis van rijke Britten langs Italië en Romeinse oudheden','Een meubelbeurs in Parijs','Een rondleiding langs de grote paleizen in en rond Parijs'],a:0,w:[,'Nee.','Nee.'],e:'Zo leerden opdrachtgevers de klassieke vormen kennen.'},
  {q:'Wie ontwierp de eetkamer van Lansdowne House?',o:['Robert Adam','Thomas Chippendale','Michael Thonet'],a:0,w:[,'Nee.','Nee.'],e:'1766-69, Londen.'},
  {q:'Wat valt op aan de Weense globetafel?',o:['Hij is gemaakt van gebogen stalen buizen en glas','Hij draait open en heeft verborgen vakjes','Hij is ongeverfd grenen'],a:1,w:['Nee.',,'Nee, wortelnoten, mahonie en ebben.'],e:'Vernuft en fraai fineer zijn typisch voor deze meubelmakerij.'},
- {q:'Welk ornament past bij het neoclassicisme?',o:['Rots- en schelpvormen (rocaille)','Urnen en acanthusbladeren','Zweepslaglijnen'],a:1,w:['Rococo.',,'Art nouveau.'],e:'Ontleend aan de oudheid.'}
+ {q:'Welk ornament past bij het neoclassicisme?',o:['Rots- en schelpvormen (rocaille)','Urnen en acanthusbladeren','Zweepslaglijnen'],a:1,w:['Rococo.',,'Art nouveau.'],e:'Ontleend aan de oudheid.'},
+ {"q": "Welke kast is neoclassicistisch?", "a": 1, "o": ["<img src=\"img/bv-rococokast.jpg\" alt=\"Roodbruine ladekast met bol front en krullend verguld beslag\">", "<img src=\"img/bv-neokast.jpg\" alt=\"Rechthoekige ladekast met strakke lijsten en korte ronde poten\">", "<img src=\"img/st-majorelle.jpg\" alt=\"Kast met twee deuren, een vlammend houtpatroon en vergulde hoeken\">", "<img src=\"img/st-cuvillies.jpg\" alt=\"Lichte ladekast met vergulde krullen en gebogen poten\">"], "w": ["Dit is een commode van Jean-Pierre Latz, ca. 1750 (rococo).", null, "Dit is een kast van Louis Majorelle, ca. 1910 (art nouveau).", "Dit is een commode naar ontwerp van Jean François Cuvilliés, ca. 1735-40 (rococo)."], "e": "De kast is een strakke rechthoek met rechte, ronde poten. De versiering volgt de rechte lijnen.</p><p class=\"cite\">Een commode van Jean-Pierre Latz, ca. 1750 (rococo). <a href=\"https://www.clevelandart.org/art/1942.497\" target=\"_blank\" rel=\"noopener\">Cleveland Museum of Art</a>, CC0 · Een commode van Claude-Charles Saunier, ca. 1775-92 (neoclassicisme). <a href=\"https://www.clevelandart.org/art/1942.599\" target=\"_blank\" rel=\"noopener\">Cleveland Museum of Art</a>, CC0 · Een kast van Louis Majorelle, ca. 1910 (art nouveau). Cleveland Museum of Art, CC0 · Een commode naar ontwerp van Jean François Cuvilliés, ca. 1735-40 (rococo). The Met, publiek domein"},
+ {"q": "In welke kamer zie je het neoclassicisme?", "a": 1, "o": ["<img src=\"img/bv-kamer-xv.jpg\" alt=\"Kamer met lichte lambrisering, krullend lijstwerk en een rode bank\">", "<img src=\"img/bv-kamer-xvi.jpg\" alt=\"Kamer met grijsgroene wanden, rechthoekige panelen, ronde medaillons en hoge ramen\">"], "w": ["Dit is een Frans boudoir in de stijl van 1740-60 (rococo), nagebouwd als miniatuur ca. 1937.", null], "e": "De panelen zijn rechthoekig en symmetrisch, met ronde medaillons. In de andere kamer krult het lijstwerk: dat is rococo.</p><p class=\"cite\">Een Frans boudoir in de stijl van 1740-60 (rococo), nagebouwd als miniatuur ca. 1937. <a href=\"https://www.artic.edu/artworks/43751\" target=\"_blank\" rel=\"noopener\">Art Institute of Chicago</a>, CC0 · Een Franse salon in de stijl van ca. 1780 (neoclassicisme), nagebouwd als miniatuur ca. 1937. <a href=\"https://www.artic.edu/artworks/43764\" target=\"_blank\" rel=\"noopener\">Art Institute of Chicago</a>, CC0"}
 ];
 const TIP='Onthoud: neoclassicisme is de oudheid in het interieur: recht, symmetrisch, zuilen en urnen.';
 runGames();

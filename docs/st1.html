@@ -168,6 +168,15 @@ button.klaar{display:block;width:100%;min-height:64px;margin-top:16px;font-size:
 @keyframes vak{from{transform:scaleY(.3)}50%{transform:scaleY(1.9)}}
 @keyframes goed{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}to{box-shadow:0 0 0 16px transparent}}
 @keyframes op{from{opacity:0;transform:translateY(12px)}}
+/* beeldvragen: foto's als antwoord, twee naast elkaar */
+.opts:has(img){display:grid;grid-template-columns:1fr 1fr;max-width:600px}
+.opts button:has(img){padding:6px;border-radius:16px}
+.opts button img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;display:block;background:#fff}
+/* materialen vullen het vlak, meubels en gebouwen blijven heel in beeld */
+.opts button img.vul{object-fit:cover}
+figure.ph.bv{margin:4px 0 12px}
+figure.ph.bv img{width:auto;max-width:100%;max-height:min(42vh,380px);margin:0 auto;border-radius:14px;display:block}
+.fb .cite{font-size:13px;line-height:1.35}
 </style>
 <style id="kaartstijl">
 .kort{margin:0 0 30px}
@@ -617,7 +626,9 @@ const Q=[
  {q:'Hoe veranderde de stoel in de régence?',o:['De rechthoek werd losser door symmetrische rondingen','Hij kreeg stalen buizen','Hij werd zwaarder, met een hogere rechte rug en gedraaide poten'],a:0,w:[,'Dat is de 20e eeuw.','Juist niet.'],e:'Daarna kwam de volle rococo met doorlopende golvende lijnen.'},
  {q:'Wat is rocaille?',o:['Snijwerk met rots- en schelpvormen','Een zware zijden stof voor wandbespanning','Een houtsoort'],a:0,w:[,'Nee.','Nee.'],e:'Een kernmotief van de rococo.'},
  {q:'Waarom noemt het Met de Varengeville-lambrisering vroege rococo?',o:['Er zit geen goud op','De versiering is nog grotendeels symmetrisch','De lambrisering is helemaal van steen gemaakt'],a:1,w:['Er zit juist veel verguldsel op.',,'Ze is van eikenhout.'],e:'De volle rococo is asymmetrisch.'},
- {q:'Welke stoelrug past bij de late barok?',o:['Hoog, recht en rechthoekig','Laag en golvend, met gesneden bloemen','Rond van gebogen hout'],a:0,w:[,'Dat is rococo.','Dat is Thonet, 19e eeuw.'],e:'Met rechte of gedraaide poten en regels.'}
+ {q:'Welke stoelrug past bij de late barok?',o:['Hoog, recht en rechthoekig','Laag en golvend, met gesneden bloemen','Rond van gebogen hout'],a:0,w:[,'Dat is rococo.','Dat is Thonet, 19e eeuw.'],e:'Met rechte of gedraaide poten en regels.'},
+ {"q": "Welke stoel is rococo?", "a": 2, "o": ["<img src=\"img/bv-renstoel.jpg\" alt=\"IJzeren vouwstoel met gekruiste poten en rode stof\">", "<img src=\"img/bv-barokstoel.jpg\" alt=\"Armstoel met hoge rechthoekige rug, gebloemde bekleding en een kruis tussen de poten\">", "<img src=\"img/bv-rococostoel.jpg\" alt=\"Vergulde armstoel met golvende omtrek en paarse bekleding\">", "<img src=\"img/bv-neostoel.jpg\" alt=\"Stoel met gele bekleding, een gebogen rugplank en slanke poten\">"], "w": ["Dit is een Italiaanse vouwstoel, ca. 1450-1500 (renaissance).", "Dit is een Franse armstoel van voor 1717 (late barok).", null, "Dit is een neoclassicistische stoel uit Philadelphia, ca. 1816."], "e": "Het frame is één golvende lijn: de gebogen poten lopen over in de zitting, en het snijwerk is verguld.</p><p class=\"cite\">Een Italiaanse vouwstoel, ca. 1450-1500 (renaissance). <a href=\"https://www.clevelandart.org/art/1949.201\" target=\"_blank\" rel=\"noopener\">Cleveland Museum of Art</a>, CC0 · Een Franse armstoel van voor 1717 (late barok). <a href=\"https://www.clevelandart.org/art/1947.183.5\" target=\"_blank\" rel=\"noopener\">Cleveland Museum of Art</a>, CC0 · Een armstoel van Nicolas Heurtaut, ca. 1755 (rococo). <a href=\"https://www.clevelandart.org/art/1989.160\" target=\"_blank\" rel=\"noopener\">Cleveland Museum of Art</a>, CC0 · Een neoclassicistische stoel uit Philadelphia, ca. 1816. <a href=\"https://www.artic.edu/artworks/34215\" target=\"_blank\" rel=\"noopener\">Art Institute of Chicago</a>, CC0"},
+ {"q": "Uit welke stijl komt dit kabinet?", "a": 1, "vis": "<figure class=\"ph bv\"><img src=\"img/bv-boulle.jpg\" alt=\"Zwart kabinet met inlegwerk in goudkleurig metaal en zware vergulde ornamenten\"></figure>", "o": ["Renaissance", "Barok", "Rococo"], "w": ["Renaissancemeubels hebben een rustiger opbouw.", null, "Bij rococo zou de kast golven en op gebogen poten staan."], "e": "De vorm is recht en zwaar, en het oppervlak is rijk versierd. Het kabinet is van ca. 1690, uit de tijd van Lodewijk XIV.</p><p class=\"cite\">Een kabinet van André-Charles Boulle, ca. 1690 (barok). <a href=\"https://www.clevelandart.org/art/1949.539\" target=\"_blank\" rel=\"noopener\">Cleveland Museum of Art</a>, CC0"}
 ];
 const TIP='Onthoud: renaissance is perspectief, barok is recht en zwaar, rococo golft en krult.';
 runGames();

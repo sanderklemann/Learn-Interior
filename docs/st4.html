@@ -168,6 +168,15 @@ button.klaar{display:block;width:100%;min-height:64px;margin-top:16px;font-size:
 @keyframes vak{from{transform:scaleY(.3)}50%{transform:scaleY(1.9)}}
 @keyframes goed{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}to{box-shadow:0 0 0 16px transparent}}
 @keyframes op{from{opacity:0;transform:translateY(12px)}}
+/* beeldvragen: foto's als antwoord, twee naast elkaar */
+.opts:has(img){display:grid;grid-template-columns:1fr 1fr;max-width:600px}
+.opts button:has(img){padding:6px;border-radius:16px}
+.opts button img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;display:block;background:#fff}
+/* materialen vullen het vlak, meubels en gebouwen blijven heel in beeld */
+.opts button img.vul{object-fit:cover}
+figure.ph.bv{margin:4px 0 12px}
+figure.ph.bv img{width:auto;max-width:100%;max-height:min(42vh,380px);margin:0 auto;border-radius:14px;display:block}
+.fb .cite{font-size:13px;line-height:1.35}
 </style>
 <style id="kaartstijl">
 .kort{margin:0 0 30px}
@@ -614,7 +623,9 @@ const Q=[
  {q:'Waarom heette art nouveau in Frankrijk ook Style Métro?',o:['Om de metro-ingangen van Guimard','Omdat het in de metro werd verkocht','Om de rechte lijnen'],a:0,w:[,'Nee.','Juist niet.'],e:'IJzer en glas in plantvormen.'},
  {q:'Wat was de Wiener Werkstätte?',o:['Een Weense ontwerperscoöperatie uit 1903, gebaseerd op Arts and Crafts','Een fabriek van Thonet in Wenen, bekend om stoelen van gebogen beukenhout','Een school in Dessau'],a:0,w:[,'Nee.','Dat is het Bauhaus.'],e:'Onder leiding van Josef Hoffmann.'},
  {q:'Welke bron noemt het Met voor art nouveau, naast de natuur?',o:['Japanse kunst','Egyptische tempels','Romeinse villa\'s'],a:0,w:[,'Nee.','Dat is neoclassicisme.'],e:'Plus plantenstudies en tekeningen van diepzeedieren.'},
- {q:'Hoe ziet het Met art nouveau in de geschiedenis?',o:['Als voorloper van het modernisme','Als terugkeer naar de barok','Als eindpunt van alle stijlen'],a:0,w:[,'Nee.','Nee.'],e:'Het modernisme schrapte daarna het ornament.'}
+ {q:'Hoe ziet het Met art nouveau in de geschiedenis?',o:['Als voorloper van het modernisme','Als terugkeer naar de barok','Als eindpunt van alle stijlen'],a:0,w:[,'Nee.','Nee.'],e:'Het modernisme schrapte daarna het ornament.'},
+ {"q": "Welke stoel is art nouveau?", "a": 3, "o": ["<img src=\"img/bv-belter.jpg\" alt=\"Donkere houten stoel met opengewerkte, gesneden rug en gele zitting\">", "<img src=\"img/bv-ac-stoel.jpg\" alt=\"Donkere eikenhouten armstoel met brede gebogen rug en zonder snijwerk\">", "<img src=\"img/bv-neostoel.jpg\" alt=\"Stoel met gele bekleding, een gebogen rugplank en slanke poten\">", "<img src=\"img/bv-artnouveau.jpg\" alt=\"Houten stoel waarvan rug en poten als takken in elkaar overlopen\">"], "w": ["Dit is een stoel van John Henry Belter & Co., New York, 1851-67 (neorococo).", "Dit is een armstoel van J.S. Ford, Johnson and Company, Chicago, 1904-05 (Arts and Crafts).", "Dit is een neoclassicistische stoel uit Philadelphia, ca. 1816.", null], "e": "Rug, zitting en poten lopen als takken in elkaar over. Die golvende lijn is kenmerkend voor art nouveau.</p><p class=\"cite\">Een stoel van John Henry Belter & Co., New York, 1851-67 (neorococo). <a href=\"https://www.artic.edu/artworks/61582\" target=\"_blank\" rel=\"noopener\">Art Institute of Chicago</a>, CC0 · Een armstoel van J.S. Ford, Johnson and Company, Chicago, 1904-05 (Arts and Crafts). <a href=\"https://www.artic.edu/artworks/136996\" target=\"_blank\" rel=\"noopener\">Art Institute of Chicago</a>, CC0 · Een neoclassicistische stoel uit Philadelphia, ca. 1816. <a href=\"https://www.artic.edu/artworks/34215\" target=\"_blank\" rel=\"noopener\">Art Institute of Chicago</a>, CC0 · Een stoel uit Parijs, ca. 1900 (art nouveau). <a href=\"https://www.clevelandart.org/art/1982.4\" target=\"_blank\" rel=\"noopener\">Cleveland Museum of Art</a>, CC0"},
+ {"q": "Bij welke beweging hoort deze Amerikaanse stoel van rond 1900?", "a": 0, "vis": "<figure class=\"ph bv\"><img src=\"img/bv-rohlfs.jpg\" alt=\"Zwarte eikenhouten stoel met een smalle, zeer hoge rug\"></figure>", "o": ["Arts and Crafts", "Art nouveau", "Neorococo"], "w": [null, "Dan zouden de lijnen golven als een plant. Deze stoel is vooral recht.", "Dan zou je gebogen poten en krullen zien."], "e": "De stoel is van eikenhout en recht van vorm. Charles Rohlfs maakte hem in Buffalo; het Art Institute of Chicago rekent hem tot Arts and Crafts.</p><p class=\"cite\">Een halstoel van Charles Rohlfs, Buffalo, ca. 1900 (Arts and Crafts). <a href=\"https://www.artic.edu/artworks/149777\" target=\"_blank\" rel=\"noopener\">Art Institute of Chicago</a>, CC0"}
 ];
 const TIP='Onthoud: Arts and Crafts kiest het ambacht, art nouveau de golvende lijn uit de natuur.';
 runGames();

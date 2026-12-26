@@ -1,4 +1,4 @@
-import re, pathlib, html, json
+import re, pathlib, html, json, shutil
 root = pathlib.Path(__file__).parent
 css = (root/'common.css').read_text()
 cjs = (root/'common.js').read_text() + '\n' + (root/'games.js').read_text()
@@ -20,6 +20,32 @@ P2 = '''<section class="part" id="p2">
 <div id="qa"></div>
 </section>
 </section>'''
+# beeldvragen (beeldvragen.json) komen achter de vragen in Q; hun nummers in herhaling.json tellen dus door
+BV = json.loads((root/'beeldvragen.json').read_text())
+def beeldvraag(v):
+    B = BV['beelden']
+    img = lambda n: f'<img{"" if n.startswith(("bv-", "st")) and not n.startswith("steen") else ' class="vul"'} src="img/{n}.jpg" alt="{html.escape(B[n]["alt"])}">'
+    q = {'q': v['q'], 'a': v['a']}
+    if 'fotos' in v:
+        namen = v['fotos']
+        q['o'] = [img(n) for n in namen]
+        q['w'] = [None if i == v['a'] else f'Dit is {B[n]["naam"]}.' for i, n in enumerate(namen)]
+    else:
+        namen = [v['beeld']]
+        q['vis'] = f'<figure class="ph bv">{img(v["beeld"])}</figure>'
+        q['o'], q['w'] = v['o'], v['w']
+    assert 0 <= v['a'] < len(q['o']) == len(q['w'])
+    bron = ' · '.join(f'{B[n]["naam"][0].upper()}{B[n]["naam"][1:]}. {B[n]["bron"]}' for n in namen)
+    q['e'] = f'{v["e"]}</p><p class="cite">{bron}'
+    return ' ' + json.dumps(q, ensure_ascii=False)
+def voegtoe(code, ljs):
+    vs = BV['vragen'].get(code)
+    if not vs: return ljs
+    i = ljs.index('const Q=[')
+    j = ljs.index('\n];', i)
+    return ljs[:j].rstrip().rstrip(',') + ',\n' + ',\n'.join(map(beeldvraag, vs)) + ljs[j:]
+(root/'out'/'img').mkdir(parents=True, exist_ok=True)
+for f in (root/'img').glob('*.jpg'): shutil.copy2(f, root/'out'/'img'/f.name)
 def key(f): m=re.match(r'([a-z]+)(\d+)',f.stem); return (m.group(1), int(m.group(2)))
 for f in sorted((root/'src').glob('*.html'), key=key):
     s = f.read_text()
@@ -28,6 +54,7 @@ for f in sorted((root/'src').glob('*.html'), key=key):
     rest = s[m.end():]
     body, ljs = rest.split('<script>', 1)
     ljs = ljs.rsplit('</script>', 1)[0]
+    ljs = voegtoe(meta['num'], ljs)
     if 'id="p2"' not in body:
         body = body.rstrip() + '\n' + P2
     d = meta['num'][:2]
