@@ -48,6 +48,13 @@ button:disabled{opacity:.45;cursor:default}
 .dom{text-align:left;min-height:150px;padding:18px 20px;border-radius:20px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-weight:400}
 .dom h3{font-size:19px}
 .dom .st{font-size:14px;color:var(--mute)}
+/* domeiniconen (bron/app/domeinen) */
+.ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}.ic svg{width:32px;height:32px}
+.ic.gr{width:64px;height:64px;border-radius:18px}.ic.gr svg{width:44px;height:44px}
+.dom .kop,.metic{display:flex;align-items:center;gap:14px}.metic{gap:16px}.metic>span{flex:none}.metic>span:empty{display:none}
+@media(max-width:560px){.ic.gr{width:54px;height:54px}.ic.gr svg{width:36px;height:36px}}
+.dom.lock .ic{--terra:var(--mute);color:var(--mute);background:none;border:2px dashed var(--line)}.dom.lock .ic svg{width:28px;height:28px}
+.vier .ic{width:auto;height:auto;background:none;color:inherit;--terra:currentColor;margin-top:20px}.vier .ic svg{width:64px;height:64px}.vier .ic+div h2{margin-top:8px}
 .dom.lock{background:transparent;border-style:dashed}
 .dom.lock h3{color:var(--mute)}
 .dom.rec{border-color:var(--acc)}
@@ -165,7 +172,7 @@ td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
 <div style="display:flex;gap:16px;align-items:center"><svg width="56" height="56" viewBox="0 0 60 60" aria-hidden="true" style="flex:none"><rect width="60" height="60" rx="14" fill="#5C6F62"/><path d="M16 44V16h28v28H31" fill="none" stroke="#F8F7F4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 44a13 13 0 0 0-13-13" fill="none" stroke="#F8F7F4" stroke-width="2.5" stroke-linecap="round"/><path d="M18 44h0" stroke="#F8F7F4" stroke-width="2.5" stroke-linecap="round"/><circle cx="37" cy="23" r="2.6" fill="#C86D51"/></svg><div><p class="sub" style="margin:0">Interieurontwerp</p><h1>Learn Interior</h1></div></div>
 </div>
 <div class="start">
-<div class="nxt"><div><p class="sub" style="margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.07em" id="nxtK"></p><h3 id="nxtT"></h3><p class="sub" id="nxtS" style="margin:2px 0 0"></p></div><button class="go" id="nxtB">Open les</button></div>
+<div class="nxt"><div class="metic"><span id="nxtI"></span><div><p class="sub" style="margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.07em" id="nxtK"></p><h3 id="nxtT"></h3><p class="sub" id="nxtS" style="margin:2px 0 0"></p></div></div><button class="go" id="nxtB">Open les</button></div>
 <div class="due" id="due" hidden><span class="n" id="dueN">0</span><div><h3>Herhalen</h3><p id="dueTxt"></p></div><button id="startRev" class="inv">Herhaal</button></div>
 </div>
 <h2 style="margin-top:26px">Kaart</h2>
@@ -185,7 +192,7 @@ td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
 
 <section class="view" id="vDom">
 <div class="row"><button class="back" data-home>← Kaart</button></div>
-<h1 style="margin-top:14px" id="domName">Kleur</h1>
+<div class="metic" style="margin-top:14px"><span id="domI"></span><h1 id="domName">Kleur</h1></div>
 <p class="sub" id="domSub"></p>
 <div class="dvg" id="dvg"></div>
 <div class="legend"><span><i></i>Niet begonnen</span><span><i style="background:var(--half);border-color:var(--half)"></i>Gezien</span><span><i style="background:var(--acc);border-color:var(--acc)"></i>Voltooid</span><span><i style="background:var(--ok);border-color:var(--ok)"></i>Beheerst</span></div>
@@ -233,6 +240,7 @@ const ALL=D.flatMap(d=>LL[d.id]);
 const domOf=k=>D.find(d=>LL[d.id].some(l=>l[0]===k));
 const lesName=k=>(ALL.find(l=>l[0]===k)||[k,k])[1];
 const domName=id=>D.find(d=>d.id===id).n;
+const icoon=(id,gr='')=>`<span class="ic ${gr}" aria-hidden="true">${ICOON[id]}</span>`;
 Object.entries(Q).forEach(([k,a])=>a.forEach((x,i)=>{x.id=k+'-'+(i+1);x.les=k}));
 /* herhaling en domeinronde: alleen de drie belangrijkste vragen per les */
 const H=Object.fromEntries(Object.entries(KIES).map(([k,v])=>[k,v.map(n=>Q[k][n-1])]));
@@ -281,7 +289,7 @@ let ci=today();
 function renderCard(){
   const [k,t,x,lab]=C[ci%C.length],gezien=level(k);
   const warn=['Weerlegd','Omstreden','Zwak onderbouwd'].includes(lab);
-  $('feat').innerHTML=`<p class="sub" style="margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.07em">Uitgelicht begrip${gezien?'':' · voorproefje'}</p><h3 style="margin:4px 0">${esc(t)}</h3><p style="margin:0 0 10px">${esc(x)}</p><div class="row">${lab?`<span class="lab2 ${warn?'w':''}">${esc(lab)}</span>`:''}<span class="sub" style="font-size:14px">${esc(domName(domOf(k).id))} · ${k} ${esc(lesName(k))}</span><span style="flex:1"></span><button id="featN">Volgend begrip</button></div>`;
+  $('feat').innerHTML=`<p class="sub" style="margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.07em">Uitgelicht begrip${gezien?'':' · voorproefje'}</p><div class="metic" style="margin:8px 0">${icoon(domOf(k).id)}<h3>${esc(t)}</h3></div><p style="margin:0 0 10px">${esc(x)}</p><div class="row">${lab?`<span class="lab2 ${warn?'w':''}">${esc(lab)}</span>`:''}<span class="sub" style="font-size:14px">${esc(domName(domOf(k).id))} · ${k} ${esc(lesName(k))}</span><span style="flex:1"></span><button id="featN">Volgend begrip</button></div>`;
   $('featN').onclick=()=>{ci++;renderCard()};
 }
 
@@ -320,8 +328,8 @@ function renderHome(){
   $('dueTxt').textContent=(nLes===1?'Vragen uit 1 les.':`Vragen uit ${nLes} lessen, door elkaar.`)+(due.length>MAXR?` Daarna nog ${due.length-MAXR}.`:'');
   renderCard();
   {const nx=nextLes();
-   if(!nx){$('nxtK').textContent='Alles voltooid';$('nxtT').textContent='Alle open lessen zijn voltooid';$('nxtS').textContent=due.length?'Herhaal om lessen te beheersen.':'Nieuwe herhaalvragen verschijnen hier vanzelf.';$('nxtB').hidden=true}
-   else{const [id,i]=nx,[k,n]=LL[id][i],v=level(k);$('nxtK').textContent=`Verder leren · ${domName(id)} · les ${k}`;$('nxtT').textContent=n;$('nxtS').textContent=v==='g'?'Theorie gezien, de toets staat nog open.':'Theorie en toets, ongeveer 15 minuten.';$('nxtB').hidden=false;$('nxtB').textContent=v==='g'?'Ga verder':'Open les';$('nxtB').onclick=()=>{curDom=id;openLes(k)}}}
+   if(!nx){$('nxtI').innerHTML='';$('nxtK').textContent='Alles voltooid';$('nxtT').textContent='Alle open lessen zijn voltooid';$('nxtS').textContent=due.length?'Herhaal om lessen te beheersen.':'Nieuwe herhaalvragen verschijnen hier vanzelf.';$('nxtB').hidden=true}
+   else{const [id,i]=nx,[k,n]=LL[id][i],v=level(k);$('nxtK').textContent=`Verder leren · ${domName(id)} · les ${k}`;$('nxtT').textContent=n;$('nxtI').innerHTML=icoon(id);$('nxtS').textContent=v==='g'?'Theorie gezien, de toets staat nog open.':'Theorie en toets, ongeveer 15 minuten.';$('nxtB').hidden=false;$('nxtB').textContent=v==='g'?'Ga verder':'Open les';$('nxtB').onclick=()=>{curDom=id;openLes(k)}}}
   {const lv=ALL.map(([k])=>level(k)),its=Object.values(S.items),n=ALL.length;
    const rows=[['Gezien',lv.filter(v=>v).length,n,'var(--half)'],['Voltooid',lv.filter(isL).length,n,'var(--acc)'],['Beheerst',lv.filter(v=>v==='b').length,n,'var(--ok)'],['Begrippen geleerd',its.filter(it=>it.ok.length).length,its.length,'var(--ok)']];
    const dp=D.map(d=>{const l=domLevel(d.id).lv,m=l.length;return {g:l.filter(isL).length/m,b:l.filter(v=>v==='b').length/m}});
@@ -337,7 +345,7 @@ function renderHome(){
     let st,segs='';
     if(!o)st='Gaat open na: '+d.req.map(domName).join(', ');
     else{segs=`<div class="segs">${dl.lv.map((v,i)=>`<i class="${v}${vorig&&vorig.lv[LL[d.id][i][0]]!==v?' nu':''}"></i>`).join('')}</div>`;const c=dl.lv.filter(v=>v==='b').length,g=dl.lv.filter(isL).length;st=S.domB[d.id]?'Domein beheerst':`${g} van ${n} voltooid · ${c} beheerst`}
-    return `<button class="dom ${o?'':'lock'} ${o&&vorig&&!vorig.open[d.id]?'vrij':''} ${d.id===rec?'rec':''}" data-d="${d.id}" ${o?'':'aria-disabled="true"'}>${d.id===rec?`<span class="tag">${dl.lv.some(v=>v)?'Aanbevolen':'Hier begin je'}</span>`:''}<h3>${esc(d.n)}</h3>${segs}<span class="st">${esc(st)}</span></button>`;
+    return `<button class="dom ${o?'':'lock'} ${o&&vorig&&!vorig.open[d.id]?'vrij':''} ${d.id===rec?'rec':''}" data-d="${d.id}" ${o?'':'aria-disabled="true"'}>${d.id===rec?`<span class="tag">${dl.lv.some(v=>v)?'Aanbevolen':'Hier begin je'}</span>`:''}<span class="kop">${icoon(d.id)}<h3>${esc(d.n)}</h3></span>${segs}<span class="st">${esc(st)}</span></button>`;
   }).join('');
   document.querySelectorAll('.dom').forEach(b=>b.onclick=()=>{const d=D.find(x=>x.id===b.dataset.d);if(open(d))openDom(d.id)});
   const w={};document.querySelectorAll('#tot [data-b]').forEach(e=>{w[e.dataset.b]=e.style.width;
@@ -348,7 +356,7 @@ function openDom(id){curDom=id;renderDom();show('vDom')}
 
 function renderDom(){
   const id=curDom,L=LL[id],dl=domLevel(id),n=L.length;
-  $('domName').textContent=domName(id);
+  $('domName').textContent=domName(id);$('domI').innerHTML=icoon(id,'gr');
   $('domSub').textContent=`${n} lessen in vaste volgorde. Een les gaat open als de vorige voltooid is.`;
   /* net afgeronde les: rij kleurt en krijgt een vink, daarna gaat de volgende open */
   const nu=net&&domOf(net.k).id===id?net:null;if(nu)net=null;
@@ -418,10 +426,10 @@ function voltooi(k){
   vier({t:'Les voltooid',p:lesName(k),na(){curDom=domOf(k).id;lesBack()}});
 }
 /* scherm met getekende vink; zonder knoppen gaat het vanzelf (of met een tik) verder */
-function vier({t,p,n=0,knoppen,na}){
+function vier({t,p,n=0,ic,knoppen,na}){
   const kl=['#C86D51','#EEEAE3','#D9B36C','#3E4C42','#CBD5CD'],o=document.createElement('div');
   o.className='vier';
-  o.innerHTML=`<div class="rond" aria-hidden="true">${Array.from({length:16},(_,i)=>{const a=i/16*6.283,r=105+i%3*32;return `<i class="st" style="background:${kl[i%5]};--x:${Math.round(Math.cos(a)*r)}px;--y:${Math.round(Math.sin(a)*r)}px;--r:${90+i*25}deg"></i>`}).join('')}<svg class="v" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" pathLength="1" transform="rotate(-90 30 30)"/><path d="M18 31l8.5 8.5L43 22" pathLength="1"/></svg></div><div role="status"><h2>${esc(t)}</h2><p>${esc(p)}</p></div>${n?`<div class="segs" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div>`:''}${knoppen?`<div class="row">${knoppen.map(([x],i)=>`<button class="${i?'stil':'go'}">${esc(x)}</button>`).join('')}</div>`:''}`;
+  o.innerHTML=`<div class="rond" aria-hidden="true">${Array.from({length:16},(_,i)=>{const a=i/16*6.283,r=105+i%3*32;return `<i class="st" style="background:${kl[i%5]};--x:${Math.round(Math.cos(a)*r)}px;--y:${Math.round(Math.sin(a)*r)}px;--r:${90+i*25}deg"></i>`}).join('')}<svg class="v" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" pathLength="1" transform="rotate(-90 30 30)"/><path d="M18 31l8.5 8.5L43 22" pathLength="1"/></svg></div>${ic?icoon(ic):''}<div role="status"><h2>${esc(t)}</h2><p>${esc(p)}</p></div>${n?`<div class="segs" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div>`:''}${knoppen?`<div class="row">${knoppen.map(([x],i)=>`<button class="${i?'stil':'go'}">${esc(x)}</button>`).join('')}</div>`:''}`;
   document.body.append(o);
   let klaar=false;
   const sluit=f=>{if(klaar)return;klaar=true;if(f)f();o.classList.add('weg');setTimeout(()=>o.remove(),320)};
@@ -433,7 +441,7 @@ function naLes({k,nieuw,mp,vrij,dom}){
   if(!nieuw)return;
   const d=domOf(k);
   if(dom)setTimeout(()=>{if(!$('vDom').classList.contains('show')||curDom!==d.id)return meldMijlpaal(mp);
-    vier({t:'Domein voltooid',p:d.n+(vrij.length?'. Nu open: '+vrij.map(x=>x.n).join(', ')+'.':''),n:LL[d.id].length,
+    vier({t:'Domein voltooid',ic:d.id,p:d.n+(vrij.length?'. Nu open: '+vrij.map(x=>x.n).join(', ')+'.':''),n:LL[d.id].length,
       knoppen:[['Beoordeel de kamer',()=>{openKamer(d.id);meldMijlpaal(mp)}],['Naar de kaart',()=>{goHome();meldMijlpaal(mp)}]]})},STIL.matches?600:2000);
   else setTimeout(()=>meldMijlpaal(mp),STIL.matches?300:1900);
 }
@@ -482,7 +490,7 @@ function nextQ(){
 }
 function endRound(){
   const pct=Math.round(100*rok/R.length);let extra='';
-  if(domRound){if(pct>=80){S.domB[domRound]=true;extra=`<p><b>Domein ${esc(domName(domRound))} beheerst.</b></p>`;vier({t:'Domein beheerst',p:domName(domRound),n:LL[domRound].length,knoppen:[['Naar de kaart',goHome],['Bekijk resultaat',null]]})}else extra='<p>Onder de 80%. Lees de lessen met fouten nog eens en probeer de domeinronde later opnieuw.</p>'}
+  if(domRound){if(pct>=80){S.domB[domRound]=true;extra=`<p><b>Domein ${esc(domName(domRound))} beheerst.</b></p>`;vier({t:'Domein beheerst',ic:domRound,p:domName(domRound),n:LL[domRound].length,knoppen:[['Naar de kaart',goHome],['Bekijk resultaat',null]]})}else extra='<p>Onder de 80%. Lees de lessen met fouten nog eens en probeer de domeinronde later opnieuw.</p>'}
   else{const up=ALL.filter(([k])=>level(k)==='b'&&!voorR.b.includes(k));extra=up.length?`<p>Nieuw beheerst:</p><div class="behd">${up.map(([k,nm],i)=>`<span style="--i:${i}">✓ ${k} ${esc(nm)}</span>`).join('')}</div>`:''}
   save();
   if(!(domRound&&pct>=80)){const mp=gehaald().filter(x=>!voorR.mp.includes(x));setTimeout(()=>meldMijlpaal(mp),700)}

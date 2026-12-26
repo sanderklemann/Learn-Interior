@@ -254,6 +254,8 @@ body:has(#p2.show) .tabs{margin-top:10px}
  body:has(#p2.show) .tabs button{padding:0 12px}
  main.band h2{margin-bottom:6px}
 }
+.terug svg{width:26px;height:26px;flex:none;color:var(--acc)}
+body:has(#p2.show) .terug svg{display:none}
 @media (max-width:440px){.terug .dn{display:none}}
 /* toets overslaan: rustige knop naast de tabbladen; weg zodra "Voltooi les" in beeld is */
 .tabs #skip{background:transparent;border-style:dashed;color:var(--mute);white-space:nowrap}
@@ -271,7 +273,7 @@ body:has(#p2.show) .tabs{margin-top:10px}
 </head>
 <body>
 <header class="band"><div class="wrap">
-<a class="terug" href="index.html#BW">&larr; Overzicht<span class="dn"> Bouwkunde</span></a>
+<a class="terug" href="index.html#BW">&larr; <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 14 16 4l12.5 10M6.5 12v16M25.5 12v16M3 28h26"/><path style="stroke:var(--terra,#C86D51)" d="M10 28v-3.5h3.5V21H17v-3.5h3.5V14h5"/></svg> <span>Overzicht<span class="dn"> Bouwkunde</span></span></a>
 <p class="sub">Bouwkunde · les BW3 · ongeveer 12 minuten</p>
 <h1>Bouwjaar lezen</h1>
 <p class="sub">Hoe Nederlandse woningen per periode gebouwd zijn, en wat het bouwjaar je vooraf over wanden en vloeren vertelt.</p>

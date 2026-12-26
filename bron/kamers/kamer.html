@@ -19,6 +19,7 @@ p{margin:.45em 0}
 .sub{color:var(--mute)}
 .kop{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
 .terug{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug{gap:6px}.ic{flex:none;width:26px;height:26px;color:var(--acc)}.ic svg{display:block}
 .i{margin:6px 0 12px;max-width:52em}
 .veld{display:grid;gap:14px}
 .teken{align-self:start;border-radius:18px;overflow:hidden;border:2px solid var(--line);background:#EFE8DC}
@@ -58,7 +59,7 @@ button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra)
 </head>
 <body>
 <main>
-<div class="kop"><a class="terug" id="terug" href="index.html">&larr; Overzicht</a><h1 id="titel"></h1></div>
+<div class="kop"><a class="terug" id="terug" href="index.html">&larr; <span class="ic" id="icoon" aria-hidden="true"></span> Overzicht</a><h1 id="titel"></h1></div>
 <p class="i sub" id="intro"></p>
 <div class="veld"><div class="teken" id="teken"></div><section class="pan" id="pan" aria-live="polite"></section></div>
 </main>
@@ -72,7 +73,7 @@ for(const d of K.d)for(const v of ['zie','w','na'])if(d[v])d[v]=d[v].replace(/(\
 const fouten=K.d.filter(x=>!x.ok).length;
 let st={},nu=null; /* st[id]: true = goed beoordeeld, false = mis */
 $('terug').href='index.html#'+dom;
-$('titel').textContent=K.t;$('intro').textContent=K.i;document.title=K.t;
+$('titel').textContent=K.t;$('icoon').innerHTML=ICOON[dom];$('intro').textContent=K.i;document.title=K.t;
 const meld=x=>{if(parent!==window)parent.postMessage({app:'leerapp',dom,...x},'*')};
 
 function tekenKamer(){

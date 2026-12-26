@@ -3,6 +3,7 @@
 
 Gebruik: python3 tools/mobiel.py   (maak_app.py roept dit zelf aan)
 - naslag.html krijgt dezelfde terugknop als de lessen
+- de terugknop krijgt het icoon van het domein (bron/app/domeinen)
 - elke lespagina krijgt <style id="mobiel">:
   * in de toets verdwijnen de ondertitels en wordt de titel kleiner,
     zodat de vraag meteen in beeld staat
@@ -33,6 +34,8 @@ body:has(#p2.show) .tabs{margin-top:10px}
  body:has(#p2.show) .tabs button{padding:0 12px}
  main.band h2{margin-bottom:6px}
 }
+.terug svg{width:26px;height:26px;flex:none;color:var(--acc)}
+body:has(#p2.show) .terug svg{display:none}
 @media (max-width:440px){.terug .dn{display:none}}
 /* toets overslaan: rustige knop naast de tabbladen; weg zodra "Voltooi les" in beeld is */
 .tabs #skip{background:transparent;border-style:dashed;color:var(--mute);white-space:nowrap}
@@ -72,6 +75,11 @@ for p in sorted(out.glob('*.html')):
         assert 'class="terug"' in s
     # domeinnaam in de terugknop apart, zodat hij op een smal scherm weg kan
     s = re.sub(r'(<a class="terug"[^>]*>&larr; Overzicht) ([^<]+)</a>', r'\1<span class="dn"> \2</span></a>', s, count=1)
+    # domeinicoon in de terugknop
+    if m := re.search(r'<a class="terug" href="index\.html#([A-Z]+)">(?!<svg)', s):
+        ic = (repo / f'bron/app/domeinen/{m[1].lower()}.svg').read_text().strip().replace('<svg ', '<svg aria-hidden="true" ', 1)
+        s = s.replace('&larr; Overzicht<span class="dn">', '&larr; ' + ic + ' <span>Overzicht<span class="dn">', 1).replace('</span></a>', '</span></span></a>', 1)
+        assert ic in s, p.name
     if 'id="t2"' in s and 'id="skip"' not in s:
         s, a = re.subn(r'(<button id="t2"[^>]*>)2 · Toets</button>\n', lambda m: m[1] + '<span class="tn">2 · </span>Toets</button>\n' + SKIP, s, count=1)
         s, b = re.subn(r'(<button id="t1"[^>]*>)1 · Theorie</button>', r'\1<span class="tn">1 · </span>Theorie</button>', s, count=1)
