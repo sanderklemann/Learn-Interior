@@ -178,6 +178,39 @@ figure.ph.bv{margin:4px 0 12px}
 figure.ph.bv img{width:auto;max-width:100%;max-height:min(42vh,380px);margin:0 auto;border-radius:14px;display:block}
 .fb .cite{font-size:13px;line-height:1.35}
 </style>
+<style id="kaartstijl">
+.kort{margin:0 0 30px}
+.kort .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*max(4vw,16px));padding:2px max(4vw,16px) 6px;scroll-padding:0 max(4vw,16px);overscroll-behavior-x:contain}
+.kort .rail::-webkit-scrollbar{display:none}
+.kort .rail:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.kk{flex:0 0 94%;scroll-snap-align:center;scroll-snap-stop:always;background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;container-type:inline-size}
+.kk .kv{aspect-ratio:8/5;max-height:44vh;width:100%;background:#efe9df;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;position:relative;flex:none}
+.kk .kv.kloon{background:var(--bg);padding:0 14px}
+.kk .kv>svg{width:100%;height:100%;display:block}
+.kk .kv>img{width:100%;height:100%;object-fit:cover;display:block}
+.kk .kv.heel>img{object-fit:contain}
+.kk .kv .kl{width:100%;transform-origin:center}
+.kk .kv .kl>*{margin:0!important}
+.kk .kl svg{max-width:100%}.kk .kl .sub{display:none}.kk .kl .strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.kk .kl .ab figcaption{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.kk .kv.duo2{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;place-items:stretch}
+.kk .duo2 div{position:relative;overflow:hidden}.kk .duo2 img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.kk .duo2 span,.kk .vlakken span{position:absolute;left:6px;right:6px;bottom:8px;text-align:center;font-weight:600;font-size:14px;line-height:1.25}
+.kk .duo2 span i,.kk .vlakken span i{font-style:normal;background:#fbf9f5;color:#1e1e1c;border-radius:10px;padding:2px 8px;display:inline-block;max-width:100%}
+.kk .kv.vlakken{display:flex;place-items:stretch}.kk .vlakken div{flex:1;position:relative;min-width:0}.kk .vlakken.veel span{font-size:clamp(11px,3cqi,14px);left:1px;right:1px}.kk .vlakken.veel span i{padding:2px 4px}
+.kk .kt{padding:14px 18px 16px;display:flex;flex-direction:column;flex:1}
+.kk h3{font-size:26px;line-height:1.12;margin:0 0 6px}
+.kk .flag{margin:0 0 8px;align-self:flex-start}
+.kk p{margin:0;font-size:17px;line-height:1.5}
+.kk .bron{font-size:12px;line-height:1.35;color:var(--mute);margin-top:auto;padding-top:10px}.kk .bron a{color:inherit}
+.kort .kn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px}
+.kort .kn button{min-width:52px;padding:0;font-size:22px;border-radius:999px}
+.kort .stip{display:flex;gap:8px;align-items:center}.kort .stip i{width:9px;height:9px;border-radius:9px;background:var(--line);transition:width .2s,background-color .2s}
+.kort .stip i.nu{width:26px;background:var(--acc)}
+.kort .kd{display:flex;gap:10px;flex-wrap:wrap}.kort .kd button{flex:1 1 0;white-space:nowrap;padding:0 12px}
+.uitleg>h2{border-top:2px solid var(--line);padding-top:24px;scroll-margin-top:0}
+@media (min-width:701px){.kk{flex-basis:min(100%,640px)}.kk .kt{padding:18px 24px 20px}.kk h3{font-size:30px}.kk p{font-size:18px}.kk .bron{font-size:13px}}
+@media (max-width:360px){.kort .kd button{padding:0 8px;font-size:15px}}
+</style>
 <style id="mobiel">
 body:has(#p2.show) header .wrap>p.sub{display:none}
 body:has(#p2.show) header h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:2px 0 0}
@@ -228,15 +261,19 @@ body:has(#p2.show) .tabs{margin-top:10px}
 <main class="band" style="padding-top:0"><div class="wrap">
 <section class="part show" id="p1">
 
-<div class="sum">
-<h2>In het kort</h2>
-<ol>
-<li>Het <b>postmodernisme</b> (opkomst jaren 1960, bloei jaren 1980-1990) reageerde op het strenge modernisme met humor, ornament en verwijzingen naar het verleden.</li>
-<li>Robert Venturi zette het motto 'Less is more' van Mies van der Rohe om in <b>'Less is a bore'</b>.</li>
-<li>De <b>Memphis</b>-groep (Memphis Milano) (1980-1987) van Ettore Sottsass maakte bonte meubels van goedkoop kunststof laminaat, met abstracte decoratie en scheve vormen.</li>
-</ol>
+<section class="kort" id="kort" aria-label="Korte versie">
+<div class="rail" tabindex="0">
+<article class="kk" aria-label="Kaart 1 van 5"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="0" y="0" width="160" height="200" fill="#fbf9f5"/><rect x="160" y="0" width="160" height="200" fill="#f7d9e3"/><rect x="60" y="50" width="40" height="110" fill="#a9a59b"/><text x="80" y="185" font-size="14" font-weight="600" fill="#3b3a36" text-anchor="middle">less is more</text><rect x="215" y="70" width="50" height="90" fill="#c86d51"/><path d="M205 70L240 35L275 70Z" fill="#f2c55c"/><circle cx="240" cy="100" r="12" fill="#5a6b8a"/><text x="240" y="185" font-size="14" font-weight="600" fill="#3b3a36" text-anchor="middle">less is a bore</text></svg></div><div class="kt"><h3>Minder is saai</h3><p>Het postmodernisme reageert op het <b>strenge modernisme</b>. Robert Venturi maakte van "Less is more" de zin "Less is a bore".</p></div></article>
+<article class="kk" aria-label="Kaart 2 van 5"><div class="kv"><img src="img/st8-f3.jpg" alt="550 Madison Avenue in New York (Philip Johnson, 1984), het voormalige AT&amp;T-gebouw met het gebroken fronton als bekroning" loading="lazy"></div><div class="kt"><h3>Een kast als wolkenkrabber</h3><p>Het AT&amp;T-gebouw in New York heeft een top als een Chippendale-kast. <b>Humor, ornament en verwijzingen</b> naar vroeger zijn terug.</p><p class="bron">Foto: Citizen59, CC BY 3.0, via <a href="https://commons.wikimedia.org/wiki/File:550_Madison_Avenue_July2015.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p></div></article>
+<article class="kk" aria-label="Kaart 3 van 5"><div class="kv"><img src="img/st8-f2.jpg" alt="Het Portland Building van Michael Graves (1982)" loading="lazy"></div><div class="kt"><h3>Kleur op een kantoor</h3><p>Michael Graves was eerst een strenge modernist. Met zijn Portland Building uit 1982 koos hij voor kleur en ornament.</p><p class="bron">Foto: Steve Morgan, CC BY-SA 3.0, via <a href="https://commons.wikimedia.org/wiki/File:Portland_Building_1982.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p></div></article>
+<article class="kk" aria-label="Kaart 4 van 5"><div class="kv"><img src="img/st8-f1.jpg" alt="De Carlton-roomdivider van Ettore Sottsass voor Memphis (1981), van gekleurd kunststoflaminaat" loading="lazy"></div><div class="kt"><h3>De Carlton van Memphis</h3><p>Ettore Sottsass ontwierp deze roomdivider in 1981 als een <b>totemzuil</b> in felle kleuren. Hij is gemaakt van goedkoop laminaat.</p><p class="bron">Foto: Sailko, CC BY-SA 4.0, via <a href="https://commons.wikimedia.org/wiki/File:Ettore_sottsass_per_memphis,_libreria_carlton,_1981.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p></div></article>
+<article class="kk" aria-label="Kaart 5 van 5"><div class="kv vlakken veel"><div style="background:#e8447a"></div><div style="background:#f2c51b"></div><div style="background:#22a06b"></div><div style="background:#2b6fd6"></div><div style="background:#1b1b1b"></div></div><div class="kt"><h3>Zo herken je Memphis</h3><p>De groep bestond van 1980 tot 1987. Let op bonte laminaatpatronen, scheve vormen en opgestapelde blokken.</p></div></article>
 </div>
-
+<div class="kn"><button type="button" aria-label="Vorige kaart">&larr;</button><div class="stip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span class="tel" aria-live="polite" style="position:absolute;clip-path:inset(50%)"></span><button type="button" aria-label="Volgende kaart">&rarr;</button></div>
+<div class="kd"><button class="go" type="button" id="kToets">Naar de toets</button><button type="button" id="kMeer">Volledige uitleg</button></div>
+</section>
+<div class="uitleg" id="uitleg">
+<h2>Volledige uitleg</h2>
 <div id="tl"></div>
 
 <article class="blk">
@@ -296,6 +333,7 @@ body:has(#p2.show) .tabs{margin-top:10px}
 </details>
 
 <div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</div>
 </section>
 <section class="part" id="p2">
 <section id="g1">
@@ -585,6 +623,34 @@ const TIP='Onthoud: modernisme schrapt, postmodernisme citeert en knipoogt, Memp
 runGames();
 }
 </script>
+<script>(()=>{
+const S=document.getElementById('kort'),R=S.querySelector('.rail'),K=[...R.children],U=document.getElementById('uitleg'),B=[...S.querySelectorAll('.stip i')],
+ [V,N]=S.querySelectorAll('.kn button');
+/* figuren uit de volledige uitleg overnemen: de les heeft ze op dit punt al getekend */
+S.querySelectorAll('[data-k]').forEach((v,n)=>{
+ let [s,i]=v.dataset.k.split('@'),op=s.endsWith('^'),ruim=s.endsWith('+');if(op||ruim)s=s.slice(0,-1);
+ let e=U.querySelectorAll(s)[(i||1)-1];if(op&&e)e=e.closest('.ab');
+ if(!e){console.error('kaartbeeld ontbreekt',v.dataset.k);return}
+ const c=e.cloneNode(true),ids={};
+ [c,...c.querySelectorAll('[id]')].forEach(x=>{if(x.id){ids[x.id]='kk'+n+x.id;x.id=ids[x.id]}});
+ [c,...c.querySelectorAll('*')].forEach(x=>{for(const a of [...x.attributes])if(a.value.includes('#')){const w=a.value.replace(/#([\w-]+)/g,(m,k)=>ids[k]?'#'+ids[k]:m);if(w!==a.value)x.setAttribute(a.name,w)}if(x.tabIndex>=0)x.setAttribute('tabindex','-1')});
+ c.querySelectorAll('figcaption').forEach(x=>{if(!x.closest('.ab,.duo'))x.remove()});
+ const d=document.createElement('div');d.className='kl';d.setAttribute('inert','');d.append(c);v.append(d);
+ if(ruim)d.querySelectorAll('svg').forEach(x=>{const o=x.viewBox.baseVal,b=x.getBBox(),l=Math.min(o.x,b.x-4),t=Math.min(o.y,b.y-4);
+  x.setAttribute('viewBox',[l,t,Math.max(o.x+o.width,b.x+b.width+4)-l,Math.max(o.y+o.height,b.y+b.height+4)-t].join(' '))});
+});
+const pas=()=>S.querySelectorAll('.kl').forEach(d=>{d.style.transform='';d.style.width='';const h=d.parentNode.clientHeight-20;if(d.offsetHeight>h&&h>0)d.style.transform=`scale(${h/d.offsetHeight})`});
+new ResizeObserver(pas).observe(R);
+let nu=0;
+const stand=()=>{const m=R.scrollLeft+R.clientWidth/2;let b=1e9;K.forEach((k,i)=>{const a=Math.abs(k.offsetLeft-R.offsetLeft+k.offsetWidth/2-m);if(a<b){b=a;nu=i}});
+ B.forEach((x,i)=>x.classList.toggle('nu',i===nu));V.disabled=!nu;N.disabled=nu===K.length-1;S.querySelector('.tel').textContent=`Kaart ${nu+1} van ${K.length}`};
+const naar=i=>{const k=K[Math.max(0,Math.min(K.length-1,i))];R.scrollTo({left:k.offsetLeft-R.offsetLeft-(R.clientWidth-k.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+R.addEventListener('scroll',stand,{passive:true});V.onclick=()=>naar(nu-1);N.onclick=()=>naar(nu+1);
+R.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();naar(nu+1)}if(e.key==='ArrowLeft'){e.preventDefault();naar(nu-1)}};
+document.getElementById('kToets').onclick=()=>document.getElementById('toToets').click();
+document.getElementById('kMeer').onclick=()=>U.scrollIntoView({behavior:'smooth'});
+stand();
+})()</script>
 <script>document.getElementById('skip').onclick=e=>{const les='ST8';e.currentTarget.disabled=true;if(parent===window)location.href='index.html#klaar-'+les;else parent.postMessage({app:'leerapp',les,type:'voltooi'},'*')}</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>

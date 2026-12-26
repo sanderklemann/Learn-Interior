@@ -1,0 +1,171 @@
+== MA1
+d: hout-eiken=eiken (loofhout)|hout-grenen=grenen (naaldhout)
+# Loofhout en naaldhout
+Hardwood komt van **loofbomen**, softwood van naaldbomen. De namen gaan over de boom en zeggen niets over hoe hard het hout is.
+
+b: Wit-es (loofhout);5900;5900|Rode eik (loofhout);5700;5700|Douglas (naaldhout);2900;2900;terra|Ratelpopulier (loofhout);1600;1600
+# Hoe hard is hard?
+De Janka-test meet hoeveel kracht nodig is om een stalen kogel in het hout te drukken. Populier is loofhout, maar toch **zacht**.
+
+s: split '#dbe6ea' '#f1e2cf'; rect 30 60 100 70 hout; tekst 80 155 14 'vochtig: zwelt'; rect 200 60 80 70 hout; tekst 240 155 14 'droog: krimpt'; maat 30 45 130 45; maat 200 45 280 45
+# Hout werkt
+Hout neemt vocht op uit de lucht en geeft het weer af. In droge winterlucht krimpt een vloer, vooral in de **breedte** en bijna niet in de lengte.
+
+s: vlak; rond 85 90 60 #d9b48a; ring 85 90 46 #b98d5e 2; ring 85 90 32 #b98d5e 2; ring 85 90 18 #b98d5e 2; rect 45 52 80 15 terra 2; rond 235 90 60 #d9b48a; ring 235 90 46 #b98d5e 2; ring 235 90 32 #b98d5e 2; ring 235 90 18 #b98d5e 2; rect 228 34 14 50 groen 2; tekst 85 175 14 'dosse'; tekst 235 175 14 'kwartiers'
+# Dosse of kwartiers
+Kwartiers gezaagd hout werkt ongeveer **half zoveel** en blijft vlakker. Het is duurder, omdat het smallere planken en meer afval geeft.
+
+f: hout-eiken-kopse
+# Kies het hout bij het gebruik
+Let bij vloeren en tafelbladen op de hardheid van de soort. Laat ruimte om uit te zetten; hout beweegt altijd een beetje.
+
+s: vlak; rect 40 100 110 40 hout; pad 'M40 100Q95 90 150 100V108H40Z' '#6d5638'; tekst 95 165 14 'olie: erin'; rect 180 100 110 40 hout; rect 180 90 110 10 geel; tekst 235 165 14 'lak: erop'
+# Olie of lak [Vuistregel]
+Olie trekt in het hout, zodat je een kras **plaatselijk** kunt bijwerken. Lak vormt een laag; schade herstel je meestal over het hele vlak.
+
+== MA2
+s: vlak; rect 40 60 105 60 licht; rond 60 80 5 hout; rond 80 100 6 hout; rond 105 78 5 hout; rond 125 102 6 hout; rond 92 72 4 hout; tekst 92 145 14 'spaanplaat'; rect 175 60 105 60 '#b08e62'; tekst 227 145 14 'MDF'
+# Spaanders of vezels
+Spaanplaat is gemaakt van houtspaanders, **MDF** van fijne houtvezels. Beide worden met lijm onder hitte tot een plaat geperst.
+
+s: vlak; rect 40 95 105 45 licht; pad 'M40 95L55 90L70 97L88 90L105 96L125 90L145 95' - hout 4; tekst 92 165 14 'dik fineer, HPL'; rect 175 95 105 45 '#b08e62'; kwast 228 88 .9; tekst 228 165 14 'verf, folie'
+# MDF is glad
+MDF kun je goed frezen en schilderen. Spaanplaat is ruwer en past beter onder een dikke afwerklaag.
+
+f: plaat-multiplex
+# Multiplex: lagen kruislings
+De lagen liggen steeds haaks op elkaar. Meestal is het aantal **oneven**, zodat de plaat in balans is en niet krom trekt.
+
+s: vlak; rect 50 95 220 50 licht; rect 50 85 220 9 hout; pijl 250 45 250 80; pil 160 45 'echt hout, 0,6 mm' hout
+# Fineer
+Fineer is een **dun plakje echt hout** op een plaat. Je krijgt het beeld van een dure houtsoort met veel minder van dat hout.
+
+s: vlak; rect 60 105 200 45 licht; wolk 110 90 .8; wolk 200 80 .9; tekst 200 72 11 'CH₂O'
+# Formaldehyde in de lijm [Onderbouwd]
+In de lijm van multiplex, MDF en spaanplaat kan formaldehyde zitten. In hoge concentraties is dat schadelijk. Hoeveel een meubel afgeeft, verschilt.
+
+== MA3
+s: vlak; rect 60 40 200 14 lucht; rect 60 58 200 14 hout; rect 60 76 200 60 licht; rect 60 140 200 14 grijs; tekst 160 52 12 'slijtlaag'; tekst 160 70 12 'gedrukt houtbeeld' wit; tekst 160 111 13 'kern van HDF'; tekst 160 152 12 'tegenlaag'
+# Laminaat is een foto van hout
+Het houtbeeld is een **gedrukt papier** onder een harde slijtlaag. Een diepe beschadiging kun je dus niet wegschuren.
+
+f: vloer-linoleum
+# Linoleum
+Linoleum is gemaakt van **lijnolie**, hars, kurk, hout en kalksteen op jute. De kleur loopt door en je kunt het licht opschuren.
+
+s: split; druppel 80 90 1.6; vink 80 130 12; tekst 80 165 15 'pvc'; druppel 240 90 1.6; kruis 240 130 10; tekst 240 165 15 'linoleum'
+# Pvc in natte ruimtes
+Pvc is kunststof uit aardolie en kan beter tegen water. Linoleum en parket horen niet in de badkamer.
+
+s: vlak; rect 0 90 320 16 beton; pad 'M20 125Q50 110 80 125T140 125T200 125T260 125T320 125' - terra 5; pijl 60 80 60 50; pijl 120 80 120 50; pijl 180 80 180 50; pijl 240 80 240 50; pil 160 30 'tegels, steen' mos
+# Welke vloer op vloerverwarming?
+Tegels, steen en beton zijn **erg geschikt**. Verlijmd parket, linoleum en pvc gaan ook goed. Massief hout is minder geschikt, dik tapijt niet.
+
+s: vlak; rect 40 60 100 60 hout; rect 180 60 100 60 grijs; rond 215 82 7 inkt; rond 245 98 7 inkt; vink 90 145 12; kruis 230 145 10; tekst 90 180 14 'opknappen'; tekst 230 180 14 'vervangen'
+# Denk aan later
+Massief hout en linoleum kun je opknappen. Laminaat en pvc hebben een gedrukte toplaag. Lijm maakt **recyclen** lastiger.
+
+== MA4
+d: steen-graniet=graniet|steen-marmer=marmer
+# Hoe steen ontstaat
+Graniet stolde diep in de aarde uit gesmolten materiaal. Marmer is ouder gesteente dat door hitte en druk veranderde.
+
+s: vlak; rect 30 100 120 50 wit; rond 90 100 16 grijs; druppel 90 80 1 geel; kruis 90 175 9; tekst 90 40 15 'marmer'; rect 170 100 120 50 grijs; druppel 230 95 1 geel; vink 230 175 10; tekst 230 40 15 'graniet'
+# Citroen op marmer
+Marmer en kalksteen bevatten kalk en worden **dof van zuur**. Graniet bestaat uit silicaten en kan er wel tegen.
+
+s: vlak; rect 40 110 240 50 beton; druppel 90 95 1; druppel 160 95 1; druppel 230 95 1; lijn 40 108 280 108 mos 5; pil 160 40 'remt vlekken' mos
+# Impregneren
+Een impregneermiddel **remt** het opnemen van vlekken, maar maakt steen niet vlekvrij. Tegen etsen door zuur helpt het niet.
+
+f: steen-terrazzo
+# Terrazzo
+Terrazzo bestaat uit stukjes steen of glas in cement of hars, daarna **glad geslepen**. Het was geliefd tussen 1920 en 1940.
+
+s: vlak; rect 30 120 260 40 '#d8d3ca'; rond 60 135 3 grijs; rond 110 145 3 grijs; rond 180 132 3 grijs; rond 250 144 3 grijs; pan 90 118 1.3; kruis 90 60 11; rect 200 114 60 6 hout; pan 228 113 1.3; vink 228 60 12
+# Composiet en hete pannen
+Kwartscomposiet bevat hars en is daardoor weinig poreus. Hitte beschadigt het blijvend, dus gebruik altijd een **onderzetter**.
+
+== MA5
+b: Terracotta;1000;1000 °C;terra|Porselein;1200;1200 °C;blauw
+# Gebakken klei
+Hoe heter klei wordt gebakken, hoe dichter hij wordt. Terracotta blijft poreus, porselein wordt bijna helemaal dicht.
+
+g: 0,5%|water, meer neemt het niet op
+# Wanneer heet het porselein?
+Volgens de Amerikaanse tegelnorm neemt porselein **hoogstens 0,5%** water op. Het is harder en slijtvaster dan andere tegels.
+
+s: vlak; rect 30 60 80 80 '#5f86b0' 3; rect 38 68 30 8 wit 4; rect 120 60 80 80 '#dedad2' 3; pad 'M125 135L195 65' - wit 6; rect 210 60 80 80 terra 3; tekst 70 165 13 'geglazuurd'; tekst 160 165 13 'gepolijst'; tekst 250 165 13 'doorgekleurd'
+# Drie afwerkingen
+Glazuur is een glaslaag op de tegel. Gepolijst porselein is geslepen en **gladder**. Bij doorgekleurde tegels valt een beschadiging minder op.
+
+f: ma5-f1
+# Gehard glas
+Gehard glas is ongeveer vier keer zo sterk als gewoon glas. Breekt het toch, dan valt het uiteen in **kleine korrels**. Achteraf boren kan niet.
+
+s: vlak; rect 60 50 200 14 lucht; rect 60 66 200 6 geel; rect 60 74 200 14 lucht; pad 'M160 50L140 64M160 50L185 64M160 74L130 88M160 74L190 88' - inkt 2; mens 160 185 .8; pil 260 120 'folie' geel
+# Gelaagd glas
+Tussen twee glasplaten zit een dunne folie. Na breuk blijven de stukken **aan de folie hangen**; daarom gebruik je dit glas boven je hoofd en onder je voeten.
+
+== MA6
+d: textiel-linnen=linnen|textiel-fluweel=fluweel
+# Elke vezel heeft een karakter
+Wol veert terug, maar trekt motten aan. Linnen is sterk, maar kreukt. Viscose en acetaat verzwakken door **zonlicht**.
+
+s: vlak; lijn 40 60 130 60 terra 7; lijn 40 74 130 74 terra 7; lijn 40 88 130 88 terra 7; lijn 40 102 130 102 terra 7; lijn 50 50 50 112 hout 7; lijn 66 50 66 112 hout 7; lijn 82 50 82 112 hout 7; lijn 98 50 98 112 hout 7; lijn 114 50 114 112 hout 7; lijn 190 60 280 60 terra 5; lijn 190 100 280 100 terra 5; lijn 210 50 210 112 hout 5; lijn 255 50 255 112 hout 5; vink 85 145 12; kruis 235 145 10
+# Dicht geweven gaat langer mee
+Niet alleen de vezel telt, maar ook het **weefsel**. Losse weefsels en satijnbinding slijten snel.
+
+b: Sierkussens;15000;10-15.000|Bank en stoel;30000;15-30.000;terra|Horeca, kantoor;50000;30-50.000
+# Martindale: schuren tellen [Vuistregel]
+De test telt hoeveel **toeren schuren** een stof kan hebben. Voor een gewone bank past 15.000 tot 30.000.
+
+k: #d2
+# Lichtechtheid
+De schaal loopt van 1 (verbleekt snel) tot **8 (houdt kleur)**. Textielfabrikant Kvadrat wil minstens 5. Bij een raam op het zuiden is een hoge waarde belangrijk.
+
+s: vlak; rect 40 50 100 90 terra 6; rond 65 75 5 roze; rond 95 95 6 roze; rond 115 70 5 roze; rond 75 115 6 roze; rond 110 122 5 roze; tekst 90 168 15 '1: veel pluis'; rect 180 50 100 90 terra 6; tekst 230 168 15 '5: geen pluis'
+# Pilling
+Pilling zijn de bolletjes die door wrijving ontstaan. Voor een bank is een score van **4 tot 5** uitstekend.
+
+== MA7
+s: vlak; rect 8 60 56 70 #6f8a7c 4; rect 70 60 56 70 #6f8a7c 4; rect 132 60 56 70 #6f8a7c 4; rect 194 60 56 70 #6f8a7c 4; rect 256 60 56 70 #6f8a7c 4; rond 98 88 20 #7a9587; rond 160 86 16 #96ada1; rond 222 84 11 #c3d1c9; rond 284 82 7 #ffffff; tekst 36 150 11 'mat'; tekst 98 150 11 'mat'; tekst 98 164 11 'afwasbaar'; tekst 160 150 11 'zijdeglans'; tekst 222 150 11 'halfglans'; tekst 284 150 11 'hoogglans'
+# Van mat naar hoogglans
+Verf loopt van mat via zijdeglans en halfglans naar hoogglans. Hoe **glanzender**, hoe beter afwasbaar en slijtvast.
+
+s: kamer; rect 60 40 200 130 '#cfd6cf'; vink 110 90 14; tekst 110 130 14 'verbergt'; kruis 210 88 11; tekst 210 130 14 'vlekt snel'
+# Mat verbergt
+Matte verf verbergt oneffenheden goed, maar is gevoelig voor **schuren en vlekken**. Gebruik hem op plafonds en oude wanden.
+
+s: vlak; rect 20 130 125 10 grijs; rect 175 130 125 10 groen; pijl 35 55 80 124 geel 4; pijl 82 124 52 84 geel 2; pijl 82 124 74 74 geel 2; pijl 82 124 98 76 geel 2; pijl 82 124 122 92 geel 2; pijl 192 55 235 124 geel 4; pijl 239 124 282 55 geel 4; tekst 82 165 14 'mat'; tekst 237 165 14 'glans'
+# Glans spiegelt
+Een glanzend vlak kaatst licht **gericht** terug. Daardoor zie je lampen, ramen en elke deuk erin.
+
+s: vlak; blik 90 140 1.5 groen; druppel 90 40 .7; tekst 90 175 14 'acryl'; blik 230 140 1.5 geel; wolk 230 45 .8; tekst 230 175 14 'alkyd'
+# Water of terpentine
+**Acrylverf** is watergedragen, bevat meestal veel minder oplosmiddel en vergeelt minder in donkere ruimtes. Giet restjes niet in de gootsteen.
+
+s: kamer; rect 0 0 320 30 wit; tekst 160 21 14 'plafond: mat'; deur 45; tekst 45 190 12 'glans'; bank 150 170 .9; tekst 150 95 13 'mat afwasbaar'; aanrecht 265 170 .7; tekst 265 190 12 'halfglans'
+# Welke glans waar?
+Kies mat afwasbaar of zijdeglans waar geleefd wordt en halfglans in de keuken en badkamer. Tegenover een raam werkt **matter** beter.
+
+== MA8
+k: #d1
+# Binnen zit meer in de lucht
+De concentratie van veel vluchtige organische stoffen is binnen gemiddeld **2 tot 5 keer** zo hoog als buiten. Verf, lak, lijm en plaatmateriaal dragen bij.
+
+s: kamer; blik 80 165 1.1; kwast 130 160 .9; raam 240 130 1.2; pijl 190 90 290 60 mos 4
+# Ventileer na een klus
+Zet ramen open als je verft of lijmt. Koop alleen wat je snel gebruikt en kies waar het kan **watergedragen** verf.
+
+s: vlak; tekst 85 40 18 'FSC'; pijl 85 55 85 130; tekst 85 160 14 'van bovenaf'; tekst 235 40 18 'PEFC'; pijl 235 130 235 55 mos; tekst 235 160 14 'van onderaf'
+# FSC en PEFC [Omstreden]
+FSC werkt met wereldwijde principes, PEFC erkent bestaande nationale standaarden. Greenpeace raadt PEFC sterk af; de timmerbranche ziet nauwelijks verschil.
+
+b: Kleine zoogdieren;1;gelijk|Antilopen;3.5;3,5 ×;terra|Luipaard, chimpansee;2.5;2,5 ×;terra|Olifant;2.7;2,7 ×;terra
+# Meer grote dieren in FSC-bos [Beperkt onderzoek]
+Cameravallen in Congo en Gabon legden in FSC-gebieden veel vaker **grote zoogdieren** vast. Het is één studie in één regio.
+
+s: vlak; boom 60 130 .9; pijl 100 90 130 90; rect 140 80 60 30 hout; pijl 210 90 240 90; tafel 280 125 .55; pijl 270 150 90 150 mos
+# Lang meegaan telt
+Biobased materiaal zoals hout en linoleum scoort beter dan kunststof. **Lijm** maakt recyclen lastig, dus kies wat je kunt opknappen of hergebruiken.

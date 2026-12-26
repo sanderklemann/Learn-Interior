@@ -1,0 +1,188 @@
+== ST1
+f: st-studiolo
+# Renaissance: spelen met perspectief
+Deze kleine studeerkamer uit Gubbio lijkt vol kastjes en boeken. Het is allemaal **plat ingelegd hout**, gemaakt met lineair perspectief.
+
+f: st-flims
+# Barok: zwaar en rijk
+In de 17e eeuw is alles rijk gesneden, zoals in deze kamer uit Flims. Stoelen hebben een **hoge, rechte rug** en rechte poten met regels ertussen.
+
+f: st-cuvillies
+# Rococo: alles golft
+Tussen 1730 en 1760 verdwijnt de rechte lijn. Je ziet C- en S-krullen, gebogen poten en veel verguld snijwerk.
+
+f: st-varengeville
+# Rocaille
+**Rocaille** is snijwerk in de vorm van rotsen en schelpen. Deze Parijse kamer is vroege rococo, met spiegels die het licht weerkaatsen.
+
+s: vlak; pad 'M45 150V40H85V150M45 95H85M45 130H85' - hout 6; pad 'M205 150Q190 120 210 100Q190 60 230 45Q270 60 250 100Q270 120 255 150M210 100H250' - hout 6; tekst 65 180 14 'barok'; tekst 230 180 14 'rococo'
+# Kijk naar de stoel
+Recht en streng met regels tussen de poten wijst op barok. Een golvende lijn met gebogen poten wijst op rococo.
+
+== ST2
+k: #d1
+# Terug naar de rechte lijn
+Vanaf ongeveer 1760 reageert het **neoclassicisme** op de golvende rococo. Stoelen krijgen een geometrische rug en rechte poten met groeven.
+
+f: st-lansdowne
+# Zuilen en beelden
+Robert Adam ontwierp deze Londense eetkamer met zuilen en nissen voor antieke beelden. Rijke Britten leerden de oudheid kennen op de **Grand Tour**.
+
+s: vlak; rect 60 45 60 12 zand; rect 66 57 48 90 wit; lijn 78 60 78 145 grijs 2; lijn 90 60 90 145 grijs 2; lijn 102 60 102 145 grijs 2; rect 56 147 68 12 zand; vaas 170 158 3.4 licht; blad 250 158 1.9
+# Ornament uit de oudheid
+Zuilen, **urnen en acanthusbladeren** horen bij het neoclassicisme. Ze komen uit de Griekse en Romeinse bouwkunst.
+
+f: st-biedermeier heel
+# Biedermeier
+Zo heette de neoclassicistische smaak in Oostenrijk in het begin van de 19e eeuw. Deze naaitafel in de vorm van een globe heeft fraai **wortelnotenfineer**.
+
+s: vlak; pad 'M50 140Q35 110 60 95Q40 70 75 50Q110 70 90 95Q115 110 100 140' - hout 6; pijl 135 95 180 95; pad 'M215 150V55H265V150M215 100H265' - hout 6; tekst 75 180 14 'rococo'; tekst 240 180 14 'neoclassicisme'
+# Zo herken je het
+Rechte poten, symmetrie en klassieke motieven wijzen op neoclassicisme. Bij rococo golft de hele stoel.
+
+== ST3
+f: st-herter heel
+# Neostijlen
+In de 19e eeuw gebruikten ontwerpers **oude stijlen opnieuw**, zoals neogotiek en neorococo. Vaak koos men per kamer een eigen stijl.
+
+s: kamer; fabriek 80 170 1.1; pijl 150 110 190 110; pad 'M215 170V100Q240 50 265 100V170' - hout 7; pad 'M240 170V74' - hout 4
+# Verlangen naar vroeger
+Steden groeiden snel en machines namen werk over. Welgestelden zochten in de romantiek een terugkeer naar het verleden.
+
+f: st-thonet heel
+# Thonet buigt hout
+Michael Thonet boog massief hout met **stoom**. Van zijn stoel nr. 14 waren in 1930 meer dan 50 miljoen exemplaren verkocht.
+
+s: vlak; pad 'M40 60Q70 30 100 60' - hout 7; pad 'M40 95H100' - hout 7; ring 70 135 20 hout 6; pijl 125 95 165 95; stoel 200 100 .8; stoel 265 100 .8; stoel 200 175 .8; stoel 265 175 .8
+# Weinig onderdelen, veel stoelen
+Het principe van de firma was **zo veel mogelijk modellen uit zo weinig mogelijk onderdelen**. De winkel zette de stoelen pas in elkaar.
+
+d: st-herter=handwerk|st-thonet=industrie
+# Twee kanten van één eeuw
+Rijk versierd handwerk en een stoel uit de fabriek horen allebei bij de 19e eeuw. Stijlen bestaan naast elkaar.
+
+== ST4
+f: st-morris
+# Arts and Crafts
+De beweging begon in Groot-Brittannië, in de tweede helft van de 19e eeuw. William Morris wilde terug naar het **handwerk**, met patronen uit de natuur.
+
+f: st4-f1
+# Ambacht boven machine
+De ideeën verspreidden zich naar Europa en Amerika. Ook de Wiener Werkstätte uit 1903 bouwde voort op Arts and Crafts.
+
+f: st-guimard heel
+# Art nouveau: zweepslaglijnen
+Van de jaren 1880 tot de Eerste Wereldoorlog golven de lijnen als planten. Naast de natuur was **Japanse kunst** een bron.
+
+f: st-majorelle
+# Luxe en natuur
+Louis Majorelle combineerde kostbaar fineer met verguld beslag. Art nouveau wilde breken met de oude stijlen van de 19e eeuw.
+
+s: kamer '#dfe5d8'; pad 'M20 20Q80 60 20 110' - mos 4; pad 'M300 20Q240 60 300 110' - mos 4; bank 120 170 1 mos; lijst 120 95 1 mos; hanglamp 230 60 1 mos; fauteuil 245 170 .9 mos
+# Eén totaalkunstwerk
+Gebouw, meubels, behang en servies vormen samen een **Gesamtkunstwerk**. Het Met ziet art nouveau als voorloper van het modernisme.
+
+== ST5
+k: #d1
+# De Stijl
+Deze Nederlandse beweging uit 1917 gebruikt alleen **horizontale en verticale** lijnen, met rood, geel en blauw naast zwart, wit en grijs.
+
+f: st5-f4 heel
+# De rood-blauwe stoel
+Bij de stoel van Gerrit Rietveld liggen vlakken en latten **over elkaar heen**. Ze doorsnijden elkaar niet.
+
+f: st5-f1
+# Een huis volgens De Stijl
+Het Rietveld Schröderhuis in Utrecht (1923-24) geldt als het enige gebouw dat volledig volgens de principes van De Stijl is ontworpen.
+
+s: vlak; vaas 60 120 1.8 terra; tekst 60 150 13 'kunst'; tekst 110 105 24 '+'; kwast 155 125 1; tekst 155 150 13 'ambacht'; tekst 200 105 24 '+'; fabriek 260 120 .8; tekst 260 150 13 'techniek'
+# Bauhaus
+Walter Gropius begon deze Duitse school in 1919. Het Bauhaus wilde **kunst, ambacht en techniek** verenigen en ontwierp ook voor massaproductie.
+
+f: st5-f2
+# Stalen buis, geen ornament
+Marcel Breuer ontwierp de Wassily-stoel van gebogen metalen buis. De vorm volgt uit functie en productie.
+
+== ST6
+f: st6-f1
+# Parijs 1925
+De stijl dankt zijn naam aan de **tentoonstelling van 1925** in Parijs. Meer dan 16 miljoen mensen kwamen kijken.
+
+f: st-feher heel
+# Geometrie en glans
+Dit scherm van Paul Fehér toont **geometrische patronen** en sterk gestileerde natuurvormen, symmetrisch rond een figuur.
+
+v: #1d1a18=ebben|#f3ead8=ivoor|#d9dfe0=parelmoer|#7a4a2a=exotisch hout
+# Kostbare materialen
+Vroege art deco gebruikte **ebbenhout, ivoor, parelmoer** en exotisch hout, vaak als inlegwerk. Van sommige ontwerpen zijn er maar een paar gemaakt.
+
+s: vlak; rect 50 60 220 80 grijs 40; lijn 60 85 260 85 wit 4; lijn 55 100 265 100 wit 4; lijn 60 115 260 115 wit 4; pijl 60 165 260 165
+# Later: stroomlijn
+In de jaren 1930 werd de stijl gladder, met ronde hoeken, chroom en bakeliet. Schepen, auto's en zeppelins waren het voorbeeld.
+
+s: split '#e4e9dc' '#efe3cf'; pad 'M30 150Q30 80 80 95T130 40' - mos 6; pad 'M55 140Q90 130 100 90' - mos 4; pad 'M180 60L200 40L220 60L240 40L260 60L280 40L300 60' - inkt 5; pad 'M240 150L200 90M240 150L220 80M240 150V76M240 150L260 80M240 150L280 90' - terra 5; tekst 80 185 14 'art nouveau'; tekst 240 185 14 'art deco'
+# Nouveau of deco?
+Golvende planten horen bij **art nouveau**. Zigzag, zonnestraal en glans horen bij **art deco**.
+
+== ST7
+f: st7-f1
+# Midcentury modern
+Tussen ongeveer 1945 en 1970 draait het om **schone lijnen zonder versiering** en eerlijk materiaal. Dit is de Eames Lounge Chair uit 1956.
+
+s: kamer; rect 20 20 170 150 lucht; lijn 105 20 105 170 inkt 4; lijn 0 18 320 18 inkt 8; boom 60 168 .7; boom 150 168 .6; bank 245 170 .9 terra
+# Veel glas, open ruimte
+Huizen kregen grote ramen, open plattegronden, zichtbare balken en platte daken.
+
+f: st7-f4
+# Aalto buigt multiplex
+De Fin Alvar Aalto vond in 1932 een nieuwe vorm van meubels uit van **gelaagd, gebogen multiplex**.
+
+d: st7-f5=multiplex|st7-f2=fiberglas
+# Eames: van spalk naar stoel
+Charles en Ray Eames maakten in de oorlog beenspalken van gevormd fineer. Met die kennis maakten ze stoelen van multiplex en later van fiberglas.
+
+f: st7-f3
+# Scandinavisch design
+Eenvoud, functie en natuurlijke materialen staan voorop. Het ideaal heet democratisch ontwerp: **goed ontwerp voor iedereen**.
+
+== ST8
+s: split wit '#f7d9e3'; rect 60 50 40 110 grijs; tekst 80 185 14 'less is more'; rect 215 70 50 90 terra; pad 'M205 70L240 35L275 70Z' geel; rond 240 100 12 blauw; tekst 240 185 14 'less is a bore'
+# Minder is saai
+Het postmodernisme reageert op het **strenge modernisme**. Robert Venturi maakte van "Less is more" de zin "Less is a bore".
+
+f: st8-f3
+# Een kast als wolkenkrabber
+Het AT&T-gebouw in New York heeft een top als een Chippendale-kast. **Humor, ornament en verwijzingen** naar vroeger zijn terug.
+
+f: st8-f2
+# Kleur op een kantoor
+Michael Graves was eerst een strenge modernist. Met zijn Portland Building uit 1982 koos hij voor kleur en ornament.
+
+f: st8-f1
+# De Carlton van Memphis
+Ettore Sottsass ontwierp deze roomdivider in 1981 als een **totemzuil** in felle kleuren. Hij is gemaakt van goedkoop laminaat.
+
+v: #e8447a|#f2c51b|#22a06b|#2b6fd6|#1b1b1b
+# Zo herken je Memphis
+De groep bestond van 1980 tot 1987. Let op bonte laminaatpatronen, scheve vormen en opgestapelde blokken.
+
+== ST9
+s: vlak; lijn 50 20 50 185 inkt 4; rond 50 35 8 hout; tekst 185 40 15 'renaissance, 15e-16e eeuw'; rond 50 78 8 hout; tekst 185 83 15 'barok, 17e eeuw'; rond 50 121 8 terra; tekst 185 126 15 'rococo, 1730-1760'; rond 50 164 8 blauw; tekst 185 169 15 'neoclassicisme, vanaf 1760'
+# Van renaissance tot 1800
+Eerst komt de **barok**, dan de golvende **rococo** en daarna het rechte **neoclassicisme** als reactie.
+
+s: vlak; lijn 50 20 50 185 inkt 4; rond 50 40 8 hout; tekst 185 45 15 'neostijlen, 1840-1876 (VS)'; rond 50 85 8 terra; tekst 185 90 15 'Thonet, vanaf ca. 1850'; rond 50 130 8 mos; tekst 185 135 15 'Arts and Crafts, na 1850'; rond 50 170 8 geel; tekst 185 175 15 'art nouveau, 1880-1914'
+# De 19e eeuw
+Oude stijlen keren terug en de fabriek komt op. **Arts and Crafts** kiest bewust voor handwerk, art nouveau voor de natuur.
+
+s: vlak; lijn 50 20 50 185 inkt 4; rond 50 35 8 rood; tekst 185 40 15 'De Stijl, vanaf 1917'; rond 50 70 8 grijs; tekst 185 75 15 'Bauhaus, 1919-1933'; rond 50 105 8 geel; tekst 185 110 15 'art deco, 1920-1930'; rond 50 140 8 hout; tekst 185 145 15 'midcentury, 1945-1970'; rond 50 172 8 terra; tekst 185 177 15 'Memphis, 1980-1987'
+# De 20e eeuw
+Het modernisme schrapt ornament. Het **postmodernisme** brengt humor en verwijzingen naar vroeger terug.
+
+d: st-cuvillies=rococo|st-thonet=Thonet|st5-f4=De Stijl
+# Kijk naar de lijnen
+Golvend en verguld is rococo, gebogen hout met weinig delen is Thonet en rechte latten in primaire kleuren zijn De Stijl.
+
+s: vlak; pad 'M20 130Q60 30 100 110T180 100T260 110T310 70' - terra 6; tekst 70 45 13 'veel ornament'; tekst 110 165 13 'weinig'; tekst 285 45 13 'veel'
+# Een patroon in de geschiedenis [Vuistregel]
+Op een stijl met veel ornament volgt vaak een reactie met weinig, en andersom. Het is een geheugensteun, geen wet.

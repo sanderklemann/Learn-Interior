@@ -1,0 +1,146 @@
+== RP1
+s: vlak; rect 30 40 120 110 groen 6; rect 160 40 60 110 zand 6; rect 230 40 60 110 terra 6; tekst 90 100 16 'dag' wit; tekst 190 100 14 'hal'; tekst 260 100 16 'nacht' wit
+# Drie zones
+Een woning heeft een dagzone om te wonen, een nachtzone om te slapen en een werkzone voor koken, was en berging.
+
+k: #cplan
+# De kernregel
+Je bereikt een slaapkamer **zonder door de woonkamer, eetplek of keuken** te lopen. In deze plattegrond gaat dat mis bij slaapkamer 2.
+
+s: vlak; rect 20 70 60 60 muur 4; kader 20 70 60 60 inkt 2; rect 90 70 60 60 '#ead9cf' 4; rect 160 70 60 60 '#dfb5a4' 4; rect 230 70 60 60 terra 4; tekst 50 105 13 'entree'; tekst 120 105 13 'wonen'; tekst 190 105 13 'gang'; tekst 260 105 13 'slapen' wit; pijl 30 155 285 155
+# Van openbaar naar privé [Ontwerpregel]
+Architect Christopher Alexander noemt dit de **intimiteitsgradiënt**. Bij de entree begint het openbare deel; hoe dieper je komt, hoe meer privé het wordt.
+
+s: plan; lijn 160 14 160 110 inkt 5; lijn 160 110 220 110 inkt 5; stip 90 180 90 70 terra 4; stip 90 140 250 140 terra 4; stip 250 140 250 80 terra 4; rond 90 178 9 terra; rect 200 40 70 34 roze
+# De vingerproef
+Zet je vinger op de voordeur en loop naar elke kamer. Kom je door de woonkamer om te slapen, dan klopt de **zonering** niet.
+
+s: kamer; bank 80 170 .9; rect 158 0 8 170 inkt; rect 158 70 8 100 muur; tafel 240 170 .9; pil 240 60 'eetkamer?' mos
+# Een kamer achter de woonkamer
+Zo'n kamer werkt het best als iets gedeelds, zoals een **eetkamer of speelkamer**. Als slaapkamer blijft het een compromis.
+
+== RP2
+s: vlak; pil 60 30 'programma'; pil 100 65 'matrix'; pil 150 100 'bellen' terra; pil 200 135 'blokken'; pil 245 170 'plattegrond'
+# Eerst samenhang, dan muren
+Je werkt van **programma** naar matrix, bellendiagram, blokindeling en plattegrond. Zo ontdek je problemen voordat er muren staan.
+
+k: #mx
+# De relatiematrix
+In dit rooster staat voor elk paar ruimtes of ze naast elkaar horen: donker is verplicht, licht is gewenst en terracotta is **ongewenst**.
+
+s: kamer; bed 80 170 .9; rect 155 0 12 170 inkt; tv 240 120 1.2; dressoir 240; geluidl 190 90 1.2; kruis 110 60 12
+# Liever niet naast elkaar
+**Ongewenst** betekent dat je ruimtes scheidt, bijvoorbeeld vanwege geluid of geur. Een slaapkamer tegen de tv-wand is zo'n paar.
+
+k: #bub
+# Het bellendiagram
+Elke ruimte is een bel, met dikke lijnen voor de sterkste relaties. De bellen zeggen **niets over muren of vormen**.
+
+s: vlak; rond 60 80 30 groen; rond 115 110 24 terra; pijl 150 95 180 95; rect 200 50 90 50 groen; rect 200 104 44 46 terra; rect 248 104 42 46 zand; pijl 240 175 90 175 mos
+# Van bellen naar blokken
+De bellen worden rechthoeken binnen de omtrek van de woning. Past het niet, dan ga je terug naar de bellen. Het proces is een lus.
+
+== RP3
+b: Krap;60;60 cm;terra|Redelijk;80;80 cm|Comfortabel;91;91 cm;mos
+# Hoe breed is een looproute?
+Een comfortabele route is ongeveer **91 cm** breed. Rond meubels is 80 cm redelijk; 60 cm kan alleen als het echt krap is.
+
+s: kamer; aanrecht 70 170 .9; mens 165; mens 225 170 1 terra; koelkast 292; maat 135 192 266 192; pil 200 45 '107 tot 122 cm' terra
+# Waar je werkt, is meer nodig
+Een werkgang in de keuken is **107 cm** voor één kok en 122 cm voor meer koks. Er staat iemand te werken en er moet iemand langs kunnen.
+
+k: #cplan
+# Een route door de zithoek
+Loopt iedereen tussen de bank en de salontafel door, dan wordt de zithoek een gang. Dat voelt altijd onrustig.
+
+k: #w3
+# Langs, niet erdoorheen
+Verschuif de meubels zodat de route **om de zithoek heen** loopt. Ook door de werkdriehoek van een keuken hoort geen looproute.
+
+s: kamer; boekenkast 60; boekenkast 130; kleed 160 188; lijst 200 90 .7; raam 275 130 .9; stoel 235 170 .9
+# Een gang met een functie [Ontwerpregel]
+Houd gangen kort. Kun je een gang niet vermijden, maak hem dan bruikbaar met een boekenwand of een leesplek.
+
+== RP4
+k: #hall
+# Gespreksafstand [Beperkt onderzoek]
+Edward Hall beschreef **afstandszones** tussen mensen. Staan zitplekken verder dan 3,7 meter uit elkaar, dan voer je geen gewoon gesprek meer.
+
+k: #sal
+# De salontafel [Vuistregel]
+Zet de tafel op **35 tot 46 cm** van de bank. Dan kun je iets pakken en houd je ruimte voor je knieën.
+
+k: #tvd
+# Hoe ver van de tv?
+Voor een kijkhoek van 30 graden reken je **1,6 keer** de schermdiagonaal, voor 40 graden 1,2 keer. Bij een scherm van 100 cm is dat 1,6 of 1,2 meter.
+
+s: kamer; fauteuil 60; salontafel 160 170 .7; fauteuil 260; maat 94 120 226 120; pil 160 95 '61 tot 107 cm' terra
+# Ruimte tussen meubels [Vuistregel]
+Houd 76 tot 91 cm tussen grote meubels waar je langs loopt. Twee fauteuils met een tafeltje ertussen staan 61 tot 107 cm uit elkaar.
+
+s: vlak; rect 20 50 280 100 wit; kader 20 50 280 100 inkt 5; rect 40 118 70 22 groen 4; rect 55 85 40 18 hout; rect 35 64 24 24 terra 4; rect 200 80 60 36 hout; rect 206 62 18 14 terra; rect 236 62 18 14 terra; rect 206 120 18 14 terra; rect 236 120 18 14 terra; stip 155 60 155 140 grijs
+# Lange kamer? Maak twee zones
+Zet niet alle zitplekken aan het eind. Maak een zithoek op gespreksafstand en daarnaast een **eet- of leesplek**.
+
+== RP5
+s: vlak; rect 40 80 240 60 hout 4; rect 60 50 38 24 terra 4; rect 141 50 38 24 terra 4; rect 222 50 38 24 terra 4; maat 42 160 118 160; maat 122 160 198 160; maat 202 160 278 160; tekst 80 185 14 '61'; tekst 160 185 14 '61'; tekst 240 185 14 '61 cm'
+# Ruimte per persoon
+Reken **61 cm** tafelbreedte per persoon. Drie mensen aan een lange kant vragen dus minstens 183 cm.
+
+b: Alleen opstaan;81;81 cm|Erlangs schuiven;91;91 cm|Gewoon doorlopen;112;112 cm;terra
+# Achter de stoel
+Meet vanaf de rand van het tafelblad. Loopt er niemand achter langs, dan is **81 cm** genoeg. Voor een route heb je 112 cm nodig.
+
+k: #cplan
+# Net niet genoeg
+Hier is 105 cm vrij achter de stoelen. Je kunt je erlangs schuiven, maar niet gewoon doorlopen.
+
+s: plan; rect 100 24 90 152 hout; stip 60 20 60 180 terra 4; maat 24 100 98 100; maat 192 100 296 100 mos; pil 244 80 'geen route'; pil 60 60 'route' terra
+# Plan van buiten naar binnen
+Trek de ruimte achter de stoelen af van de kamerbreedte. Wat overblijft, is de grootste tafel die past.
+
+s: kamer; hanglamp 160 70 1.4; tafel 160 170 1.5; lijn 215 68 215 88 terra 3; lijn 207 68 223 68 terra 3; lijn 207 88 223 88 terra 3; pil 272 66 '76-91 cm' terra; stoel 50; stoelr 270
+# De hanglamp [Vuistregel]
+Ontwerper Izabela Tokarski houdt **76 tot 91 cm** boven het blad aan, licht.de ongeveer 60 cm. Let erop dat de lamp niet verblindt.
+
+== RP6
+k: #tri
+# De werkdriehoek [Vuistregel]
+De driehoek verbindt **spoelbak, kookplaat en koelkast**. Elk been is 1,2 tot 2,7 meter, samen hoogstens 7,9 meter.
+
+f: rp6-f1
+# Uit de tijd van de efficiëntie
+De driehoek komt uit Amerikaans onderzoek tussen 1929 en 1949 om stappen te besparen. Dat een keuken er **beter** door werkt, is niet onderzocht.
+
+s: vlak; rect 24 30 84 60 groen 6; rect 118 30 84 60 terra 6; rect 212 30 84 60 blauw 6; rect 70 105 180 55 zand 6; tekst 66 65 14 'snijden' wit; tekst 160 65 14 'koken' wit; tekst 254 65 14 'afwassen' wit; tekst 160 138 14 'samen zijn'
+# Van driehoek naar zones
+Keukens hebben nu meer apparaten, mensen koken vaker samen en de keuken is een sociale plek. Daarom denken ontwerpers in **werkzones**.
+
+s: kamer; aanrecht 160 170 2; rect 135 54 50 6 terra; pan 160 53 1; maat 60 45 132 45; maat 188 45 292 45; tekst 95 34 14 '30 cm'; tekst 240 34 14 '38 cm'
+# Plek om iets neer te zetten
+Houd naast de kookplaat aan de ene kant 30 cm en aan de andere 38 cm aanrecht vrij. Naast de spoelbak is dat 61 en 46 cm.
+
+s: kamer; aanrecht 60 170 .8; mens 150; mens 200 170 1 terra; aanrecht 280 170 .55; maat 118 192 240 192; pil 175 40 '107 of 122 cm' terra
+# De werkgang
+Tussen aanrecht en eiland is **107 cm** nodig voor één kok en 122 cm als je samen kookt.
+
+== RP7
+s: plan; rect 110 24 100 120 groen 6; rect 118 30 38 24 wit 4; rect 164 30 38 24 wit 4; maat 28 85 106 85; maat 214 85 292 85; maat 160 148 160 180 mos; tekst 67 75 14 '61-76'; tekst 253 75 14 '61-76'
+# Rond het bed [Vuistregel]
+Houd naast een tweepersoonsbed **61 tot 76 cm** vrij aan elke kant. Aan het voeteneinde is 76 tot 91 cm prettig.
+
+k: #kast
+# Voor de kast
+Bij draaideuren is **91 cm** nodig: de deur zwaait uit en jij moet ervoor staan. Bij schuifdeuren is 61 tot 76 cm genoeg.
+
+k: #cplan
+# Deur tegen bed
+Hier blijft 60 cm over tussen bed en kast. De deuren raken bijna het bed, zodat je er niet voor kunt staan.
+
+k: #bad
+# Vrije vloer in de badkamer
+Elk toestel krijgt een vrij vlak van minstens **76 bij 122 cm**. Er mag geen deur of kast in draaien.
+
+s: vlak; rect 60 40 90 110 lucht; rect 110 40 90 110 lucht; rect 110 40 40 110 groen; pil 130 95 'overlap' mos; tekst 250 90 14 'vlakken'; tekst 250 108 14 'delen'
+# Kleine badkamer?
+De vrije vlakken mogen **overlappen**. Eén open vlak in het midden kan dienen voor toilet, wastafel en douche tegelijk.

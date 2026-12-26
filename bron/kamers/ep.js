@@ -1,0 +1,36 @@
+/* Ontwerpelementen: woonkamer, 1 cm = 1,6 eenheid */
+KAMERS.EP={t:'De woonkamer',i:'Een woonkamer in één oogopslag. Let op schaal, proportie, balans en herhaling.',
+lagen:[
+ R(0,0,800,456,'#EFE8DC')+R(0,0,800,34,'#FAF7F1')+vloer(456)+plint(456),
+ {id:'gordijn',g:raam(62,96,104,250)+L(22,52,206,52,'#6B5138',5)+gordijn(26,54,40,404,'#D9CDB8','#B9AA91')+gordijn(162,54,40,404,'#D9CDB8','#B9AA91')},
+ {id:'kunst',f:R(334,166,72,56,'#FFFDF8',2,'stroke="#3A3631" stroke-width="4"')+C(370,194,13,'#C86D51'),
+  g:R(258,100,224,136,'#FFFDF8',2,'stroke="#3A3631" stroke-width="5"')+P('M272 214Q320 150 366 186T468 160V224H272Z','#8FA394')+C(420,146,24,'#C86D51')+P('M272 224V206Q330 188 390 210T468 200V224Z','#5C6F62')},
+ {id:'kast',g:schaduw(706,462,78)+R(634,340,146,112,'#3B332C',4)+R(642,350,63,92,'#4A4038',2)+R(709,350,63,92,'#4A4038',2)+C(697,396,3.5,'#C9A46A')+C(717,396,3.5,'#C9A46A')+R(646,452,8,10,'#2A241F')+R(760,452,8,10,'#2A241F')+R(714,326,48,7,'#8FA394',1)+R(718,333,46,7,'#D9CDB8',1)},
+ {id:'vaas',g:P('M660 340C644 318 652 296 664 290V276H684V290C696 296 704 318 688 340Z','#C86D51')+[[-26,-66],[-4,-86],[20,-62]].map(([a,b])=>P(`M674 278Q${674+a*.3} ${278+b*.6} ${674+a} ${278+b}`,'none','stroke="#7A6A52" stroke-width="2.5"')+E(674+a,274+b,6,14,'#B9A57F')).join('')},
+ {id:'kleed',f:P('M284 536H456L474 606H266Z','#E9DFCB')+P('M294 542H446L460 599H280Z','none','stroke="#8FA394" stroke-width="3"'),
+  g:P('M150 478H590L664 624H76Z','#E9DFCB')+P('M166 487H574L637 614H103Z','none','stroke="#8FA394" stroke-width="4"')},
+ bank(190,500,360,'#B9BFB4','#98A196'),
+ {id:'kussens',g:kussen(248,416,27,'#EFE4D0',rij(3,i=>C(-14+i*14,-9+(i%2)*18,8,'#C86D51')))+kussen(298,422,23,'#C86D51')+kussen(496,418,26,'#EFE4D0',rij(5,i=>L(-18,-16+i*8,18,-16+i*8,'#C86D51',2)))},
+ {id:'bijzet',f:schaduw(588,502,20,5)+R(572,452,32,4,'#6B5138',2)+L(580,456,576,500,'#6B5138',2)+L(596,456,600,500,'#6B5138',2),
+  g:schaduw(592,502,38,7)+R(556,420,72,14,'#8A6744',4)+P('M572 434H612L620 500H564Z','#75563A')},
+ {id:'tafel',f:schaduw(370,602,84,7)+R(290,538,160,4,'#6B5138',1)+R(300,542,34,58,'#8A6744',3)+R(406,542,34,58,'#8A6744',3),
+  g:schaduw(370,602,84,7)+R(290,534,160,14,'#8A6744',4)+P('M306 548H320L314 600H307Z','#6B5138')+P('M420 548H434L433 600H426Z','#6B5138')+R(380,524,40,10,'#5C6F62',2)}
+],
+d:[
+ {id:'kunst',x:370,y:268,n:'Schilderij boven de bank',zie:'De bank is 220 cm breed. Het schilderij is 45 cm breed.',les:'EP4',
+  w:'Als vuistregel is kunst boven een bank ongeveer twee derde van de breedte van de bank. Bij 220 cm is dat ongeveer 145 cm. Een lijst van 45 cm oogt hier verloren.',na:'Het schilderij is nu 140 cm breed.'},
+ {id:'gordijn',x:182,y:120,ok:1,n:'Gordijnen',zie:'Het plafond is 2,60 m hoog. De gordijnen hangen vlak onder het plafond en lopen door tot de vloer.',les:'EP1',
+  w:'Kamerhoge gordijnen geven lange verticale lijnen. Ontwerpers koppelen die aan hoogte. Dat is een vuistregel, met de verticaal-horizontaalillusie als plausibele basis.'},
+ {id:'kleed',x:240,y:572,n:'Vloerkleed',zie:'Het kleed is 115 cm breed en ligt alleen onder de salontafel. De bank is 220 cm breed.',les:'EP4',
+  w:'Volgens de tweederderegel is de bank ongeveer twee derde van de lengte van het kleed. Bij deze bank hoort dus een kleed van ongeveer 330 cm. Dan bindt het kleed de zithoek samen (les EP8).',na:'Het kleed steekt nu aan beide kanten onder de bank uit.'},
+ {id:'tafel',x:370,y:570,n:'Salontafel',zie:'De tafel heeft een blad van 2 cm dik op poten van 20 cm breed.',les:'EP4',
+  w:'Dit is een fout in de proportie: de verhouding tussen de delen van één voorwerp. Het blad is te dun voor zulke zware poten.',na:'Een dikker blad op slanke poten houdt de delen in verhouding.'},
+ {id:'bijzet',x:590,y:392,n:'Bijzettafeltje',zie:'Naast de zware bank staat een tafeltje van 20 cm breed op dunne pootjes.',les:'EP4',
+  w:'Meubels die bij elkaar horen, vragen een redelijke verhouding in grootte. Een fragiel tafeltje naast een zwaar zitmeubel oogt verloren.',na:'Een steviger tafel past beter bij het gewicht van de bank.'},
+ {id:'kussens',x:300,y:384,ok:1,n:'Kussens',zie:'Eén kussen met een groot patroon, één met een fijn streepje en één effen, alle drie met terracotta.',les:'EP3',
+  w:'Patronen combineren lukt volgens de stylingpraktijk het best met verschillende schalen, een gedeelde kleur en effen vlakken ertussen. Dat gebeurt hier alle drie.'},
+ {id:'kast',x:706,y:420,ok:1,n:'Donkere kast',zie:'Rechts staat een lage donkere kast. Links zit een groot licht raam met gordijnen.',les:'EP5',
+  w:'Een donker vlak op een lichte wand heeft veel visueel gewicht. Een kleine donkere kast kan daardoor een groot licht vlak in evenwicht houden. Dat heet asymmetrische balans.'},
+ {id:'vaas',x:728,y:272,ok:1,n:'Terracotta vaas',zie:'Dezelfde kleur zit ook in de kussens en in het schilderij.',les:'EP6',
+  w:'Een accentkleur die een paar keer terugkomt, verspreid over de kamer, maakt ritme. Het oog verbindt de plekken met elkaar.'}
+]};

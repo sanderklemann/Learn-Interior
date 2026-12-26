@@ -169,6 +169,39 @@ svg text{font-family:Outfit,system-ui,sans-serif}
 .tapfig g.isok>rect:first-child{stroke:#2f7d4a!important;stroke-width:5!important;fill:#2f7d4a26!important;rx:8}
 .tapfig g.isno>rect:first-child{stroke:#c0392b!important;stroke-width:5!important;fill:#c0392b1f!important;rx:8}
 </style>
+<style id="kaartstijl">
+.kort{margin:0 0 30px}
+.kort .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*max(4vw,16px));padding:2px max(4vw,16px) 6px;scroll-padding:0 max(4vw,16px);overscroll-behavior-x:contain}
+.kort .rail::-webkit-scrollbar{display:none}
+.kort .rail:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.kk{flex:0 0 94%;scroll-snap-align:center;scroll-snap-stop:always;background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;container-type:inline-size}
+.kk .kv{aspect-ratio:8/5;max-height:44vh;width:100%;background:#efe9df;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;position:relative;flex:none}
+.kk .kv.kloon{background:var(--bg);padding:0 14px}
+.kk .kv>svg{width:100%;height:100%;display:block}
+.kk .kv>img{width:100%;height:100%;object-fit:cover;display:block}
+.kk .kv.heel>img{object-fit:contain}
+.kk .kv .kl{width:100%;transform-origin:center}
+.kk .kv .kl>*{margin:0!important}
+.kk .kl svg{max-width:100%}.kk .kl .sub{display:none}.kk .kl .strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.kk .kl .ab figcaption{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.kk .kv.duo2{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;place-items:stretch}
+.kk .duo2 div{position:relative;overflow:hidden}.kk .duo2 img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.kk .duo2 span,.kk .vlakken span{position:absolute;left:6px;right:6px;bottom:8px;text-align:center;font-weight:600;font-size:14px;line-height:1.25}
+.kk .duo2 span i,.kk .vlakken span i{font-style:normal;background:#fbf9f5;color:#1e1e1c;border-radius:10px;padding:2px 8px;display:inline-block;max-width:100%}
+.kk .kv.vlakken{display:flex;place-items:stretch}.kk .vlakken div{flex:1;position:relative;min-width:0}.kk .vlakken.veel span{font-size:clamp(11px,3cqi,14px);left:1px;right:1px}.kk .vlakken.veel span i{padding:2px 4px}
+.kk .kt{padding:14px 18px 16px;display:flex;flex-direction:column;flex:1}
+.kk h3{font-size:26px;line-height:1.12;margin:0 0 6px}
+.kk .flag{margin:0 0 8px;align-self:flex-start}
+.kk p{margin:0;font-size:17px;line-height:1.5}
+.kk .bron{font-size:12px;line-height:1.35;color:var(--mute);margin-top:auto;padding-top:10px}.kk .bron a{color:inherit}
+.kort .kn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px}
+.kort .kn button{min-width:52px;padding:0;font-size:22px;border-radius:999px}
+.kort .stip{display:flex;gap:8px;align-items:center}.kort .stip i{width:9px;height:9px;border-radius:9px;background:var(--line);transition:width .2s,background-color .2s}
+.kort .stip i.nu{width:26px;background:var(--acc)}
+.kort .kd{display:flex;gap:10px;flex-wrap:wrap}.kort .kd button{flex:1 1 0;white-space:nowrap;padding:0 12px}
+.uitleg>h2{border-top:2px solid var(--line);padding-top:24px;scroll-margin-top:0}
+@media (min-width:701px){.kk{flex-basis:min(100%,640px)}.kk .kt{padding:18px 24px 20px}.kk h3{font-size:30px}.kk p{font-size:18px}.kk .bron{font-size:13px}}
+@media (max-width:360px){.kort .kd button{padding:0 8px;font-size:15px}}
+</style>
 <style id="mobiel">
 body:has(#p2.show) header .wrap>p.sub{display:none}
 body:has(#p2.show) header h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:2px 0 0}
@@ -219,15 +252,20 @@ body:has(#p2.show) .tabs{margin-top:10px}
 <main class="band" style="padding-top:0"><div class="wrap">
 <section class="part show" id="p1">
 
-<div class="sum">
-<h2>In het kort</h2>
-<ol>
-<li>Nadruk maakt één deel van een kamer opvallender dan de rest. Dat deel heet de blikvanger.</li>
-<li>Het oog wordt getrokken door <b>contrast met de omgeving</b>, niet door hoe fel iets op zichzelf is. Eén rode vaas tussen groene valt op; tussen tien rode niet.</li>
-<li>Ontwerpers werken met een rangorde: één hoofdblikvanger, een paar ondergeschikte accenten en een rustige achtergrond.</li>
-</ol>
+<section class="kort" id="kort" aria-label="Korte versie">
+<div class="rail" tabindex="0">
+<article class="kk" aria-label="Kaart 1 van 6"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="0" y="0" width="320" height="170" fill="#efe9df"/><rect x="0" y="170" width="320" height="30" fill="#d9cfbf"/><g transform="translate(160 170) scale(1.1)"><rect x="-46" y="-66" width="92" height="66" fill="#d9cfbf"/><rect x="-52" y="-72" width="104" height="8" fill="#8a7259" rx="2"/><rect x="-26" y="-44" width="52" height="44" fill="#3b3a36" rx="4"/><path d="M0 -4Q-16 -8 -10 -22Q-4 -18 -2 -34Q14 -20 10 -8Z" fill="#f2c55c"/></g><g transform="translate(160 86) scale(1)"><rect x="-32" y="-44" width="64" height="44" fill="#3b3a36"/><rect x="-28" y="-40" width="56" height="36" fill="#5a6b8a"/></g><g transform="translate(50 170) scale(0.9)"><rect x="-24" y="-48" width="48" height="38" fill="#d9cfbf" rx="10"/><rect x="-31" y="-32" width="13" height="25" fill="#d9cfbf" rx="6"/><rect x="18" y="-32" width="13" height="25" fill="#d9cfbf" rx="6"/><rect x="-19" y="-24" width="38" height="15" fill="#fbf9f5" rx="4" opacity=".22"/><rect x="-24" y="-7" width="4" height="7" fill="#3b3a36"/><rect x="20" y="-7" width="4" height="7" fill="#3b3a36"/></g><g transform="translate(270 170) scale(0.9)"><rect x="-24" y="-48" width="48" height="38" fill="#d9cfbf" rx="10"/><rect x="-31" y="-32" width="13" height="25" fill="#d9cfbf" rx="6"/><rect x="18" y="-32" width="13" height="25" fill="#d9cfbf" rx="6"/><rect x="-19" y="-24" width="38" height="15" fill="#fbf9f5" rx="4" opacity=".22"/><rect x="-24" y="-7" width="4" height="7" fill="#3b3a36"/><rect x="20" y="-7" width="4" height="7" fill="#3b3a36"/></g></svg></div><div class="kt"><h3>De blikvanger</h3><p>Nadruk maakt één deel van de kamer opvallender dan de rest. Kies je zelf niets, dan is de televisie vaak de blikvanger.</p></div></article>
+<article class="kk" aria-label="Kaart 2 van 6"><div class="kv kloon" data-k="#d7a^"></div><div class="kt"><h3>Contrast trekt de blik</h3><span class="flag">Onderbouwd</span><p>Iets valt op door het <b>verschil met de omgeving</b>. Een rood voorwerp springt eruit tussen groene, maar niet tussen andere rode.</p></div></article>
+<article class="kk" aria-label="Kaart 3 van 6"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="0" y="0" width="320" height="170" fill="#efe9df"/><rect x="0" y="170" width="320" height="30" fill="#d9cfbf"/><g transform="translate(50 170) scale(0.9)"><rect x="-30" y="-112" width="60" height="112" fill="#3b3a36" rx="2"/><path d="M0 -108L0 -5" stroke="#3b3a36" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="-6" cy="-56" r="2" fill="#3b3a36"/><circle cx="6" cy="-56" r="2" fill="#3b3a36"/></g><g transform="translate(135 100) scale(1)"><rect x="-32" y="-44" width="64" height="44" fill="#3b3a36"/><rect x="-28" y="-40" width="56" height="36" fill="#c86d51"/></g><g transform="translate(215 170) scale(1)"><rect x="-24" y="-48" width="48" height="38" fill="#d9cfbf" rx="10"/><rect x="-31" y="-32" width="13" height="25" fill="#d9cfbf" rx="6"/><rect x="18" y="-32" width="13" height="25" fill="#d9cfbf" rx="6"/><rect x="-19" y="-24" width="38" height="15" fill="#fbf9f5" rx="4" opacity=".22"/><rect x="-24" y="-7" width="4" height="7" fill="#3b3a36"/><rect x="20" y="-7" width="4" height="7" fill="#3b3a36"/></g><path d="M280 0L280 42" stroke="#3b3a36" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M273 40H287L304 60H256Z" fill="#f2c55c"/><path d="M280 60L245 170H315Z" fill="#f2c55c" opacity="0.45"/><rect x="10.6" y="28" width="78.8" height="24" fill="#fbf9f5" rx="12"/><text x="50" y="45" font-size="14" font-weight="600" fill="#3b3a36" text-anchor="middle">contrast</text><rect x="103.2" y="28" width="63.6" height="24" fill="#fbf9f5" rx="12"/><text x="135" y="45" font-size="14" font-weight="600" fill="#3b3a36" text-anchor="middle">ruimte</text></svg></div><div class="kt"><h3>Hoe je nadruk maakt</h3><p>Gebruik contrast in kleur of licht, grootte, een afwijkende vorm of lege ruimte eromheen. Een uitgelicht schilderij is contrast in lichtheid.</p></div></article>
+<article class="kk" aria-label="Kaart 4 van 6"><div class="kv kloon" data-k="#d7c"></div><div class="kt"><h3>Eén hoofdrol</h3><span class="flag">Ontwerpregel</span><p>Werk met één hoofdblikvanger, een paar kleinere accenten en een rustige achtergrond. Dat noemen ontwerpers een rangorde.</p></div></article>
+<article class="kk" aria-label="Kaart 5 van 6"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="0" y="0" width="320" height="170" fill="#efe9df"/><rect x="0" y="170" width="320" height="30" fill="#d9cfbf"/><g transform="translate(80 170) scale(1)"><rect x="-46" y="-66" width="92" height="66" fill="#d9cfbf"/><rect x="-52" y="-72" width="104" height="8" fill="#8a7259" rx="2"/><rect x="-26" y="-44" width="52" height="44" fill="#3b3a36" rx="4"/><path d="M0 -4Q-16 -8 -10 -22Q-4 -18 -2 -34Q14 -20 10 -8Z" fill="#f2c55c"/></g><g transform="translate(230 120) scale(1.3)"><rect x="-40" y="-48" width="80" height="46" fill="#3b3a36" rx="3"/><rect x="-36" y="-44" width="72" height="38" fill="#c86d51" rx="1"/></g><g transform="translate(230 170) scale(1)"><rect x="-50" y="-40" width="100" height="32" fill="#8a7259" rx="2"/><path d="M-17 -38L-17 -10" stroke="#3b3a36" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M17 -38L17 -10" stroke="#3b3a36" stroke-width="1.5" stroke-linecap="round" fill="none"/><rect x="-44" y="-8" width="5" height="8" fill="#3b3a36"/><rect x="39" y="-8" width="5" height="8" fill="#3b3a36"/></g><path d="M143 36L171 64" stroke="#b8392b" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M143 64L171 36" stroke="#b8392b" stroke-width="6" stroke-linecap="round" fill="none"/></svg></div><div class="kt"><h3>Twee blikvangers vechten</h3><p>Een opvallende schouw naast een groot scherm concurreert om aandacht. Als veel dingen contrasteren, valt <b>niets</b> meer op.</p></div></article>
+<article class="kk" aria-label="Kaart 6 van 6"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="0" y="0" width="320" height="170" fill="#efe9df"/><rect x="0" y="170" width="320" height="30" fill="#d9cfbf"/><g transform="translate(50 170) scale(1)"><circle cx="0" cy="-98" r="11" fill="#3b3a36"/><rect x="-13" y="-84" width="26" height="44" fill="#3b3a36" rx="9"/><rect x="-11" y="-46" width="9" height="46" fill="#3b3a36" rx="4"/><rect x="2" y="-46" width="9" height="46" fill="#3b3a36" rx="4"/></g><g transform="translate(60 40) scale(0.7)"><path d="M-34 0Q0 -32 34 0Q0 32 -34 0Z" fill="#fbf9f5" stroke="#3b3a36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="0" r="12" fill="#5c6f62"/><circle cx="0" cy="0" r="5.5" fill="#3b3a36"/></g><path d="M90 60L160 120" stroke="#c86d51" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="7 7"/><g transform="translate(180 170) scale(1)"><path d="M-13 0V-58M-13 -30H14V0" fill="none" stroke="#8a7259" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-13 -56V-42" fill="none" stroke="#8a7259" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(240 170) scale(0.9)"><rect x="-60" y="-52" width="120" height="7" fill="#8a7259" rx="2"/><rect x="-52" y="-46" width="6" height="46" fill="#8a7259"/><rect x="46" y="-46" width="6" height="46" fill="#8a7259"/></g></svg></div><div class="kt"><h3>Je ziet wat je zoekt</h3><p>Wie een stoel zoekt, ziet stoelen. Dat heet <b>top-down aandacht</b>. Een goede blikvanger past daarom bij de functie van de kamer.</p></div></article>
 </div>
-
+<div class="kn"><button type="button" aria-label="Vorige kaart">&larr;</button><div class="stip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="tel" aria-live="polite" style="position:absolute;clip-path:inset(50%)"></span><button type="button" aria-label="Volgende kaart">&rarr;</button></div>
+<div class="kd"><button class="go" type="button" id="kToets">Naar de toets</button><button type="button" id="kMeer">Volledige uitleg</button></div>
+</section>
+<div class="uitleg" id="uitleg">
+<h2>Volledige uitleg</h2>
 <article class="blk">
 <span class="n">1 van 6</span>
 <h3>Wat is nadruk?</h3>
@@ -337,6 +375,7 @@ body:has(#p2.show) .tabs{margin-top:10px}
 </details>
 
 <div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</div>
 </section>
 <!-- ================= DEEL 2 TOETS ================= -->
 <section class="part" id="p2">
@@ -611,6 +650,34 @@ const RESET=()=>game(ROUNDS);
 game(ROUNDS);
 }
 </script>
+<script>(()=>{
+const S=document.getElementById('kort'),R=S.querySelector('.rail'),K=[...R.children],U=document.getElementById('uitleg'),B=[...S.querySelectorAll('.stip i')],
+ [V,N]=S.querySelectorAll('.kn button');
+/* figuren uit de volledige uitleg overnemen: de les heeft ze op dit punt al getekend */
+S.querySelectorAll('[data-k]').forEach((v,n)=>{
+ let [s,i]=v.dataset.k.split('@'),op=s.endsWith('^'),ruim=s.endsWith('+');if(op||ruim)s=s.slice(0,-1);
+ let e=U.querySelectorAll(s)[(i||1)-1];if(op&&e)e=e.closest('.ab');
+ if(!e){console.error('kaartbeeld ontbreekt',v.dataset.k);return}
+ const c=e.cloneNode(true),ids={};
+ [c,...c.querySelectorAll('[id]')].forEach(x=>{if(x.id){ids[x.id]='kk'+n+x.id;x.id=ids[x.id]}});
+ [c,...c.querySelectorAll('*')].forEach(x=>{for(const a of [...x.attributes])if(a.value.includes('#')){const w=a.value.replace(/#([\w-]+)/g,(m,k)=>ids[k]?'#'+ids[k]:m);if(w!==a.value)x.setAttribute(a.name,w)}if(x.tabIndex>=0)x.setAttribute('tabindex','-1')});
+ c.querySelectorAll('figcaption').forEach(x=>{if(!x.closest('.ab,.duo'))x.remove()});
+ const d=document.createElement('div');d.className='kl';d.setAttribute('inert','');d.append(c);v.append(d);
+ if(ruim)d.querySelectorAll('svg').forEach(x=>{const o=x.viewBox.baseVal,b=x.getBBox(),l=Math.min(o.x,b.x-4),t=Math.min(o.y,b.y-4);
+  x.setAttribute('viewBox',[l,t,Math.max(o.x+o.width,b.x+b.width+4)-l,Math.max(o.y+o.height,b.y+b.height+4)-t].join(' '))});
+});
+const pas=()=>S.querySelectorAll('.kl').forEach(d=>{d.style.transform='';d.style.width='';const h=d.parentNode.clientHeight-20;if(d.offsetHeight>h&&h>0)d.style.transform=`scale(${h/d.offsetHeight})`});
+new ResizeObserver(pas).observe(R);
+let nu=0;
+const stand=()=>{const m=R.scrollLeft+R.clientWidth/2;let b=1e9;K.forEach((k,i)=>{const a=Math.abs(k.offsetLeft-R.offsetLeft+k.offsetWidth/2-m);if(a<b){b=a;nu=i}});
+ B.forEach((x,i)=>x.classList.toggle('nu',i===nu));V.disabled=!nu;N.disabled=nu===K.length-1;S.querySelector('.tel').textContent=`Kaart ${nu+1} van ${K.length}`};
+const naar=i=>{const k=K[Math.max(0,Math.min(K.length-1,i))];R.scrollTo({left:k.offsetLeft-R.offsetLeft-(R.clientWidth-k.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+R.addEventListener('scroll',stand,{passive:true});V.onclick=()=>naar(nu-1);N.onclick=()=>naar(nu+1);
+R.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();naar(nu+1)}if(e.key==='ArrowLeft'){e.preventDefault();naar(nu-1)}};
+document.getElementById('kToets').onclick=()=>document.getElementById('toToets').click();
+document.getElementById('kMeer').onclick=()=>U.scrollIntoView({behavior:'smooth'});
+stand();
+})()</script>
 <script>document.getElementById('skip').onclick=e=>{const les='EP7';e.currentTarget.disabled=true;if(parent===window)location.href='index.html#klaar-'+les;else parent.postMessage({app:'leerapp',les,type:'voltooi'},'*')}</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>

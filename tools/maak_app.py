@@ -81,9 +81,28 @@ if set(kies) != codes or any(len(set(v)) != 3 for v in kies.values()):
     sys.exit(f'herhaling.json: elke les precies 3 vragen; verschil: {set(kies) ^ codes}')
 data += f'const KIES={json.dumps(kies)};\n'
 
+# uitgelichte begrippen op de startpagina: [les, titel, uitleg, label], elk domein doet mee
+begrippen = json.loads((repo / 'bron/app/begrippen.json').read_text())
+fout = [b[0] for b in begrippen if len(b) != 4 or b[0] not in codes]
+zonder = set(LL) - {re.match(r'[A-Z]+', b[0]).group() for b in begrippen}
+if fout or zonder:
+    sys.exit(f'begrippen.json: onjuiste regels {fout}, domeinen zonder begrip {zonder}')
+data += f'const BEGRIPPEN={json.dumps(begrippen, ensure_ascii=False)};\n'
+
 hub = (repo / 'bron/app/index.src.html').read_text().replace('/*DATA*/', data)
 (out / 'index.html').write_text(hub)
 (out / '.nojekyll').write_text('')
+
+# kamers beoordelen: per domein een getekende kamer met fouten (bron/kamers)
+kam = repo / 'bron/kamers'
+delen = [(kam / 'teken.js').read_text()]
+for dom, lessen in LL.items():
+    js = (kam / f'{dom.lower()}.js').read_text()
+    if fout := set(re.findall(r"les:'(\w+)'", js)) - {l[0] for l in lessen}:
+        sys.exit(f'kamers/{dom.lower()}.js verwijst naar lessen buiten het domein: {fout}')
+    delen.append(js)
+delen.append(f'const LES={json.dumps(dict(l for v in LL.values() for l in v), ensure_ascii=False)};\n')
+(out / 'kamer.html').write_text((kam / 'kamer.html').read_text().replace('/*KAMERS*/', '\n'.join(delen)))
 
 n = sum(len(v) for v in LL.values())
 print(f'{n} lessen in {len(LL)} domeinen:', {k: len(v) for k, v in LL.items()})
@@ -91,5 +110,6 @@ print('afbeeldingen:', len(list((out / 'img').iterdir())))
 
 # installeerbaar maken (manifest, iconen, service worker)
 import subprocess
+subprocess.run([sys.executable, str(repo / 'tools/kaarten.py')], check=True)
 subprocess.run([sys.executable, str(repo / 'tools/mobiel.py')], check=True)
 subprocess.run([sys.executable, str(repo / 'tools/pwa.py')], check=True)

@@ -1,0 +1,104 @@
+== BK1
+s: kamer; speaker 60; geluid 86 130 1.3; bank 220; pil 160 40 'geluid blijft hangen'
+# Nagalm blijft hangen
+Nagalm is het geluid dat in een kamer blijft hangen nadat de bron is gestopt. Hoe meer nagalm, hoe slechter je spraak verstaat.
+
+g: 60 dB|zachter na de nagalmtijd
+# Wat de nagalmtijd meet
+De nagalmtijd (RT60) is de tijd waarin geluid **60 dB zachter** wordt. Er is dan nog ongeveer een miljoenste van de geluidsenergie over.
+
+s: vlak; kubus 80 150 1.2 blauw; tekst 80 180 14 'groter: langer'; bank 235 145 .9; tekst 235 180 14 'zachter: korter'; pijl 80 65 80 35; pijl 235 60 235 90 mos
+# Volume tegen absorptie
+Natuurkundige Wallace Sabine vond het verband: T = 0,161 × V / A. Een **groter volume** geeft een langere nagalm, **meer absorptie** een kortere.
+
+b: Met tapijt en gordijnen;0.29;0,29 s|Gemeubileerd (1960);0.5;0,5 s|Lege kamer van 41 m³;1.64;1,64 s;terra
+# Een ingerichte woonkamer galmt kort [Beperkt onderzoek]
+Gemeubileerde woonkamers zitten rond of onder **0,5 seconde**. Dat komt uit weinig en vooral oudere, Britse metingen.
+
+s: kamer; boekenkast 50; kleed 160 188; bank 160; gordijn 285 170 1 groen; lijst 160 90
+# Klinkt een kamer hol?
+Voeg textiel, gestoffeerde meubels en boeken toe: die nemen geluid op. Een hoge, open ruimte heeft daar meer van nodig dan een kleine kamer.
+
+== BK2
+f: bk2-f1
+# Hoeveel slokt een oppervlak op?
+De absorptiecoëfficiënt **α** zegt welk deel van het geluid een oppervlak opneemt. Bij α = 0,60 wordt 60% opgenomen en 40% teruggekaatst.
+
+b: Marmer;0.01;0,01|Houten vloer;0.10;0,10|Zware gordijnen;0.55;0,55;terra|Tapijt op beton;0.60;0,60;terra
+# Hard kaatst, zacht dempt [Onderbouwd]
+Harde materialen nemen bij 500 Hz bijna niets op. Tapijt en zware gordijnen nemen ruim de helft op.
+
+b: Tapijt, lage toon (125 Hz);0.08;0,08|Tapijt, hoge toon (2000 Hz);0.72;0,72;terra
+# Lage tonen blijven hangen
+Tapijt neemt hoge tonen goed op, maar lage bijna niet. Hoe lager de toon, hoe groter de absorber moet zijn; dunne lagen textiel zijn daarvoor te klein.
+
+s: vlak; rect 60 40 14 100 beton; rect 74 50 26 10 hout; rect 74 85 26 10 hout; rect 74 120 26 10 hout; rect 100 40 10 100 hout; geluidl 240 90 1.7 blauw; tekst 95 170 14 'paneel op regels'; tekst 235 170 14 'lage toon'
+# Hout op regels helpt bij lage tonen
+Een houten paneel op regels haalt bij 125 Hz een α van 0,30. Van de gewone materialen in de tabel doet het daar het meest.
+
+s: vlak; rect 24 60 70 50 roze 6; tekst 59 91 17 '20 m²'; tekst 116 92 24 '×'; rond 165 85 27 geel; tekst 165 91 17 '0,60'; tekst 210 92 24 '='; rond 265 85 36 groen; tekst 265 92 22 '12' wit; tekst 265 145 14 'm² sabin'; tekst 59 135 14 'tapijt'; tekst 165 145 14 'α'
+# Absorptie optellen
+Vermenigvuldig elk oppervlak met zijn α en tel alles op. Dat is de totale absorptie A, waarmee je de nagalmtijd uitrekent.
+
+== BK3
+s: split; vloer; bank 72 170 .9; rect 152 0 16 170 inkt; bed 246 170 .8; geluid 60 80 1.2; geluid 180 80 1.2; tekst 76 191 14 'dempen'; tekst 245 191 14 'isoleren'
+# Dempen is geen isoleren
+**Dempen** haalt galm weg in de kamer zelf. **Isoleren** houdt geluid tegen tussen twee kamers. Het zijn twee verschillende problemen.
+
+s: kamer; rect 145 0 30 170 beton; rect 134 30 9 90 terra 2; speaker 40; geluid 66 110 1.4; geluid 195 110 1.2; oor 270 135 1; pil 90 25 'paneel' terra
+# Een akoestisch paneel stopt de buren niet
+Akoestische panelen verminderen galm in de kamer waar het geluid ontstaat. Tegen geluid dat door de wand gaat, doen ze weinig.
+
+s: vlak; rect 70 40 20 110 beton; rect 210 40 40 110 beton; tekst 80 175 15 '1×'; tekst 230 175 15 '2× zo zwaar'; pijl 105 105 195 105; pil 150 80 '+ 6 dB' terra
+# Massa houdt geluid tegen [Onderbouwd]
+Elke verdubbeling van het gewicht van een massieve wand geeft ongeveer **6 dB** meer isolatie. Lage tonen komen het makkelijkst door de wand.
+
+s: vlak; rect 50 25 10 125 licht; rect 60 25 50 125 geel; rect 110 25 10 125 licht; rect 60 50 50 9 inkt; rect 60 110 50 9 inkt; kruis 85 175 9; rect 200 25 10 125 licht; rect 210 25 50 125 geel; rect 260 25 10 125 licht; rect 210 50 19 9 inkt; rect 241 110 19 9 inkt; vink 235 175 10
+# Ontkoppelen werkt bij lichte wanden
+Twee losse plaatlagen isoleren beter dan hun gewicht doet vermoeden. Een starre verbinding laat het geluid er direct doorheen lopen.
+
+s: kamer; rect 0 80 320 12 beton; mens 90 80 .65; pijl 90 96 90 128; geluid 120 125 1.1; zitter 235 170 .8; pil 230 40 'contactgeluid'
+# Geluid zoekt een omweg
+Kieren langs leidingen en stopcontacten zijn zwakke plekken. Voetstappen gaan als **trilling** door de constructie; daartegen helpt ontkoppelen, zoals een zwevende vloer.
+
+== BK4
+s: vlak; mens 160 172 1.3; pil 65 40 'lucht'; pil 65 80 'straling'; pil 65 120 'vocht'; pil 65 160 'tocht'; pil 258 70 'activiteit' terra; pil 258 125 'kleding' terra
+# Zes factoren bepalen comfort
+Vier komen van de ruimte: luchttemperatuur, stralingstemperatuur, vochtigheid en luchtsnelheid. Twee komen van de persoon: activiteit en kleding.
+
+s: kamer; raam 70 145 1.4; pijl 122 90 172 105 blauw; pijl 122 120 172 125 blauw; stoelr 208; zitter 205 170 1.1; pil 235 40 'koud raam' blauw
+# Je voelt ook de oppervlakken
+De **stralingstemperatuur** is de gemiddelde temperatuur van de oppervlakken om je heen. Naast een koud raam voelt het dus kouder dan de thermostaat aangeeft.
+
+b: Warm plafond;5;5 °C;terra|Warme wand;23;23 °C
+# Warmte van boven hindert snel
+Een plafond mag ongeveer **5 °C** warmer zijn dan de andere oppervlakken, een wand tot ongeveer **23 °C**. Voor een vloer geldt 19 tot 29 °C.
+
+s: kamer; deur 50; pijl 90 160 175 160 blauw; pijl 90 148 165 148 blauw; pijl 90 92 175 92 blauw; zitter 215 170 1.1
+# Waar je tocht voelt
+Je voelt tocht het eerst aan hoofd, nek, enkels en voeten. Tocht stoort het meest als je het al koud hebt.
+
+s: split roze lucht; zon 80 75 1.2; tekst 80 150 15 'warm buiten'; wolk 240 95 1.2; tekst 240 150 15 'koud buiten'
+# Comfort schuift mee met het weer
+In huizen waar de ramen open kunnen, accepteren mensen een breder bereik van temperaturen. Wat prettig voelt, verandert mee met de temperatuur buiten.
+
+== BK5
+s: kamer; mens 60; wolk 140 90 1.2; tekst 139 80 16 'CO₂' wit; raam 260 135 1.1; pijl 186 70 216 70 mos
+# CO₂ meet de ventilatie
+Mensen ademen CO₂ uit. Loopt de waarde op, dan komt er te weinig verse lucht binnen. Een CO₂-meter laat zien of je **genoeg ventileert**.
+
+g: 1000 ppm|CO₂: een probleem of niet?
+# Maakt CO₂ je trager? [Niet beslecht]
+Er zijn aanwijzingen dat meer dan 1000 ppm het denkwerk vertraagt, vooral bij ingewikkelde taken. Het bewijs daarvoor is onzeker.
+
+s: vlak; druppel 55 130 2; rect 110 90 180 18 zand 9; rect 182 90 36 18 groen; tekst 200 78 16 '40-60%'; tekst 114 130 13 '0%'; tekst 284 130 13 '100%'; tekst 200 160 14 'luchtvochtigheid'
+# Houd vocht onder 60% [Onderbouwd]
+Schimmel groeit waar het vochtig is; sommige soorten al vanaf 75 tot 80% aan het oppervlak. Zet geen kast strak tegen een koude buitenmuur.
+
+f: bk5-f1
+# Koken op gas [Beperkt onderzoek]
+Bij gas ontstaan **stikstofdioxide** en koolmonoxide. Een goede afzuigkap die naar buiten afvoert, haalt het grootste deel van het risico weg.
+
+s: kamer; plant 40; plant 100; plant 160; plant 220; plant 280; pil 160 45 '10 tot 1000 per m²' terra
+# Planten zuiveren de lucht niet [Weerlegd]
+Je zou 10 tot 1000 planten per m² vloer nodig hebben om hetzelfde te bereiken als gewone ventilatie. Neem planten dus voor de sfeer.
