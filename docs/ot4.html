@@ -155,10 +155,31 @@ svg text{font-family:Outfit,system-ui,sans-serif}
 .tapfig g.isok>rect:first-child{stroke:#2f7d4a!important;stroke-width:5!important;fill:#2f7d4a26!important;rx:8}
 .tapfig g.isno>rect:first-child{stroke:#c0392b!important;stroke-width:5!important;fill:#c0392b1f!important;rx:8}
 </style>
+<style id="mobiel">
+body:has(#p2.show) header .wrap>p.sub{display:none}
+body:has(#p2.show) header h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:2px 0 0}
+body:has(#p2.show) .tabs{margin-top:10px}
+@media (max-width:700px),(max-height:520px){
+ header.band{padding-top:10px;padding-bottom:10px}
+ .terug{min-height:40px;padding:4px 14px;font-size:15px;margin:0 0 8px}
+ header .wrap>p.sub:first-of-type{font-size:12px;margin:0}
+ header h1{font-size:30px;line-height:1.08}
+ header .wrap>p.sub{font-size:15px;line-height:1.45}
+ .tabs{margin-top:12px;gap:8px}
+ .tabs button{min-height:44px;padding:0 16px;font-size:16px}
+ body:has(#p2.show) header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+ body:has(#p2.show) header h1{display:none}
+ body:has(#p2.show) .terug{margin:0;padding:4px 12px}
+ body:has(#p2.show) .tabs{margin:0}
+ body:has(#p2.show) .tabs button{padding:0 12px}
+ main.band h2{margin-bottom:6px}
+}
+@media (max-width:440px){.terug .dn{display:none}}
+</style>
 </head>
 <body>
 <header class="band"><div class="wrap">
-<a class="terug" href="index.html#OT">&larr; Overzicht Ontwerpproces en tekeningen</a>
+<a class="terug" href="index.html#OT">&larr; Overzicht<span class="dn"> Ontwerpproces en tekeningen</span></a>
 <p class="sub">Ontwerpproces en tekeningen · les OT4 · ongeveer 14 minuten</p>
 <h1>Schaal en maten lezen</h1>
 <p class="sub">Wat 1:50 betekent, welke schaal waarvoor gebruikt wordt, en waarom op tekeningen alles in millimeters staat.</p>
