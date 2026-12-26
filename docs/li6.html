@@ -230,6 +230,8 @@ body:has(#p2.show) .tabs{margin-top:10px}
  body:has(#p2.show) .tabs button{padding:0 12px}
  main.band h2{margin-bottom:6px}
 }
+.terug svg{width:26px;height:26px;flex:none;color:var(--acc)}
+body:has(#p2.show) .terug svg{display:none}
 @media (max-width:440px){.terug .dn{display:none}}
 /* toets overslaan: rustige knop naast de tabbladen; weg zodra "Voltooi les" in beeld is */
 .tabs #skip{background:transparent;border-style:dashed;color:var(--mute);white-space:nowrap}
@@ -247,7 +249,7 @@ body:has(#p2.show) .tabs{margin-top:10px}
 </head>
 <body>
 <header class="band"><div class="wrap">
-<a class="terug" href="index.html#LI">&larr; Overzicht<span class="dn"> Licht</span></a>
+<a class="terug" href="index.html#LI">&larr; <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v7M7 19a9 9 0 0 1 18 0zM13 19a3 3 0 0 0 6 0"/><path style="stroke:var(--terra,#C86D51)" d="M16 25.5V29M9.5 24 7.5 27M22.5 24l2 3"/></svg> <span>Overzicht<span class="dn"> Licht</span></span></a>
 <p class="sub">Licht · les LI6 · ongeveer 15 minuten</p>
 <h1>Lichtrichting en ruimte-indruk</h1>
 <p class="sub">Licht op wanden, strijklicht, schaduw en licht bij de spiegel: waar het licht vandaan komt, bepaalt hoe een ruimte en een gezicht ogen.</p>

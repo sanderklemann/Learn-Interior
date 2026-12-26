@@ -34,6 +34,7 @@ De app is statische HTML zonder buildstap in de browser. Open `docs/index.html`,
 - `docs/`: de app zoals hij draait (startpagina, lessen, `img/`).
 - `bron/`: bronbestanden per lessenreeks (`src/`, `build.py`, gedeelde CSS/JS, klikproeven), de videokeuzes en de sjabloon van de startpagina (`bron/app/index.src.html`).
 - `bron/app/begrippen.json`: de begrippen voor "Uitgelicht begrip" op de startpagina, uit alle domeinen (les, titel, uitleg, label).
+- `bron/app/domeinen/`: één icoon per domein (SVG van 32 bij 32, accentkleur via `--terra`). Een nieuw domein heeft hier een bestand nodig, anders stopt de bouw.
 - `bron/prototypes/structuur/k6.html`: les K6, die geen eigen bouwscript heeft.
 - `tools/maak_app.py`: zet de gebouwde lessen (de `out/`-mappen van elke reeks) en de startpagina samen in `docs/`.
 - `bron/app/kaarten/`: de tekst en het beeld van de veegkaarten, per reeks. Een nieuwe les heeft hier 5 of 6 kaarten nodig, anders stopt de bouw. `tools/kaarten.py` zet ze in de lessen (de schrijfwijze staat bovenin dat bestand) en `tools/tekening.py` tekent de eenvoudige schema's.

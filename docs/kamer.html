@@ -27,6 +27,7 @@ p{margin:.45em 0}
 .sub{color:var(--mute)}
 .kop{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
 .terug{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.terug{gap:6px}.ic{flex:none;width:26px;height:26px;color:var(--acc)}.ic svg{display:block}
 .i{margin:6px 0 12px;max-width:52em}
 .veld{display:grid;gap:14px}
 .teken{align-self:start;border-radius:18px;overflow:hidden;border:2px solid var(--line);background:#EFE8DC}
@@ -82,6 +83,8 @@ body:has(#p2.show) .tabs{margin-top:10px}
  body:has(#p2.show) .tabs button{padding:0 12px}
  main.band h2{margin-bottom:6px}
 }
+.terug svg{width:26px;height:26px;flex:none;color:var(--acc)}
+body:has(#p2.show) .terug svg{display:none}
 @media (max-width:440px){.terug .dn{display:none}}
 /* toets overslaan: rustige knop naast de tabbladen; weg zodra "Voltooi les" in beeld is */
 .tabs #skip{background:transparent;border-style:dashed;color:var(--mute);white-space:nowrap}
@@ -99,7 +102,7 @@ body:has(#p2.show) .tabs{margin-top:10px}
 </head>
 <body>
 <main>
-<div class="kop"><a class="terug" id="terug" href="index.html">&larr; Overzicht</a><h1 id="titel"></h1></div>
+<div class="kop"><a class="terug" id="terug" href="index.html">&larr; <span class="ic" id="icoon" aria-hidden="true"></span> Overzicht</a><h1 id="titel"></h1></div>
 <p class="i sub" id="intro"></p>
 <div class="veld"><div class="teken" id="teken"></div><section class="pan" id="pan" aria-live="polite"></section></div>
 </main>
@@ -143,6 +146,8 @@ const kussen=(x,y,s,f,e='')=>G(P(`M${-s} ${-s}Q0 ${-s*.86} ${s} ${-s}Q${s*.86} 0
 const vloer=(y,f='#C8A47A',d='#A9855C')=>R(0,y,800,640-y,f)+rij(4,i=>{const z=y+(640-y)*[.14,.33,.58,.86][i];return L(0,z,800,z,d,1.6,'opacity=".6"')})+
   rij(14,i=>{const b=[0,.14,.33,.58,.86,1],k=i%5,x=(i*173+k*60)%800;return L(x,y+(640-y)*b[k],x-4,y+(640-y)*b[k+1],d,1.6,'opacity=".6"')});
 const plint=(y,f='#FBF8F2',a=0,b=800)=>R(a,y-14,b-a,14,f)+L(a,y-14,b,y-14,'#00000022',1.5);
+
+const ICOON={"BK": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 18.5V7a3 3 0 0 1 6 0v11.5a5.5 5.5 0 1 1-6 0z\"/><path style=\"stroke:var(--terra,#C86D51)\" d=\"M10 11v10.5M10 23h0\"/><path d=\"M18 11h7a2.5 2.5 0 1 0-2.5-2.5M18 16h10M19 21h5.5a2.5 2.5 0 1 1-2.5 2.5\"/><\/svg>", "BW": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 14 16 4l12.5 10M6.5 12v16M25.5 12v16M3 28h26\"/><path style=\"stroke:var(--terra,#C86D51)\" d=\"M10 28v-3.5h3.5V21H17v-3.5h3.5V14h5\"/><\/svg>", "EP": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"10\" cy=\"9\" r=\"5.5\"/><path d=\"M4.5 18.5h10V28h-10z\"/><path style=\"stroke:var(--terra,#C86D51)\" d=\"M23 12.5 28.5 28h-11z\"/><\/svg>", "K": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"8\" height=\"24\" rx=\"2\"/><path d=\"M12 9.600l4.2-4.200a2 2 0 0 1 2.8 0l2.9 2.900a2 2 0 0 1 0 2.800L12 21M8 24h0\"/><path style=\"stroke:var(--terra,#C86D51)\" d=\"M17 20h9a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H15.5\"/><\/svg>", "LI": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 3v7M7 19a9 9 0 0 1 18 0zM13 19a3 3 0 0 0 6 0\"/><path style=\"stroke:var(--terra,#C86D51)\" d=\"M16 25.5V29M9.5 24 7.5 27M22.5 24l2 3\"/><\/svg>", "MA": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 8V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2M20 4v4M24 12h4\"/><rect x=\"4\" y=\"12\" width=\"16\" height=\"16\" rx=\"2\"/><path style=\"stroke:var(--terra,#C86D51)\" d=\"M9.5 12c0 4-1.5 5-1.5 8s1.5 4 1.5 8M14.5 12c0 4 1.5 5 1.5 8s-1.5 4-1.5 8\"/><\/svg>", "MR": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"6.5\" r=\"3\"/><path d=\"M12 12.5v8M6 18l1.5-3.6a3 3 0 0 1 2.8-1.9h3.4a3 3 0 0 1 2.8 1.9L18 18M9 29l3-8.5L15 29\"/><path style=\"stroke:var(--terra,#C86D51)\" d=\"M25 3.5V29M22.5 3.5h5M22.5 29h5\"/><\/svg>", "OT": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8.5 18.5 21 6l5 5-12.5 12.5L7 25z\"/><path d=\"M18 9l5 5\"/><path style=\"stroke:var(--terra,#C86D51)\" d=\"M4 29h24M4 26.8v2.2M28 26.8v2.2\"/><\/svg>", "RP": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 28h10V4H4v24h6\"/><path d=\"M9 9h14v6.500H9zM16 9v6.5\"/><path style=\"stroke:var(--terra,#C86D51)\" stroke-dasharray=\"2.2 3.4\" d=\"M14 28v-2.500a4 4 0 0 1 4-4h5.5\"/><\/svg>", "ST": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse style=\"stroke:var(--terra,#C86D51)\" cx=\"16\" cy=\"9\" rx=\"7\" ry=\"6\"/><path d=\"M11.5 14 12 19M20.5 14 20 19M9 19h14a2 2 0 0 1 2 2v2H7v-2a2 2 0 0 1 2-2zM9 23l1 6M23 23l-1 6\"/><\/svg>"};
 
 /* Binnenklimaat: open woonkamer met keuken, links buitenmuur, rechts buren */
 KAMERS.BK={t:'De open woonkamer',i:'Links is de koude buitenmuur, rechts wonen de buren. Hoe is het hier met geluid, warmte en lucht?',
@@ -568,7 +573,7 @@ for(const d of K.d)for(const v of ['zie','w','na'])if(d[v])d[v]=d[v].replace(/(\
 const fouten=K.d.filter(x=>!x.ok).length;
 let st={},nu=null; /* st[id]: true = goed beoordeeld, false = mis */
 $('terug').href='index.html#'+dom;
-$('titel').textContent=K.t;$('intro').textContent=K.i;document.title=K.t;
+$('titel').textContent=K.t;$('icoon').innerHTML=ICOON[dom];$('intro').textContent=K.i;document.title=K.t;
 const meld=x=>{if(parent!==window)parent.postMessage({app:'leerapp',dom,...x},'*')};
 
 function tekenKamer(){

@@ -89,13 +89,18 @@ if fout or zonder:
     sys.exit(f'begrippen.json: onjuiste regels {fout}, domeinen zonder begrip {zonder}')
 data += f'const BEGRIPPEN={json.dumps(begrippen, ensure_ascii=False)};\n'
 
+# een icoon per domein, ook gebruikt in de kamers en in de terugknop van de lessen (mobiel.py)
+iconen = {d: (repo / f'bron/app/domeinen/{d.lower()}.svg').read_text().strip() for d in LL}
+icoon_js = f'const ICOON={json.dumps(iconen).replace("</", "<" + chr(92) + "/")};\n'
+data += icoon_js
+
 hub = (repo / 'bron/app/index.src.html').read_text().replace('/*DATA*/', data)
 (out / 'index.html').write_text(hub)
 (out / '.nojekyll').write_text('')
 
 # kamers beoordelen: per domein een getekende kamer met fouten (bron/kamers)
 kam = repo / 'bron/kamers'
-delen = [(kam / 'teken.js').read_text()]
+delen = [(kam / 'teken.js').read_text(), icoon_js]
 for dom, lessen in LL.items():
     js = (kam / f'{dom.lower()}.js').read_text()
     if fout := set(re.findall(r"les:'(\w+)'", js)) - {l[0] for l in lessen}:
