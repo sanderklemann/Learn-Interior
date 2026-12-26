@@ -34,8 +34,26 @@ body:has(#p2.show) .tabs{margin-top:10px}
  main.band h2{margin-bottom:6px}
 }
 @media (max-width:440px){.terug .dn{display:none}}
+/* toets overslaan: rustige knop naast de tabbladen; weg zodra "Voltooi les" in beeld is */
+.tabs #skip{background:transparent;border-style:dashed;color:var(--mute);white-space:nowrap}
+#skip[hidden],body:has(#klaar) #skip{display:none}
+@media (max-width:440px){
+ .tabs .tn,body:has(#p2.show) #skip .sl{display:none}
+ .tabs #skip{padding:0 11px}
+ body:has(#p2.show) #skip{text-transform:capitalize}
+ body:has(#p2.show) .terug{font-size:0;padding:0 14px}
+ body:has(#p2.show) .terug::before{content:"\\2190";font-size:20px}
+ body:has(#p2.show) header .wrap{flex-wrap:nowrap;gap:6px}
+ body:has(#p2.show) .tabs{flex-wrap:nowrap;gap:6px}
+}
 </style>
 """
+
+# zelfde bericht als de knop "Voltooi les"; de startpagina doet de rest
+SKIP = '<button id="skip" type="button" aria-label="Toets overslaan en les voltooien"><span class="sl">Toets </span>overslaan</button>\n'
+SKIP_JS = ("<script>document.getElementById('skip').onclick=e=>{const les='%s';e.currentTarget.disabled=true;"
+           "if(parent===window)location.href='index.html#klaar-'+les;"
+           "else parent.postMessage({app:'leerapp',les,type:'voltooi'},'*')}</script>\n")
 
 TERUG_CSS = ('<style>.terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;'
              'margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);'
@@ -54,6 +72,11 @@ for p in sorted(out.glob('*.html')):
         assert 'class="terug"' in s
     # domeinnaam in de terugknop apart, zodat hij op een smal scherm weg kan
     s = re.sub(r'(<a class="terug"[^>]*>&larr; Overzicht) ([^<]+)</a>', r'\1<span class="dn"> \2</span></a>', s, count=1)
+    if 'id="t2"' in s and 'id="skip"' not in s:
+        s, a = re.subn(r'(<button id="t2"[^>]*>)2 · Toets</button>\n', lambda m: m[1] + '<span class="tn">2 · </span>Toets</button>\n' + SKIP, s, count=1)
+        s, b = re.subn(r'(<button id="t1"[^>]*>)1 · Theorie</button>', r'\1<span class="tn">1 · </span>Theorie</button>', s, count=1)
+        assert a == b == 1, p.name
+        s = s.replace('</body>', SKIP_JS % p.stem.upper() + '</body>', 1)
     if 'id="mobiel"' not in s:
         s = s.replace('</head>', CSS + '</head>', 1)
         assert 'id="mobiel"' in s, p.name
