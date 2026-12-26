@@ -1,0 +1,41 @@
+/* Binnenklimaat: open woonkamer met keuken, links buitenmuur, rechts buren */
+KAMERS.BK={t:'De open woonkamer',i:'Links is de koude buitenmuur, rechts wonen de buren. Hoe is het hier met geluid, warmte en lucht?',
+lagen:[
+ R(0,0,800,456,'#ECE6DA')+R(0,0,800,34,'#FAF7F1'),
+ R(0,34,34,422,'#9A8F80')+rij(11,i=>L(0,54+i*38,34,54+i*38,'#7F7567',2))+R(766,34,34,422,'#B9775C')+rij(11,i=>L(766,54+i*38,800,54+i*38,'#9C5F47',2)),
+ vloer(456,'#CDBFA9','#AEA08A')+plint(456,'#FBF8F2',34,766),
+ {id:'vv',g:P('M60 636V606H740V588H60V570','none','stroke="#C86D51" stroke-width="5" opacity=".55" stroke-dasharray="14 7"')},
+ raam(196,120,150,190),
+ {id:'rooster',g:R(188,88,166,22,'#FFFDF8',3,'stroke="#A99C86" stroke-width="2"')+rij(11,i=>L(198+i*14.5,93,198+i*14.5,105,'#7F7567',3))+P('M228 74q8 -10 16 0t16 0M282 74q8 -10 16 0t16 0','none','stroke="#6F9AAE" stroke-width="4"')},
+ {id:'kast',f:schaduw(92,460,60)+R(35,160,104,296,'#8A6744',3)+R(41,168,44,280,'#9C7752',2)+R(89,168,44,280,'#9C7752',2)+C(79,312,4,'#3A3631')+C(95,312,4,'#3A3631'),
+  g:schaduw(120,460,60)+R(74,160,104,296,'#8A6744',3)+R(80,168,44,280,'#9C7752',2)+R(128,168,44,280,'#9C7752',2)+C(118,312,4,'#3A3631')+C(134,312,4,'#3A3631')+P('M54 430V190M46 204L54 188L62 204','none','stroke="#6F9AAE" stroke-width="4"')},
+ R(440,330,212,12,'#4A4038',2)+R(446,342,200,114,'#7D8F81')+rij(2,i=>R(452+i*97,350,92,96,'#8C9E90',3)+R(482+i*97,358,32,5,'#3A3631',2))+
+ rij(3,i=>P(`M${508+i*24} 328q-8 -10 0 -20q8 10 0 20`,'#4A8FC4'))+P('M506 306H566V280H506Z','#3A3631')+L(566,288,592,284,'#3A3631',6),
+ {id:'kap',f:P('M486 210H586L606 236H466Z','#8E8B86')+R(516,150,40,60,'#A3A09A')+P('M508 172C480 160 470 186 484 196M564 172C592 160 602 186 588 196','none','stroke="#6F9AAE" stroke-width="5"')+P('M476 190L486 200L494 188M596 190L586 200L578 188','none','stroke="#6F9AAE" stroke-width="5"'),
+  g:P('M486 210H586L606 236H466Z','#8E8B86')+R(516,34,40,176,'#A3A09A')+P('M536 170V62M524 78L536 58L548 78','none','stroke="#FFFDF8" stroke-width="6"')},
+ {id:'paneel',f:R(704,150,58,210,'#6B6660',3)+rij(4,i=>rij(2,j=>P(`M${708+j*26} ${156+i*51}h24v45h-24Z`,'#7C766F')+P(`M${708+j*26} ${156+i*51}l12 22l12 -22Z`,'#5A554F'))),
+  g:R(722,34,44,422,'#F4EFE4')+R(728,34,12,422,'#D9CDB8')+R(740,34,18,422,'#E8C98F')+rij(16,i=>P(`M740 ${44+i*26}q9 12 18 0`,'none','stroke="#C79F58" stroke-width="2.5"'))+L(722,34,722,456,'#BDB09A',2)},
+ {id:'meter',g:R(388,232,44,56,'#FFFDF8',8,'stroke="#A99C86" stroke-width="2"')+T(410,268,'50%',21)},
+ {id:'galm',f:rij(3,i=>P(`M${236+i*22} ${418-i*14}q34 34 0 74`,'none','stroke="#A4472B" stroke-width="4" opacity=".55"')),
+  g:G(L(176,112,366,112,'#6B5138',5)+gordijn(178,112,36,346,'#C9907B','#A66D58')+gordijn(330,112,36,346,'#C9907B','#A66D58'))+P('M176 536H640L686 604H130Z','#E3D7C0')+P('M194 544H622L656 596H160Z','none','stroke="#C9907B" stroke-width="4"')},
+ G(bank(0,0,240,'#8FA394','#74897A'),'transform="translate(270 562)"'),
+ {id:'plant',g:schaduw(700,570,34,6)+plant(700,568,.98)}
+],
+d:[
+ {id:'kap',x:536,y:222,n:'Afzuigkap boven het gasfornuis',zie:'De kap filtert de lucht en blaast hem weer de kamer in.',les:'BK5',
+  w:'Koken op gas geeft stikstofdioxide, die zich door het hele huis kan verspreiden. Een kap die naar buiten afvoert, haalt die gassen weg. Een Australische modelstudie schat dat zo het grootste deel van het risico op astma bij kinderen wegvalt.',na:'De kap voert nu af naar buiten.'},
+ {id:'galm',x:240,y:470,n:'Kale vloer en ramen',zie:'Harde vloer, geen kleed en geen gordijnen. In deze kamer klinkt elke stem hol.',les:'BK2',
+  w:'Harde vlakken slokken bijna geen geluid op. Tapijt en zware gordijnen doen dat wel, in de midden- en hoge tonen: ruim de helft tot bijna driekwart. Lage tonen veranderen er nauwelijks door.',na:'Er ligt nu een groot kleed en er hangen zware gordijnen.'},
+ {id:'kast',x:92,y:250,n:'Kast bij de buitenmuur',zie:'De kast staat strak tegen de koude buitenmuur.',les:'BK5',
+  w:'Achter de kast wordt het oppervlak koud en vochtig. Sommige schimmels groeien al vanaf 75 tot 80% luchtvochtigheid aan het oppervlak.',na:'Tussen kast en muur kan nu lucht stromen. Een binnenmuur is ook een goede plek.'},
+ {id:'paneel',x:734,y:250,n:'Schuimpanelen op de wand',zie:'De panelen zijn opgehangen om de buren niet meer te horen.',les:'BK3',
+  w:'Panelen dempen de galm in de kamer zelf. Ze houden geen geluid van de buren tegen. Daarvoor is massa nodig, of een losse extra wand, en kieren moeten dicht.',na:'Er staat nu een losse voorzetwand met een gevulde spouw.'},
+ {id:'rooster',x:271,y:82,ok:1,n:'Ventilatierooster',zie:'Het rooster boven het raam staat open en er hangt niets voor.',les:'BK5',
+  w:'Verse lucht moet binnen kunnen komen. Werk roosters daarom niet weg achter een gordijn of kast.'},
+ {id:'meter',x:410,y:222,ok:1,n:'Luchtvochtigheid',zie:'De meter wijst 50% aan.',les:'BK5',
+  w:'Richtlijnen raden 40 tot 60% aan. Onder de 60% rem je schimmel.'},
+ {id:'vv',x:160,y:606,ok:1,n:'Vloerverwarming',zie:'Het vloeroppervlak wordt 24 °C.',les:'BK4',
+  w:'De Amerikaanse richtlijn ASHRAE 55 noemt 19 tot 29 °C voor vloeren waar mensen lichte schoenen dragen. Dit valt erbinnen.'},
+ {id:'plant',x:700,y:486,ok:1,n:'Kamerplant',zie:'De plant staat er omdat de bewoner hem mooi vindt.',les:'BK5',
+  w:'Dat is een goede reden. Voor schonere lucht hoef je het niet te doen: daarvoor zijn 10 tot 1000 planten per vierkante meter vloer nodig.'}
+]};

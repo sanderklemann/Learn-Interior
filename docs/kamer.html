@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamer beoordelen</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5C6F62">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:14px max(3vw,14px) 28px}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,4vw,42px)}h2{font-size:28px}
+p{margin:.45em 0}
+.sub{color:var(--mute)}
+.kop{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
+.terug{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.i{margin:6px 0 12px;max-width:52em}
+.veld{display:grid;gap:14px}
+.teken{align-self:start;border-radius:18px;overflow:hidden;border:2px solid var(--line);background:#EFE8DC}
+.teken svg{display:block;width:100%;max-height:56vh;max-height:56dvh;font-family:Outfit,system-ui,sans-serif;font-weight:500;user-select:none;-webkit-user-select:none}
+@media(min-width:900px) and (orientation:landscape){.veld{grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr)}.teken svg{max-height:calc(100dvh - 160px)}}
+.deel>g{transition:opacity .5s}
+.deel>.g2{opacity:0}.deel.om>.g2{opacity:1}.deel.om>.f{opacity:0}
+.stip{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.stip .r{fill:#FFFDF8;stroke:#1E1E1C;stroke-width:3}.stip .m{fill:#1E1E1C}
+.stip text{font-size:25px;font-weight:700;text-anchor:middle;fill:#fff;display:none}
+.stip.nu .r{fill:#1E1E1C;stroke:#FFFDF8;stroke-width:5}.stip.nu .m{fill:#FFFDF8}
+.stip:focus-visible .r{stroke:#2F6FB0;stroke-width:7}
+.stip.j .r{fill:#5C6F62;stroke:#FFFDF8}.stip.n .r{fill:#B0563A;stroke:#FFFDF8}
+.stip.j .m,.stip.n .m{display:none}.stip.j text,.stip.n text{display:block}
+.pan{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 20px;align-self:start}
+.pan h2{margin-bottom:2px}
+.tel{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button,.knop{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.keus button{flex:1 1 130px;border-color:var(--ink)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+.big{font:500 28px/1.1 'Cormorant Garamond',Georgia,serif;margin:0 0 4px}
+.goed{color:var(--acc)}.mis{color:var(--terra)}
+.na{border-left:4px solid var(--acc);padding-left:12px}
+.les{font-size:15px;color:var(--mute)}
+.lijst{list-style:none;margin:14px 0 0;padding:0}
+.lijst li{border-top:1px solid var(--line);padding:10px 0}
+.lijst b{display:block}
+.score{font:500 52px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);margin:0}
+@media(max-width:700px){h1{font-size:26px}.i{font-size:16px;margin:4px 0 10px}.pan{padding:14px 16px}.terug{padding:4px 14px;font-size:15px}main{padding-top:10px}}
+@media(prefers-reduced-motion:no-preference){.stip.hint .r{animation:hint .7s ease-in-out 4 alternate}.stip:not(.j):not(.n):not(.nu) .r{transition:fill .2s}}
+.stip.hint .r{stroke:#C86D51;stroke-width:8}
+@keyframes hint{to{r:32px}}
+@media(prefers-reduced-motion:reduce){.deel>g{transition:none}}
+</style>
+<style id="mobiel">
+body:has(#p2.show) header .wrap>p.sub{display:none}
+body:has(#p2.show) header h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:2px 0 0}
+body:has(#p2.show) .tabs{margin-top:10px}
+@media (max-width:700px),(max-height:520px){
+ header.band{padding-top:10px;padding-bottom:10px}
+ .terug{min-height:40px;padding:4px 14px;font-size:15px;margin:0 0 8px}
+ header .wrap>p.sub:first-of-type{font-size:12px;margin:0}
+ header h1{font-size:30px;line-height:1.08}
+ header .wrap>p.sub{font-size:15px;line-height:1.45}
+ .tabs{margin-top:12px;gap:8px}
+ .tabs button{min-height:44px;padding:0 16px;font-size:16px}
+ body:has(#p2.show) header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+ body:has(#p2.show) header h1{display:none}
+ body:has(#p2.show) .terug{margin:0;padding:4px 12px}
+ body:has(#p2.show) .tabs{margin:0}
+ body:has(#p2.show) .tabs button{padding:0 12px}
+ main.band h2{margin-bottom:6px}
+}
+@media (max-width:440px){.terug .dn{display:none}}
+/* toets overslaan: rustige knop naast de tabbladen; weg zodra "Voltooi les" in beeld is */
+.tabs #skip{background:transparent;border-style:dashed;color:var(--mute);white-space:nowrap}
+#skip[hidden],body:has(#klaar) #skip{display:none}
+@media (max-width:440px){
+ .tabs .tn,body:has(#p2.show) #skip .sl{display:none}
+ .tabs #skip{padding:0 11px}
+ body:has(#p2.show) #skip{text-transform:capitalize}
+ body:has(#p2.show) .terug{font-size:0;padding:0 14px}
+ body:has(#p2.show) .terug::before{content:"\2190";font-size:20px}
+ body:has(#p2.show) header .wrap{flex-wrap:nowrap;gap:6px}
+ body:has(#p2.show) .tabs{flex-wrap:nowrap;gap:6px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="kop"><a class="terug" id="terug" href="index.html">&larr; Overzicht</a><h1 id="titel"></h1></div>
+<p class="i sub" id="intro"></p>
+<div class="veld"><div class="teken" id="teken"></div><section class="pan" id="pan" aria-live="polite"></section></div>
+</main>
+<script>
+{
+/* Tekenhulp voor de kamers. Elke functie geeft een stukje SVG als tekst terug.
+   Tekenvlak: 800 x 640. Tekst nooit kleiner dan 24, anders is hij op een telefoon onleesbaar. */
+const KAMERS={};
+const R=(x,y,w,h,f,r=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}" ${e}/>`;
+const P=(d,f='none',e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
+const L=(a,b,c,d,s='#3A3631',w=3,e='')=>`<path d="M${a} ${b}L${c} ${d}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" fill="none" ${e}/>`;
+const C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const E=(x,y,a,b,f,e='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${e}/>`;
+const T=(x,y,t,z=26,f='#3A3631',e='text-anchor="middle"')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${f}" ${e}>${t}</text>`;
+const G=(s,e='')=>`<g ${e}>${s}</g>`;
+const rij=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const schaduw=(x,y,a,b=9)=>E(x,y,a,b,'#2A2118','opacity=".16"');
+/* maatlijn met label in een vlakje; k = kleur */
+const M=(x1,y1,x2,y2,t,k='#3A3631')=>{
+  const h=y1===y2,mx=(x1+x2)/2,my=(y1+y2)/2,b=t.length*13+18;
+  const s=h?`M${x1} ${y1-9}v18M${x2} ${y2-9}v18`:`M${x1-9} ${y1}h18M${x2-9} ${y2}h18`;
+  return P(`M${x1} ${y1}L${x2} ${y2}${s}`,'none',`stroke="${k}" stroke-width="3"`)+
+    R(mx-b/2,my-17,b,34,'#FFFDF8',8,`stroke="${k}" stroke-width="1.5"`)+T(mx,my+9,t,25,k)};
+const plant=(x,y,s=1,pot='#C9BBA5')=>G(
+  [[-34,-92,-30],[-16,-122,-12],[6,-132,6],[26,-112,20],[42,-84,38]].map(([a,b,c],i)=>
+    P(`M0 -34Q${a*.3} ${b*.7} ${a} ${b}`,'none','stroke="#5B7361" stroke-width="3"')+
+    P(`M${a} ${b-26}C${a+17} ${b-10} ${a+15} ${b+16} ${a} ${b+28}C${a-15} ${b+16} ${a-17} ${b-10} ${a} ${b-26}Z`,i%2?'#6F8A75':'#5B7361',`transform="rotate(${c} ${a} ${b})"`)).join('')+
+  P('M-24 -36H24L18 0H-18Z',pot)+R(-27,-42,54,10,pot,3),`transform="translate(${x} ${y}) scale(${s})"`);
+/* raam met uitzicht: lucht, heuvel, kozijn */
+const raam=(x,y,w,h,lucht='#CFE0E6',grond='#A9BBA0',k='#FBF8F2')=>R(x-8,y-8,w+16,h+16,k,3)+R(x,y,w,h,lucht)+
+  P(`M${x} ${y+h*.72}Q${x+w*.35} ${y+h*.55} ${x+w*.62} ${y+h*.7}T${x+w} ${y+h*.64}V${y+h}H${x}Z`,grond)+
+  R(x+w/2-4,y,8,h,k)+R(x-14,y+h+6,w+28,10,k,2);
+const gordijn=(x,y,w,h,f,d)=>P(`M${x} ${y}H${x+w}L${x+w+3} ${y+h}H${x-3}Z`,f)+rij(Math.round(w/13)-1,i=>L(x+13*(i+1),y+3,x+13*(i+1)+1,y+h-3,d,2,'opacity=".55"'));
+/* bank van voren: x,y = linksonder op de vloer */
+const bank=(x,y,w,f,d,p='#6B5138')=>schaduw(x+w/2,y+2,w/2+6)+R(x+22,y-16,9,16,p)+R(x+w-31,y-16,9,16,p)+
+  R(x+12,y-126,w-24,82,f,16)+rij(2,i=>R(x+32+i*(w-64)/2,y-120,(w-64)/2-3,66,f,12,`stroke="${d}" stroke-width="2"`))+
+  R(x+24,y-66,w-48,34,f,9,`stroke="${d}" stroke-width="2"`)+R(x+10,y-38,w-20,24,d,7)+
+  R(x,y-94,34,80,f,13,`stroke="${d}" stroke-width="2"`)+R(x+w-34,y-94,34,80,f,13,`stroke="${d}" stroke-width="2"`);
+const kussen=(x,y,s,f,e='')=>G(P(`M${-s} ${-s}Q0 ${-s*.86} ${s} ${-s}Q${s*.86} 0 ${s} ${s}Q0 ${s*.86} ${-s} ${s}Q${-s*.86} 0 ${-s} ${-s}Z`,f)+e,`transform="translate(${x} ${y})"`);
+/* planken vloer in lichte diepte */
+const vloer=(y,f='#C8A47A',d='#A9855C')=>R(0,y,800,640-y,f)+rij(4,i=>{const z=y+(640-y)*[.14,.33,.58,.86][i];return L(0,z,800,z,d,1.6,'opacity=".6"')})+
+  rij(14,i=>{const b=[0,.14,.33,.58,.86,1],k=i%5,x=(i*173+k*60)%800;return L(x,y+(640-y)*b[k],x-4,y+(640-y)*b[k+1],d,1.6,'opacity=".6"')});
+const plint=(y,f='#FBF8F2',a=0,b=800)=>R(a,y-14,b-a,14,f)+L(a,y-14,b,y-14,'#00000022',1.5);
+
+/* Binnenklimaat: open woonkamer met keuken, links buitenmuur, rechts buren */
+KAMERS.BK={t:'De open woonkamer',i:'Links is de koude buitenmuur, rechts wonen de buren. Hoe is het hier met geluid, warmte en lucht?',
+lagen:[
+ R(0,0,800,456,'#ECE6DA')+R(0,0,800,34,'#FAF7F1'),
+ R(0,34,34,422,'#9A8F80')+rij(11,i=>L(0,54+i*38,34,54+i*38,'#7F7567',2))+R(766,34,34,422,'#B9775C')+rij(11,i=>L(766,54+i*38,800,54+i*38,'#9C5F47',2)),
+ vloer(456,'#CDBFA9','#AEA08A')+plint(456,'#FBF8F2',34,766),
+ {id:'vv',g:P('M60 636V606H740V588H60V570','none','stroke="#C86D51" stroke-width="5" opacity=".55" stroke-dasharray="14 7"')},
+ raam(196,120,150,190),
+ {id:'rooster',g:R(188,88,166,22,'#FFFDF8',3,'stroke="#A99C86" stroke-width="2"')+rij(11,i=>L(198+i*14.5,93,198+i*14.5,105,'#7F7567',3))+P('M228 74q8 -10 16 0t16 0M282 74q8 -10 16 0t16 0','none','stroke="#6F9AAE" stroke-width="4"')},
+ {id:'kast',f:schaduw(92,460,60)+R(35,160,104,296,'#8A6744',3)+R(41,168,44,280,'#9C7752',2)+R(89,168,44,280,'#9C7752',2)+C(79,312,4,'#3A3631')+C(95,312,4,'#3A3631'),
+  g:schaduw(120,460,60)+R(74,160,104,296,'#8A6744',3)+R(80,168,44,280,'#9C7752',2)+R(128,168,44,280,'#9C7752',2)+C(118,312,4,'#3A3631')+C(134,312,4,'#3A3631')+P('M54 430V190M46 204L54 188L62 204','none','stroke="#6F9AAE" stroke-width="4"')},
+ R(440,330,212,12,'#4A4038',2)+R(446,342,200,114,'#7D8F81')+rij(2,i=>R(452+i*97,350,92,96,'#8C9E90',3)+R(482+i*97,358,32,5,'#3A3631',2))+
+ rij(3,i=>P(`M${508+i*24} 328q-8 -10 0 -20q8 10 0 20`,'#4A8FC4'))+P('M506 306H566V280H506Z','#3A3631')+L(566,288,592,284,'#3A3631',6),
+ {id:'kap',f:P('M486 210H586L606 236H466Z','#8E8B86')+R(516,150,40,60,'#A3A09A')+P('M508 172C480 160 470 186 484 196M564 172C592 160 602 186 588 196','none','stroke="#6F9AAE" stroke-width="5"')+P('M476 190L486 200L494 188M596 190L586 200L578 188','none','stroke="#6F9AAE" stroke-width="5"'),
+  g:P('M486 210H586L606 236H466Z','#8E8B86')+R(516,34,40,176,'#A3A09A')+P('M536 170V62M524 78L536 58L548 78','none','stroke="#FFFDF8" stroke-width="6"')},
+ {id:'paneel',f:R(704,150,58,210,'#6B6660',3)+rij(4,i=>rij(2,j=>P(`M${708+j*26} ${156+i*51}h24v45h-24Z`,'#7C766F')+P(`M${708+j*26} ${156+i*51}l12 22l12 -22Z`,'#5A554F'))),
+  g:R(722,34,44,422,'#F4EFE4')+R(728,34,12,422,'#D9CDB8')+R(740,34,18,422,'#E8C98F')+rij(16,i=>P(`M740 ${44+i*26}q9 12 18 0`,'none','stroke="#C79F58" stroke-width="2.5"'))+L(722,34,722,456,'#BDB09A',2)},
+ {id:'meter',g:R(388,232,44,56,'#FFFDF8',8,'stroke="#A99C86" stroke-width="2"')+T(410,268,'50%',21)},
+ {id:'galm',f:rij(3,i=>P(`M${236+i*22} ${418-i*14}q34 34 0 74`,'none','stroke="#A4472B" stroke-width="4" opacity=".55"')),
+  g:G(L(176,112,366,112,'#6B5138',5)+gordijn(178,112,36,346,'#C9907B','#A66D58')+gordijn(330,112,36,346,'#C9907B','#A66D58'))+P('M176 536H640L686 604H130Z','#E3D7C0')+P('M194 544H622L656 596H160Z','none','stroke="#C9907B" stroke-width="4"')},
+ G(bank(0,0,240,'#8FA394','#74897A'),'transform="translate(270 562)"'),
+ {id:'plant',g:schaduw(700,570,34,6)+plant(700,568,.98)}
+],
+d:[
+ {id:'kap',x:536,y:222,n:'Afzuigkap boven het gasfornuis',zie:'De kap filtert de lucht en blaast hem weer de kamer in.',les:'BK5',
+  w:'Koken op gas geeft stikstofdioxide, die zich door het hele huis kan verspreiden. Een kap die naar buiten afvoert, haalt die gassen weg. Een Australische modelstudie schat dat zo het grootste deel van het risico op astma bij kinderen wegvalt.',na:'De kap voert nu af naar buiten.'},
+ {id:'galm',x:240,y:470,n:'Kale vloer en ramen',zie:'Harde vloer, geen kleed en geen gordijnen. In deze kamer klinkt elke stem hol.',les:'BK2',
+  w:'Harde vlakken slokken bijna geen geluid op. Tapijt en zware gordijnen doen dat wel, in de midden- en hoge tonen: ruim de helft tot bijna driekwart. Lage tonen veranderen er nauwelijks door.',na:'Er ligt nu een groot kleed en er hangen zware gordijnen.'},
+ {id:'kast',x:92,y:250,n:'Kast bij de buitenmuur',zie:'De kast staat strak tegen de koude buitenmuur.',les:'BK5',
+  w:'Achter de kast wordt het oppervlak koud en vochtig. Sommige schimmels groeien al vanaf 75 tot 80% luchtvochtigheid aan het oppervlak.',na:'Tussen kast en muur kan nu lucht stromen. Een binnenmuur is ook een goede plek.'},
+ {id:'paneel',x:734,y:250,n:'Schuimpanelen op de wand',zie:'De panelen zijn opgehangen om de buren niet meer te horen.',les:'BK3',
+  w:'Panelen dempen de galm in de kamer zelf. Ze houden geen geluid van de buren tegen. Daarvoor is massa nodig, of een losse extra wand, en kieren moeten dicht.',na:'Er staat nu een losse voorzetwand met een gevulde spouw.'},
+ {id:'rooster',x:271,y:82,ok:1,n:'Ventilatierooster',zie:'Het rooster boven het raam staat open en er hangt niets voor.',les:'BK5',
+  w:'Verse lucht moet binnen kunnen komen. Werk roosters daarom niet weg achter een gordijn of kast.'},
+ {id:'meter',x:410,y:222,ok:1,n:'Luchtvochtigheid',zie:'De meter wijst 50% aan.',les:'BK5',
+  w:'Richtlijnen raden 40 tot 60% aan. Onder de 60% rem je schimmel.'},
+ {id:'vv',x:160,y:606,ok:1,n:'Vloerverwarming',zie:'Het vloeroppervlak wordt 24 °C.',les:'BK4',
+  w:'De Amerikaanse richtlijn ASHRAE 55 noemt 19 tot 29 °C voor vloeren waar mensen lichte schoenen dragen. Dit valt erbinnen.'},
+ {id:'plant',x:700,y:486,ok:1,n:'Kamerplant',zie:'De plant staat er omdat de bewoner hem mooi vindt.',les:'BK5',
+  w:'Dat is een goede reden. Voor schonere lucht hoef je het niet te doen: daarvoor zijn 10 tot 1000 planten per vierkante meter vloer nodig.'}
+]};
+
+/* Bouwkunde: doorsnede van een rijwoning uit 1998 met verbouwplan */
+{const K='#B9B3A8',KZ='#D9D3C6',I='#3A3631';
+const plaat=y=>R(92,y,624,30,K,0,`stroke="${I}" stroke-width="2"`)+L(94,y+10,714,y+10,'#9A948A',1.5)+L(94,y+20,714,y+20,'#9A948A',1.5);
+const gevel=(x,s)=>R(s>0?x:x+34,110,24,410,KZ,0,`stroke="${I}" stroke-width="2"`)+R(s>0?x-34:x+68,110,20,410,'#B9775C',0,`stroke="${I}" stroke-width="2"`)+rij(13,i=>L(s>0?x-34:x+68,136+i*30,s>0?x-14:x+88,136+i*30,'#8F5640',1.5));
+const lens=(s)=>C(612,412,82,'#FFFDF8',`stroke="${I}" stroke-width="5"`)+`<clipPath id="ln"><circle cx="612" cy="412" r="79"/></clipPath>`+G(R(520,376,190,74,K)+[552,612,672].map(x=>C(x,413,22,'#FFFDF8',`stroke="${I}" stroke-width="2"`)).join('')+[582,642].map(x=>C(x,438,5,'#A4472B')+C(x-7,438,3,'#A4472B')).join('')+s,'clip-path="url(#ln)"');
+const mw=(vol)=>R(300,119,9,157,'#FFFDF8',0,`stroke="${I}" stroke-width="2"`)+R(337,119,9,157,'#FFFDF8',0,`stroke="${I}" stroke-width="2"`)+(vol?R(292,119,8,157,'#EFE8DA',0,`stroke="${I}" stroke-width="2"`)+R(346,119,8,157,'#EFE8DA',0,`stroke="${I}" stroke-width="2"`)+R(310,121,26,153,'#E8C98F')+rij(8,i=>P(`M311 ${130+i*19}q12 13 24 0`,'none','stroke="#C79F58" stroke-width="2.5"')):'')+R(309,119,28,6,'#8E8B86')+R(309,270,28,6,'#8E8B86');
+KAMERS.BW={t:'Het verbouwplan',i:'Een doorsnede van een rijwoning uit 1998. De bewoners willen beneden meer ruimte en boven een stille werkkamer.',
+lagen:[
+ R(0,0,800,530,'#E6EDEE')+R(0,520,800,120,'#A8927A')+rij(40,i=>C((i*97)%800,540+(i*41)%96,2.5,'#8A755E')),
+ R(108,110,592,410,'#F6F1E7'),
+ P('M400 14L64 118H736Z','#C9B79C',`stroke="${I}" stroke-width="3"`)+P('M400 14L44 126L52 134L400 30L748 134L756 126Z','#8F5640'),
+ {id:'fund',g:R(68,520,60,28,K,0,`stroke="${I}" stroke-width="2"`)+R(52,548,92,24,K,0,`stroke="${I}" stroke-width="2"`)+R(384,520,32,28,K,0,`stroke="${I}" stroke-width="2"`)+R(358,548,84,24,K,0,`stroke="${I}" stroke-width="2"`)+R(672,520,60,28,K,0,`stroke="${I}" stroke-width="2"`)+R(656,548,92,24,K,0,`stroke="${I}" stroke-width="2"`)+[98,400,702].map(x=>P(`M${x} 580V616M${x-10} 604L${x} 618L${x+10} 604`,'none','stroke="#FFFDF8" stroke-width="5"')).join('')},
+ {id:'gevel',g:gevel(92,1)+gevel(658,-1)},
+ {id:'plaat',g:plaat(290)+P('M132 342H246M148 332L130 342L148 352M230 332L248 342L230 352','none','stroke="#5C6F62" stroke-width="5"')},
+ {id:'zwevend',f:R(116,276,276,12,'#A97F53',0,`stroke="${I}" stroke-width="1.5"`)+R(408,276,284,12,'#A97F53',0,`stroke="${I}" stroke-width="1.5"`),
+  g:R(116,284,568,6,'#E8C98F')+R(126,272,258,12,'#A97F53',0,`stroke="${I}" stroke-width="1.5"`)+R(416,272,258,12,'#A97F53',0,`stroke="${I}" stroke-width="1.5"`)+[117,386,409,677].map(x=>R(x,250,7,20,'#FFFDF8',0,`stroke="${I}" stroke-width="1.5"`)).join('')},
+ R(392,118,16,172,KZ,0,`stroke="${I}" stroke-width="2"`),
+ {id:'stil',f:mw(0),g:mw(1)},
+ G(R(196,226,86,8,'#8A6744')+L(204,234,204,272,'#6B5138',4)+L(274,234,274,272,'#6B5138',4)+R(224,196,38,26,I,3)+R(240,222,6,5,I)),
+ R(116,512,276,8,'#C9BFAE')+R(408,512,276,8,'#C9BFAE'),
+ {id:'wand',f:R(388,320,24,200,'#A4472B',0,'opacity=".18"')+R(388,320,24,200,'none',0,'stroke="#A4472B" stroke-width="4" stroke-dasharray="12 8"')+P('M376 392L424 440M424 392L376 440','none','stroke="#A4472B" stroke-width="7" stroke-linecap="round"'),
+  g:R(262,320,264,22,'#5E6A72',0,`stroke="${I}" stroke-width="2"`)+L(264,326,524,326,I,2)+L(264,336,524,336,I,2)+R(262,342,16,178,'#5E6A72',0,`stroke="${I}" stroke-width="2"`)+R(510,342,16,178,'#5E6A72',0,`stroke="${I}" stroke-width="2"`)+[270,518].map(x=>R(x-14,520,28,20,K,0,`stroke="${I}" stroke-width="2"`)+R(x-32,540,64,20,K,0,`stroke="${I}" stroke-width="2"`)).join('')},
+ L(640,322,630,334,I,4),
+ {id:'gat',f:lens(R(636,448,13,-0,'none')+R(635,376,14,74,'#FFFDF8',0,'stroke="#3A3631" stroke-width="3"')),g:lens(R(605,430,14,22,'#FFFDF8',0,'stroke="#3A3631" stroke-width="3"'))}
+],
+d:[
+ {id:'wand',x:400,y:470,n:'Wand beneden',zie:'Deze wand gaat eruit. Er staat een wand recht boven en een fundering recht onder. De vloer rust erop.',les:'BW2',
+  w:'Alles wijst op een dragende wand. Haal je hem weg, dan moet de last een andere weg vinden, bijvoorbeeld via een balk op kolommen. Een constructeur moet dat beoordelen en berekenen.',na:'Een constructeur heeft een stalen balk op kolommen berekend, met fundering eronder.'},
+ {id:'gat',x:612,y:350,n:'Gat voor een lamp',zie:'De uitvergroting toont de kanaalplaatvloer. Het gat is geboord in de dam tussen twee kanalen.',les:'BW5',
+  w:'In de dammen zit de voorspanwapening, die de plaat zijn draagkracht geeft. Boor alleen in het hart van een kanaal, tot 25 mm.',na:'Het gat zit nu in het hart van een kanaal.'},
+ {id:'stil',x:323,y:196,n:'Wand van de werkkamer',zie:'De nieuwe wand heeft één rij stijlen, aan elke kant één gipsplaat en een lege spouw. De kamer moet stil zijn.',les:'BW4',
+  w:'Een enkele plaat met een lege spouw isoleert het minst. Dubbele platen, een met minerale wol gevulde spouw en afgedichte naden maken de wand stiller.',na:'De wand heeft nu dubbele platen en een gevulde spouw.'},
+ {id:'zwevend',x:520,y:264,n:'Zwevende vloer boven',zie:'De houten vloer ligt direct op het beton en sluit strak aan op de wanden.',les:'BW5',
+  w:'Een zwevende vloer hoort los te liggen: op een dempende laag en met een kier langs de wand. Anders gaan trillingen door en kan de vloer niet uitzetten.',na:'Er ligt nu een dempende laag onder. Langs de wand zit een kier achter de plint.'},
+ {id:'gevel',x:92,y:220,ok:1,n:'Gevel',zie:'De gevel heeft twee lagen met een spouw. De vloer ligt op het binnenblad.',les:'BW4',
+  w:'Bij een spouwmuur draagt het binnenblad meestal de vloeren. Het buitenblad houdt de regen tegen.'},
+ {id:'plaat',x:190,y:306,ok:1,n:'Vloer van de verdieping',zie:'De pijl geeft de draagrichting aan. De plaat rust aan zijn uiteinden op wanden.',les:'BW2',
+  w:'Een kanaalplaat overspant in één richting. De wanden aan het begin en het eind van de pijl dragen de vloer.'},
+ {id:'fund',x:400,y:566,ok:1,n:'Fundering',zie:'Onder elke dragende wand ligt een fundering.',les:'BW1',
+  w:'Het gewicht zoekt een weg naar beneden: van dak en vloeren via de wanden naar de fundering en de grond. Hier loopt die weg overal door.'},
+ {id:'bouwjaar',x:676,y:166,ok:1,n:'Materiaal van de wanden',zie:'Bouwjaar 1998. Op de tekening staan wanden van kalkzandsteen en vloeren van beton.',les:'BW3',
+  w:'Dat past bij de periode. Volgens RVO hebben veel rijwoningen uit 1992 tot 2005 wanden van kalkzandsteen. Het bouwjaar blijft een eerste verwachting; in het huis controleer je het.'}
+]};}
+
+/* Ontwerpelementen: woonkamer, 1 cm = 1,6 eenheid */
+KAMERS.EP={t:'De woonkamer',i:'Een woonkamer in één oogopslag. Let op schaal, proportie, balans en herhaling.',
+lagen:[
+ R(0,0,800,456,'#EFE8DC')+R(0,0,800,34,'#FAF7F1')+vloer(456)+plint(456),
+ {id:'gordijn',g:raam(62,96,104,250)+L(22,52,206,52,'#6B5138',5)+gordijn(26,54,40,404,'#D9CDB8','#B9AA91')+gordijn(162,54,40,404,'#D9CDB8','#B9AA91')},
+ {id:'kunst',f:R(334,166,72,56,'#FFFDF8',2,'stroke="#3A3631" stroke-width="4"')+C(370,194,13,'#C86D51'),
+  g:R(258,100,224,136,'#FFFDF8',2,'stroke="#3A3631" stroke-width="5"')+P('M272 214Q320 150 366 186T468 160V224H272Z','#8FA394')+C(420,146,24,'#C86D51')+P('M272 224V206Q330 188 390 210T468 200V224Z','#5C6F62')},
+ {id:'kast',g:schaduw(706,462,78)+R(634,340,146,112,'#3B332C',4)+R(642,350,63,92,'#4A4038',2)+R(709,350,63,92,'#4A4038',2)+C(697,396,3.5,'#C9A46A')+C(717,396,3.5,'#C9A46A')+R(646,452,8,10,'#2A241F')+R(760,452,8,10,'#2A241F')+R(714,326,48,7,'#8FA394',1)+R(718,333,46,7,'#D9CDB8',1)},
+ {id:'vaas',g:P('M660 340C644 318 652 296 664 290V276H684V290C696 296 704 318 688 340Z','#C86D51')+[[-26,-66],[-4,-86],[20,-62]].map(([a,b])=>P(`M674 278Q${674+a*.3} ${278+b*.6} ${674+a} ${278+b}`,'none','stroke="#7A6A52" stroke-width="2.5"')+E(674+a,274+b,6,14,'#B9A57F')).join('')},
+ {id:'kleed',f:P('M284 536H456L474 606H266Z','#E9DFCB')+P('M294 542H446L460 599H280Z','none','stroke="#8FA394" stroke-width="3"'),
+  g:P('M150 478H590L664 624H76Z','#E9DFCB')+P('M166 487H574L637 614H103Z','none','stroke="#8FA394" stroke-width="4"')},
+ bank(190,500,360,'#B9BFB4','#98A196'),
+ {id:'kussens',g:kussen(248,416,27,'#EFE4D0',rij(3,i=>C(-14+i*14,-9+(i%2)*18,8,'#C86D51')))+kussen(298,422,23,'#C86D51')+kussen(496,418,26,'#EFE4D0',rij(5,i=>L(-18,-16+i*8,18,-16+i*8,'#C86D51',2)))},
+ {id:'bijzet',f:schaduw(588,502,20,5)+R(572,452,32,4,'#6B5138',2)+L(580,456,576,500,'#6B5138',2)+L(596,456,600,500,'#6B5138',2),
+  g:schaduw(592,502,38,7)+R(556,420,72,14,'#8A6744',4)+P('M572 434H612L620 500H564Z','#75563A')},
+ {id:'tafel',f:schaduw(370,602,84,7)+R(290,538,160,4,'#6B5138',1)+R(300,542,34,58,'#8A6744',3)+R(406,542,34,58,'#8A6744',3),
+  g:schaduw(370,602,84,7)+R(290,534,160,14,'#8A6744',4)+P('M306 548H320L314 600H307Z','#6B5138')+P('M420 548H434L433 600H426Z','#6B5138')+R(380,524,40,10,'#5C6F62',2)}
+],
+d:[
+ {id:'kunst',x:370,y:268,n:'Schilderij boven de bank',zie:'De bank is 220 cm breed. Het schilderij is 45 cm breed.',les:'EP4',
+  w:'Als vuistregel is kunst boven een bank ongeveer twee derde van de breedte van de bank. Bij 220 cm is dat ongeveer 145 cm. Een lijst van 45 cm oogt hier verloren.',na:'Het schilderij is nu 140 cm breed.'},
+ {id:'gordijn',x:182,y:120,ok:1,n:'Gordijnen',zie:'Het plafond is 2,60 m hoog. De gordijnen hangen vlak onder het plafond en lopen door tot de vloer.',les:'EP1',
+  w:'Kamerhoge gordijnen geven lange verticale lijnen. Ontwerpers koppelen die aan hoogte. Dat is een vuistregel, met de verticaal-horizontaalillusie als plausibele basis.'},
+ {id:'kleed',x:240,y:572,n:'Vloerkleed',zie:'Het kleed is 115 cm breed en ligt alleen onder de salontafel. De bank is 220 cm breed.',les:'EP4',
+  w:'Volgens de tweederderegel is de bank ongeveer twee derde van de lengte van het kleed. Bij deze bank hoort dus een kleed van ongeveer 330 cm. Dan bindt het kleed de zithoek samen (les EP8).',na:'Het kleed steekt nu aan beide kanten onder de bank uit.'},
+ {id:'tafel',x:370,y:570,n:'Salontafel',zie:'De tafel heeft een blad van 2 cm dik op poten van 20 cm breed.',les:'EP4',
+  w:'Dit is een fout in de proportie: de verhouding tussen de delen van één voorwerp. Het blad is te dun voor zulke zware poten.',na:'Een dikker blad op slanke poten houdt de delen in verhouding.'},
+ {id:'bijzet',x:590,y:392,n:'Bijzettafeltje',zie:'Naast de zware bank staat een tafeltje van 20 cm breed op dunne pootjes.',les:'EP4',
+  w:'Meubels die bij elkaar horen, vragen een redelijke verhouding in grootte. Een fragiel tafeltje naast een zwaar zitmeubel oogt verloren.',na:'Een steviger tafel past beter bij het gewicht van de bank.'},
+ {id:'kussens',x:300,y:384,ok:1,n:'Kussens',zie:'Eén kussen met een groot patroon, één met een fijn streepje en één effen, alle drie met terracotta.',les:'EP3',
+  w:'Patronen combineren lukt volgens de stylingpraktijk het best met verschillende schalen, een gedeelde kleur en effen vlakken ertussen. Dat gebeurt hier alle drie.'},
+ {id:'kast',x:706,y:420,ok:1,n:'Donkere kast',zie:'Rechts staat een lage donkere kast. Links zit een groot licht raam met gordijnen.',les:'EP5',
+  w:'Een donker vlak op een lichte wand heeft veel visueel gewicht. Een kleine donkere kast kan daardoor een groot licht vlak in evenwicht houden. Dat heet asymmetrische balans.'},
+ {id:'vaas',x:728,y:272,ok:1,n:'Terracotta vaas',zie:'Dezelfde kleur zit ook in de kussens en in het schilderij.',les:'EP6',
+  w:'Een accentkleur die een paar keer terugkomt, verspreid over de kamer, maakt ritme. Het oog verbindt de plekken met elkaar.'}
+]};
+
+/* Kleur: lage kamer, wens is rustig en hoger */
+{const WW='#F3ECDD';
+const lamp=(x,f)=>L(x,77,x,186,'#3A3631',3)+P(`M${x-20} 186H${x+20}L${x+36} 226H${x-36}Z`,'#4A4038')+E(x,226,36,6,f);
+KAMERS.K={t:'De lage kamer',i:'Het plafond is maar 2,35 m hoog. De bewoner wil een rustige kamer die zo hoog mogelijk oogt.',
+lagen:[
+ {id:'wand',f:R(0,0,400,456,'#1F6FB2')+R(400,0,400,456,'#EE7A22'),g:R(0,0,800,456,WW)},
+ {id:'plafond',f:P('M0 0H800V74H0Z','#27313F')+R(0,70,800,7,'#1B222C'),g:P('M0 0H800V74H0Z','#FFFEFA')+R(0,70,800,7,'#E6E0D2')},
+ vloer(456),
+ {id:'hout',g:plint(456)+R(626,140,142,316,'#FBF8F2',2)+R(642,156,110,300,'#F1ECE0',2,'stroke="#D8D0BF" stroke-width="2"')+R(656,172,82,110,'none',2,'stroke="#D8D0BF" stroke-width="3"')+R(656,300,82,130,'none',2,'stroke="#D8D0BF" stroke-width="3"')+C(746,304,5,'#8A7A5C')},
+ {id:'gordijn',g:raam(66,140,110,200)+L(20,108,222,108,'#6B5138',5)+gordijn(24,110,46,346,'#B8CBD6','#8FA8B7')+gordijn(172,110,46,346,'#B8CBD6','#8FA8B7')},
+ {id:'staal',f:R(560,226,24,24,'#D9C7A8',0,'stroke="#fff" stroke-width="2"'),g:R(520,166,92,128,'#fff')+R(526,172,80,116,'#D9C7A8')},
+ '<defs><radialGradient id="wm"><stop offset="0" stop-color="#FFC46B" stop-opacity=".95"/><stop offset="1" stop-color="#FFC46B" stop-opacity="0"/></radialGradient><radialGradient id="kl"><stop offset="0" stop-color="#E4F2FF"/><stop offset="1" stop-color="#CFE8FF" stop-opacity="0"/></radialGradient></defs>',
+ {id:'lampen',f:C(290,232,112,'url(#wm)')+C(446,232,112,'url(#kl)')+lamp(290,'#FFE2AE')+lamp(446,'#F4FAFF'),g:C(290,232,112,'url(#wm)','opacity=".75"')+C(446,232,112,'url(#wm)','opacity=".75"')+lamp(290,'#FFE2AE')+lamp(446,'#FFE2AE')},
+ {id:'kleed',g:P('M150 526H626L686 626H88Z','#DDD0B8')+P('M170 536H606L652 614H122Z','none','stroke="#CBBB9E" stroke-width="4"')},
+ bank(228,520,344,'#4F7189','#3C5A70'),
+ {id:'kussen',g:kussen(330,440,25,'#D9763A')}
+],
+d:[
+ {id:'plafond',x:120,y:42,n:'Plafond',zie:'Het plafond is donker blauwgrijs geverfd.',les:'K9',
+  w:'Een licht plafond laat een kamer hoger lijken dan een donker plafond. Het effect is gemeten en bescheiden: enkele centimeters. Voor deze wens is donker dus de verkeerde kant op.',na:'Het plafond is nu bijna wit, met een hoge lichtreflectiewaarde.'},
+ {id:'wand',x:400,y:330,n:'Achterwand',zie:'De ene helft is felblauw, de andere helft feloranje. De vlakken zijn even groot.',les:'K4',
+  w:'Twee grote vlakken in felle tegenkleuren worden zelden harmonieus gevonden. Gebruik een tegenkleur als klein accent. Lichte wanden laten de kamer bovendien hoger lijken (les K9).',na:'De hele wand is nu gebroken wit met een warme ondertoon.'},
+ {id:'staal',x:572,y:190,n:'Verfstaal op de wand',zie:'De bewoner kiest een kleur met een staaltje van 5 bij 5 cm, midden op de gekleurde wand.',les:'K6',
+  w:'De kleur eromheen verandert hoe je zo’n klein staaltje ziet. Een verffabrikant adviseert een vel op A2-formaat in twee lagen, met rondom ongeveer 2 cm onbeschilderd.',na:'Er hangt nu een groot staal met een witte rand.'},
+ {id:'lampen',x:446,y:138,n:'Hanglampen',zie:'In de linker lamp zit 2700 K, warm wit. In de rechter lamp zit 5000 K, koel wit.',les:'K8',
+  w:'Lampen met verschillende kleurtemperaturen in één ruimte geven vlekken van warm en koel licht. Kies per ruimte één kleurtemperatuur.',na:'Beide lampen zijn nu 2700 K.'},
+ {id:'kussen',x:330,y:440,ok:1,n:'Oranje kussen',zie:'Eén klein oranje kussen op een grote blauwe bank.',les:'K6',
+  w:'Oranje en blauw zijn tegenkleuren. Klein in een groot vlak van de tegenkleur valt een accent op, zonder dat de twee kleuren om aandacht vechten.'},
+ {id:'gordijn',x:196,y:250,ok:1,n:'Gordijnen',zie:'De gordijnen zijn lichtblauw. De bank is donkerder blauw.',les:'K4',
+  w:'Mensen vinden verwante kleurtonen met verschil in helderheid het meest harmonieus. Dat vonden Schloss en Palmer in 2011.'},
+ {id:'hout',x:698,y:230,ok:1,n:'Deur, kozijn en plinten',zie:'Al het houtwerk heeft hetzelfde wit, met een iets gele ondertoon. De vloer is eiken.',les:'K7',
+  w:'Eén wit voor al het houtwerk geeft samenhang. Een warme ondertoon past bij de gelige kleur van eiken.'},
+ {id:'kleed',x:214,y:584,ok:1,n:'Vloerkleed',zie:'Een groot kleed in een gedempte zandkleur.',les:'K5',
+  w:'Grote vlakken houd je rustig en felle kleuren klein. Dat heet kwantiteitscontrast. Gedempte kleuren botsen bovendien minder met andere kleuren (les K2).'}
+]};}
+
+/* Licht: avond in de woonkeuken */
+{const DF='<defs><radialGradient id="gl"><stop offset="0" stop-color="#FFE3AE" stop-opacity=".95"/><stop offset=".45" stop-color="#FFD48C" stop-opacity=".4"/><stop offset="1" stop-color="#FFD48C" stop-opacity="0"/></radialGradient><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3AE" stop-opacity=".75"/><stop offset="1" stop-color="#FFE3AE" stop-opacity=".05"/></linearGradient></defs>';
+const kap=(x,y)=>L(x,34,x,y-44,'#1E1B18',3)+P(`M${x-22} ${y-44}H${x+22}L${x+52} ${y}H${x-52}Z`,'#C86D51')+E(x,y,52,7,'#FFF1CF');
+const schak=(n)=>rij(n,i=>R(666+i*30-(n-1)*15,300,24,36,'#F4EEE2',4)+R(672+i*30-(n-1)*15,307,12,11,'#CFC4B0',2));
+KAMERS.LI={t:'De woonkeuken in de avond',i:'Het is donker buiten. Er wordt gekookt, gegeten en gelezen. Klopt de verlichting?',
+lagen:[
+ DF+R(0,0,800,470,'#B5A48B')+R(0,0,800,34,'#D8CBB4')+vloer(470,'#8A6A49','#6D5136')+R(0,456,800,14,'#CDBFA8'),
+ {id:'wandlicht',g:R(0,34,800,300,'url(#kg)',0,'opacity=".4"')},
+ R(20,330,300,14,'#4A4038',2)+R(26,344,288,118,'#6F8073')+rij(3,i=>R(32+i*95,352,90,102,'#7D8F81',3)+R(62+i*95,360,30,5,'#3A3631',2))+R(26,462,288,10,'#2E2925')+R(20,120,300,100,'#7D8F81',3)+rij(3,i=>L(20+i*100,120,20+i*100,220,'#5F7063',2.5))+R(20,220,300,110,'#A8977E')+rij(6,i=>L(20+i*50,220,20+i*50,330,'#968569',1.5))+L(20,275,320,275,'#968569',1.5),
+ {id:'aanrecht',f:P('M20 220H320V330H20Z','#1E1712','opacity=".52"')+P('M20 330H320V344H20Z','#1E1712','opacity=".4"')+E(170,44,46,9,'#FFF1CF')+C(170,46,90,'url(#gl)','opacity=".6"'),
+  g:R(30,220,280,7,'#FFF6DD',2)+P('M20 227H320V336H20Z','url(#kg)')+R(20,330,300,8,'#FFE9BF',2,'opacity=".8"')+E(170,44,46,9,'#FFF1CF')},
+ P('M196 330V314H252V330ZM252 318H276','#3A3631','stroke="#3A3631" stroke-width="6"')+R(52,316,70,14,'#C99B63',3)+C(80,310,8,'#A4472B')+C(98,311,7,'#A4472B'),
+ {id:'kunst',g:G(P('M486 40L436 104H590L540 40Z','url(#kg)','opacity=".9"')+R(440,102,146,100,'#FFFDF8',2,'stroke="#2E2925" stroke-width="5"')+P('M450 192Q490 130 526 160T576 140V192Z','#8FA394')+C(546,130,13,'#C86D51')+E(513,38,20,6,'#FFF1CF'),'transform="translate(14 0)"')},
+ {id:'wandlamp',f:C(640,176,96,'url(#gl)')+R(632,196,16,34,'#2E2925',3)+C(640,176,20,'#FFFBEF')+rij(8,i=>L(640,146,640,134,'#FFF1CF',4,`transform="rotate(${i*45} 640 176)"`)),
+  g:C(640,178,100,'url(#gl)','opacity=".6"')+R(632,170,16,34,'#2E2925',3)+P('M614 154H666L674 204H606Z','#EBDDBE')},
+ {id:'schak',f:schak(1),g:schak(4)},
+ {id:'hang',f:P('M352 142L286 420H510L448 142Z','url(#kg)','opacity=".25"')+kap(400,140),g:P('M352 254L296 424H504L448 254Z','url(#kg)')+kap(400,252)},
+ {id:'tafel',g:G(schaduw(430,600,130,10)+P('M330 440H348L340 596H328ZM530 440H512L520 596H532Z','#5B4228')+R(306,424,248,18,'#A97F53',4)+E(400,424,26,5,'#F4EEE2')+E(474,424,26,5,'#F4EEE2'),'transform="translate(-30 0)"')},
+ schaduw(690,606,96,10),
+ {id:'lees',g:C(764,250,110,'url(#gl)')+P('M744 262L640 430H790L782 262Z','url(#kg)','opacity=".6"')+L(774,268,774,600,'#2E2925',5)+R(750,598,46,8,'#2E2925',3)+P('M744 226H784L798 270H732Z','#EBDDBE')},
+ R(616,440,132,120,'#5C6F62',22)+R(600,496,32,96,'#6F8475',13)+R(732,496,32,96,'#6F8475',13)+R(622,530,120,46,'#7D9384',10)+R(610,588,10,16,'#2E2925')+R(744,588,10,16,'#2E2925')+P('M656 520L684 512L712 520V538L684 530L656 538Z','#FFFDF8')
+],
+d:[
+ {id:'aanrecht',x:226,y:276,n:'Licht op het aanrecht',zie:'Boven het aanrecht hangt geen lamp. Het licht komt van één plafondlamp midden in de keuken, achter de rug van de kok.',les:'LI6',
+  w:'Wie hier snijdt, staat in de eigen schaduw. Op het aanrecht is ongeveer 500 lux nodig (les LI4). Licht onder de bovenkastjes valt op het werkvlak, zonder schaduw van de kok.',na:'Onder de bovenkastjes zit nu een lichtlijn.'},
+ {id:'hang',x:400,y:80,n:'Lamp boven de eettafel',zie:'De onderkant van de lamp hangt 125 cm boven het tafelblad.',les:'LI5',
+  w:'De lamp hangt te hoog. De bronnen noemen 60 cm en 76 tot 91 cm boven het blad. Dichterbij komt er veel meer licht op tafel, want op de halve afstand is het vier keer zoveel (les LI1). De kap houdt de lamp uit het zicht.',na:'De lamp hangt nu ongeveer 75 cm boven het blad.'},
+ {id:'wandlamp',x:640,y:262,n:'Wandlamp',zie:'Een kale felle lamp zonder kap, recht in het zicht vanaf de tafel.',les:'LI5',
+  w:'Een kale lamp in je gezichtsveld geeft directe verblinding. Scherm de lamp af, zodat je hem vanuit de normale kijkrichting niet ziet.',na:'Om de lamp zit nu een kap. Het licht valt op de wand.'},
+ {id:'schak',x:666,y:374,n:'Lichtschakelaar',zie:'Alle lampen in de woonkeuken zitten op één schakelaar.',les:'LI3',
+  w:'Met één schakelaar is alles aan of alles uit. Geef elke laag een eigen schakelaar of dimmer: algemeen licht, taaklicht, accentlicht en sfeerlicht.',na:'Elke lichtlaag heeft nu een eigen schakelaar.'},
+ {id:'kunst',x:528,y:240,ok:1,n:'Licht op het schilderij',zie:'Een spot in het plafond, 1,2 m van de wand, schijnt van boven op het schilderij.',les:'LI6',
+  w:'Licht een schilderij van boven aan, met de lamp ongeveer 1 tot 1,5 m van de wand. Zo staat het in de bron licht.de.'},
+ {id:'tafel',x:400,y:474,ok:1,n:'Tafelblad',zie:'Het blad is van hout met een matte afwerking.',les:'LI5',
+  w:'Een glanzend blad werkt als een spiegel, waarin je de lamp ziet. Een mat oppervlak verstrooit het licht en voorkomt die verblinding.'},
+ {id:'lees',x:764,y:400,ok:1,n:'Leeslamp',zie:'De staande lamp staat schuin achter de fauteuil en heeft een kap.',les:'LI5',
+  w:'Leeslicht hoort van opzij of van achter te komen, niet van voren. Dan valt het op het boek en kijk je niet in de lamp.'},
+ {id:'wandlicht',x:744,y:110,ok:1,n:'Plafond en wanden',zie:'Het plafond en de wanden zijn licht van kleur.',les:'LI5',
+  w:'Lichte vlakken kaatsen licht terug de kamer in. Ze verzachten ook het verschil tussen een heldere lamp en zijn omgeving.'}
+]};}
+
+/* Materialen: keuken links, badkamer rechts, in aanzicht */
+{const rnd=i=>(Math.sin(i*12.9898)*43758.5453%1+1)%1;
+const ader=P('M34 312C80 306 90 322 130 314S190 308 230 318S290 308 330 314M60 326C100 318 140 330 170 322S250 330 300 322','none','stroke="#A9A9A8" stroke-width="2.5"');
+const korrel=rij(110,i=>C(32+rnd(i+1)*308,308+rnd(i+300)*20,1.8+(i%3)*.6,['#2E2C2A','#A79C8E','#E8E2D8'][i%3]));
+KAMERS.MA={t:'De keuken en de badkamer',i:'Links wordt elke dag gekookt, rechts elke dag gedoucht. Past elk materiaal bij zijn plek?',
+lagen:[
+ R(0,0,430,456,'#DDE3DA')+R(430,0,370,456,'#EEF0EC'),
+ {id:'verf',g:R(0,60,430,396,'#DDE3DA')+P('M20 220L120 90H150L50 220ZM330 220L400 120H416L346 220Z','#fff','opacity=".35"')},
+ {id:'plafond',g:R(0,0,800,60,'#F7F4EC')+L(0,60,800,60,'#D9D2C2',3)},
+ {id:'dak',f:P('M120 6H300L316 54H104Z','#8A7A66')+P('M130 11H290L303 49H117Z','#BFD9E2')+P('M170 11L156 49M190 11L176 49','none','stroke="#fff" stroke-width="5" opacity=".7"'),
+  g:P('M120 6H300L316 54H104Z','#8A7A66')+P('M130 11H290L303 49H117Z','#A9CAD6')+P('M127 20H293M122 34H298','none','stroke="#5E8593" stroke-width="3"')},
+ vloer(456,'#C9BFAE','#A89C88')+R(430,456,370,184,'#C9BFAE'),
+ {id:'vloer',f:R(430,456,370,184,'#8E9B74')+rij(110,i=>E(0,0,5+rnd(i+90)*8,2.6,i%2?'#A3AF88':'#7B8863',`transform="translate(${(442+rnd(i+1)*350).toFixed(1)} ${(462+rnd(i+500)*172).toFixed(1)}) rotate(${(rnd(i+50)*50-25).toFixed(0)})"`)),
+  g:R(430,456,370,184,'#B9BCB8')+[484,522,574].map(y=>L(430,y,800,y,'#8F938F',3)).join('')+rij(6,i=>L(462+i*62,456,430+i*78,640,'#8F938F',3))},
+ raam(296,120,96,130),
+ {id:'gordijn',f:G(gordijn(262,104,36,206,'#D7B27C','#B58E58')+P('M262 104H298L299 200Q280 230 261 190Z','#F3E3C2','opacity=".75"'))+G(gordijn(392,104,32,206,'#D7B27C','#B58E58')+P('M392 104H424V190Q408 226 392 196Z','#F3E3C2','opacity=".75"')),
+  g:gordijn(262,104,36,206,'#C48A55','#9C6637')+gordijn(392,104,32,206,'#C48A55','#9C6637')},
+ L(254,102,428,102,'#6B5138',5),C(402,86,0,'none')+G(C(0,0,15,'#F0B94A')+rij(8,i=>L(0,-20,0,-27,'#F0B94A',4,`transform="rotate(${i*45})"`)),'transform="translate(368 150)"'),
+ R(34,332,304,120,'#7D8F81')+rij(3,i=>R(40+i*100,340,94,104,'#8C9E90',3)+R(72+i*100,348,30,5,'#3A3631',2))+R(38,452,296,10,'#3A3631'),
+ {id:'blad',f:R(26,304,320,28,'#F4F3F0',3,'stroke="#C9C8C4" stroke-width="1.5"')+ader+E(150,308,30,4,'#CFCFCB'),g:R(26,304,320,28,'#6B655E',3)+korrel},
+ P('M60 304V268H116V304Z','#3A3631')+R(52,264,72,8,'#3A3631',3)+R(196,296,66,8,'#C99B63',2)+C(214,288,10,'#F2D04A')+P('M232 296A12 12 0 0 1 256 296Z','#F2D04A'),
+ schaduw(384,610,40,7)+L(362,520,356,608,'#75563A',6)+L(406,520,412,608,'#75563A',6)+R(352,510,64,10,'#8A6744',4)+R(354,424,10,90,'#75563A',4)+R(404,424,10,90,'#75563A',4)+R(354,430,60,12,'#8A6744',4),
+ {id:'kussen',g:kussen(384,484,25,'#C86D51')},
+ R(424,60,14,396,'#FBF8F2')+R(424,456,14,184,'#B5A78F'),
+ R(440,60,360,396,'#E7EBE6')+rij(7,i=>L(440,110+i*50,800,110+i*50,'#CDD4CC',2))+rij(7,i=>L(490+i*50,60,490+i*50,456,'#CDD4CC',2)),
+ R(468,330,130,50,'#FFFDF8',8,'stroke="#C9C8C4" stroke-width="2"')+R(480,380,106,72,'#A97F53',3)+L(533,380,533,452,'#8A6744',2.5)+P('M533 330V304H550','none','stroke="#8A8A86" stroke-width="7"')+R(484,160,98,130,'#CFDDE0',8,'stroke="#A97F53" stroke-width="6"'),
+ P('M770 130V112H716','none','stroke="#8A8A86" stroke-width="7"')+P('M694 112H738L746 124H686Z','#8A8A86')+rij(5,i=>L(696+i*10,132,692+i*12,176,'#9FC3D2',3,'stroke-dasharray="8 8"')),
+ {id:'wand',g:R(640,100,12,360,'#8FB6C2',2)+R(652,100,140,360,'#BFDCE4',0,'opacity=".42"')+P('M672 440L760 130M700 440L776 172','none','stroke="#fff" stroke-width="7" opacity=".65"')+R(634,240,8,60,'#6E6A64',3)}
+],
+d:[
+ {id:'blad',x:150,y:318,n:'Aanrechtblad',zie:'Gepolijst marmer. Er wordt elke dag met citroen en azijn gekookt.',les:'MA4',
+  w:'Marmer bevat kalk en kalk reageert met zuur. Citroensap laat een doffe vlek achter, die op een gepolijst oppervlak extra opvalt. Impregneren helpt daar niet tegen.',na:'Het blad is nu van graniet. Dat kan tegen zuur.'},
+ {id:'gordijn',x:280,y:200,n:'Gordijnen',zie:'Gordijnen van viscose voor een raam op het zuiden.',les:'MA6',
+  w:'Viscose wordt door zonlicht aangetast en is van zichzelf al zwak. Kies voor een zonnige plek een andere vezel met een hoge lichtechtheid.',na:'De nieuwe stof is van polyester met lichtechtheid 7.'},
+ {id:'vloer',x:560,y:560,n:'Badkamervloer',zie:'Op de vloer van de badkamer ligt linoleum.',les:'MA3',
+  w:'Linoleum wordt afgeraden in badkamers, omdat het slechter tegen water kan. Tegels of pvc passen beter. Bij tegels is porselein met een antislipafwerking geschikt voor een natte vloer (les MA5).',na:'Er liggen nu porseleinen tegels met antislip.'},
+ {id:'dak',x:210,y:34,n:'Dakraam',zie:'Boven het aanrecht zit een dakraam met één plaat gehard glas.',les:'MA5',
+  w:'Gehard glas valt bij breuk in kleine korrels naar beneden. Gelaagd glas blijft aan de folie hangen. Daarom kies je boven je hoofd gelaagd glas.',na:'Het dakraam heeft nu gelaagd glas.'},
+ {id:'wand',x:716,y:290,ok:1,n:'Douchewand',zie:'De wand is van gehard glas. De gaten zijn in de fabriek geboord.',les:'MA5',
+  w:'Gehard glas is ongeveer vier keer sterker dan gewoon glas en breekt in kleine korrels. Na het harden kun je er niet meer in boren, dus dat moet vooraf.'},
+ {id:'verf',x:80,y:180,ok:1,n:'Keukenwand',zie:'De wand is geverfd in halfglans.',les:'MA7',
+  w:'Halfglans is makkelijk schoon te maken. Daarom past het in keukens, in badkamers en op kozijnen.'},
+ {id:'plafond',x:620,y:34,ok:1,n:'Plafond',zie:'Het plafond is oud en iets oneffen. Het is mat geverfd.',les:'MA7',
+  w:'Hoe matter de verf, hoe beter hij oneffenheden verbergt. Een plafond raak je niet aan, dus dat mat gevoeliger is voor vlekken, is daar geen probleem.'},
+ {id:'kussen',x:384,y:484,ok:1,n:'Kussen op de stoel',zie:'Een sierkussen met een Martindale-score van 12.000 toeren.',les:'MA6',
+  w:'Voor een sierkussen of een zelden gebruikte stoel volstaan 10.000 tot 15.000 toeren. Een bank die je elke dag gebruikt, vraagt 15.000 tot 30.000.'}
+]};}
+
+/* Mens en ruimte: keuken in aanzicht, 1 cm = 1,75 eenheid, vloer op y=500 */
+{const Y=500,h=c=>Y-c*1.75;
+const blad=c=>R(26,h(c),236,10,'#4A4038',2)+R(32,h(c)+10,224,c*1.75-20,'#7D8F81')+rij(2,i=>R(38+i*110,h(c)+18,104,c*1.75-38,'#8C9E90',3)+R(74+i*110,h(c)+26,32,5,'#3A3631',2))+R(36,Y-10,216,10,'#3A3631');
+const arm=c=>P(`M140 ${h(148)}L128 ${h(114)}L92 ${h(c)-6}`,'none','stroke="#B9775C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"');
+const borden=(y)=>rij(4,i=>E(204,y-4-i*6,30,4,i%2?'#E3DACA':'#FFFDF8','stroke="#8A7A66" stroke-width="1.2"'));
+const stoel=z=>R(410,h(z),76,9,'#8A6744',3)+P(`M416 ${h(z)}L408 ${h(z+42)}H416L426 ${h(z)}Z`,'#75563A')+L(418,h(z)+8,414,Y,'#75563A',6)+L(478,h(z)+8,482,Y,'#75563A',6)+R(406,h(z+42),12,26,'#8A6744',4);
+const deur=(b)=>{const w=b*1.4;return R(700-w/2-10,h(212),w+20,212*1.75,'#FBF8F2',2)+R(700-w/2,h(206),w,206*1.75,'#8B7B67',1)+P(`M${700-w/2} ${h(206)}L${700-w/2+30} ${h(196)}V${Y+14}L${700-w/2} ${Y}Z`,'#EDE4D3','stroke="#CFC2AC" stroke-width="2"')};
+KAMERS.MR={t:'De keuken voor iedereen',i:'De kok is 1,80 m, met een ellebooghoogte van 114 cm. De huisgenoot is 1,60 m. Er komt vaak iemand op bezoek in een rolstoel.',
+lagen:[
+ R(0,0,800,Y,'#EDE6DA')+R(0,0,800,46,'#FAF7F1')+R(0,Y,800,140,'#CFC3B0')+rij(3,i=>L(0,Y+[28,66,112][i],800,Y+[28,66,112][i],'#B5A78F',1.6))+rij(9,i=>L(i*110-20,Y,i*140-160,640,'#B5A78F',1.6))+plint(Y),
+ [172,200,228].map(c=>R(30,h(c),234,8,'#A98258',2)).join(''),
+ rij(3,i=>C(56+i*28,h(172)-13,12,['#C86D51','#5C6F62','#D9A441'][i]))+R(150,h(200)-30,30,30,'#C9BBA5',4),
+ {id:'borden',f:borden(h(228)),g:borden(h(172))+R(180,h(228)-34,50,34,'#C9BBA5',4)},
+ {id:'blad',f:blad(90)+R(66,h(90)-6,60,6,'#C99B63',2),g:blad(101)+R(66,h(101)-6,60,6,'#C99B63',2)},
+ {id:'oven',g:R(278,h(212),104,212*1.75,'#7D8F81',3)+R(286,h(208),88,58*1.75,'#8C9E90',3)+R(286,h(148),88,60*1.75,'#2E2B28',4)+R(296,h(134),68,40*1.75,'#4C4742',3)+rij(3,i=>C(306+i*24,h(141),4.5,'#D9CDB8'))+R(296,h(132)-2,68,4,'#D9CDB8',2)+R(286,h(84),88,78*1.75,'#8C9E90',3)+R(286,Y-9,88,9,'#3A3631')},
+ G(schaduw(158,Y+4,40,6)+P(`M140 ${h(92)}L138 ${Y}H156L160 ${h(70)}L166 ${Y}H184L178 ${h(92)}Z`,'#4F5E6B')+P(`M134 ${h(150)}Q158 ${h(158)} 180 ${h(150)}L182 ${h(88)}H136Z`,'#E1D3BA')+R(151,h(160),16,18,'#B9775C')+E(159,h(168),20,24,'#B9775C')+P(`M138 ${h(168)}Q138 ${h(184)} 160 ${h(182)}Q184 ${h(180)} 181 ${h(160)}Q174 ${h(172)} 158 ${h(172)}Q144 ${h(172)} 138 ${h(168)}Z`,'#4A3426')+arm(101)),
+ {id:'schak',g:R(604,h(94),22,34,'#FFFDF8',4,'stroke="#A99C86" stroke-width="2"')+R(610,h(90),10,12,'#CFC4B0',2)},
+ {id:'deur',f:deur(75),g:deur(88)},
+ {id:'klink',g:P(`M664 ${h(100)}h34`,'none','stroke="#3A3631" stroke-width="8" stroke-linecap="round"')+C(664,h(100),7,'#3A3631')},
+ schaduw(494,Y+4,88,8)+R(470,h(75),112,11,'#A97F53',3)+L(486,h(75)+10,482,Y,'#75563A',8)+L(568,h(75)+10,572,Y,'#75563A',8),
+ {id:'stoel',f:stoel(56),g:stoel(47)},
+ {id:'draai',g:E(420,580,176,42,'#5C6F62','opacity=".16"')+E(420,580,176,42,'none','stroke="#5C6F62" stroke-width="4" stroke-dasharray="12 9"')+M(244,580,596,580,'150 cm','#3E4C42')}
+],
+d:[
+ {id:'blad',x:62,y:400,n:'Hoogte van het aanrecht',zie:'Het werkblad is 90 cm hoog. De elleboog van de kok zit op 114 cm.',les:'MR2',
+  w:'Negentig centimeter is de standaard, maar een betere maat is ellebooghoogte min 10 tot 15 cm. Voor deze kok is dat 99 tot 104 cm.',na:'Het werkblad is nu 101 cm hoog.'},
+ {id:'borden',x:272,y:84,n:'Dagelijkse borden',zie:'De borden voor elke dag staan op de bovenste plank, op 228 cm hoogte.',les:'MR1',
+  w:'Bij reiken ontwerp je voor de kleinste gebruiker. Wat je dagelijks nodig hebt, hoort op de eerste plank of in een la onder het werkblad.',na:'De borden staan nu op de onderste plank.'},
+ {id:'stoel',x:440,y:374,n:'Stoel aan de eettafel',zie:'De zitting is 56 cm hoog. Het tafelblad is 75 cm hoog.',les:'MR2',
+  w:'Tussen zitting en blad hoort 24 tot 30 cm ruimte. Hier is dat 19 cm, dus je benen zitten klem. Een eetkamerstoel is meestal 45 tot 48 cm hoog.',na:'De zitting is nu 47 cm hoog. Er blijft 28 cm over.'},
+ {id:'deur',x:710,y:170,n:'Breedte van de deur',zie:'De vrije doorgang is 75 cm.',les:'MR4',
+  w:'Voor een rolstoel is een vrije doorgang van 85 cm nodig. Daar hoort een deurblad van ongeveer 93 cm bij, want een open deur steekt zelf in de opening.',na:'De vrije doorgang is nu ruim 85 cm.'},
+ {id:'oven',x:330,y:290,ok:1,n:'Oven in de hoge kast',zie:'De bovenkant van de oven zit ongeveer op schouderhoogte van de kok.',les:'MR2',
+  w:'Dat adviseert keukenfabrikant Neff voor een oven in een hoge kast. Je hoeft dan niet te bukken.'},
+ {id:'schak',x:590,y:330,ok:1,n:'Lichtschakelaar',zie:'De schakelaar zit op 85 tot 90 cm hoogte en ruim 50 cm uit de hoek.',les:'MR4',
+  w:'Vanuit een rolstoel reik je minder hoog en minder diep. Een hoogte van 80 tot 90 cm, minstens 50 cm uit de hoek, is voor iedereen bereikbaar.'},
+ {id:'klink',x:706,y:326,ok:1,n:'Deurkruk',zie:'De deur heeft een hendel in plaats van een ronde knop.',les:'MR4',
+  w:'Een hendel vraagt minder kracht dan een draaiknop. Dat past bij het zesde principe van universeel ontwerp: weinig fysieke inspanning.'},
+ {id:'draai',x:540,y:606,ok:1,n:'Vrije vloer',zie:'Midden in de keuken is een cirkel van 150 cm vrij.',les:'MR4',
+  w:'Een rolstoel heeft een draairuimte met een doorsnede van 150 cm nodig.'}
+]};}
+
+/* Ontwerpproces en tekeningen: een plattegrond met tekenfouten */
+{const I='#2C2A27',wand=(x,y,w,h)=>R(x,y,w,h,I);
+const trede=rij(8,i=>L(560+i*24,424,560+i*24,512,I,2));
+KAMERS.OT={t:'De plattegrond',i:'Deze keer beoordeel je geen kamer maar de tekening ervan. Klopt hij met de tekenafspraken?',
+lagen:[
+ R(0,0,800,640,'#FBF9F4')+rij(19,i=>L(i*44+4,0,i*44+4,640,'#E4E9E6',1))+rij(15,i=>L(0,i*44+12,800,i*44+12,'#E4E9E6',1)),
+ wand(90,90,130,18)+wand(400,90,360,18)+wand(90,90,18,440)+wand(742,90,18,440)+wand(90,512,130,18)+wand(320,512,440,18),
+ R(108,108,60,230,'#F1ECE1',0,`stroke="${I}" stroke-width="2.5"`)+R(120,130,36,48,'none',5,`stroke="${I}" stroke-width="2"`)+[[127,250],[149,250],[127,276],[149,276]].map(([x,y])=>C(x,y,8,'none',`stroke="${I}" stroke-width="2"`)).join('')+
+ R(250,240,80,120,'none',4,`stroke="${I}" stroke-width="2.5"`)+[[228,262],[228,310],[336,262],[336,310]].map(([x,y])=>R(x,y,16,30,'none',5,`stroke="${I}" stroke-width="2"`)).join(''),
+ {id:'raam',g:R(220,90,180,18,'#FBF9F4')+[92,99,106].map(y=>L(220,y,400,y,I,2)).join('')+L(220,90,220,108,I,3)+L(400,90,400,108,I,3)},
+ {id:'boven',f:R(108,108,40,230,'none',0,`stroke="${I}" stroke-width="5"`),g:R(108,108,40,230,'none',0,`stroke="${I}" stroke-width="3" stroke-dasharray="11 8"`)},
+ {id:'nieuw',g:R(468,108,15,132,'#FBF9F4',0,`stroke="${I}" stroke-width="2.5"`)+R(468,350,15,74,'#FBF9F4',0,`stroke="${I}" stroke-width="2.5"`)},
+ {id:'schuif',g:R(465,240,21,110,'#FBF9F4')+R(470,240,6,60,'none',0,`stroke="${I}" stroke-width="2"`)+R(476,290,6,60,'none',0,`stroke="${I}" stroke-width="2"`)},
+ R(528,170,200,96,'none',12,`stroke="${I}" stroke-width="2.5"`)+R(542,182,172,40,'none',8,`stroke="${I}" stroke-width="2"`),
+ L(560,424,742,424,I,2.5)+trede,
+ {id:'trap',f:P('M728 468H574M590 456L572 468L590 480','none',`stroke="${I}" stroke-width="4"`)+T(578,412,'1',24)+T(726,412,'8',24),
+  g:P('M572 468H726M710 456L728 468L710 480','none',`stroke="${I}" stroke-width="4"`)+T(578,412,'1',24)+T(726,412,'8',24)},
+ L(222,512,222,412,I,4)+P('M222 412A100 100 0 0 1 320 512','none',`stroke="${I}" stroke-width="2" stroke-dasharray="2 0"`),
+ {id:'kast',f:R(272,436,104,54,'#F1ECE1',0,`stroke="${I}" stroke-width="2.5"`)+L(272,436,376,490,I,1.5)+L(376,436,272,490,I,1.5),
+  g:R(356,456,100,54,'#F1ECE1',0,`stroke="${I}" stroke-width="2.5"`)+L(356,456,456,510,I,1.5)+L(456,456,356,510,I,1.5)},
+ P('M90 50H760M90 38V74M760 38V74M82 58L98 42M752 58L768 42','none',`stroke="${I}" stroke-width="2"`),
+ P('M44 90V530M32 90H76M32 530H76M36 98L52 82M36 538L52 522','none',`stroke="${I}" stroke-width="2"`),
+ {id:'maat',f:R(370,30,112,38,'#FBF9F4')+T(425,59,'6,1 m',28),g:R(370,30,112,38,'#FBF9F4')+T(425,59,'6100',28)},
+ G(R(-46,-20,92,38,'#FBF9F4')+T(0,9,'4000',28),'transform="translate(44 310) rotate(-90)"'),
+ {id:'schaal',g:T(90,618,'0',24)+T(200,618,'1',24)+T(310,618,'2',24)+T(420,618,'3 m',24)+R(90,572,110,14,I)+R(200,572,110,14,'#FBF9F4',0,`stroke="${I}" stroke-width="2"`)+R(310,572,110,14,I)},
+ T(752,612,'Begane grond 1:50',26,I,'text-anchor="end"')
+],
+d:[
+ {id:'maat',x:560,y:50,n:'Maat boven de tekening',zie:'De breedte staat er als 6,1 m. De diepte links staat er als 4000.',les:'OT4',
+  w:'Metrische bouwtekeningen gebruiken bijna altijd één eenheid: millimeters, zonder eenheid erbij. Twee eenheden op één tekening geven verwarring.',na:'De breedte staat er nu als 6100.'},
+ {id:'raam',x:290,y:128,ok:1,n:'Raam',zie:'In de wand staan drie dunne evenwijdige lijnen.',les:'OT5',
+  w:'Zo wordt een raam meestal getekend. Hoe hoog het raam is, zie je niet op een plattegrond. Daarvoor kijk je naar het aanzicht.'},
+ {id:'boven',x:180,y:222,n:'Bovenkastjes',zie:'Boven het aanrecht hangen kastjes. Ze zijn met een dikke doorgetrokken lijn getekend.',les:'OT3',
+  w:'Een plattegrond is een snede op ongeveer 1,2 m hoogte. Wat daarboven hangt, wordt gestippeld. Een dikke doorgetrokken lijn hoort bij wat doorgesneden wordt, zoals wanden.',na:'De bovenkastjes zijn nu gestippeld.'},
+ {id:'nieuw',x:504,y:150,ok:1,n:'Tussenwand',zie:'Deze wand komt er bij de verbouwing bij. Hij is met twee lijnen getekend, zonder vulling. De andere wanden zijn zwart.',les:'OT5',
+  w:'Bestaande wanden zijn vaak zwart gevuld en nieuwe wanden vaak twee lijnen zonder vulling. Bureaus verschillen hierin, dus de legenda beslist.'},
+ {id:'schuif',x:504,y:296,ok:1,n:'Deur in de tussenwand',zie:'Twee evenwijdige lijnen die elkaar in het midden raken. Er is geen boog getekend.',les:'OT5',
+  w:'Dit is een schuifdeur. Die draait niet, dus er hoort geen boog bij.'},
+ {id:'kast',x:330,y:436,n:'Kast bij de voordeur',zie:'De boog laat zien hoe de voordeur opendraait. De kast staat voor een deel binnen die boog.',les:'OT5',
+  w:'De boog toont welke vloerruimte de deur nodig heeft. Binnen de boog kan niets staan, anders gaat de deur niet helemaal open.',na:'De kast staat nu naast de boog.'},
+ {id:'trap',x:650,y:468,n:'Pijl op de trap',zie:'Trede 1 is de onderste trede. De pijl begint bij trede 8 en wijst naar trede 1.',les:'OT5',
+  w:'De pijl op een trap begint onderaan en wijst in de richting waarin je omhoog loopt. Hier staat hij dus verkeerd om.',na:'De pijl wijst nu omhoog, van trede 1 naar 8.'},
+ {id:'schaal',x:255,y:562,ok:1,n:'Streepschaal',zie:'Onder de tekening staat een balkje met 0, 1, 2 en 3 meter.',les:'OT4',
+  w:'Een streepschaal krimpt mee als je de tekening kleiner afdrukt. Je kunt er dus altijd mee blijven meten. Bij alleen 1:50 kan dat niet.'}
+]};}
+
+/* Ruimtelijke planning: bovenaanzicht, kamer 600 x 480 cm, 1 cm = 1,25 eenheid, oorsprong 25,20 */
+{/* maatlijn met het label eronder, voor korte afstanden */
+const MO=(x1,y,x2,t)=>P(`M${x1} ${y}H${x2}M${x1} ${y-10}v20M${x2} ${y-10}v20`,'none','stroke="#3A3631" stroke-width="4"')+R((x1+x2)/2-50,y+14,100,34,'#FFFDF8',8,'stroke="#3A3631" stroke-width="1.5"')+T((x1+x2)/2,y+40,t,25);
+const X=c=>25+c*1.25,Y=c=>20+c*1.25,B=(x,y,w,h,f,r=6,e='stroke="#6B5F50" stroke-width="2"')=>R(X(x),Y(y),w*1.25,h*1.25,f,r,e);
+const fauteuil=(x,y,g,f='#C9907B',z='#DBAE9D')=>G(R(-50,-50,100,100,f,18,'stroke="#6B5F50" stroke-width="2"')+R(-32,-28,64,72,z,10)+R(-50,-50,100,24,f,12,'stroke="#6B5F50" stroke-width="2"'),`transform="translate(${X(x)} ${Y(y)}) rotate(${g})"`);
+const st=(x,y)=>B(x,y,44,44,'#D9CDB8',9);
+const eet=(x,bankje)=>[130,196,262].map(y=>st(x-26,y)).join('')+(bankje?B(x+66,126,40,188,'#8A9C8E',8):[130,196,262].map(y=>st(x+72,y)).join(''))+B(x,122,90,196,'#A97F53',6)+L(X(x+30),Y(128),X(x+30),Y(312),'#8E6842',1.5)+L(X(x+60),Y(128),X(x+60),Y(312),'#8E6842',1.5);
+const tv=d=>B(0,200-d/2,9,d,'#23211F',2,'')+B(9,196,8,8,'#23211F',0,'');
+KAMERS.RP={t:'De woon- en eetkamer',i:'Je kijkt van boven in een kamer van 6 bij 4,8 m. Rechtsonder is de deur naar de hal, rechtsboven de tuindeur.',
+lagen:[
+ R(0,0,800,640,'#3A3631')+B(0,0,600,480,'#E8D9C0',0,'')+rij(17,i=>L(X(0),Y(28*(i+1)),X(600),Y(28*(i+1)),'#D6C3A3',1.5)),
+ R(X(60),0,X(240)-X(60),20,'#DCE8EC')+L(X(60),10,X(240),10,'#6E7F86',2)+R(X(372),0,112,20,'#E8D9C0')+P(`M${X(372)} 20V132A112 112 0 0 0 ${X(372)+112} 20`,'none','stroke="#8E8271" stroke-width="2.5"')+R(X(372),620,112,20,'#E8D9C0')+P(`M${X(372)+112} 620V508A112 112 0 0 0 ${X(372)} 620`,'none','stroke="#8E8271" stroke-width="2.5"'),
+ {id:'kleed',g:B(36,56,262,290,'#C7D0C6',4,'stroke="#9DAA9E" stroke-width="3"')+B(46,66,242,270,'none',2,'stroke="#AEBAAF" stroke-width="3"')},
+ {id:'tv',f:tv(95)+P(`M${X(12)} ${Y(154)}L${X(300)} ${Y(200)}L${X(12)} ${Y(246)}`,'none','stroke="#5C6F62" stroke-width="3" stroke-dasharray="10 8" opacity=".7"'),g:tv(166)+P(`M${X(12)} ${Y(118)}L${X(300)} ${Y(200)}L${X(12)} ${Y(282)}`,'none','stroke="#5C6F62" stroke-width="3" stroke-dasharray="10 8" opacity=".7"')},
+ B(270,90,90,220,'#7F9486',16)+B(338,90,22,220,'#6F8475',10)+B(270,90,90,24,'#6F8475',10)+B(270,286,90,24,'#6F8475',10)+L(X(276),Y(200),X(336),Y(200),'#5F7265',2.5),
+ {id:'salon',f:B(130,150,60,100,'#A97F53',8)+MO(X(190),Y(212),X(270),'80 cm'),g:B(170,150,60,100,'#A97F53',8)+MO(X(230),Y(268),X(270),'40 cm')},
+ {id:'bijzet',g:C(X(306),Y(338),26,'#A97F53','stroke="#6B5F50" stroke-width="2"')+C(X(306),Y(338),11,'#F2E6C9')},
+ {id:'fauteuil',g:fauteuil(150,390,215)},
+ {id:'eet',g:''},
+ {id:'route',f:eet(430,0)+MO(X(360),Y(344),X(430),'70 cm'),g:eet(474,1)+MO(X(360),Y(344),X(474),'112 cm')},
+ {id:'lees',f:fauteuil(424,436,-60,'#B7A78E','#D3C7B2'),g:fauteuil(546,424,135,'#B7A78E','#D3C7B2')}
+],
+d:[
+ {id:'salon',x:226,y:150,n:'Salontafel',zie:'Tussen de bank en de salontafel zit 80 cm.',les:'RP4',
+  w:'Een salontafel staat als vuistregel op 35 tot 46 cm van de bank. Dan kun je iets pakken zonder op te staan en is er ruimte voor je knieën.',na:'De tafel staat nu op 40 cm.'},
+ {id:'tv',x:62,y:270,n:'Televisie',zie:'Het scherm heeft een diagonaal van 109 cm (43 inch). Je zit op ongeveer 290 cm afstand.',les:'RP4',
+  w:'De afstand is bij een goede kijkhoek ongeveer 1,2 tot 1,6 keer de schermdiagonaal. Hier is dat bijna 2,7 keer, dus het beeld oogt klein. Bij 290 cm past een diagonaal van 181 tot 242 cm.',na:'Het scherm heeft nu een diagonaal van 190 cm (75 inch).'},
+ {id:'route',x:518,y:405,n:'Route achter de eetstoelen',zie:'De route van de hal naar de tuin loopt achter de stoelen. Tussen de tafel en de bank zit 70 cm.',les:'RP5',
+  w:'Om achter iemand aan tafel langs te lopen, is 112 cm vanaf de tafelrand nodig. Bij 70 cm kun je niet zitten en laten passeren.',na:'Aan de wandkant staat nu een bankje. Dat schuift niet naar achteren, dus de tafel kan dichter bij de wand. De route is 112 cm.'},
+ {id:'lees',x:540,y:572,n:'Leesstoel bij de deur',zie:'De stoel staat midden in de route vanaf de hal. De deur kan niet helemaal open.',les:'RP3',
+  w:'Een comfortabele looproute is ongeveer 90 cm breed en loopt langs een zitplek, niet erdoorheen. Binnen de boog van een deur kan bovendien niets staan (les OT5).',na:'De stoel staat nu in de hoek naast de deur, buiten de route.'},
+ {id:'kleed',x:112,y:130,ok:1,n:'Vloerkleed',zie:'Tussen het kleed en de wand met de tv blijft 36 cm vloer vrij.',les:'RP4',
+  w:'Ontwerpers houden ongeveer 30 tot 45 cm vrije vloer tussen het kleed en de wand aan.'},
+ {id:'fauteuil',x:212,y:508,ok:1,n:'Fauteuil bij de bank',zie:'Wie hier zit, zit ruim 2 m van de mensen op de bank en kijkt hun kant op.',les:'RP4',
+  w:'Dit is een goede gespreksafstand. Volgens Hall hoort 1,2 tot 3,7 m bij een gesprek met bekenden. Vanaf 3,7 m wordt een gewoon gesprek lastig.'},
+ {id:'bijzet',x:408,y:443,ok:1,n:'Bijzettafel',zie:'De bijzettafel staat 7 cm naast de armleuning en is even hoog.',les:'RP4',
+  w:'Vijf tot tien centimeter naast de bank en ongeveer even hoog als de armleuning: zo kun je er goed bij.'},
+ {id:'eet',x:645,y:230,ok:1,n:'Lengte van de eettafel',zie:'De tafel is 196 cm lang. Er zitten drie mensen aan elke lange kant.',les:'RP5',
+  w:'Reken 61 cm tafelbreedte per persoon. Drie mensen naast elkaar vragen minstens 183 cm, dus dit past.'}
+]};}
+
+/* Stijlgeschiedenis: opdracht is één stijl, midcentury modern */
+{const H='#A06B3F',D='#7C4F2C';
+const poten=(x,y,w,h=44)=>P(`M${x+14} ${y}H${x+24}L${x+14} ${y+h}H${x+7}Z`,D)+P(`M${x+w-24} ${y}H${x+w-14}L${x+w-7} ${y+h}H${x+w-14}Z`,D);
+KAMERS.ST={t:'De zitkamer uit 1955',i:'De opdracht: een zitkamer in één stijl, midcentury modern, zoals rond 1955. Welke stukken horen bij een andere stijl?',
+lagen:[
+ R(0,0,800,456,'#EDE7DA')+R(0,0,800,30,'#FAF7F1')+vloer(456,'#BC9166','#9A7148')+P('M170 540H650L720 628H100Z','#D9CFB9')+P('M196 552H626L676 616H146Z','none','stroke="#B98A4A" stroke-width="4"'),
+ {id:'pui',g:R(24,54,346,402,'#3A3631')+[0,1,2].map(i=>R(32+i*113,62,104,386,'#CFE0E6')).join('')+P('M32 330Q90 290 136 318V448H32Z','#9DB08F')+P('M145 322Q200 280 249 310V448H145Z','#8FA585')+P('M258 312Q310 296 362 330V448H258Z','#9DB08F')+R(196,190,10,140,'#7A5F45')+C(201,170,52,'#7E9676')+C(172,200,32,'#8FA585')},
+ {id:'spiegel',f:rij(24,i=>P('M-5 -44L0 -78L5 -44Z',i%2?'#C9A046':'#8C6A22',`transform="translate(516 160) rotate(${i*15})"`))+C(516,160,46,'#2B2622')+C(516,160,38,'#D5E0E2')+P('M516 122L494 160L516 198L538 160Z','none','stroke="#C9A046" stroke-width="4"'),
+  g:C(516,160,58,H)+C(516,160,51,'#D5E0E2')+P('M486 178L528 124M502 190L548 134','none','stroke="#fff" stroke-width="5" opacity=".6"')},
+ {id:'dressoir',g:schaduw(526,458,120)+poten(408,412,230,46)+R(404,330,238,84,H,5)+R(412,338,74,68,'#B57B4B',2)+R(490,338,74,68,'#B57B4B',2)+rij(9,i=>L(574+i*7,340,574+i*7,404,D,2.5))+C(478,372,3,'#3A3631')+C(498,372,3,'#3A3631')+P('M430 330C420 312 430 300 436 294H448C454 300 464 312 454 330Z','#5C6F62')+R(596,318,34,12,'#D9A441',2)},
+ {id:'kast',f:schaduw(724,460,64)+R(676,416,100,42,'#1E1E1C',0)+rij(24,i=>C(684+(i%8)*12,424+Math.floor(i/8)*13,3,'#fff'))+P('M690 416L660 330H684L714 416Z','#E2574C')+P('M762 416L792 330H768L738 416Z','#F0C23B')+R(664,318,124,14,'#3E8E8A')+P('M700 318L676 236H698L722 318Z','#F0C23B')+P('M752 318L776 236H754L730 318Z','#4B72B8')+R(680,224,94,14,'#E48BA5')+R(718,164,18,60,'#E2574C')+R(696,152,62,14,'#3E8E8A'),
+  g:schaduw(724,460,60)+R(672,166,8,292,D)+R(768,166,8,292,D)+[190,260,330,400].map(y=>R(668,y,112,9,H,2)).join('')+rij(5,i=>R(688+i*10,222,8,38,['#C86D51','#5C6F62','#D9A441','#3A3631','#B9AA91'][i]))+R(730,304,34,26,'#D9CDB8',4)+rij(4,i=>R(690+i*11,364,9,36,['#3A3631','#D9A441','#5C6F62','#C86D51'][i]))+C(744,386,14,'#5C6F62')},
+ {id:'lamp',f:P('M300 30C300 70 258 66 262 104S330 128 316 160','none','stroke="#6E7B3E" stroke-width="7"')+P('M300 54C340 60 346 92 330 104S300 96 312 84','none','stroke="#6E7B3E" stroke-width="5"')+P('M262 104C230 96 222 122 236 132S260 126 252 116','none','stroke="#6E7B3E" stroke-width="5"')+P('M316 152C276 166 272 208 262 222C280 214 288 232 300 222C312 236 322 236 332 222C344 232 352 214 370 222C360 208 356 166 316 152Z','#D98E4A')+P('M316 156Q292 190 300 222M316 156Q340 190 332 222','none','stroke="#8C5A22" stroke-width="3"'),
+  g:L(316,30,316,144,'#3A3631',3)+P('M262 204A54 54 0 0 1 370 204Z','#D9A441')+E(316,204,54,8,'#FFF4D6')},
+ {id:'rococo',f:schaduw(122,604,66)+P('M74 520C64 540 88 556 78 580C74 592 60 594 62 602H78C94 588 98 552 92 520ZM172 520C182 540 158 556 168 580C172 592 186 594 184 602H168C152 588 148 552 154 520Z','#C9A046')+P('M70 494C56 440 74 396 96 388C104 366 112 380 123 362C134 380 142 366 150 388C172 396 190 440 176 494Z','#C9A046')+P('M84 488C72 440 88 406 123 396C158 406 174 440 162 488Z','#D7A9A0')+P('M123 420C108 420 108 440 123 444C138 440 138 420 123 420M123 444V470','none','stroke="#9C5C52" stroke-width="3"')+P('M58 474C44 474 46 494 60 492M188 474C202 474 200 494 186 492','none','stroke="#C9A046" stroke-width="7"')+R(62,488,122,26,'#D7A9A0',12)+P('M62 512Q92 534 123 518T184 512V524Q154 540 123 526T62 524Z','#C9A046'),
+  g:schaduw(122,604,64)+P('M66 602L84 470H94L78 602ZM180 602L162 470H152L168 602Z',H)+R(78,400,90,92,'#5C6F62',10)+R(66,488,114,26,'#6F8475',8)+R(56,466,14,8,H,4)+R(176,466,14,8,H,4)+R(52,462,26,9,H,4)+R(168,462,26,9,H,4)},
+ {id:'lcw',g:schaduw(400,612,60)+P('M352 610L366 540H376L368 610ZM448 610L434 540H424L432 610Z',D)+P('M394 548H406V470H394Z',D)+P('M346 536Q400 562 454 536Q456 524 446 522Q400 540 354 522Q344 524 346 536Z',H)+P('M356 430Q400 412 444 430Q456 452 446 474Q400 492 354 474Q344 452 356 430Z','#B57B4B')+P('M366 440Q400 428 434 440','none',`stroke="${D}" stroke-width="2" opacity=".6"`)},
+ {id:'kuip',g:schaduw(622,606,64)+L(600,540,574,604,'#3A3631',4)+L(644,540,670,604,'#3A3631',4)+L(608,540,650,602,'#3A3631',3)+L(636,540,594,602,'#3A3631',3)+P('M556 474C552 440 580 424 622 424C664 424 692 440 688 474C702 478 704 496 690 502C682 534 650 546 622 546C594 546 562 534 554 502C540 496 542 478 556 474Z','#E7DCC6')+P('M578 482C578 456 600 448 622 448C644 448 666 456 666 482C662 512 640 520 622 520C604 520 582 512 578 482Z','#D3C5A9')}
+],
+d:[
+ {id:'pui',x:92,y:200,ok:1,n:'Glazen pui',zie:'De wand is van vloer tot bijna het plafond van glas.',les:'ST7',
+  w:'Midcentury modern gebruikt veel glas en open plattegronden.'},
+ {id:'lamp',x:316,y:196,n:'Hanglamp',zie:'De ophanging slingert als een plantenstengel en de kap heeft de vorm van een bloem.',les:'ST4',
+  w:'Golvende zweepslaglijnen uit de natuur horen bij art nouveau, van de jaren 1880 tot de Eerste Wereldoorlog.',na:'Er hangt nu een eenvoudige kap zonder versiering.'},
+ {id:'spiegel',x:516,y:160,n:'Spiegel',zie:'Een lijst van goudkleurige zonnestralen met een ruit in het midden.',les:'ST6',
+  w:'Zonnestralen en andere strakke geometrische versiering zijn kenmerken van art deco, vooral uit de jaren 1920 en de vroege jaren 1930.',na:'De spiegel heeft nu een gladde houten rand.'},
+ {id:'dressoir',x:450,y:376,ok:1,n:'Dressoir',zie:'Een laag houten meubel met rechte lijnen en zonder ornament.',les:'ST7',
+  w:'Eenvoudige lijnen, geen versiering en eerlijk gebruik van materiaal: dat zijn de kenmerken van midcentury modern.'},
+ {id:'kast',x:726,y:290,n:'Kast rechts',zie:'Bont laminaat, schuine planken en een zwart-wit stippenpatroon.',les:'ST8',
+  w:'Dit is de beeldtaal van de Memphis-groep: bont kunststof laminaat, scheve en gestapelde vormen. Die groep bestond van 1980 tot 1987, dus 25 jaar te laat voor deze kamer.',na:'Er staat nu een open houten kast met rechte lijnen.'},
+ {id:'rococo',x:122,y:450,n:'Stoel links',zie:'Een verguld frame vol krullen, met gebogen poten.',les:'ST1',
+  w:'Doorlopende gebogen lijnen, C- en S-krullen en gebogen poten horen bij de rococo, ongeveer 1730 tot 1760.',na:'Er staat nu een stoel met een recht houten frame.'},
+ {id:'lcw',x:400,y:500,ok:1,n:'Houten stoel in het midden',zie:'Zitting en rug zijn gebogen platen multiplex.',les:'ST7',
+  w:'Charles en Ray Eames maakten in 1945 en 1946 stoelen van gevormd multiplex. Ze pasten daarbij kennis toe uit hun werk voor de marine in de oorlog.'},
+ {id:'kuip',x:622,y:486,ok:1,n:'Kuipstoel rechts',zie:'De zitting is één schaal van fiberglas op dunne poten.',les:'ST7',
+  w:'Stoelschalen van fiberglas zijn er vanaf 1948, ook van Charles en Ray Eames. Ze horen bij deze periode.'}
+]};}
+
+const LES={"BK1": "Nagalm: luister naar de kamer", "BK2": "Absorptie: wat slokt geluid op?", "BK3": "Isoleren is iets anders dan dempen", "BK4": "Warm genoeg? Thermisch comfort", "BK5": "Frisse lucht: CO₂, vocht, koken en planten", "BW1": "Hoe een huis blijft staan", "BW2": "Dragende wand herkennen", "BW3": "Bouwjaar lezen", "BW4": "Wanden: zwaar en licht", "BW5": "Vloeren", "EP1": "Lijn", "EP2": "Vorm en ruimte", "EP3": "Textuur en patroon", "EP4": "Schaal en proportie", "EP5": "Balans", "EP6": "Ritme", "EP7": "Nadruk en blikvanger", "EP8": "Eenheid, variatie en Gestalt", "K1": "Wat is kleur?", "K2": "Drie dimensies van kleur", "K3": "Kleursystemen", "K4": "Kleurcirkel en kleurharmonieën", "K5": "De zeven kleurcontrasten van Itten", "K6": "Simultaancontrast", "K7": "Ondertonen van neutralen", "K8": "Licht en kleur", "K9": "Kleur en ruimtewerking", "K10": "Vuistregels voor kleur", "K11": "Kleurpsychologie", "LI1": "Licht meten", "LI2": "Daglicht en oriëntatie", "LI3": "Lichtlagen", "LI4": "Hoeveel licht?", "LI5": "Verblinding en contrast", "LI6": "Lichtrichting en ruimte-indruk", "LI7": "Licht, dag-nachtritme en slaap", "LI8": "Lampen kiezen en verlichtingsplan", "MA1": "Hout", "MA2": "Plaatmateriaal en fineer", "MA3": "Vloeren", "MA4": "Natuursteen en composiet", "MA5": "Keramiek en glas", "MA6": "Textiel", "MA7": "Verf en glansgraad", "MA8": "Milieu en gezondheid", "MR1": "Antropometrie", "MR2": "Maten in huis", "MR3": "Afstand en opstelling", "MR4": "Ontwerpen voor iedereen", "MR5": "Prospect, schuilplek en natuur", "MR6": "Ruimtevorm en beleving", "OT1": "Het ontwerpproces", "OT2": "Van wensen naar concept", "OT3": "Plattegrond, doorsnede en aanzicht", "OT4": "Schaal en maten lezen", "OT5": "Symbolen in de plattegrond", "OT6": "Ruimtelijk tekenen", "RP1": "Zones in een woning", "RP2": "Relatiematrix en bellendiagram", "RP3": "Looproutes", "RP4": "Woonkamer en zitgroep", "RP5": "Eetplek", "RP6": "Keuken", "RP7": "Slaapkamer en badkamer", "ST1": "Van renaissance tot rococo", "ST2": "Neoclassicisme en biedermeier", "ST3": "De 19e eeuw: neostijlen en Thonet", "ST4": "Arts and Crafts en art nouveau", "ST5": "De Stijl en Bauhaus", "ST6": "Art deco", "ST7": "Midcentury en Scandinavisch design", "ST8": "Postmodernisme en Memphis", "ST9": "De grote tijdlijn"};
+
+const $=id=>document.getElementById(id);
+const dom=KAMERS[location.hash.slice(1).toUpperCase()]?location.hash.slice(1).toUpperCase():Object.keys(KAMERS)[0],K=KAMERS[dom];
+/* getal en eenheid op één regel houden */
+for(const d of K.d)for(const v of ['zie','w','na'])if(d[v])d[v]=d[v].replace(/(\d) (cm|mm|m|K|lux|°C)\b/g,'$1\u00a0$2');
+const fouten=K.d.filter(x=>!x.ok).length;
+let st={},nu=null; /* st[id]: true = goed beoordeeld, false = mis */
+$('terug').href='index.html#'+dom;
+$('titel').textContent=K.t;$('intro').textContent=K.i;document.title=K.t;
+const meld=x=>{if(parent!==window)parent.postMessage({app:'leerapp',dom,...x},'*')};
+
+function tekenKamer(){
+  $('teken').innerHTML=`<svg viewBox="0 0 800 640" role="group" aria-label="${K.t}">`+
+    K.lagen.map(l=>typeof l==='string'?l:l.f===undefined?`<g data-d="${l.id}">${l.g}</g>`:`<g class="deel" data-d="${l.id}"><g class="f">${l.f}</g><g class="g2">${l.g}</g></g>`).join('')+
+    K.d.map(d=>`<g class="stip" data-s="${d.id}" role="button" tabindex="0" aria-label="${d.n}" transform="translate(${d.x} ${d.y})"><circle r="52" fill="transparent"/><circle class="r" r="21"/><circle class="m" r="7"/><text y="9"></text></g>`).join('')+'</svg>';
+  document.querySelectorAll('.stip').forEach(e=>{
+    e.onclick=()=>kies(e.dataset.s);
+    e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();kies(e.dataset.s)}}});
+}
+const stip=id=>document.querySelector(`[data-s="${id}"]`);
+const over=()=>K.d.filter(x=>!x.ok&&st[x.id]===undefined);
+const stand=()=>`<p class="tel">${fouten-over().length} van ${fouten} fouten behandeld</p>`;
+const les=d=>`Les ${d.les}: ${LES[d.les]}`;
+
+function start(){
+  $('pan').innerHTML=stand()+`<h2>Wat klopt hier niet?</h2><p>Er zitten ${fouten} fouten in deze tekening. Tik op een stip, bekijk het onderdeel en geef je oordeel.</p>`+hintKnop();
+  hintActie();
+}
+const hintKnop=()=>'<div class="row"><button id="hint">Geef een hint</button></div>';
+function hintActie(){const h=$('hint');if(h)h.onclick=()=>{const d=over()[0];if(!d)return;const e=stip(d.id);e.classList.remove('hint');void e.getBoundingClientRect();e.classList.add('hint');setTimeout(()=>e.classList.remove('hint'),3000)}}
+function kies(id){
+  if($('pan').dataset.klaar)return;
+  nu=K.d.find(x=>x.id===id);
+  document.querySelectorAll('.stip').forEach(e=>{e.classList.toggle('nu',e.dataset.s===id);e.classList.remove('hint')});
+  if(st[id]!==undefined)return uitleg(nu);
+  $('pan').innerHTML=stand()+`<h2>${nu.n}</h2><p>${nu.zie}</p><div class="row keus"><button data-o="1">Dit klopt</button><button data-o="0">Dit klopt niet</button></div>`;
+  $('pan').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>oordeel(+b.dataset.o));
+  inBeeld();
+}
+/* op een telefoon kan het paneel onder de rand vallen */
+const inBeeld=()=>{const r=$('pan').getBoundingClientRect();if(r.bottom>innerHeight)scrollBy({top:Math.min(r.bottom-innerHeight+12,Math.max(0,$('teken').getBoundingClientRect().top-6)),behavior:'smooth'})};
+function oordeel(klopt){
+  const goed=!!klopt===!!nu.ok;st[nu.id]=goed;
+  const e=stip(nu.id);e.classList.add(goed?'j':'n');e.querySelector('text').textContent=goed?'✓':'×';
+  if(!nu.ok){const g=document.querySelector(`.deel[data-d="${nu.id}"]`);if(g)g.classList.add('om')}
+  uitleg(nu);
+}
+function uitleg(d){
+  const g=st[d.id],klaar=!over().length;
+  $('pan').innerHTML=stand()+`<p class="big ${g?'goed':'mis'}">${g?(d.ok?'Goed, dit klopt':'Goed gezien'):(d.ok?'Dit klopt juist wel':'Dit klopt niet')}</p><p>${d.w}</p>${d.na?`<p class="na">${d.na}</p>`:''}<p class="les">${les(d)}</p>`+
+    (klaar?'<div class="row"><button class="go" id="af">Bekijk resultaat</button></div>':'<p class="sub">Tik op de volgende stip.</p>');
+  if(klaar)$('af').onclick=einde;
+  inBeeld();
+}
+function einde(){
+  const b=K.d.filter(x=>st[x.id]!==undefined),goed=b.filter(x=>st[x.id]).length;
+  $('pan').dataset.klaar=1;document.querySelectorAll('.stip').forEach(e=>e.classList.remove('nu'));
+  meld({type:'kamer',goed,n:b.length});
+  $('pan').innerHTML=`<p class="score">${goed} van ${b.length}</p><p>onderdelen goed beoordeeld. Alle fouten in de tekening zijn nu verbeterd.</p><div class="row"><button class="go" id="klaar">Klaar</button><button id="weer">Nog een keer</button></div>`+
+    `<ul class="lijst">${K.d.filter(x=>st[x.id]!==true).map(x=>`<li><b>${x.n}</b>${st[x.id]===undefined?'Niet beoordeeld, maar dit klopte. ':''}${x.w} <span class="les">${les(x)}.</span></li>`).join('')}</ul>`;
+  $('klaar').onclick=()=>{if(parent===window)location.href='index.html#'+dom;else meld({type:'kamerklaar'})};
+  $('weer').onclick=begin;
+}
+function begin(){st={};nu=null;delete $('pan').dataset.klaar;tekenKamer();start();scrollTo({top:0})}
+begin();
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
