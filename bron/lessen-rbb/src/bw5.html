@@ -165,16 +165,16 @@ function startGame(){chain($('game'),[
   {title:'Kaarten',run:(el,d)=>cards(el,K,LAB,d)}],(g,t)=>{good1=g;tot1=t;startQ()})}
 
 const Q=[
- {q:'Hoe groot mag een gat in een kanaalplaat zonder overleg zijn, volgens VBI?',o:['Tot 25 mm, in het hart van een kanaal','Tot 100 mm, overal','Elk formaat, als het in een dam zit'],a:0,
+ {q:'Hoe groot mag een gat in een kanaalplaat zonder overleg zijn, volgens VBI?',o:['Tot 25 mm, in het hart van een kanaal','Tot 100 mm, zolang je in een dam boort en niet in een kanaal','Elk formaat, als het in een dam zit'],a:0,
   w:[,'Grotere gaten alleen als ze op de tekening staan.','Juist niet in een dam.'],
   e:'Kleine sparingen tot 25 mm kunnen zonder meer in het hart van het kanaal.'},
- {q:'Wat is een druklaag?',o:['Beton dat op de bouw over de prefab breedplaat wordt gestort','Het tapijt op een zwevende vloer','De onderkant van een kanaalplaat'],a:0,
+ {q:'Wat is een druklaag?',o:['Beton dat op de bouw over de prefab breedplaat wordt gestort','Het tapijt of de houten vloer die bovenop een zwevende vloer ligt','De onderkant van een kanaalplaat'],a:0,
   w:[,'Dat is afwerking.','Dat is de onderschil.'],
   e:'Prefab plaat en druklaag vormen samen de breedplaatvloer.'},
- {q:'Waarom laat je bij een zwevende vloer een kier langs de wand?',o:['Om vloer en wand te ontkoppelen en uitzetten mogelijk te maken','Voor ventilatie','Om leidingen te leggen'],a:0,
+ {q:'Waarom laat je bij een zwevende vloer een kier langs de wand?',o:['Om vloer en wand te ontkoppelen en uitzetten mogelijk te maken','Om lucht onder de vloer door te laten, zodat het hout niet gaat schimmelen','Om leidingen te leggen'],a:0,
   w:[,'Dat is niet het doel.','Daar is de kier niet voor.'],
   e:'De kier houdt vloer en wand los van elkaar en geeft de vloer ruimte om uit te zetten.'},
- {q:'Waarom moeten balken hoger zijn als ze verder uit elkaar liggen?',o:['Om spanning en doorbuiging te beperken','Om het plafond te verlagen','Voor de isolatie'],a:0,
+ {q:'Waarom moeten balken hoger zijn als ze verder uit elkaar liggen?',o:['Om spanning en doorbuiging te beperken','Om het plafond te verlagen','Om ruimte te maken voor isolatie en leidingen'],a:0,
   w:[,'Dat is een gevolg, geen reden.','Niet de reden.'],
   e:'Meer afstand betekent meer last per balk.'}
 ];

@@ -353,13 +353,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -513,7 +520,7 @@ function load2(){
 /* ---------- begripsvragen ---------- */
 const Q=[
  {q:'Wat weten we over de herkomst van de 60-30-10-regel?',
-  o:['Hij komt uit een onderzoek van Itten','Er is geen duidelijke herkomst of onderzoek bekend','Hij is wettelijk vastgelegd'],a:1,
+  o:['De regel komt uit het onderzoek van Itten aan het Bauhaus','Er is geen duidelijke herkomst of onderzoek bekend','Hij is wettelijk vastgelegd'],a:1,
   w:['Itten beschreef kwantiteitscontrast, niet deze regel.',,'Er zijn geen regels over kleurverdeling in woningen.'],
   e:'Livingetc noemt geen herkomst. Een verwante regel circuleert in herenmode. Het is een vuistregel.'},
  {q:'Welke rol krijgt de felste kleur in 60-30-10?',
@@ -521,19 +528,19 @@ const Q=[
   w:['Dan overheerst de felste kleur de kamer.','Dan is hij nog steeds een groot vlak.',],
   e:'Het accent is klein. Dat sluit aan bij kwantiteitscontrast: felle kleuren tellen al mee op een klein oppervlak.'},
  {q:'Welke regel is weerlegd door onderzoek?',
-  o:['Een licht plafond maakt een kamer hoger','Contrast tussen plafond en wanden maakt een kamer hoger','Groot testen geeft een betrouwbaarder beeld'],a:1,
+  o:['Een licht plafond laat een kamer iets hoger lijken','Contrast tussen plafond en wanden maakt een kamer hoger','Groot testen geeft een betrouwbaarder beeld'],a:1,
   w:['Die is juist bevestigd.',,'Die volgt uit simultaancontrast.'],
   e:'Oberfeld en Hecht vonden geen contrasteffect. Plafond en wanden tellen los van elkaar op.'},
  {q:'"Kamer op het noorden, dus warme kleuren." Hoe label je dit?',
-  o:['Onderbouwd: getest in kamers op het noorden','Vuistregel: het licht is wel koel, maar het effect van warme verf is niet gemeten','Weerlegd'],a:1,
+  o:['Onderbouwd: warme verf is getest in kamers op het noorden en maakte ze behaaglijker','Vuistregel: het licht is wel koel, maar het effect van warme verf is niet gemeten','Weerlegd'],a:1,
   w:['In de bronnen van deze lessen is dit niet getest.',,'Er is ook geen onderzoek dat het tegendeel aantoont.'],
   e:'De lichtkwaliteit op het noorden is beschreven; dat warme verf dit "compenseert" is een smaakregel.'},
  {q:'Wat is de eerste vraag bij een nieuwe kleurregel?',
-  o:['Vind ik hem mooi?','Waar komt hij vandaan en is hij getest?','Hoe oud is hij?'],a:1,
+  o:['Past hij bij de stijl die ik mooi vind?','Waar komt hij vandaan en is hij getest?','Hoe oud is hij?'],a:1,
   w:['Smaak telt, maar zegt niets over of de regel klopt.',,'Ouderdom zegt weinig over juistheid.'],
   e:'Herkomst, toetsing en omstandigheden bepalen hoeveel waarde je aan een regel hecht.'},
  {q:'Waarom kunnen ook ervaren ontwerpers een onjuiste kleurregel aanhouden?',
-  o:['Omdat ze nooit naar kamers kijken','Omdat een regel in een mooie kamer lijkt te werken, ook als de kamer om andere redenen mooi is','Omdat onderzoek geheim is'],a:1,
+  o:['Omdat ze hun kamers alleen op tekening beoordelen en het resultaat nooit in het echt bekijken','Omdat een regel in een mooie kamer lijkt te werken, ook als de kamer om andere redenen mooi is','Omdat onderzoek geheim is'],a:1,
   w:['Ze kijken juist veel; dat lost dit probleem niet op.',,'De onderzoeken zijn openbaar.'],
   e:'Zonder vergelijking zie je niet wat een regel zelf doet. Oberfeld en Hecht noemden het "fashion versus perception".'}
 ];

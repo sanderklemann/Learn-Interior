@@ -22,12 +22,15 @@ function pickGame(R,opt={}){return done=>{
   let i=0,good=0;const R2=opt.shuffle===false?R:R;
   function load(){
     const r=R2[i];stepTxt(i,R2.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    /* tegels A, B, C: de beelden wisselen van plek, en de letters in de uitleg gaan mee */
+    const ABC='ABCD',abc=r.opts.every((o,k)=>o.t===ABC[k]),volg=husel(r.opts.map(o=>abc?'':o.t||''));
+    const letters=t=>abc?t.replace(/\b[A-D]\b/g,l=>ABC[volg.indexOf(ABC.indexOf(l))]||l):t;
     const cols=r.cols||opt.cols||Math.min(r.opts.length,r.opts.some(o=>o.img||o.svg||o.sw)?2:1);
-    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${r.opts.map((o,k)=>`<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${o.t||''}</span></button>`).join('')}</div>`;
+    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${volg.map((k,j)=>{const o=r.opts[k];return `<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${abc?ABC[j]:o.t||''}</span></button>`}).join('')}</div>`;
     $('ga').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
       const k=+b.dataset.a,ok=k==r.a;if(ok)good++;
-      $('ga').querySelectorAll('.tile').forEach((x,j)=>{x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
-      feedback(ok,ok?'Goed':'Niet helemaal',((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
+      $('ga').querySelectorAll('.tile').forEach(x=>{const j=+x.dataset.a;x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
+      feedback(ok,ok?'Goed':'Niet helemaal',letters(((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why)+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
     });
   }
   load();

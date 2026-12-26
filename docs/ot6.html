@@ -369,13 +369,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -492,9 +499,9 @@ function gdone(ok,extra){
 function lock(bs,right,picked){bs.forEach((y,j)=>{y.disabled=true;y.style.opacity=1;if(j==right)y.classList.add('right');else if(y==picked)y.classList.add('wrong')})}
 const GT={
   opts(b,r,cb){
-    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${r.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div>`;
+    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${husel(r.o).map(i=>`<button data-i="${i}">${r.o[i]}</button>`).join('')}</div>`;
     const bs=[...b.querySelectorAll('.opts button')];
-    bs.forEach(x=>x.onclick=()=>{lock(bs,r.a,x);cb(+x.dataset.i==r.a)});
+    bs.forEach(x=>x.onclick=()=>{lock(bs,bs.findIndex(y=>+y.dataset.i==r.a),x);cb(+x.dataset.i==r.a)});
   },
   ab(b,r,cb){
     const sw=Math.random()<.5,A=sw?r.B:r.A,B=sw?r.A:r.B,right=r.ans=='n'?'n':((r.ans=='a')!=sw?'a':'b');
@@ -581,7 +588,7 @@ const ROUNDS=[
 
 const Q=[
  {q:'Wat is het verschil tussen een parallelle projectie en perspectief?',
-  o:['Bij parallelle projectie worden dingen verderop niet kleiner, bij perspectief wel','Parallelle projectie is altijd in kleur','Er is geen verschil'],a:0,
+  o:['Bij parallelle projectie worden dingen verderop niet kleiner, bij perspectief wel','Een parallelle projectie is altijd in kleur, een perspectieftekening altijd in zwart-wit','Er is geen verschil'],a:0,
   w:[,'Kleur heeft er niets mee te maken.','Het is een wezenlijk verschil.'],
   e:'Parallelle projectie: geen verkleining met afstand. Perspectief: wel.'},
  {q:'Onder welke hoek staan de assen in een isometrische tekening ten opzichte van elkaar?',
@@ -589,11 +596,11 @@ const Q=[
   w:[,'Dan zou het een gewone plattegrond of aanzicht zijn.','45 graden hoort bij de axonometrie met gedraaide plattegrond.'],
   e:'De drie assen staan op 120 graden en worden even sterk verkort.'},
  {q:'Wat is een verdwijnpunt?',
-  o:['Het punt waar evenwijdige lijnen in perspectief samenkomen','Het midden van een plattegrond','De plek waar een trap eindigt'],a:0,
+  o:['Het punt waar evenwijdige lijnen in perspectief samenkomen','Het midden van de plattegrond, waar de maatlijnen elkaar kruisen','De plek waar een trap eindigt'],a:0,
   w:[,'Dat heeft geen naam als zodanig.','Dat is iets anders.'],
   e:'In eenpuntsperspectief is er één, in tweepuntsperspectief twee.'},
  {q:'Wat is het nadeel van isometrie volgens Wikipedia?',
-  o:['Diepte en hoogte kunnen lastig in te schatten zijn','Je kunt er niet op meten','Het kost altijd meer tijd dan perspectief'],a:0,
+  o:['Diepte en hoogte kunnen lastig in te schatten zijn','Je kunt er in geen enkele richting op meten','Het kost altijd meer tijd dan perspectief'],a:0,
   w:[,'Langs de assen kun je juist wel meten.','Daar zegt de bron niets over.'],
   e:'Omdat niets kleiner wordt met de afstand, mist de diepte-aanwijzing.'},
  {q:'Waarvoor is een schets bedoeld?',
@@ -601,7 +608,7 @@ const Q=[
   w:[,'Daarvoor zijn maatvaste tekeningen nodig.','Een schets is niet op schaal.'],
   e:'Een schets is een snelle manier om een idee vast te leggen en te ontwikkelen.'},
  {q:'Waarom is een 45-gradenaxonometrie handig voor interieurs?',
-  o:['Je kunt de plattegrond direct gebruiken en ziet tegelijk de wanden','Omdat hij het meest op een foto lijkt','Omdat hij geen maten bevat'],a:0,
+  o:['Je kunt de plattegrond direct gebruiken en ziet tegelijk de wanden','Hij lijkt het meest op een foto, omdat dingen verderop kleiner worden getekend','Omdat hij geen maten bevat'],a:0,
   w:[,'Dat is een perspectief.','Hij is juist meetbaar.'],
   e:'De rechte hoeken van de plattegrond blijven intact.'}
 ];

@@ -167,16 +167,16 @@ function startGame(){chain($('game'),[
   {title:'Plattegrond',run:(el,d)=>tapRounds(el,T,d)}],(g,t)=>{good1=g;tot1=t;startQ()})}
 
 const Q=[
- {q:'Welke PMV-waarden horen bij de aanbevolen comfortzone?',o:['Tussen −0,5 en +0,5','Tussen −3 en +3','Precies 0'],a:0,
+ {q:'Welke PMV-waarden horen bij de aanbevolen comfortzone?',o:['Tussen −0,5 en +0,5','Tussen −3 en +3','Precies 0, zonder speling'],a:0,
   w:[,'Dat is de hele schaal, van koud tot heet.','0 is neutraal, maar de zone is breder.'],
   e:'Fanger (1970); ook dan is een deel van de mensen ontevreden.'},
- {q:'Wat is stralingstemperatuur?',o:['De gemiddelde temperatuur van de oppervlakken om je heen','De temperatuur van de lucht','De temperatuur van je huid'],a:0,
+ {q:'Wat is stralingstemperatuur?',o:['De gemiddelde temperatuur van de oppervlakken om je heen','De temperatuur van de lucht, gemeten in het midden van de kamer','De temperatuur van je huid'],a:0,
   w:[,'Dat is de luchttemperatuur.','Dat is geen factor van de ruimte.'],
   e:'Koude ramen en warme kachels veranderen hem.'},
- {q:'Waarom wordt een warm plafond sneller onprettig dan een warme wand?',o:['Mensen zijn gevoeliger voor warmte van boven: max ~5 °C tegen ~23 °C','Plafonds zijn altijd groter','Lucht bij het plafond is vochtiger'],a:0,
+ {q:'Waarom wordt een warm plafond sneller onprettig dan een warme wand?',o:['Mensen zijn gevoeliger voor warmte van boven: max ~5 °C tegen ~23 °C','Plafonds zijn altijd groter','De lucht vlak onder een plafond is vochtiger, waardoor de warmte zwaarder aanvoelt'],a:0,
   w:[,'Het gaat om de richting, niet de grootte.','Dat is niet de reden.'],
   e:'Stralingsasymmetrie verdraag je niet in elke richting even goed.'},
- {q:'Wat zegt het adaptieve model?',o:['In huizen met te openen ramen schuift het comfort mee met de buitentemperatuur','Iedereen wil altijd 21 °C','Kleding speelt geen rol'],a:0,
+ {q:'Wat zegt het adaptieve model?',o:['In huizen met te openen ramen schuift het comfort mee met de buitentemperatuur','Iedereen vindt binnen het hele jaar 21 °C prettig, ongeacht het weer of de kleding','Kleding speelt geen rol'],a:0,
   w:[,'Juist niet.','Kleding is een van de zes factoren.'],
   e:'De Dear en Brager: een breder bereik zonder mechanische koeling.'}
 ];

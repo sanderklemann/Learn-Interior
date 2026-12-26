@@ -380,13 +380,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -618,19 +625,19 @@ function startGame(){chain($('game'),[
   {title:'Bellen',run:(el,d)=>tapRounds(el,T,d)}],(g,t)=>{good1=g;tot1=t;startQ()})}
 
 const Q=[
- {q:'Wat is de juiste volgorde?',o:['Plattegrond, bellen, matrix','Programma, relatiematrix, bellendiagram, blokindeling, plattegrond','Bellen, programma, plattegrond'],a:1,
+ {q:'Wat is de juiste volgorde?',o:['Plattegrond, bellendiagram, blokindeling, relatiematrix, programma','Programma, relatiematrix, bellendiagram, blokindeling, plattegrond','Bellen, programma, plattegrond'],a:1,
   w:['Dan beslis je de relaties pas als de muren er al staan.',,'Zonder programma weet je niet welke bellen er zijn.'],
   e:'Eerst wat er moet komen, dan hoe het samenhangt, dan pas de vorm.'},
- {q:'Wat zegt een bellendiagram níet?',o:['Welke ruimtes bij elkaar horen','Waar de muren komen en hoe de ruimtes eruitzien','Hoe groot ruimtes ongeveer zijn'],a:1,
+ {q:'Wat zegt een bellendiagram níet?',o:['Welke ruimtes bij elkaar horen en hoe sterk die band is','Waar de muren komen en hoe de ruimtes eruitzien','Hoe groot ruimtes ongeveer zijn'],a:1,
   w:['Dat is juist wat het laat zien, met lijnen.',,'De belgrootte geeft de oppervlakte ongeveer weer.'],
   e:'Een bellendiagram zegt niets over vorm of maat: het is een denkstap, geen plattegrond.'},
- {q:'Wat betekent de code “ongewenst” in een relatiematrix?',o:['De ruimtes moeten gescheiden worden, bijvoorbeeld vanwege geluid of geur','De ruimte is niet nodig','De ruimtes zijn even groot'],a:0,
+ {q:'Wat betekent de code “ongewenst” in een relatiematrix?',o:['De ruimtes moeten gescheiden worden, bijvoorbeeld vanwege geluid of geur','De ruimte is voor deze bewoners overbodig en kan uit het programma worden geschrapt','De ruimtes zijn even groot'],a:0,
   w:[,'Het gaat om de relatie tussen twee ruimtes, niet om de ruimte zelf.','Grootte staat in het programma.'],
   e:'Ongewenst: scheiden vanwege geluid, geur, veiligheid of hygiëne.'},
  {q:'Hoe laat een bellendiagram een verplichte relatie zien?',o:['Met een dikke lijn tussen de bellen','Met een grotere bel','Met een rode kleur'],a:0,
   w:[,'Belgrootte gaat over oppervlakte.','Kleur kan, maar de gangbare notatie is de lijndikte.'],
   e:'Dikke lijnen voor verplicht, stippellijnen voor gewenst.'},
- {q:'Je blokindeling lukt niet: twee verplichte paren passen niet tegelijk. Wat doe je?',o:['Terug naar de bellen en opnieuw schuiven','De matrix negeren','Een extra gang toevoegen tot het past'],a:0,
+ {q:'Je blokindeling lukt niet: twee verplichte paren passen niet tegelijk. Wat doe je?',o:['Terug naar de bellen en opnieuw schuiven','De matrix negeren','Een extra gang toevoegen tot alles past'],a:0,
   w:[,'Dan verlies je het overzicht dat de matrix gaf.','Een gang kost ruimte en lost het probleem niet altijd op.'],
   e:'Het proces is een lus: terug naar de bellen, of de matrix bijstellen met de bewoners.'}
 ];

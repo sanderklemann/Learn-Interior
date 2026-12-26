@@ -156,16 +156,16 @@ function startGame(){chain($('game'),[
   {title:'Kaarten',run:(el,d)=>cards(el,K,LAB,d)}],(g,t)=>{good1=g;tot1=t;startQ()})}
 
 const Q=[
- {q:'Wat doen akoestische panelen tegen geluid naar de buren?',o:['Weinig: ze verminderen vooral galm in de eigen kamer','Ze houden het geluid tegen','Ze maken het geluid harder'],a:0,
+ {q:'Wat doen akoestische panelen tegen geluid naar de buren?',o:['Weinig: ze verminderen vooral galm in de eigen kamer','Veel: ze houden het geluid tegen voordat het de wand bereikt','Ze maken het geluid harder'],a:0,
   w:[,'Dat is isoleren; daarvoor zijn massa en ontkoppelen nodig.','Nee.'],
   e:'Dempen en isoleren zijn verschillende problemen.'},
  {q:'Welke tonen komen het makkelijkst door een wand?',o:['Lage tonen','Hoge tonen','Allemaal even makkelijk'],a:0,
   w:[,'Hoge tonen worden juist beter tegengehouden.','De massawet hangt af van de toonhoogte.'],
   e:'Per verdubbeling van de frequentie ongeveer 6 dB meer isolatie.'},
- {q:'Waarom helpt isolatie in de spouw meer bij een ontkoppelde wand?',o:['Bij starre stijlen loopt het geluid via de stijlen om de spouw heen','Omdat er meer wol in past','Omdat ontkoppelde wanden altijd zwaarder zijn'],a:0,
+ {q:'Waarom helpt isolatie in de spouw meer bij een ontkoppelde wand?',o:['Bij starre stijlen loopt het geluid via de stijlen om de spouw heen','Omdat er meer wol in past','Een ontkoppelde wand is altijd zwaarder, en isolatie werkt alleen in zware wanden'],a:0,
   w:[,'Het gaat om de verbinding, niet de hoeveelheid.','Niet per se.'],
   e:'Warnock: ongeveer +8 tegen +3 punten.'},
- {q:'Wat is contactgeluid?',o:['Geluid dat als trilling via de constructie gaat, zoals voetstappen','Geluid van een gesprek','Galm in de kamer'],a:0,
+ {q:'Wat is contactgeluid?',o:['Geluid dat als trilling via de constructie gaat, zoals voetstappen','Geluid van stemmen of muziek dat door de lucht naar de buren gaat','Galm in de kamer'],a:0,
   w:[,'Dat gaat vooral door de lucht.','Dat is nagalm.'],
   e:'Daartegen helpt ontkoppelen, bijvoorbeeld een zwevende vloer.'}
 ];

@@ -375,13 +375,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -498,9 +505,9 @@ function gdone(ok,extra){
 function lock(bs,right,picked){bs.forEach((y,j)=>{y.disabled=true;y.style.opacity=1;if(j==right)y.classList.add('right');else if(y==picked)y.classList.add('wrong')})}
 const GT={
   opts(b,r,cb){
-    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${r.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div>`;
+    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${husel(r.o).map(i=>`<button data-i="${i}">${r.o[i]}</button>`).join('')}</div>`;
     const bs=[...b.querySelectorAll('.opts button')];
-    bs.forEach(x=>x.onclick=()=>{lock(bs,r.a,x);cb(+x.dataset.i==r.a)});
+    bs.forEach(x=>x.onclick=()=>{lock(bs,bs.findIndex(y=>+y.dataset.i==r.a),x);cb(+x.dataset.i==r.a)});
   },
   ab(b,r,cb){
     const sw=Math.random()<.5,A=sw?r.B:r.A,B=sw?r.A:r.B,right=r.ans=='n'?'n':((r.ans=='a')!=sw?'a':'b');
@@ -583,19 +590,19 @@ const ROUNDS=[
 
 const Q=[
  {q:'Wat is het verschil tussen een vlak (shape) en een volume (form)?',
-  o:['Een vlak is plat, een volume heeft ook diepte','Een vlak is altijd rechthoekig','Een volume is altijd rond'],a:0,
+  o:['Een vlak is plat, een volume heeft ook diepte','Een vlak is altijd rechthoekig, een volume mag elke vorm hebben','Een volume is altijd rond'],a:0,
   w:[,'Een vlak kan elke omtrek hebben.','Een volume kan elke vorm hebben.'],
   e:'Vlak: twee dimensies. Volume: lengte, breedte en diepte.'},
  {q:'Waarom is een cirkel een geometrische vorm?',
-  o:['Omdat hij regelmatig is en exact te construeren','Omdat hij rond is','Omdat hij in de natuur voorkomt'],a:0,
+  o:['Omdat hij regelmatig is en exact te construeren','Omdat hij rond is, en alle ronde vormen geometrisch zijn','Omdat hij in de natuur voorkomt'],a:0,
   w:[,'Rond zegt niets: ook organische vormen kunnen rond zijn.','Dat zou eerder bij organisch passen.'],
   e:'Geometrisch betekent regelmatig, met liniaal en passer te tekenen.'},
  {q:'Wat is negatieve ruimte in een kamer?',
-  o:['De lege ruimte tussen en rond de voorwerpen','Ruimte met donkere kleuren','Een kamer zonder ramen'],a:0,
+  o:['De lege ruimte tussen en rond de voorwerpen','Een deel van de kamer met donkere, zware kleuren','Een kamer zonder ramen'],a:0,
   w:[,'Het gaat om leeg tegenover gevuld, niet om kleur.','Daar gaat het niet om.'],
   e:'Positieve ruimte is gevuld, negatieve ruimte blijft leeg. Beide zijn ontwerp.'},
  {q:'Welke vier eigenschappen maken een vlak volgens het Gestaltonderzoek eerder tot figuur?',
-  o:['Klein, omsloten, bol en symmetrisch','Groot, open, hol en asymmetrisch','Donker, glanzend, hoog en breed'],a:0,
+  o:['Klein, omsloten, bol en symmetrisch','Groot, open, hol en asymmetrisch van vorm','Donker, glanzend, hoog en breed'],a:0,
   w:[,'Dat zijn juist eigenschappen van grond.','Kleur en glans spelen mee, maar dit zijn niet de klassieke vier.'],
   e:'Wagemans e.a. (2012) noemen klein gebied, omslotenheid, bolheid en symmetrie.'},
  {q:'Wat liet Edgar Rubin zien met zijn vaas-gezichtenplaatje?',
