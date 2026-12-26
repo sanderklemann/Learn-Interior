@@ -378,13 +378,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -501,9 +508,9 @@ function gdone(ok,extra){
 function lock(bs,right,picked){bs.forEach((y,j)=>{y.disabled=true;y.style.opacity=1;if(j==right)y.classList.add('right');else if(y==picked)y.classList.add('wrong')})}
 const GT={
   opts(b,r,cb){
-    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${r.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div>`;
+    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${husel(r.o).map(i=>`<button data-i="${i}">${r.o[i]}</button>`).join('')}</div>`;
     const bs=[...b.querySelectorAll('.opts button')];
-    bs.forEach(x=>x.onclick=()=>{lock(bs,r.a,x);cb(+x.dataset.i==r.a)});
+    bs.forEach(x=>x.onclick=()=>{lock(bs,bs.findIndex(y=>+y.dataset.i==r.a),x);cb(+x.dataset.i==r.a)});
   },
   ab(b,r,cb){
     const sw=Math.random()<.5,A=sw?r.B:r.A,B=sw?r.A:r.B,right=r.ans=='n'?'n':((r.ans=='a')!=sw?'a':'b');
@@ -578,15 +585,15 @@ const ROUNDS=[
 
 const Q=[
  {q:'Wat is het verschil tussen een eis en een wens in een PvE?',
-  o:['Aan een eis moet voldaan worden, aan een wens zo veel mogelijk','Een eis is duur, een wens goedkoop','Een eis komt van de ontwerper, een wens van de bewoner'],a:0,
+  o:['Aan een eis moet voldaan worden, aan een wens zo veel mogelijk','Een eis is duur, een wens goedkoop','Een eis komt van de ontwerper, een wens komt van de bewoner'],a:0,
   w:[,'Het gaat om noodzaak, niet om prijs.','Beide komen meestal van de opdrachtgever.'],
   e:'Eisen moeten, wensen zo veel mogelijk.'},
  {q:'Wanneer wordt het programma van eisen gemaakt?',
-  o:['Voordat het ontwerpen begint','Na de oplevering','Tijdens de uitvoering'],a:0,
+  o:['Voordat het ontwerpen begint','Na de oplevering, als controle achteraf','Tijdens de uitvoering'],a:0,
   w:[,'Dan is het te laat om richting te geven.','Dan wordt er al gebouwd.'],
   e:'Het PvE legt grenzen en randvoorwaarden vast als basis voor het ontwerp.'},
  {q:'Wie maakt volgens de definitie het programma van eisen?',
-  o:['De opdrachtgever','De aannemer','De gemeente'],a:0,
+  o:['De opdrachtgever','De aannemer','De gemeente of provincie'],a:0,
   w:[,'Die bouwt het ontwerp.','Die toetst vergunningen.'],
   e:'De opdrachtgever maakt het, de ontwerper gebruikt het als kader.'},
  {q:'Waar staat de M in SMART voor?',
@@ -594,11 +601,11 @@ const Q=[
   w:[,'Mooi is juist niet meetbaar.','Daar gaat het niet om.'],
   e:'Specifiek, meetbaar, acceptabel, realistisch, tijdgebonden.'},
  {q:'Hoe omschrijft de Ohio-lesbrief een concept statement?',
-  o:['Als de essentie van een ontwerpvoorstel, een soort missie','Als een kostenoverzicht','Als een bouwtekening'],a:0,
+  o:['Als de essentie van een ontwerpvoorstel, een soort missie','Als een overzicht van de kosten, uitgesplitst per kamer','Als een bouwtekening'],a:0,
   w:[,'Het gaat over intentie, niet over kosten.','Tekeningen komen later.'],
   e:'De kern van het ontwerpvoorstel, geschreven als een missie.'},
  {q:'Wat is een voordeel van een fysiek moodboard boven een digitaal?',
-  o:['Je ziet echte kleuren en voelt textuur','Het is makkelijker te delen','Het past altijd op een telefoon'],a:0,
+  o:['Je ziet echte kleuren en voelt textuur','Het is makkelijker met anderen op afstand te delen','Het past altijd op een telefoon'],a:0,
   w:[,'Dat is juist een voordeel van digitaal.','Dat is ook een voordeel van digitaal.'],
   e:'Echte stalen tonen kleur en textuur beter dan een scherm.'}
 ];

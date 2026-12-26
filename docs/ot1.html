@@ -378,13 +378,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -501,9 +508,9 @@ function gdone(ok,extra){
 function lock(bs,right,picked){bs.forEach((y,j)=>{y.disabled=true;y.style.opacity=1;if(j==right)y.classList.add('right');else if(y==picked)y.classList.add('wrong')})}
 const GT={
   opts(b,r,cb){
-    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${r.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div>`;
+    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${husel(r.o).map(i=>`<button data-i="${i}">${r.o[i]}</button>`).join('')}</div>`;
     const bs=[...b.querySelectorAll('.opts button')];
-    bs.forEach(x=>x.onclick=()=>{lock(bs,r.a,x);cb(+x.dataset.i==r.a)});
+    bs.forEach(x=>x.onclick=()=>{lock(bs,bs.findIndex(y=>+y.dataset.i==r.a),x);cb(+x.dataset.i==r.a)});
   },
   ab(b,r,cb){
     const sw=Math.random()<.5,A=sw?r.B:r.A,B=sw?r.A:r.B,right=r.ans=='n'?'n':((r.ans=='a')!=sw?'a':'b');
@@ -578,23 +585,23 @@ const ROUNDS=[
 
 const Q=[
  {q:'Wat stellen de twee ruiten in het Double Diamond-model voor?',
-  o:['Afwisselend verbreden en versmallen, eerst voor het probleem en dan voor de oplossing','Twee verschillende ontwerpers','Twee bouwfasen'],a:0,
+  o:['Afwisselend verbreden en versmallen, eerst voor het probleem en dan voor de oplossing','Twee ontwerpers die elk apart een oplossing maken en die daarna met elkaar vergelijken','Twee bouwfasen'],a:0,
   w:[,'Het model gaat over denkwijzen, niet over personen.','Het gaat over ontwerpdenken, niet over bouwen.'],
   e:'Divergent en convergent denken, twee keer.'},
  {q:'Wie gaf opdracht voor de STB 2026?',
-  o:['BNA en NLingenieurs','De Design Council','De overheid'],a:0,
+  o:['BNA en NLingenieurs','De Design Council','De overheid, via de RVO'],a:0,
   w:[,'Die maakte het Double Diamond-model.','De STB is een hulpmiddel uit de branche.'],
   e:'De STB 2026 is ontwikkeld in opdracht van BNA en NLingenieurs.'},
  {q:'In welke fase hoort het programma van eisen?',
-  o:['Projectdefinitie, voordat het ontwerpen begint','Uitvoering','Gebruik'],a:0,
+  o:['Projectdefinitie, voordat het ontwerpen begint','Uitvoering, zodra de aannemer aan het werk gaat','Gebruik'],a:0,
   w:[,'Dan wordt er al gebouwd.','Dan is het project klaar.'],
   e:'Het programma van eisen legt wensen en eisen vast als basis voor het ontwerp.'},
  {q:'Waarom werk je van grof naar fijn?',
-  o:['Kleine keuzes hangen af van grote: eerst de indeling, dan de details','Omdat details niet belangrijk zijn','Omdat het goedkoper is'],a:0,
+  o:['Kleine keuzes hangen af van grote: eerst de indeling, dan de details','Omdat details niet meetellen: alleen de indeling bepaalt of een kamer werkt','Omdat het goedkoper is'],a:0,
   w:[,'Details zijn wel belangrijk, alleen later.','Dat is niet de reden.'],
   e:'Een deurgreep kiezen heeft weinig zin zolang niet vaststaat waar de deur komt.'},
  {q:'Wat vonden Dorst en Cross bij negen ontwerpers?',
-  o:['Probleem en oplossing ontwikkelden zich samen','Ze werkten strikt fase na fase','Ze begonnen altijd met kleur'],a:0,
+  o:['Probleem en oplossing ontwikkelden zich samen','Ze werkten de fasen strikt na elkaar af','Ze begonnen altijd met kleur'],a:0,
   w:[,'Dat is juist wat het model van co-evolutie nuanceert.','Daar ging het onderzoek niet over.'],
   e:'Co-evolutie: een schets verandert het probleem, en andersom.'},
  {q:'Welk label past bij de co-evolutiestudie van Dorst en Cross?',

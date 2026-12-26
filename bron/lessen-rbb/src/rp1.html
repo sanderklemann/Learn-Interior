@@ -189,22 +189,22 @@ function startGame(){chain($('game'),[{title:'',run:(el,d)=>tapRounds(el,R,d)}],
 let good1=0,tot1=R.length;
 
 const Q=[
- {q:'Welke drie gebieden onderscheidt Jones in een woning?',o:['Wonen, slapen, werk en dienst','Boven, beneden, kelder','Binnen, buiten, overdekt'],a:0,
+ {q:'Welke drie gebieden onderscheidt Jones in een woning?',o:['Wonen, slapen, werk en dienst','Begane grond, verdieping, zolder of kelder','Binnen, buiten, overdekt'],a:0,
   w:[,'Dat zijn verdiepingen, geen functiezones.','Dat gaat over klimaat, niet over functies.'],
   e:'Wonen (woonkamer, eten), slapen (slaapkamers, bad) en werk en dienst (keuken, berging).'},
- {q:'Wat is de kernregel van de zonering?',o:['Elke kamer moet minstens 10 m² zijn','Het slaapgebied is bereikbaar zonder door woonkamer, eetplek of keuken te gaan','De keuken moet op het zuiden liggen'],a:1,
+ {q:'Wat is de kernregel van de zonering?',o:['Elke kamer moet minstens 10 m² zijn','Het slaapgebied is bereikbaar zonder door woonkamer, eetplek of keuken te gaan','De keuken moet op het zuiden liggen en direct aan de woonkamer en de tuin grenzen'],a:1,
   w:['Dat gaat over grootte, niet over zonering.',,'Dat gaat over oriëntatie.'],
   e:'Elke zone heeft een eigen toegang vanuit hal of gang.'},
- {q:'Wat beschrijft de intimiteitsgradiënt van Alexander?',o:['Een reeks ruimtes van openbaar bij de entree naar privé achterin','Een kleurverloop op de wanden','Hoe dicht mensen bij elkaar willen staan'],a:0,
+ {q:'Wat beschrijft de intimiteitsgradiënt van Alexander?',o:['Een reeks ruimtes van openbaar bij de entree naar privé achterin','Een reeks kleuren die van licht bij de entree naar donker achterin verloopt','Hoe dicht mensen bij elkaar willen staan'],a:0,
   w:[,'Gradiënt betekent hier een verloop in privacy, niet in kleur.','Dat is proxemiek (Hall), een ander onderwerp.'],
   e:'Patroon 127: begin bij de entree, eindig bij de meest private ruimtes.'},
- {q:'Wat voor kennis is de intimiteitsgradiënt?',o:['Een ontwerpregel uit observatie','Een wettelijke eis','Een gemeten natuurwet'],a:0,
+ {q:'Wat voor kennis is de intimiteitsgradiënt?',o:['Een ontwerpregel uit observatie','Een wettelijke eis voor woningen','Een gemeten natuurwet'],a:0,
   w:[,'Het is geen regelgeving.','Er is geen experiment dat het bewijst.'],
   e:'Alexander baseert de patronen op waarnemingen van gebouwen en gebruik. Daarom het label Ontwerpregel.'},
  {q:'Een kamer is alleen via de woonkamer bereikbaar. Welke functie past daar het best?',o:['Logeerkamer','Eetkamer of speelkamer','Badkamer'],a:1,
   w:['Dan hangt de nachtzone aan de dagzone.',,'Een badkamer is privé; die hoort niet achter de woonkamer.'],
   e:'Een doorloopkamer werkt het best als iets gedeelds, dat bij de dagzone hoort.'},
- {q:'Wat lieten de Peruaanse bewoners in Alexanders voorbeeld zien?',o:['Dat ze het samenvoegen van sala en familiekamer geen verbetering vonden','Dat ze liever open keukens wilden','Dat ze geen bezoek ontvingen'],a:0,
+ {q:'Wat lieten de Peruaanse bewoners in Alexanders voorbeeld zien?',o:['Dat ze het samenvoegen van sala en familiekamer geen verbetering vonden','Dat ze de keuken liever open wilden, zodat het bezoek mee kon koken','Dat ze geen bezoek ontvingen'],a:0,
   w:[,'Daar ging het voorbeeld niet over.','Juist bezoek ontvangen was het punt.'],
   e:'Met het samenvoegen verdween de plek om bezoek te ontvangen zonder het gezinsleven erbij.'}
 ];
