@@ -1,0 +1,133 @@
+== MR1
+k: #m1a
+# Het lichaam meten
+Antropometrie is het meten van het lichaam. Ontwerpers gebruiken die maten om meubels en ruimtes passend te maken.
+
+b: Mannen, geboren in 2001;182.9;182,9 cm|Vrouwen, geboren in 2001;169.3;169,3 cm;terra
+# Nederlanders zijn lang [Onderbouwd]
+Dit zijn de gemiddelden op 19 jaar, volgens eigen opgave. Ruim **een op de vijf** jonge mannen was in 2020 190 cm of langer.
+
+k: #m1b
+# Percentielen lezen
+Het 95e percentiel betekent dat **95% kleiner** is en 5% groter. Van het 5e tot het 95e percentiel dek je dus 90% van de mensen.
+
+s: vlak; mens 60 165 1; mens 125 165 1.3; mens 195 165 .85; mens 260 165 1.15; stip 30 62 290 62; pil 160 188 'gemiddelde'
+# De gemiddelde mens bestaat niet [Onderbouwd]
+Niemand is op **alle maten** gemiddeld. Een ontwerp voor het gemiddelde past daarom voor veel mensen net niet.
+
+k: #m1c
+# Voor wie ontwerp je? [Ontwerpregel]
+Maak een doorgang voor de **grootste** gebruiker en hang planken voor de **kleinste**. Kies iets verstelbaars als één maat niet voor iedereen werkt.
+
+s: kamer; mens 90 170 1.2; maat 140 38 140 170; mens 220 170 .85 terra; maat 262 77 262 170
+# Meet je huisgenoten
+In een huis weet je wie er woont. Meet die mensen zelf in plaats van te vertrouwen op een tabel.
+
+== MR2
+k: #m2a
+# De elleboog is je maatstok [Ontwerpregel]
+Voor snijden en schillen ligt het werkvlak 5 tot 10 cm **onder** je elleboog. Voor schrijven ligt het 5 tot 10 cm **erboven**.
+
+k: #m2b
+# Aan tafel [Vuistregel]
+Een tafel is meestal 73 tot 76 cm hoog, een zitting 45 tot 48 cm. Er hoort **24 tot 30 cm** tussen zitting en tafelblad.
+
+s: kamer; aanrecht 95 170 1.15; mens 205 170 1.25; stip 165 88 225 88; maat 250 88 250 170; tekst 283 74 13 'elleboog'; maat 165 88 165 104 mos
+# De hoogte van het aanrecht [Vuistregel]
+Standaard is 90 cm. Beter is je **ellebooghoogte min 10 tot 15 cm**. Voor iemand van 180 cm komt dat uit op ongeveer 99 cm.
+
+k: #m2c
+# Niet alles op één hoogte [Vuistregel]
+De kookplaat mag 15 cm lager, omdat de rand van de pan telt. De bovenkant van de oven zit ongeveer op schouderhoogte.
+
+s: kamer; rect 60 20 90 40 zand; rect 60 64 90 50 groen; rect 60 118 90 50 zand; tekst 105 44 13 'zelden'; tekst 105 93 13 'dagelijks' wit; tekst 105 147 13 'zelden'; mens 220 170 1.2
+# Dagelijkse spullen dichtbij [Vuistregel]
+Zet wat je elke dag gebruikt tussen heup en schouder. Wat je zelden nodig hebt, kan bovenin of onderin.
+
+== MR3
+k: #m3a
+# Vier afstanden van Hall [Beperkt onderzoek]
+Intiem is tot 0,46 m, persoonlijk tot 1,2 m, sociaal tot 3,7 m en daarna begint publiek. Het zijn grove indelingen, **geen vaste maten**.
+
+b: Roemenië, Hongarije;120;> 120 cm;terra|Argentinië, Bulgarije;90;< 90 cm
+# Het verschilt per cultuur [Onderbouwd]
+Zoveel afstand willen mensen van een vreemde. Zet meubels dus niet te strak neer en laat ruimte om te schuiven.
+
+k: #m3b
+# Praten doe je op de hoek [Beperkt onderzoek]
+In een kantine zaten pratende paren veel vaker **op de hoek** van een tafel dan recht tegenover elkaar. Het ging om kleine aantallen uit 1959.
+
+k: #m3c^
+# Naar elkaar toe of van elkaar af [Ontwerpregel]
+Een **sociopetale** opstelling trekt mensen naar elkaar toe. Een **sociofugale** houdt ze uit elkaar; dat is prettig bij een leesplek.
+
+k: #m3e
+# Een zithoek om te praten [Ontwerpregel]
+Zet de zitplekken in een **L of kring**, naar elkaar toe gedraaid. Houd ongeveer 1 tot 2 meter tussen de gezichten.
+
+== MR4
+s: kamer; mens 60; rolstoel 130 170 1; mens 195 170 .65 terra; deur 270 170 1.1; vink 270 35 12
+# Ontwerpen voor iedereen [Ontwerpregel]
+Universeel ontwerp is bruikbaar voor zo veel mogelijk mensen, **zonder aparte aanpassing**. Er zijn zeven principes uit 1997.
+
+s: split; tekst 80 40 16 'aangepast'; toilet 80 150 1; vink 80 175 9; tekst 240 40 16 'aanpasbaar'; kader 200 60 80 90 grijs 3; tekst 240 112 15 'later'
+# Aangepast of aanpasbaar
+Een **aangepaste** woning is al ingericht voor iemand met een beperking. Een **aanpasbare** woning kan dat later worden, zonder grote verbouwing.
+
+k: #m4a
+# Draaien en doorrijden [Ontwerpregel]
+Een rolstoel draait in een cirkel van **150 cm**. Een binnendeur heeft 85 cm vrije doorgang nodig, een gang 120 cm.
+
+k: #m4b
+# Badkamer en toilet [Ontwerpregel]
+Houd naast het toilet 110 bij 130 cm vrij om over te stappen. Laat de ruimte onder de wastafel open voor de **knieën**.
+
+s: kamer; rolstoel 90 170 1.15; rect 215 74 22 22 wit 3; rect 221 79 10 12 grijs 2; maat 262 84 262 170; tekst 290 132 13 '80-90'; pijl 130 100 205 87
+# Binnen bereik [Ontwerpregel]
+Schakelaars en stopcontacten horen op **80 tot 90 cm** hoogte en 50 cm uit een hoek. Zo kun je er ook zittend bij.
+
+s: kamer; trap 100 170 1.2; lijn 28 151 57 151 wit 4; lijn 57 132 86 132 wit 4; lijn 86 113 115 113 wit 4; lijn 115 93 143 93 wit 4; lijn 143 74 172 74 wit 4; deur 260; lijn 268 116 252 116 inkt 5
+# Kleine keuzes helpen iedereen
+Een hendel vraagt minder kracht dan een knop. **Contrast** op traptreden helpt ook mensen die minder goed zien.
+
+== MR5
+k: #m5a
+# Overzicht en beschutting [Niet beslecht]
+**Prospect** is uitzicht: zien wat er gebeurt. **Refuge** is beschutting. Volgens de theorie zit plek A daarom prettiger dan plek B.
+
+b: Steunt de theorie;36;36|Neutraal;34;34;grijs|Spreekt haar tegen;12;12;terra
+# Wat zegt het onderzoek? [Niet beslecht]
+Een overzicht van 34 studies noemt het bewijs **inconsistent**. De theorie kan kloppen, maar is niet aangetoond.
+
+s: kamer; raam 80 130 1.4; boom 65 124 .5; boom 95 124 .4; plant 180 170 1.2; fauteuil 260
+# Biofilie [Beperkt onderzoek]
+Biofilie is het idee dat mensen een **aangeboren voorkeur** voor natuur hebben. Een review uit 2009 is voorzichtig positief, maar vond geen grote effecten.
+
+k: #m5c
+# Wat doen planten? [Beperkt onderzoek]
+Planten maken een kamer aantrekkelijker. Effecten op stemming en prestaties wisselen per studie.
+
+f: mr5-f1
+# Probeer het zelf
+Zet een stoel met de rug naar een muur en met zicht op kamer en raam. Kijk of jij je daar prettiger voelt; garantie is er niet.
+
+== MR6
+k: .ab@1
+# Het kathedraaleffect [Beperkt onderzoek]
+Onder een plafond van 3 meter dachten mensen **abstracter** dan onder 2,4 meter. Dat komt uit een paar laboratoriumproeven, niet uit woningen.
+
+s: vlak; rect 40 100 50 60 zand; rect 135 60 50 100 groen; rect 230 85 50 75 zand; tekst 65 180 13 'lager'; tekst 160 180 13 'ongeveer 3 m'; tekst 255 180 13 'hoger'; tekst 160 40 14 'voorkeur'
+# Hoger is niet altijd beter [Beperkt onderzoek]
+In een studie uit 1978 kozen mensen het liefst een plafond van ongeveer 3 meter. Bij hogere en lagere plafonds daalde de voorkeur.
+
+k: .ab@2
+# Rond of hoekig? [Beperkt onderzoek]
+Achttien deelnemers noemden foto's van kamers met rondingen **vaker mooi**. Ze wilden er niet vaker naar binnen.
+
+k: .ab@3
+# Een licht plafond lijkt hoger [Beperkt onderzoek]
+Met een **lichter** plafond schatten mensen een kamer hoger in. Of ze zich er ook beter voelen, is een andere vraag.
+
+s: vlak; loep 75 150 1.5; tekst 215 60 16 'Hoeveel mensen?'; tekst 215 100 16 'Echt of een foto?'; tekst 215 140 16 'Wat is gemeten?'
+# Lees onderzoek kritisch
+Achttien mensen is weinig, en een foto bekijken is iets anders dan ergens wonen. Mooi vinden is ook iets anders dan er willen zijn.

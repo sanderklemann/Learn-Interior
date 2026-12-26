@@ -169,6 +169,39 @@ button.klaar{display:block;width:100%;min-height:64px;margin-top:16px;font-size:
 @keyframes goed{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}to{box-shadow:0 0 0 16px transparent}}
 @keyframes op{from{opacity:0;transform:translateY(12px)}}
 </style>
+<style id="kaartstijl">
+.kort{margin:0 0 30px}
+.kort .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*max(4vw,16px));padding:2px max(4vw,16px) 6px;scroll-padding:0 max(4vw,16px);overscroll-behavior-x:contain}
+.kort .rail::-webkit-scrollbar{display:none}
+.kort .rail:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.kk{flex:0 0 94%;scroll-snap-align:center;scroll-snap-stop:always;background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;container-type:inline-size}
+.kk .kv{aspect-ratio:8/5;max-height:44vh;width:100%;background:#efe9df;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;position:relative;flex:none}
+.kk .kv.kloon{background:var(--bg);padding:0 14px}
+.kk .kv>svg{width:100%;height:100%;display:block}
+.kk .kv>img{width:100%;height:100%;object-fit:cover;display:block}
+.kk .kv.heel>img{object-fit:contain}
+.kk .kv .kl{width:100%;transform-origin:center}
+.kk .kv .kl>*{margin:0!important}
+.kk .kl svg{max-width:100%}.kk .kl .sub{display:none}.kk .kl .strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.kk .kl .ab figcaption{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.kk .kv.duo2{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;place-items:stretch}
+.kk .duo2 div{position:relative;overflow:hidden}.kk .duo2 img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.kk .duo2 span,.kk .vlakken span{position:absolute;left:6px;right:6px;bottom:8px;text-align:center;font-weight:600;font-size:14px;line-height:1.25}
+.kk .duo2 span i,.kk .vlakken span i{font-style:normal;background:#fbf9f5;color:#1e1e1c;border-radius:10px;padding:2px 8px;display:inline-block;max-width:100%}
+.kk .kv.vlakken{display:flex;place-items:stretch}.kk .vlakken div{flex:1;position:relative;min-width:0}.kk .vlakken.veel span{font-size:clamp(11px,3cqi,14px);left:1px;right:1px}.kk .vlakken.veel span i{padding:2px 4px}
+.kk .kt{padding:14px 18px 16px;display:flex;flex-direction:column;flex:1}
+.kk h3{font-size:26px;line-height:1.12;margin:0 0 6px}
+.kk .flag{margin:0 0 8px;align-self:flex-start}
+.kk p{margin:0;font-size:17px;line-height:1.5}
+.kk .bron{font-size:12px;line-height:1.35;color:var(--mute);margin-top:auto;padding-top:10px}.kk .bron a{color:inherit}
+.kort .kn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px}
+.kort .kn button{min-width:52px;padding:0;font-size:22px;border-radius:999px}
+.kort .stip{display:flex;gap:8px;align-items:center}.kort .stip i{width:9px;height:9px;border-radius:9px;background:var(--line);transition:width .2s,background-color .2s}
+.kort .stip i.nu{width:26px;background:var(--acc)}
+.kort .kd{display:flex;gap:10px;flex-wrap:wrap}.kort .kd button{flex:1 1 0;white-space:nowrap;padding:0 12px}
+.uitleg>h2{border-top:2px solid var(--line);padding-top:24px;scroll-margin-top:0}
+@media (min-width:701px){.kk{flex-basis:min(100%,640px)}.kk .kt{padding:18px 24px 20px}.kk h3{font-size:30px}.kk p{font-size:18px}.kk .bron{font-size:13px}}
+@media (max-width:360px){.kort .kd button{padding:0 8px;font-size:15px}}
+</style>
 <style id="mobiel">
 body:has(#p2.show) header .wrap>p.sub{display:none}
 body:has(#p2.show) header h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:2px 0 0}
@@ -219,15 +252,19 @@ body:has(#p2.show) .tabs{margin-top:10px}
 <main class="band" style="padding-top:0"><div class="wrap">
 <section class="part show" id="p1">
 
-<div class="sum">
-<h2>In het kort</h2>
-<ol>
-<li>Binnen is de concentratie van veel <b>vluchtige organische stoffen</b> gemiddeld 2 tot 5 keer zo hoog als buiten. Verf, lak, lijm en plaatmateriaal dragen bij. <b>Ventileren</b> helpt.</li>
-<li><b>FSC en PEFC</b> zijn keurmerken voor bosbeheer. Ze hebben hetzelfde doel, maar milieuorganisaties zijn kritisch, vooral op PEFC. <span class="flag">Omstreden</span></li>
-<li>Een grote studie in Centraal-Afrika vond in FSC-bossen veel meer grote zoogdieren dan in andere houtkapgebieden.</li>
-</ol>
+<section class="kort" id="kort" aria-label="Korte versie">
+<div class="rail" tabindex="0">
+<article class="kk" aria-label="Kaart 1 van 5"><div class="kv kloon" data-k="#d1"></div><div class="kt"><h3>Binnen zit meer in de lucht</h3><p>De concentratie van veel vluchtige organische stoffen is binnen gemiddeld <b>2 tot 5 keer</b> zo hoog als buiten. Verf, lak, lijm en plaatmateriaal dragen bij.</p></div></article>
+<article class="kk" aria-label="Kaart 2 van 5"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="0" y="0" width="320" height="170" fill="#efe9df"/><rect x="0" y="170" width="320" height="30" fill="#d9cfbf"/><g transform="translate(80 165) scale(1.1)"><rect x="-24" y="-44" width="48" height="44" fill="#a9a59b" rx="4"/><rect x="-24" y="-30" width="48" height="18" fill="#fbf9f5"/><path d="M-24 -44A24 8 0 0 1 24 -44A24 8 0 0 1 -24 -44Z" fill="#c86d51" stroke="#3b3a36" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-24 -40Q0 -78 24 -40" fill="none" stroke="#3b3a36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(130 160) scale(0.9)"><rect x="-5" y="-74" width="10" height="38" fill="#8a7259" rx="4"/><rect x="-15" y="-38" width="30" height="12" fill="#a9a59b"/><path d="M-15 -26H15V-6Q8 -10 4 0Q-4 -8 -8 -2Q-12 -8 -15 -4Z" fill="#c86d51"/></g><g transform="translate(240 130) scale(1.2)"><rect x="-34" y="-80" width="68" height="80" fill="#3b3a36" rx="2"/><rect x="-30" y="-76" width="28" height="72" fill="#bcd3dc"/><rect x="2" y="-76" width="28" height="72" fill="#bcd3dc"/><rect x="-38" y="-2" width="76" height="6" fill="#3b3a36" rx="1"/></g><path d="M190 90L290 60" stroke="#5c6f62" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M280.2 57.9L290 60L283.0 67.1" fill="none" stroke="#5c6f62" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="kt"><h3>Ventileer na een klus</h3><p>Zet ramen open als je verft of lijmt. Koop alleen wat je snel gebruikt en kies waar het kan <b>watergedragen</b> verf.</p></div></article>
+<article class="kk" aria-label="Kaart 3 van 5"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><text x="85" y="40" font-size="18" font-weight="600" fill="#3b3a36" text-anchor="middle">FSC</text><path d="M85 55L85 130" stroke="#c86d51" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M89.8 121.2L85 130L80.2 121.2" fill="none" stroke="#c86d51" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="85" y="160" font-size="14" font-weight="600" fill="#3b3a36" text-anchor="middle">van bovenaf</text><text x="235" y="40" font-size="18" font-weight="600" fill="#3b3a36" text-anchor="middle">PEFC</text><path d="M235 130L235 55" stroke="#5c6f62" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M230.2 63.8L235 55L239.8 63.8" fill="none" stroke="#5c6f62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="235" y="160" font-size="14" font-weight="600" fill="#3b3a36" text-anchor="middle">van onderaf</text></svg></div><div class="kt"><h3>FSC en PEFC</h3><span class="flag">Omstreden</span><p>FSC werkt met wereldwijde principes, PEFC erkent bestaande nationale standaarden. Greenpeace raadt PEFC sterk af; de timmerbranche ziet nauwelijks verschil.</p></div></article>
+<article class="kk" aria-label="Kaart 4 van 5"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><text x="14" y="27.84" font-size="14" font-weight="500" fill="#3b3a36" text-anchor="start">Kleine zoogdieren</text><rect x="14" y="32.24" width="220" height="13.2" fill="#d9cfbf" rx="4"/><rect x="14" y="32.24" width="62.8571" height="13.2" fill="#7f9283" rx="4"/><text x="242" y="44.56" font-size="15" font-weight="600" fill="#3b3a36" text-anchor="start">gelijk</text><text x="14" y="71.84" font-size="14" font-weight="500" fill="#3b3a36" text-anchor="start">Antilopen</text><rect x="14" y="76.24" width="220" height="13.2" fill="#d9cfbf" rx="4"/><rect x="14" y="76.24" width="220" height="13.2" fill="#c86d51" rx="4"/><text x="242" y="88.56" font-size="15" font-weight="600" fill="#3b3a36" text-anchor="start">3,5 ×</text><text x="14" y="115.84" font-size="14" font-weight="500" fill="#3b3a36" text-anchor="start">Luipaard, chimpansee</text><rect x="14" y="120.24" width="220" height="13.2" fill="#d9cfbf" rx="4"/><rect x="14" y="120.24" width="157.143" height="13.2" fill="#c86d51" rx="4"/><text x="242" y="132.56" font-size="15" font-weight="600" fill="#3b3a36" text-anchor="start">2,5 ×</text><text x="14" y="159.84" font-size="14" font-weight="500" fill="#3b3a36" text-anchor="start">Olifant</text><rect x="14" y="164.24" width="220" height="13.2" fill="#d9cfbf" rx="4"/><rect x="14" y="164.24" width="169.714" height="13.2" fill="#c86d51" rx="4"/><text x="242" y="176.56" font-size="15" font-weight="600" fill="#3b3a36" text-anchor="start">2,7 ×</text></svg></div><div class="kt"><h3>Meer grote dieren in FSC-bos</h3><span class="flag">Beperkt onderzoek</span><p>Cameravallen in Congo en Gabon legden in FSC-gebieden veel vaker <b>grote zoogdieren</b> vast. Het is één studie in één regio.</p></div></article>
+<article class="kk" aria-label="Kaart 5 van 5"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><g transform="translate(60 130) scale(0.9)"><rect x="-6" y="-40" width="12" height="40" fill="#8a7259"/><circle cx="0" cy="-62" r="30" fill="#5c6f62"/><circle cx="-18" cy="-48" r="18" fill="#5c6f62"/><circle cx="18" cy="-48" r="18" fill="#5c6f62"/></g><path d="M100 90L130 90" stroke="#c86d51" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M121.2 85.2L130 90L121.2 94.8" fill="none" stroke="#c86d51" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="140" y="80" width="60" height="30" fill="#8a7259"/><path d="M210 90L240 90" stroke="#c86d51" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M231.2 85.2L240 90L231.2 94.8" fill="none" stroke="#c86d51" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(280 125) scale(0.55)"><rect x="-60" y="-52" width="120" height="7" fill="#8a7259" rx="2"/><rect x="-52" y="-46" width="6" height="46" fill="#8a7259"/><rect x="46" y="-46" width="6" height="46" fill="#8a7259"/></g><path d="M270 150L90 150" stroke="#5c6f62" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M98.8 154.8L90 150L98.8 145.2" fill="none" stroke="#5c6f62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="kt"><h3>Lang meegaan telt</h3><p>Biobased materiaal zoals hout en linoleum scoort beter dan kunststof. <b>Lijm</b> maakt recyclen lastig, dus kies wat je kunt opknappen of hergebruiken.</p></div></article>
 </div>
-
+<div class="kn"><button type="button" aria-label="Vorige kaart">&larr;</button><div class="stip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span class="tel" aria-live="polite" style="position:absolute;clip-path:inset(50%)"></span><button type="button" aria-label="Volgende kaart">&rarr;</button></div>
+<div class="kd"><button class="go" type="button" id="kToets">Naar de toets</button><button type="button" id="kMeer">Volledige uitleg</button></div>
+</section>
+<div class="uitleg" id="uitleg">
+<h2>Volledige uitleg</h2>
 <article class="blk">
 <span class="n">1 van 5</span>
 <h3>Binnenlucht</h3>
@@ -311,6 +348,7 @@ body:has(#p2.show) .tabs{margin-top:10px}
 </details>
 
 <div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</div>
 </section>
 <section class="part" id="p2">
 <section id="g1">
@@ -596,6 +634,34 @@ const TIP='Onthoud: ventileren na een klus, eerst hergebruiken, en bij keurmerke
 runGames();
 }
 </script>
+<script>(()=>{
+const S=document.getElementById('kort'),R=S.querySelector('.rail'),K=[...R.children],U=document.getElementById('uitleg'),B=[...S.querySelectorAll('.stip i')],
+ [V,N]=S.querySelectorAll('.kn button');
+/* figuren uit de volledige uitleg overnemen: de les heeft ze op dit punt al getekend */
+S.querySelectorAll('[data-k]').forEach((v,n)=>{
+ let [s,i]=v.dataset.k.split('@'),op=s.endsWith('^'),ruim=s.endsWith('+');if(op||ruim)s=s.slice(0,-1);
+ let e=U.querySelectorAll(s)[(i||1)-1];if(op&&e)e=e.closest('.ab');
+ if(!e){console.error('kaartbeeld ontbreekt',v.dataset.k);return}
+ const c=e.cloneNode(true),ids={};
+ [c,...c.querySelectorAll('[id]')].forEach(x=>{if(x.id){ids[x.id]='kk'+n+x.id;x.id=ids[x.id]}});
+ [c,...c.querySelectorAll('*')].forEach(x=>{for(const a of [...x.attributes])if(a.value.includes('#')){const w=a.value.replace(/#([\w-]+)/g,(m,k)=>ids[k]?'#'+ids[k]:m);if(w!==a.value)x.setAttribute(a.name,w)}if(x.tabIndex>=0)x.setAttribute('tabindex','-1')});
+ c.querySelectorAll('figcaption').forEach(x=>{if(!x.closest('.ab,.duo'))x.remove()});
+ const d=document.createElement('div');d.className='kl';d.setAttribute('inert','');d.append(c);v.append(d);
+ if(ruim)d.querySelectorAll('svg').forEach(x=>{const o=x.viewBox.baseVal,b=x.getBBox(),l=Math.min(o.x,b.x-4),t=Math.min(o.y,b.y-4);
+  x.setAttribute('viewBox',[l,t,Math.max(o.x+o.width,b.x+b.width+4)-l,Math.max(o.y+o.height,b.y+b.height+4)-t].join(' '))});
+});
+const pas=()=>S.querySelectorAll('.kl').forEach(d=>{d.style.transform='';d.style.width='';const h=d.parentNode.clientHeight-20;if(d.offsetHeight>h&&h>0)d.style.transform=`scale(${h/d.offsetHeight})`});
+new ResizeObserver(pas).observe(R);
+let nu=0;
+const stand=()=>{const m=R.scrollLeft+R.clientWidth/2;let b=1e9;K.forEach((k,i)=>{const a=Math.abs(k.offsetLeft-R.offsetLeft+k.offsetWidth/2-m);if(a<b){b=a;nu=i}});
+ B.forEach((x,i)=>x.classList.toggle('nu',i===nu));V.disabled=!nu;N.disabled=nu===K.length-1;S.querySelector('.tel').textContent=`Kaart ${nu+1} van ${K.length}`};
+const naar=i=>{const k=K[Math.max(0,Math.min(K.length-1,i))];R.scrollTo({left:k.offsetLeft-R.offsetLeft-(R.clientWidth-k.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+R.addEventListener('scroll',stand,{passive:true});V.onclick=()=>naar(nu-1);N.onclick=()=>naar(nu+1);
+R.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();naar(nu+1)}if(e.key==='ArrowLeft'){e.preventDefault();naar(nu-1)}};
+document.getElementById('kToets').onclick=()=>document.getElementById('toToets').click();
+document.getElementById('kMeer').onclick=()=>U.scrollIntoView({behavior:'smooth'});
+stand();
+})()</script>
 <script>document.getElementById('skip').onclick=e=>{const les='MA8';e.currentTarget.disabled=true;if(parent===window)location.href='index.html#klaar-'+les;else parent.postMessage({app:'leerapp',les,type:'voltooi'},'*')}</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>

@@ -1,0 +1,175 @@
+== LI1
+s: kamer; hanglamp 130 60 1.1; licht 130 60 70 190 170; pil 60 40 'lumen' geel; pil 130 110 'candela' geel; pil 130 185 'lux' geel; oog 270 70 .9; pijl 180 165 250 85; tekst 270 115 13 'luminantie'
+# Vier woorden voor licht
+**Lumen** is al het licht uit een lamp. **Candela** is de lichtsterkte in één richting. **Lux** is wat op een vlak valt. **Luminantie** is hoe helder een vlak oogt.
+
+b: Oude gloeilamp;60;60 watt;terra|Ledlamp;7.5;7,5 watt
+# Koop op lumen, niet op watt
+Watt is alleen het verbruik. Zoek je het licht van een oude lamp van 60 watt, kies dan ongeveer **800 lumen**.
+
+s: vlak; rect 60 60 80 80 geel; tekst 100 107 20 '1 lux'; pijl 152 100 180 100; rond 235 100 38 geel; tekst 235 96 15 '1 lumen'; tekst 235 116 15 'per m²'
+# Wat is één lux?
+Eén lux is **één lumen per vierkante meter**. Direct zonlicht geeft ongeveer 100.000 lux, een kantoorplek wordt ontworpen op 500 lux.
+
+k: #d1
+# Twee keer zo ver, een kwart van het licht
+Op 2 meter krijgt een vlak **een kwart** van het licht op 1 meter, op 3 meter een negende. Een lamp lager hangen helpt dus veel.
+
+k: #d2
+# Donker vraagt meer licht
+Je oog ziet geen lux, maar het licht dat **terugkaatst**. Een witte wand kaatst tot 85% terug, rode baksteen tot 25%.
+
+== LI2
+s: kamer; rect 236 30 10 140 inkt; rect 238 50 6 70 lucht; pad 'M238 50L60 170H190L238 120Z' geel; zon 292 40 .6; pil 100 60 'winter: 15°'
+# Lage zon schijnt diep naar binnen
+In december staat de middagzon op 15 graden, in juni op 61. Omdat de winterzon **lager** staat, komt hij dieper de kamer in.
+
+s: vlak; rect 110 55 100 90 wit; kader 110 55 100 90 inkt 4; tekst 160 40 14 'noord: gelijkmatig'; tekst 160 170 14 'zuid: meeste zon'; tekst 55 95 14 'west:'; tekst 55 113 14 'avondzon'; tekst 265 95 14 'oost:'; tekst 265 113 14 'ochtendzon'
+# Elke gevel krijgt ander licht
+Een kamer op het noorden krijgt gelijkmatig licht met weinig verblinding. Daarom is die geliefd als **atelier of werkplek**.
+
+s: kamer; rect 270 30 10 140 inkt; rect 272 40 6 70 lucht; maat 250 40 250 168; tekst 236 108 16 'h'; maat 78 155 266 155 mos; pil 160 130 '1,5 × h' mos
+# Hoe diep komt daglicht? [Vuistregel]
+Bruikbaar daglicht komt ongeveer 1,5 keer de hoogte van de **bovenkant van het raam** de kamer in. Een hoger raam brengt het licht dieper.
+
+k: #dr
+# Lichte vlakken geven het door
+Plafond, wanden en vloer kaatsen het licht verder de kamer in. Hoe lichter ze zijn, hoe meer licht er achterin aankomt.
+
+s: kamer; raam 60 120 1; tv 230 130 1.1; dressoir 230; pijl 105 80 185 105 geel 5; kruis 285 60 10
+# Denk aan de winterzon
+Een scherm of bank recht tegenover een zuid- of westraam kan last krijgen van verblinding. Plan op zuid en west ook **zonwering**.
+
+== LI3
+s: kamer; hanglamp 60 50 .9 geel; pil 60 90 'algemeen'; tafellamp 140 118 1.1; salontafel 140 170 1.2; rect 100 118 80 5 hout; pil 140 60 'taak'; lijst 215 110 .8; pil 215 45 'accent'; stalamp 285 170 .8; pil 280 60 'sfeer'
+# Vier lagen licht
+Goede verlichting bestaat uit **algemeen**, **taak-**, **accent-** en **decoratief** licht. Elke laag heeft een eigen doel.
+
+s: kamer; hanglamp 160 45 1 geel; licht 160 45 70 250 170 .35; zitter 60; bank 260 170 .8; kruis 285 45 12
+# Eén plafondlamp is te weinig
+Eén lamp in het midden kan niet tegelijk de kamer, de leesplek en het schilderij goed verlichten. Verdeel het licht over de kamer.
+
+s: vlak '#5a554c'; rect 60 30 200 140 '#a39a85' 10; rect 110 60 100 80 geel 6; tekst 160 107 18 '3'; tekst 82 107 18 '1' wit; tekst 40 107 15 '' wit
+# Geen eiland in het donker [Ontwerpregel]
+Een werkvlak hoort hoogstens **3 keer** zo helder te zijn als de directe omgeving. Laat naast een leeslamp dus ook wat algemeen licht branden.
+
+k: #d3
+# Accent werkt door contrast [Vuistregel]
+Een schilderij is bij 5 op 1 een duidelijk middelpunt. Accentlicht verlicht iets anders; een **decoratieve lamp** is zelf het mooie voorwerp.
+
+s: kamer; rect 60 60 34 50 wit 6; rect 120 60 34 50 wit 6; rect 180 60 34 50 wit 6; rect 240 60 34 50 wit 6; rond 77 78 7 geel; rond 137 78 7 geel; rond 197 90 7 grijs; rond 257 90 7 grijs; tekst 77 130 12 'algemeen'; tekst 137 130 12 'taak'; tekst 197 130 12 'accent'; tekst 257 130 12 'sfeer'
+# Eén schakelaar per laag
+Geef elke laag een eigen schakelaar of dimmer. Dan kies je per moment welk licht aan is.
+
+== LI4
+b: Ontspannen;200;100-200 lux|Lezen;500;200-500 lux|Aanrecht;1000;500-1000 lux;terra
+# Licht past bij wat je doet [Ontwerpregel]
+Koken op het aanrecht vraagt veel meer licht dan ontspannen op de bank. Zie de getallen als vertrekpunt, niet als voorschrift.
+
+f: li4-f1
+# Alleen de taakplek hoeft fel
+Het heeft weinig zin een hele woonkamer op 500 lux te verlichten. Alleen de plek waar je **leest of werkt**, heeft dat nodig.
+
+s: kamer; mens 80 170 .9; peer 80 60 .7; mens 220 170 .9 blauw; peer 180 60 .7; peer 220 60 .7; peer 260 60 .7; tekst 80 190 14 '20 jaar'; tekst 220 190 14 '60 jaar'
+# Ouderen hebben meer licht nodig [Onderbouwd]
+Bronnen noemen twee tot vier keer zoveel; de precieze factor is niet beslecht. Oudere ogen zijn ook **gevoeliger voor verblinding**.
+
+s: split wit '#6f6a62'; hanglamp 80 50 1; licht 80 50 30 130 150 .7; hanglamp 240 50 1; licht 240 50 190 290 150 .3; tafel 80 170 .8; tafel 240 170 .8
+# Donkere kamers slikken licht
+Met dezelfde lampen krijgt een tafel in een **lichte kamer** meer lux. Lichte wanden en plafonds kaatsen het licht terug.
+
+s: kamer; rect 40 30 160 45 groen; aanrecht 120; rect 50 75 140 4 geel; licht 120 78 60 180 114 .5; mens 265 170 1.1
+# Licht op het aanrecht zelf
+Lichtlijnen onder de kastjes geven het licht waar je snijdt. Maak de rest dimbaar en ontwerp voor de **oudste** bewoner.
+
+== LI5
+s: split inkt; peer 80 90 1.2; oog 80 140 1; peer 240 90 1.2; oog 240 140 1; tekst 80 185 13 'je ziet minder' wit; tekst 240 185 13 'je wordt moe'
+# Twee soorten verblinding
+Bij **fysiologische** verblinding zie je echt minder. Bij **psychologische** verblinding zie je alles nog, maar is het licht onaangenaam en vermoeiend.
+
+s: kamer; hanglamp 200 80 1.7 inkt; licht 200 80 140 260 170 .5; zitter 60; stip 72 98 160 78; pil 80 45 'lamp uit zicht'
+# Scherm de lamp af
+De **afschermhoek** zorgt dat je vanuit je normale kijkrichting niet in de lamp kijkt. Kies kappen, diepe armaturen of indirect licht.
+
+s: kamer; peer 60 70 .9; tv 160 130 1.4 inkt; pijl 78 62 150 95 geel 4; pijl 165 95 250 70 geel 4; oog 275 60 .8
+# Glans werkt als een spiegel
+Licht kaatst onder dezelfde hoek terug. Houd lampen daarom buiten de **spiegeling** van je tv en kies bij twijfel mat.
+
+s: split inkt wit; rect 50 40 60 80 lucht; rect 210 40 60 80 lucht; kruis 80 150 10; vink 240 150 12
+# Een fel raam in een donkere wand
+Dat verblindt ook zonder zon, omdat het **verschil in helderheid** te groot is. Houd wanden rond ramen licht van kleur.
+
+s: kamer; zitter 130 170 1.2; stalamp 60 170 1.1; licht 60 60 80 180 140 .4; boek 165 120 .5; pil 240 50 'van opzij' mos
+# Beoordeel het vanaf je plek
+Ga zitten op de bank, het bed en aan tafel. Zie je een kale lamp, scherm hem dan af. Leeslicht komt van **opzij of achter** je.
+
+== LI6
+k: #d6a
+# Licht op de wanden
+Een lichte, matte wand kaatst licht zacht de kamer in. Volgens de vakpraktijk ogen smalle gangen en kleine kamers daardoor ruimer.
+
+s: vlak; kader 70 40 180 110 inkt 4; maat 75 95 245 95; pil 160 75 '7 tot 8 cm' terra; tekst 160 178 14 'klein effect'
+# Wordt de kamer echt ruimer? [Beperkt onderzoek]
+Oud onderzoek vond een verband, maar is nooit onafhankelijk herhaald. Een nieuwere studie vond een klein effect van 7 tot 8 centimeter.
+
+k: #d6b
+# Strijklicht toont textuur
+Licht dicht langs een wand laat elk reliëf zien. Dat is mooi bij baksteen, maar op oneffen stucwerk zie je er **elke bult** door.
+
+s: kamer; spiegel 160 130 1.2; rect 108 40 10 90 geel 5; rect 202 40 10 90 geel 5; wastafel 160 200 .9; pil 60 30 'links'; pil 260 30 'rechts'
+# Licht bij de spiegel
+Hang lampen **links en rechts** van de spiegel. Een spot recht erboven geeft schaduwen onder je ogen en neus.
+
+s: kamer; aanrecht 80 170 1; rect 10 30 120 40 groen; mens 185; rect 158 0 22 6 inkt; licht 169 6 90 165 114 .5; maat 135 20 166 20; tekst 235 25 14 '50-80 cm'
+# Sta niet in je eigen schaduw
+Een lamp midden in de keuken schijnt op je rug. Plaats plafondlampen **50 tot 80 cm** voor de kasten.
+
+s: kamer; lijst 90 110 1.2; rect 205 0 20 10 inkt; pad 'M212 10L130 56V112Z' geel; maat 135 150 212 150; pil 240 130 '1 tot 1,5 m'
+# Licht op een schilderij
+Verlicht kunst van boven, met de lamp ongeveer 1 tot 1,5 meter van de wand. Denk steeds aan het **vlak** dat licht moet krijgen.
+
+== LI7
+s: vlak; oog 90 90 1.7; pijl 150 90 190 90; ring 245 90 42 inkt 5; lijn 245 90 245 62 inkt 4; lijn 245 90 265 100 terra 4; tekst 245 160 14 'biologische klok'
+# Een derde soort lichtcel
+Naast staafjes en kegeltjes heeft je oog cellen met **melanopsine**. Die sturen je biologische klok en reageren vooral op blauwachtig licht.
+
+s: kamer '#4a4f63'; maan 270 40 .9; hanglamp 110 55 1 geel; licht 110 55 30 190 170 .5; zitter 110; pil 235 110 '- 90 minuten' terra
+# Kamerlicht remt melatonine [Onderbouwd]
+In een studie met 116 mensen maakte gewoon kamerlicht voor bedtijd de periode met **melatonine** ongeveer 90 minuten korter.
+
+b: Overdag, minstens;250;250 lux;geel|Avond, hoogstens;10;10 lux;terra|Nacht, hoogstens;1;1 lux;inkt
+# Richtwaarden bij je oog
+Dit is melanopische lux, een maat voor het effect op je klok. De avondwaarde geldt vanaf **3 uur voor bedtijd**.
+
+s: kamer; raam 70 120 1.3; zon 70 60 .6; zitter 170; rect 180 105 90 6 hout; pil 230 50 'bij het raam' mos
+# Overdag: zoek daglicht
+Een kantoor van 500 lux haalt vaak nog geen 200 lux melanopisch bij je oog. **Daglicht** is de makkelijkste manier om genoeg te krijgen.
+
+s: vlak; mens 100 160 1; mens 160 160 1 terra; mens 220 160 1 blauw; tekst 160 40 16 'tot 10 × verschil'
+# Wat nog onzeker is [Niet beslecht]
+Mensen verschillen meer dan tienvoudig in gevoeligheid. Of avondlicht thuis op lange termijn je gezondheid schaadt, weten we niet.
+
+s: kamer '#4a4f63' '#3b3a36'; bed 150 170 1.2; maan 260 45 1; gordijn 40 170 1 blauw; tafellamp 265 170 1 terra
+# Avond: warm en gedimd
+Laat de laatste uren voor bedtijd lage, warme lampen branden. Houd de slaapkamer donker.
+
+== LI8
+k: #d8
+# De verpakking lezen
+Lumen is de hoeveelheid licht en kelvin de lichtkleur. **Ra** is de kleurweergave: 80 is genoeg voor gewoon gebruik, 90 als kleuren moeten kloppen.
+
+s: kamer; rect 70 0 20 8 inkt; licht 80 8 60 100 170 .7; rect 220 0 20 8 inkt; licht 230 8 150 310 170 .4; pil 80 185 '10°'; pil 230 185 '60°'
+# Bundelhoek
+Een **smalle** bundel geeft een kleine, felle vlek voor accentlicht. Een **brede** bundel verdeelt het licht over een groter vlak.
+
+s: vlak; peer 100 150 1.7; ring 220 90 38 inkt 5; lijn 220 90 243 65 terra 6; vink 275 156 10; tekst 215 161 14 'leddimmer'
+# Past de dimmer erbij?
+Ook een dimbare ledlamp werkt niet met elke dimmer. Oude dimmers voor gloeilampen doen het vaak slecht; koop een **leddimmer**.
+
+s: vlak; rect 40 30 240 130 wit; kader 40 30 240 130 inkt 4; rect 60 48 70 26 groen 4; rect 200 100 60 40 hout 4; rond 95 95 8 geel; rond 230 85 8 geel; rond 150 60 8 geel; stip 95 95 150 60 grijs 2; stip 150 60 230 85 grijs 2
+# Begin bij de bezigheden
+Een verlichtingsplan begint met de vraag **wat waar gebeurt**. Daarna kies je lagen, plekken, lampen en schakelgroepen.
+
+s: split '#ffe7c4' '#e3ecfb'; peer 80 130 1.3; peer 240 130 1.3 '#cfe0ff'; tekst 80 165 15 '2700 K'; tekst 240 165 15 '4000 K'; kruis 160 40 12
+# Eén lichtkleur per ruimte
+Lampen met een verschillend aantal kelvin geven warme en koele **vlekken** naast elkaar. Kies per ruimte één waarde.

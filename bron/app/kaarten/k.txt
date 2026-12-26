@@ -1,0 +1,270 @@
+== K1
+f: k1-f1
+# Licht heeft geen kleur
+Newton zag dat zonlicht door een prisma uiteenvalt in een spectrum. De kleur zelf ontstaat pas in **je oog en je brein**.
+
+s: vlak; oog 160 60 1.6; rond 80 140 24 blauw; rond 160 140 24 groen; rond 240 140 24 terra; tekst 80 146 18 'S' wit; tekst 160 146 18 'M' wit; tekst 240 146 18 'L' wit; tekst 80 184 13 'kort'; tekst 160 184 13 'middel'; tekst 240 184 13 'lang'
+# Drie soorten kegeltjes
+In je oog zitten drie soorten kegeltjes voor korte, middellange en lange golflengten. Je brein vergelijkt hun drie signalen en maakt er een kleur van.
+
+k: .trio
+# Lamp maal oppervlak
+Een rood kussen kaatst vooral lange golflengten terug. Ander licht geeft dus een andere kleur. Toch blijft wit papier wit, omdat je ogen zich **aanpassen**.
+
+k: .stripes
+# Licht en verf mengen anders
+Licht telt op: rood en groen licht samen geven **geel**. Verf neemt licht weg: meer pigmenten mengen maakt donkerder en grijzer.
+
+b: Mannen;8;± 8%;terra|Vrouwen;0.4;± 0,4%
+# Niet iedereen ziet hetzelfde
+De meest voorkomende vorm van kleurenblindheid maakt rood en groen moeilijk te onderscheiden. Zorg daarom ook voor verschil in **licht en donker**.
+
+s: split wit roze; zon 50 45 .9; staal 80 160 1.5 blauw; peer 270 70 .9; staal 240 160 1.5 '#5d6070'
+# Kies kleur in je eigen licht
+Dezelfde verf oogt anders onder daglicht en onder een warme lamp. Beoordeel een kleur op een echt staal, in de kamer zelf.
+
+== K2
+s: vlak; pil 60 50 'erwtengroen?'; pil 250 50 'zeegroen?'; rect 110 80 100 70 groen 8; tekst 160 178 14 'toon · helderheid · verzadiging'
+# Kleurnamen zijn vaag
+Albert Munsell beschreef kleur in 1905 met drie maten: **kleurtoon**, **helderheid** en **verzadiging** (chroma).
+
+k: #d2r
+# Kleurtoon: welke kleur
+Lichtroze, oudroze en bordeaux lijken heel verschillend, maar ze hebben ongeveer **dezelfde kleurtoon**: rood.
+
+v: #f4d91f=geel|#8f8f8f|#3b3f9e=blauw|#444444
+# Helderheid: hoe licht
+Elke kleur heeft een grijswaarde. Fel geel is van nature licht, fel blauw en violet zijn van nature donker.
+
+k: #d2c
+# Verzadiging: hoe sterk
+Chroma zegt hoe ver een kleur van grijs af ligt. Een tint is een kleur plus wit, een **shade** een kleur plus zwart en een tone een kleur plus grijs.
+
+s: vlak; tekst 160 80 48 '5P 5/10' '#7d4a8d'; tekst 70 125 14 'kleurtoon'; tekst 165 125 14 'helderheid'; tekst 255 125 14 'chroma'; rect 120 145 80 34 '#94649f' 6
+# Een kleur als code
+Munsell schrijft een kleur als kleurtoon, helderheid en chroma. Deze code staat voor een halflichte, vrij sterke paarse kleur.
+
+s: split '#e6e0d6' '#e6e0d6'; bank 80 150 .9 '#cfc8bc'; bank 240 150 .9 '#2f3b45'; tekst 80 180 14 'rustig'; tekst 240 180 14 'uitgesproken'
+# Rust of contrast?
+Even lichte, gedempte kleuren smelten samen en ogen **rustig**. Verschil in helderheid laat een bank juist opvallen.
+
+== K3
+f: k3-f1
+# Een code is duidelijker dan een naam
+Onder "zandkleur" verstaat iedereen iets anders. Een kleursysteem geeft elke kleur een vaste code.
+
+v: #f7f7f5=wit|#f5d020=geel|#c4242b=rood|#1f5fa8=blauw|#2f9a57=groen|#222222=zwart
+# NCS: zes oerkleuren
+Het Zweedse NCS beschrijft elke kleur als een verhouding tussen zes zuivere kleuren, zoals je die **ziet**.
+
+s: vlak; tekst 160 65 36 'S 2030-Y90R' '#b0564c'; pil 80 105 '20 zwartheid'; pil 235 105 '30 kleurigheid'; pil 160 145 'Y90R: geel met 90% rood' terra
+# Een NCS-code lezen
+De eerste twee cijfers zijn de zwartheid, de volgende twee de kleurigheid. Daarna komt de **kleurtoon**: Y10R is bijna geel, Y90R bijna rood.
+
+v: #cfbf8d=S 2030-Y|#8fa9bf=S 2030-B
+# Zelfde nuance, niet even licht
+Deze kleuren hebben dezelfde zwartheid en kleurigheid. Toch is het blauw **donkerder**, want blauw is van nature donkerder dan geel.
+
+s: vlak; staal 75 135 1.7 rood; tekst 75 165 15 'RAL'; telefoon 165 140 1.3 terra; tekst 165 165 15 'hex'; liniaal 260 100 .6; tekst 260 165 15 'CIELAB'
+# RAL, hex en CIELAB
+RAL is een genummerde verzameling. Hex is een recept voor een scherm. In **CIELAB** komt de afstand tussen kleuren ongeveer overeen met het verschil dat je ziet.
+
+s: vlak; telefoon 90 160 1.5 '#d9b48a'; kruis 90 25 9; staal 230 160 1.9 '#c9a57e'; vink 230 32 10
+# Kies nooit van een scherm
+Dezelfde hexcode oogt op elk scherm iets anders. Geef een kleur door met systeem, code en verfmerk en vraag een **echt staal**.
+
+== K4
+k: #wh0
+# De kleurcirkel
+Newton boog het spectrum tot een cirkel. In interieuropleidingen is de twaalfdelige cirkel van Johannes Itten bekend.
+
+v: #d0252b=rood|#2f9a57=verf: groen|#16b3c4=licht: cyaan
+# Welke tegenkleur?
+De tegenkleur ligt recht tegenover op de cirkel. Welke dat is, hangt af van de cirkel: bij verf is het groen, bij licht cyaan.
+
+k: #wh1
+# Vaste kleurschema's
+Analoog gebruikt buren, complementair gebruikt tegenkleuren. **Split-complementair** neemt een kleur en de twee buren van zijn tegenkleur.
+
+s: vlak; rect 30 50 60 60 '#7fa08a'; rect 90 50 60 60 '#4f7a68'; vink 90 140 12; rect 175 50 60 60 '#d0252b'; rect 235 50 60 60 '#2f9a57'; kruis 235 140 10
+# Wat vinden mensen harmonieus? [Beperkt onderzoek]
+Schloss en Palmer vonden dat **verwante** kleurtonen met verschil in helderheid het best scoren. Complementaire paren vonden mensen meestal niet harmonieus.
+
+s: kamer '#8fa9bf'; bank 160 170 1.3 '#5f7f99'; rect 130 124 28 24 '#e0802f' 4; vaas 270 170 1.2 '#e0802f'
+# Tegenkleur als accent
+Een klein voorwerp in de tegenkleur valt goed op. Twee grote vlakken in felle tegenkleuren worden zelden harmonieus gevonden.
+
+v: #e6ddcb|#c6b48f|#9d8a5f|#6d6245
+# Eerst kleurtoon, dan licht en donker
+Een schema is een handige afspraak, geen natuurwet. Kies je kleurtonen en varieer daarna in helderheid. Tel ook hout en textiel mee.
+
+== K5
+v: #f2d21b=geel|#e8772e=oranje|#c9252d=rood|#6a3d8f=violet|#1f5fa8=blauw|#2f9a57=groen
+# Zeven contrasten van Itten
+Johannes Itten gaf les aan het Bauhaus. Zijn zeven kleurcontrasten zijn een **taal** om te benoemen wat een combinatie doet.
+
+k: .trio
+# Drie basiscontrasten
+Licht-donker blijft over als je een foto in zwart-wit zet. Koud-warm zie je het zuiverst als beide kleuren **even licht** zijn.
+
+k: .stripes
+# Tegenkleuren
+Naast elkaar versterken tegenkleuren elkaar. Meng je ze als verf, dan doven ze elkaar uit tot grijs.
+
+k: #d5q
+# Kwaliteit: fel tegen gedempt
+Eén zuivere kleur gaat stralen tussen gedempte varianten. Dempen kan met wit, zwart, grijs of de tegenkleur.
+
+s: vlak; rect 40 60 180 90 '#5b3a7d'; rect 220 60 60 90 '#f2d21b'; tekst 130 112 22 '3' wit; tekst 250 112 22 '1'
+# Kwantiteit: hoeveel van elk [Ontwerpregel]
+Een lichte, krachtige kleur heeft minder oppervlak nodig dan een donkere. Voor geel en violet geldt 1 op 3. Dat is geschat op het oog, niet gemeten.
+
+s: kamer '#e9e4da'; bank 140 170 1.2 '#cdc6b8'; rect 170 128 26 22 '#d9502a' 4; stalamp 270; lijst 130 85 1 '#b9b2a4'
+# Laat fel klein blijven
+Een klein, fel accent tegenover een groot, rustig vlak geeft balans. Vraag je af welk contrast in jouw kamer het verschil maakt.
+
+== K6
+k: #d1
+# Eén grijs lijkt er twee
+De twee vierkanten hebben precies hetzelfde grijs. Op zwart lijkt het lichter, op wit donkerder. Dit heet **simultaancontrast**.
+
+s: vlak; rect 40 40 240 120 blauw; rect 70 65 40 70 '#5a4a86'; rect 125 65 70 70 inkt; rect 210 65 40 70 '#5a4a86'; stip 60 150 260 150 geel
+# Ontdekt bij tapijtwevers
+Wevers klaagden dat hun zwarte wol flets was. Chevreul ontdekte dat het aan de blauwe en violette kleuren **ernaast** lag, niet aan de verf.
+
+k: .trio
+# De omgeving duwt een kleur weg
+Een kleur schuift weg van zijn buur: lichter naast donker, en richting de **tegenkleur**. Het effect is het sterkst bij een klein vlak in een groot vlak.
+
+k: .stripes
+# Bij fijne patronen gebeurt het omgekeerde
+Tussen dunne zwarte lijntjes oogt hetzelfde rood donkerder, tussen witte lichter. Kleine vlakjes **mengen** in je oog.
+
+s: split '#1f3a5f' '#c9962e'; bank 80 160 .95 '#cdbb9c'; bank 240 160 .95 '#cdbb9c'; tekst 80 190 13 'oogt warmer' wit; tekst 240 190 13 'oogt koeler'
+# Eén bank, twee wanden
+Voor een diepblauwe wand oogt een beige bank **warmer en geler**. Voor een okergele wand oogt dezelfde bank koeler.
+
+s: kamer; rect 90 30 100 130 wit; rect 100 40 80 110 groen; tekst 140 100 20 'A2' wit; zon 260 50 .9; plant 280 170 .8
+# Zo test je verf
+Verf een vel van **A2** in twee lagen en laat rondom een witte rand vrij. Bekijk het op verschillende plekken en tijden in de kamer.
+
+== K7
+v: #f5efe3=geel|#f4e7e4=roze|#e9eff2=blauw|#e8eee6=groen
+# Wit is zelden zuiver wit
+Een ondertoon is de **kleurtoon** van een kleur met heel weinig chroma. Dat vleugje kleur zie je pas op een hele wand of naast andere kleuren.
+
+k: #d7w
+# Warm en koel
+Warme neutralen neigen naar rood, oranje of geel. Koele neigen naar groen, blauw of violet. Je ziet dat pas als je ze **vergelijkt**.
+
+k: #d7a
+# Leg er zuiver wit naast
+Een staal dat alleen hangt, zie je al snel als wit, omdat je ogen zich aanpassen. Naast een helder wit komt de ondertoon tevoorschijn.
+
+s: split '#c9a06e' '#5f7f99'; rect 45 50 70 80 '#d6d3cd'; rect 205 50 70 80 '#d6d3cd'; tekst 80 160 14 'naast warm hout'; tekst 240 160 14 'naast blauw' wit
+# De omgeving verschuift hem
+Neutraal grijs oogt naast warm hout koeler en naast een blauwe bank warmer. Ook het licht verandert de ondertoon.
+
+s: kamer; zon 45 40 .8; maan 280 40 .8; rect 115 50 90 100 '#efe6d8'; kader 115 50 90 100 grijs 2; kwast 240 160 1; pijl 100 175 60 175; pijl 220 175 260 175
+# Zo testen vakmensen
+Verf twee lagen op een groot karton en beweeg het door de kamer. Kijk 's ochtends, 's middags en 's avonds.
+
+s: kamer '#f3ede1' '#c9a06e'; aanrecht 110; staal 235 110 1.2 '#f3e9d6'; staal 285 110 1.2 '#eef0f1'
+# Begin bij wat vaststaat
+Kies de neutrale kleur pas als vloer, keuken en grote meubels bekend zijn. Neem dan een ondertoon die daarbij past.
+
+== K8
+s: vlak; rect 20 60 56 50 '#ffb46b'; rect 76 60 56 50 '#ffd2a1'; rect 132 60 56 50 '#ffe9d2'; rect 188 60 56 50 '#fbf6f3'; rect 244 60 56 50 '#dfe8ff'; tekst 50 135 15 '2700 K'; tekst 270 135 15 '6500 K'; tekst 50 45 14 'warm'; tekst 270 45 14 'koel'
+# Kleurtemperatuur
+Het getal in kelvin zegt hoe warm of koel **het licht zelf** oogt. Een gloeilamp gaf ongeveer 2700 K. Hoe hoger het getal, hoe blauwer.
+
+f: k8-f1
+# Kleurweergave
+De CRI of Ra zegt hoe natuurgetrouw kleuren onder een lamp ogen. Verzadigd rood zit niet in die test; daarvoor bestaat **R9**.
+
+s: split '#fff1dc' '#e3ebf5'; rect 40 60 40 70 '#77756f'; rect 80 60 40 70 '#77756f'; rect 200 60 40 70 '#717a80'; rect 240 60 40 70 '#7d766c'; tekst 80 160 14 'lamp A: gelijk'; tekst 240 160 14 'lamp B: anders'
+# Metamerie
+Twee stalen kunnen onder de ene lamp gelijk zijn en onder de andere verschillen. Dat zie je vooral bij grijzen en bij verf naast stof.
+
+k: #d8l
+# LRV: hoeveel licht kaatst terug?
+De lichtreflectiewaarde loopt van 0 (zwart) tot bijna 100 (wit). Wil je een donkere kamer lichter maken, kies dan een **hoge LRV** voor wanden en plafond.
+
+s: kamer; raam 70 120 1; rect 125 70 40 60 '#8b9aa5'; hanglamp 240 60 1 geel; licht 240 60 190 300 170; rect 220 90 40 60 '#8b8a80'
+# Blauw verschuift 's avonds
+Je oog corrigeert de lichtkleur, maar niet helemaal. Een fris blauwgrijs kan onder warm lamplicht vlak en groezelig worden.
+
+s: kamer; peer 75 120 1.6; tekst 215 70 26 'CRI 90+' terra; tekst 215 105 16 'zelfde kelvin'; tekst 215 128 16 'per ruimte'
+# Lampen voor je woonkamer
+Kies lampen met een CRI van 90 of hoger. Houd de kleurtemperatuur in één ruimte gelijk, zodat er geen warme en koele vlekken ontstaan.
+
+== K9
+k: #d9a^
+# Een licht plafond oogt hoger [Onderbouwd]
+In proeven leek een kamer van 3 meter hoog met een licht plafond ongeveer 4,5 cm hoger. Het gaat om **lichtheid**; kleurtoon doet weinig.
+
+s: split; rect 0 0 160 40 wit; rect 0 40 160 130 wit; vink 80 100 16; rect 160 0 160 40 wit; rect 160 40 160 130 '#6f6a62'; kruis 240 100 14; vloer; tekst 80 190 13 'lichte wand'; tekst 240 190 13 'donkere wand'
+# Donkere wanden tillen het plafond niet op [Weerlegd]
+Contrast tussen wand en plafond maakt een kamer niet hoger. **Lichte wanden** doen dat wel, naast een licht plafond.
+
+s: vlak; pad 'M0 0L90 50V140L0 200Z' wit inkt 2; pad 'M320 0L230 50V140L320 200Z' wit inkt 2; pad 'M90 50H230V140H90Z' zand inkt 2; pad 'M0 200L90 140H230L320 200Z' licht inkt 2; maat 20 100 300 100; pil 160 70 '+ 8 cm' terra
+# Breedte en diepte
+Lichte **zijwanden** maken een kamer breder, een lichte **achterwand** maakt hem dieper. Het gaat om 7 tot 8 cm.
+
+s: vlak inkt; rond 110 95 45 '#d0252b'; rond 215 95 45 '#1f5fa8'; tekst 110 170 14 'dichterbij?' wit; tekst 215 170 14 'verder weg?' wit
+# Komt warm naar voren? [Zwak onderbouwd]
+Op een scherm lijkt rood soms voor blauw te zweven, maar dat verschilt per persoon. In kamerproeven deed kleurtoon weinig.
+
+s: vlak; mens 80 170 1; tekst 205 90 30 'een paar %' terra; tekst 205 120 14 'een paar centimeter'
+# Verwacht geen wonderen [Beperkt onderzoek]
+Het effect is echt, maar klein. De proeven gingen over lege, virtuele kamers met ongeveer 20 deelnemers per groep; in een ingerichte kamer is het niet gemeten.
+
+== K10
+k: #d10
+# De regel 60-30-10 [Vuistregel]
+Een hoofdkleur krijgt 60%, een tweede kleur 30% en een **accent 10%**. Niemand kent de herkomst en er is geen onderzoek naar gedaan.
+
+s: vlak; rect 30 60 156 80 zand; rect 186 60 78 80 groen; rect 264 60 26 80 terra; tekst 108 165 14 'draagt'; tekst 225 165 14 'steunt'; tekst 278 165 14 'spreekt'
+# Waarom het vaak werkt
+Het helpt dat één kleur draagt, één steunt en één spreekt. De percentages zelf zijn willekeurig; 70-20-10 werkt ook.
+
+s: vlak; vink 50 45 10; tekst 175 50 15 'licht plafond oogt hoger'; vink 50 85 10; tekst 175 90 15 'test verf groot en ter plekke'; vink 50 125 10; tekst 175 130 15 'kies in het licht van de kamer'
+# Regels die kloppen [Onderbouwd]
+Deze drie regels zijn door onderzoek of metingen bevestigd. Je kunt ze zonder voorbehoud gebruiken.
+
+s: vlak; kruis 45 45 8; tekst 180 50 14 'donkere wand tilt plafond op'; kruis 45 85 8; tekst 180 90 14 'tegenkleuren zijn altijd mooi'; tekst 45 131 24 '?' terra; tekst 180 130 14 'blauw kalmeert'
+# Regels die niet kloppen
+De eerste twee zijn weerlegd. Dat blauw kalmeert, is **omstreden**: het onderzoek daarnaar staat nog aan het begin.
+
+s: kamer '#efe9df' '#c9a06e'; bank 110 170 1.1; pil 110 90 'eerst'; blik 250 160 1.2 groen; pil 250 70 'dan pas' terra
+# Kies de verf als laatste [Vuistregel]
+Verf is er in duizenden kleuren, een bank niet. Dit advies is niet onderzocht, maar wel logisch.
+
+s: vlak; loep 60 150 1.3; tekst 220 60 16 'Waar komt hij vandaan?'; tekst 215 100 16 'Is hij getest?'; tekst 215 140 16 'In welke situatie?'
+# Drie vragen bij elke regel
+Vraag waar een regel vandaan komt, of hij getest is en onder welke omstandigheden. Gebruik hem als begin, niet als wet.
+
+== K11
+s: vlak; rond 90 80 40 '#c9252d'; pil 90 145 'liefde, woede'; pijl 145 80 185 80; mens 235 150 1; tekst 235 180 14 'ander gedrag?'
+# Associatie of effect?
+Een **associatie** is wat je bij een kleur denkt of voelt. Een **effect** is een meetbare verandering in je stemming of gedrag.
+
+v: #c9252d=liefde, woede|#f2d21b=vreugde|#222222=verdriet|#fafafa=opluchting
+# Associaties lijken wereldwijd op elkaar [Onderbouwd]
+Bijna 4600 mensen uit 30 landen gaven vergelijkbare antwoorden. Zij reageerden op kleurnamen, niet op gekleurde wanden.
+
+s: split '#eda4bd' '#dedcd6'; bed 80 160 .8 wit; bed 240 160 .8 wit; tekst 80 190 14 'agressie daalt'; tekst 240 190 14 'daalt evenveel'
+# Roze cellen kalmeren niet [Weerlegd]
+In een Zwitserse gevangenis daalde de agressie in roze én in witgrijze cellen. De **kleur maakte geen verschil**.
+
+s: vlak; rect 50 40 50 120 rood; rect 135 100 50 60 rood; rect 220 140 50 20 rood; lijn 30 162 290 162; pil 160 25 'effect in latere studies'
+# Rood: het effect krimpt [Omstreden]
+De eerste studies vonden opvallende effecten van rood. Latere, grotere studies vonden kleine effecten of helemaal niets.
+
+s: split '#cfe0f5' '#efe9df'; peer 80 130 1.6 '#8fb8f0'; vink 80 160 10; rect 190 40 100 100 '#5f86b0'; kruis 240 160 9
+# Blauw licht is geen blauwe muur
+Blauwrijk **licht** maakt mensen alerter. Dat zegt niets over een blauw geverfde wand, want die verandert het licht in de kamer nauwelijks.
+
+s: kamer '#c9d3cb'; bank 140 170 1.2 terra; lijst 140 90; plant 270; hanglamp 230 60 .9 geel
+# Kies wat je mooi vindt
+Sfeer, smaak en licht zijn goede redenen om een kleur te kiezen. Behandel beloftes over de werking van kleuren als **omstreden**.

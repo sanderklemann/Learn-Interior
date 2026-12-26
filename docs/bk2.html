@@ -202,6 +202,39 @@ table.t td:last-child,table.t th:last-child{white-space:nowrap}
 .sec{margin:20px 0 4px;font:500 26px/1.2 'Cormorant Garamond',Georgia,serif}
 .plan{max-height:78vh}
 </style>
+<style id="kaartstijl">
+.kort{margin:0 0 30px}
+.kort .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*max(4vw,16px));padding:2px max(4vw,16px) 6px;scroll-padding:0 max(4vw,16px);overscroll-behavior-x:contain}
+.kort .rail::-webkit-scrollbar{display:none}
+.kort .rail:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.kk{flex:0 0 94%;scroll-snap-align:center;scroll-snap-stop:always;background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;container-type:inline-size}
+.kk .kv{aspect-ratio:8/5;max-height:44vh;width:100%;background:#efe9df;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;position:relative;flex:none}
+.kk .kv.kloon{background:var(--bg);padding:0 14px}
+.kk .kv>svg{width:100%;height:100%;display:block}
+.kk .kv>img{width:100%;height:100%;object-fit:cover;display:block}
+.kk .kv.heel>img{object-fit:contain}
+.kk .kv .kl{width:100%;transform-origin:center}
+.kk .kv .kl>*{margin:0!important}
+.kk .kl svg{max-width:100%}.kk .kl .sub{display:none}.kk .kl .strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.kk .kl .ab figcaption{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.kk .kv.duo2{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;place-items:stretch}
+.kk .duo2 div{position:relative;overflow:hidden}.kk .duo2 img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.kk .duo2 span,.kk .vlakken span{position:absolute;left:6px;right:6px;bottom:8px;text-align:center;font-weight:600;font-size:14px;line-height:1.25}
+.kk .duo2 span i,.kk .vlakken span i{font-style:normal;background:#fbf9f5;color:#1e1e1c;border-radius:10px;padding:2px 8px;display:inline-block;max-width:100%}
+.kk .kv.vlakken{display:flex;place-items:stretch}.kk .vlakken div{flex:1;position:relative;min-width:0}.kk .vlakken.veel span{font-size:clamp(11px,3cqi,14px);left:1px;right:1px}.kk .vlakken.veel span i{padding:2px 4px}
+.kk .kt{padding:14px 18px 16px;display:flex;flex-direction:column;flex:1}
+.kk h3{font-size:26px;line-height:1.12;margin:0 0 6px}
+.kk .flag{margin:0 0 8px;align-self:flex-start}
+.kk p{margin:0;font-size:17px;line-height:1.5}
+.kk .bron{font-size:12px;line-height:1.35;color:var(--mute);margin-top:auto;padding-top:10px}.kk .bron a{color:inherit}
+.kort .kn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px}
+.kort .kn button{min-width:52px;padding:0;font-size:22px;border-radius:999px}
+.kort .stip{display:flex;gap:8px;align-items:center}.kort .stip i{width:9px;height:9px;border-radius:9px;background:var(--line);transition:width .2s,background-color .2s}
+.kort .stip i.nu{width:26px;background:var(--acc)}
+.kort .kd{display:flex;gap:10px;flex-wrap:wrap}.kort .kd button{flex:1 1 0;white-space:nowrap;padding:0 12px}
+.uitleg>h2{border-top:2px solid var(--line);padding-top:24px;scroll-margin-top:0}
+@media (min-width:701px){.kk{flex-basis:min(100%,640px)}.kk .kt{padding:18px 24px 20px}.kk h3{font-size:30px}.kk p{font-size:18px}.kk .bron{font-size:13px}}
+@media (max-width:360px){.kort .kd button{padding:0 8px;font-size:15px}}
+</style>
 <style id="mobiel">
 body:has(#p2.show) header .wrap>p.sub{display:none}
 body:has(#p2.show) header h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:2px 0 0}
@@ -252,16 +285,19 @@ body:has(#p2.show) .tabs{margin-top:10px}
 <main class="band" style="padding-top:0"><div class="wrap">
 <section class="part show" id="p1">
 
-<div class="sum">
-<h2>In het kort</h2>
-<ol>
-<li>De <b>absorptiecoëfficiënt</b> α zegt welk deel van het geluid een oppervlak opslokt: 0 is alles terug, 1 is alles weg.</li>
-<li>Harde materialen (marmer, baksteen, pleister) halen 0,01-0,10. Tapijt en zware gordijnen 0,5-0,75, maar <b>alleen in de midden- en hoge tonen</b>.</li>
-<li>Lage tonen zijn lastig: daarvoor zijn grote absorbers nodig. Een houten paneel op regels doet daar relatief veel.</li>
-<li>Oppervlak × α opgeteld geeft de totale absorptie A. Met Sabine (les BK1) reken je de nagalm uit.</li>
-</ol>
+<section class="kort" id="kort" aria-label="Korte versie">
+<div class="rail" tabindex="0">
+<article class="kk" aria-label="Kaart 1 van 5"><div class="kv"><img src="img/bk2-f1.jpg" alt="Een geluiddode kamer" loading="lazy"></div><div class="kt"><h3>Hoeveel slokt een oppervlak op?</h3><p>De absorptiecoëfficiënt <b>α</b> zegt welk deel van het geluid een oppervlak opneemt. Bij α = 0,60 wordt 60% opgenomen en 40% teruggekaatst.</p><p class="bron">Foto: Applus+ IDIADA, CC BY-SA 3.0 de, via <a href="https://commons.wikimedia.org/wiki/File:Akustikkammer.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p></div></article>
+<article class="kk" aria-label="Kaart 2 van 5"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><text x="14" y="27.84" font-size="14" font-weight="500" fill="#3b3a36" text-anchor="start">Marmer</text><rect x="14" y="32.24" width="220" height="13.2" fill="#d9cfbf" rx="4"/><rect x="14" y="32.24" width="3.66667" height="13.2" fill="#7f9283" rx="4"/><text x="242" y="44.56" font-size="15" font-weight="600" fill="#3b3a36" text-anchor="start">0,01</text><text x="14" y="71.84" font-size="14" font-weight="500" fill="#3b3a36" text-anchor="start">Houten vloer</text><rect x="14" y="76.24" width="220" height="13.2" fill="#d9cfbf" rx="4"/><rect x="14" y="76.24" width="36.6667" height="13.2" fill="#7f9283" rx="4"/><text x="242" y="88.56" font-size="15" font-weight="600" fill="#3b3a36" text-anchor="start">0,10</text><text x="14" y="115.84" font-size="14" font-weight="500" fill="#3b3a36" text-anchor="start">Zware gordijnen</text><rect x="14" y="120.24" width="220" height="13.2" fill="#d9cfbf" rx="4"/><rect x="14" y="120.24" width="201.667" height="13.2" fill="#c86d51" rx="4"/><text x="242" y="132.56" font-size="15" font-weight="600" fill="#3b3a36" text-anchor="start">0,55</text><text x="14" y="159.84" font-size="14" font-weight="500" fill="#3b3a36" text-anchor="start">Tapijt op beton</text><rect x="14" y="164.24" width="220" height="13.2" fill="#d9cfbf" rx="4"/><rect x="14" y="164.24" width="220" height="13.2" fill="#c86d51" rx="4"/><text x="242" y="176.56" font-size="15" font-weight="600" fill="#3b3a36" text-anchor="start">0,60</text></svg></div><div class="kt"><h3>Hard kaatst, zacht dempt</h3><span class="flag">Onderbouwd</span><p>Harde materialen nemen bij 500 Hz bijna niets op. Tapijt en zware gordijnen nemen ruim de helft op.</p></div></article>
+<article class="kk" aria-label="Kaart 3 van 5"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><text x="14" y="69.28" font-size="14" font-weight="500" fill="#3b3a36" text-anchor="start">Tapijt, lage toon (125 Hz)</text><rect x="14" y="74.08" width="220" height="14.4" fill="#d9cfbf" rx="4"/><rect x="14" y="74.08" width="24.4444" height="14.4" fill="#7f9283" rx="4"/><text x="242" y="87.52" font-size="15" font-weight="600" fill="#3b3a36" text-anchor="start">0,08</text><text x="14" y="117.28" font-size="14" font-weight="500" fill="#3b3a36" text-anchor="start">Tapijt, hoge toon (2000 Hz)</text><rect x="14" y="122.08" width="220" height="14.4" fill="#d9cfbf" rx="4"/><rect x="14" y="122.08" width="220" height="14.4" fill="#c86d51" rx="4"/><text x="242" y="135.52" font-size="15" font-weight="600" fill="#3b3a36" text-anchor="start">0,72</text></svg></div><div class="kt"><h3>Lage tonen blijven hangen</h3><p>Tapijt neemt hoge tonen goed op, maar lage bijna niet. Hoe lager de toon, hoe groter de absorber moet zijn; dunne lagen textiel zijn daarvoor te klein.</p></div></article>
+<article class="kk" aria-label="Kaart 4 van 5"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="60" y="40" width="14" height="100" fill="#bdbab2"/><rect x="74" y="50" width="26" height="10" fill="#8a7259"/><rect x="74" y="85" width="26" height="10" fill="#8a7259"/><rect x="74" y="120" width="26" height="10" fill="#8a7259"/><rect x="100" y="40" width="10" height="100" fill="#8a7259"/><g transform="translate(240 90) scale(1.7)"><path d="M0 -9Q-9 0 0 9" fill="none" stroke="#5a6b8a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-11 -18Q-23 0 -11 18" fill="none" stroke="#5a6b8a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-22 -27Q-37 0 -22 27" fill="none" stroke="#5a6b8a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="95" y="170" font-size="14" font-weight="600" fill="#3b3a36" text-anchor="middle">paneel op regels</text><text x="235" y="170" font-size="14" font-weight="600" fill="#3b3a36" text-anchor="middle">lage toon</text></svg></div><div class="kt"><h3>Hout op regels helpt bij lage tonen</h3><p>Een houten paneel op regels haalt bij 125 Hz een α van 0,30. Van de gewone materialen in de tabel doet het daar het meest.</p></div></article>
+<article class="kk" aria-label="Kaart 5 van 5"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="24" y="60" width="70" height="50" fill="#e3b7ac" rx="6"/><text x="59" y="91" font-size="17" font-weight="600" fill="#3b3a36" text-anchor="middle">20 m²</text><text x="116" y="92" font-size="24" font-weight="600" fill="#3b3a36" text-anchor="middle">×</text><circle cx="165" cy="85" r="27" fill="#f2c55c"/><text x="165" y="91" font-size="17" font-weight="600" fill="#3b3a36" text-anchor="middle">0,60</text><text x="210" y="92" font-size="24" font-weight="600" fill="#3b3a36" text-anchor="middle">=</text><circle cx="265" cy="85" r="36" fill="#7f9283"/><text x="265" y="92" font-size="22" font-weight="600" fill="#fbf9f5" text-anchor="middle">12</text><text x="265" y="145" font-size="14" font-weight="600" fill="#3b3a36" text-anchor="middle">m² sabin</text><text x="59" y="135" font-size="14" font-weight="600" fill="#3b3a36" text-anchor="middle">tapijt</text><text x="165" y="145" font-size="14" font-weight="600" fill="#3b3a36" text-anchor="middle">α</text></svg></div><div class="kt"><h3>Absorptie optellen</h3><p>Vermenigvuldig elk oppervlak met zijn α en tel alles op. Dat is de totale absorptie A, waarmee je de nagalmtijd uitrekent.</p></div></article>
 </div>
-
+<div class="kn"><button type="button" aria-label="Vorige kaart">&larr;</button><div class="stip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span class="tel" aria-live="polite" style="position:absolute;clip-path:inset(50%)"></span><button type="button" aria-label="Volgende kaart">&rarr;</button></div>
+<div class="kd"><button class="go" type="button" id="kToets">Naar de toets</button><button type="button" id="kMeer">Volledige uitleg</button></div>
+</section>
+<div class="uitleg" id="uitleg">
+<h2>Volledige uitleg</h2>
 <article class="blk">
 <span class="n">1 van 4</span>
 <h3>Hoeveel slokt een oppervlak op?</h3>
@@ -347,6 +383,7 @@ body:has(#p2.show) .tabs{margin-top:10px}
 </details>
 
 <div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</div>
 </section>
 
 <section class="part" id="p2">
@@ -667,6 +704,34 @@ const RESET=()=>{startGame()};
 startGame();
 }
 </script>
+<script>(()=>{
+const S=document.getElementById('kort'),R=S.querySelector('.rail'),K=[...R.children],U=document.getElementById('uitleg'),B=[...S.querySelectorAll('.stip i')],
+ [V,N]=S.querySelectorAll('.kn button');
+/* figuren uit de volledige uitleg overnemen: de les heeft ze op dit punt al getekend */
+S.querySelectorAll('[data-k]').forEach((v,n)=>{
+ let [s,i]=v.dataset.k.split('@'),op=s.endsWith('^'),ruim=s.endsWith('+');if(op||ruim)s=s.slice(0,-1);
+ let e=U.querySelectorAll(s)[(i||1)-1];if(op&&e)e=e.closest('.ab');
+ if(!e){console.error('kaartbeeld ontbreekt',v.dataset.k);return}
+ const c=e.cloneNode(true),ids={};
+ [c,...c.querySelectorAll('[id]')].forEach(x=>{if(x.id){ids[x.id]='kk'+n+x.id;x.id=ids[x.id]}});
+ [c,...c.querySelectorAll('*')].forEach(x=>{for(const a of [...x.attributes])if(a.value.includes('#')){const w=a.value.replace(/#([\w-]+)/g,(m,k)=>ids[k]?'#'+ids[k]:m);if(w!==a.value)x.setAttribute(a.name,w)}if(x.tabIndex>=0)x.setAttribute('tabindex','-1')});
+ c.querySelectorAll('figcaption').forEach(x=>{if(!x.closest('.ab,.duo'))x.remove()});
+ const d=document.createElement('div');d.className='kl';d.setAttribute('inert','');d.append(c);v.append(d);
+ if(ruim)d.querySelectorAll('svg').forEach(x=>{const o=x.viewBox.baseVal,b=x.getBBox(),l=Math.min(o.x,b.x-4),t=Math.min(o.y,b.y-4);
+  x.setAttribute('viewBox',[l,t,Math.max(o.x+o.width,b.x+b.width+4)-l,Math.max(o.y+o.height,b.y+b.height+4)-t].join(' '))});
+});
+const pas=()=>S.querySelectorAll('.kl').forEach(d=>{d.style.transform='';d.style.width='';const h=d.parentNode.clientHeight-20;if(d.offsetHeight>h&&h>0)d.style.transform=`scale(${h/d.offsetHeight})`});
+new ResizeObserver(pas).observe(R);
+let nu=0;
+const stand=()=>{const m=R.scrollLeft+R.clientWidth/2;let b=1e9;K.forEach((k,i)=>{const a=Math.abs(k.offsetLeft-R.offsetLeft+k.offsetWidth/2-m);if(a<b){b=a;nu=i}});
+ B.forEach((x,i)=>x.classList.toggle('nu',i===nu));V.disabled=!nu;N.disabled=nu===K.length-1;S.querySelector('.tel').textContent=`Kaart ${nu+1} van ${K.length}`};
+const naar=i=>{const k=K[Math.max(0,Math.min(K.length-1,i))];R.scrollTo({left:k.offsetLeft-R.offsetLeft-(R.clientWidth-k.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+R.addEventListener('scroll',stand,{passive:true});V.onclick=()=>naar(nu-1);N.onclick=()=>naar(nu+1);
+R.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();naar(nu+1)}if(e.key==='ArrowLeft'){e.preventDefault();naar(nu-1)}};
+document.getElementById('kToets').onclick=()=>document.getElementById('toToets').click();
+document.getElementById('kMeer').onclick=()=>U.scrollIntoView({behavior:'smooth'});
+stand();
+})()</script>
 <script>document.getElementById('skip').onclick=e=>{const les='BK2';e.currentTarget.disabled=true;if(parent===window)location.href='index.html#klaar-'+les;else parent.postMessage({app:'leerapp',les,type:'voltooi'},'*')}</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>

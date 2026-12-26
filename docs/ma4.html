@@ -169,6 +169,39 @@ button.klaar{display:block;width:100%;min-height:64px;margin-top:16px;font-size:
 @keyframes goed{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}to{box-shadow:0 0 0 16px transparent}}
 @keyframes op{from{opacity:0;transform:translateY(12px)}}
 </style>
+<style id="kaartstijl">
+.kort{margin:0 0 30px}
+.kort .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*max(4vw,16px));padding:2px max(4vw,16px) 6px;scroll-padding:0 max(4vw,16px);overscroll-behavior-x:contain}
+.kort .rail::-webkit-scrollbar{display:none}
+.kort .rail:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.kk{flex:0 0 94%;scroll-snap-align:center;scroll-snap-stop:always;background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;container-type:inline-size}
+.kk .kv{aspect-ratio:8/5;max-height:44vh;width:100%;background:#efe9df;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;position:relative;flex:none}
+.kk .kv.kloon{background:var(--bg);padding:0 14px}
+.kk .kv>svg{width:100%;height:100%;display:block}
+.kk .kv>img{width:100%;height:100%;object-fit:cover;display:block}
+.kk .kv.heel>img{object-fit:contain}
+.kk .kv .kl{width:100%;transform-origin:center}
+.kk .kv .kl>*{margin:0!important}
+.kk .kl svg{max-width:100%}.kk .kl .sub{display:none}.kk .kl .strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.kk .kl .ab figcaption{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.kk .kv.duo2{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;place-items:stretch}
+.kk .duo2 div{position:relative;overflow:hidden}.kk .duo2 img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.kk .duo2 span,.kk .vlakken span{position:absolute;left:6px;right:6px;bottom:8px;text-align:center;font-weight:600;font-size:14px;line-height:1.25}
+.kk .duo2 span i,.kk .vlakken span i{font-style:normal;background:#fbf9f5;color:#1e1e1c;border-radius:10px;padding:2px 8px;display:inline-block;max-width:100%}
+.kk .kv.vlakken{display:flex;place-items:stretch}.kk .vlakken div{flex:1;position:relative;min-width:0}.kk .vlakken.veel span{font-size:clamp(11px,3cqi,14px);left:1px;right:1px}.kk .vlakken.veel span i{padding:2px 4px}
+.kk .kt{padding:14px 18px 16px;display:flex;flex-direction:column;flex:1}
+.kk h3{font-size:26px;line-height:1.12;margin:0 0 6px}
+.kk .flag{margin:0 0 8px;align-self:flex-start}
+.kk p{margin:0;font-size:17px;line-height:1.5}
+.kk .bron{font-size:12px;line-height:1.35;color:var(--mute);margin-top:auto;padding-top:10px}.kk .bron a{color:inherit}
+.kort .kn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px}
+.kort .kn button{min-width:52px;padding:0;font-size:22px;border-radius:999px}
+.kort .stip{display:flex;gap:8px;align-items:center}.kort .stip i{width:9px;height:9px;border-radius:9px;background:var(--line);transition:width .2s,background-color .2s}
+.kort .stip i.nu{width:26px;background:var(--acc)}
+.kort .kd{display:flex;gap:10px;flex-wrap:wrap}.kort .kd button{flex:1 1 0;white-space:nowrap;padding:0 12px}
+.uitleg>h2{border-top:2px solid var(--line);padding-top:24px;scroll-margin-top:0}
+@media (min-width:701px){.kk{flex-basis:min(100%,640px)}.kk .kt{padding:18px 24px 20px}.kk h3{font-size:30px}.kk p{font-size:18px}.kk .bron{font-size:13px}}
+@media (max-width:360px){.kort .kd button{padding:0 8px;font-size:15px}}
+</style>
 <style id="mobiel">
 body:has(#p2.show) header .wrap>p.sub{display:none}
 body:has(#p2.show) header h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:2px 0 0}
@@ -219,15 +252,19 @@ body:has(#p2.show) .tabs{margin-top:10px}
 <main class="band" style="padding-top:0"><div class="wrap">
 <section class="part show" id="p1">
 
-<div class="sum">
-<h2>In het kort</h2>
-<ol>
-<li><b>Kalkhoudende steen</b> (marmer, kalksteen, onyx) wordt dof van zuur, zelfs van citroensap. <b>Kiezelhoudende steen</b> (graniet) kan wel tegen zuur.</li>
-<li>Impregneren <b>remt</b> het opnemen van vlekken, maar maakt steen niet vlekvrij. Een <b>gezoet</b> (mat) oppervlak verbergt etsvlekken beter dan gepolijst.</li>
-<li><b>Composiet</b> (kwartscomposiet) is kwarts met hars: weinig poreus, maar gevoelig voor hitte. <b>Terrazzo</b> is steenslag in een bindmiddel, glad geslepen.</li>
-</ol>
+<section class="kort" id="kort" aria-label="Korte versie">
+<div class="rail" tabindex="0">
+<article class="kk" aria-label="Kaart 1 van 5"><div class="kv duo2" style="--n:2"><div><img src="img/steen-graniet.jpg" alt="Gepolijst wit-grijs graniet met losse korrels" loading="lazy"><span><i>graniet</i></span></div><div><img src="img/steen-marmer.jpg" alt="Licht marmer met aders" loading="lazy"><span><i>marmer</i></span></div></div><div class="kt"><h3>Hoe steen ontstaat</h3><p>Graniet stolde diep in de aarde uit gesmolten materiaal. Marmer is ouder gesteente dat door hitte en druk veranderde.</p><p class="bron">Foto: The stone gate, CC BY-SA 4.0 (verkleind) · Foto: Ambadyanands, CC0 (uitsnede)</p></div></article>
+<article class="kk" aria-label="Kaart 2 van 5"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="30" y="100" width="120" height="50" fill="#fbf9f5"/><circle cx="90" cy="100" r="16" fill="#a9a59b"/><g transform="translate(90 80) scale(1)"><path d="M0 -34Q14 -14 12 -8A12 12 0 0 1 -12 -8Q-14 -14 0 -34Z" fill="#f2c55c"/></g><path d="M81 166L99 184" stroke="#b8392b" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M81 184L99 166" stroke="#b8392b" stroke-width="6" stroke-linecap="round" fill="none"/><text x="90" y="40" font-size="15" font-weight="600" fill="#3b3a36" text-anchor="middle">marmer</text><rect x="170" y="100" width="120" height="50" fill="#a9a59b"/><g transform="translate(230 95) scale(1)"><path d="M0 -34Q14 -14 12 -8A12 12 0 0 1 -12 -8Q-14 -14 0 -34Z" fill="#f2c55c"/></g><path d="M220 175L227.5 183L240 167" fill="none" stroke="#5c6f62" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="230" y="40" font-size="15" font-weight="600" fill="#3b3a36" text-anchor="middle">graniet</text></svg></div><div class="kt"><h3>Citroen op marmer</h3><p>Marmer en kalksteen bevatten kalk en worden <b>dof van zuur</b>. Graniet bestaat uit silicaten en kan er wel tegen.</p></div></article>
+<article class="kk" aria-label="Kaart 3 van 5"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="40" y="110" width="240" height="50" fill="#bdbab2"/><g transform="translate(90 95) scale(1)"><path d="M0 -34Q14 -14 12 -8A12 12 0 0 1 -12 -8Q-14 -14 0 -34Z" fill="#5a6b8a"/></g><g transform="translate(160 95) scale(1)"><path d="M0 -34Q14 -14 12 -8A12 12 0 0 1 -12 -8Q-14 -14 0 -34Z" fill="#5a6b8a"/></g><g transform="translate(230 95) scale(1)"><path d="M0 -34Q14 -14 12 -8A12 12 0 0 1 -12 -8Q-14 -14 0 -34Z" fill="#5a6b8a"/></g><path d="M40 108L280 108" stroke="#5c6f62" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="105.4" y="28" width="109.2" height="24" fill="#5c6f62" rx="12"/><text x="160" y="45" font-size="14" font-weight="600" fill="#fbf9f5" text-anchor="middle">remt vlekken</text></svg></div><div class="kt"><h3>Impregneren</h3><p>Een impregneermiddel <b>remt</b> het opnemen van vlekken, maar maakt steen niet vlekvrij. Tegen etsen door zuur helpt het niet.</p></div></article>
+<article class="kk" aria-label="Kaart 4 van 5"><div class="kv"><img src="img/steen-terrazzo.jpg" alt="Terrazzovloer met gekleurde stukjes glas en steen" loading="lazy"></div><div class="kt"><h3>Terrazzo</h3><p>Terrazzo bestaat uit stukjes steen of glas in cement of hars, daarna <b>glad geslepen</b>. Het was geliefd tussen 1920 en 1940.</p><p class="bron">Foto: Bpierreb, CC BY-SA 3.0 (verkleind)</p></div></article>
+<article class="kk" aria-label="Kaart 5 van 5"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="30" y="120" width="260" height="40" fill="#d8d3ca"/><circle cx="60" cy="135" r="3" fill="#a9a59b"/><circle cx="110" cy="145" r="3" fill="#a9a59b"/><circle cx="180" cy="132" r="3" fill="#a9a59b"/><circle cx="250" cy="144" r="3" fill="#a9a59b"/><g transform="translate(90 118) scale(1.3)"><rect x="-18" y="-20" width="36" height="20" fill="#3b3a36" rx="4"/><path d="M18 -15L34 -18" stroke="#3b3a36" stroke-width="4" stroke-linecap="round" fill="none"/></g><path d="M79 49L101 71" stroke="#b8392b" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M79 71L101 49" stroke="#b8392b" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="200" y="114" width="60" height="6" fill="#8a7259"/><g transform="translate(228 113) scale(1.3)"><rect x="-18" y="-20" width="36" height="20" fill="#3b3a36" rx="4"/><path d="M18 -15L34 -18" stroke="#3b3a36" stroke-width="4" stroke-linecap="round" fill="none"/></g><path d="M216 60L225 69.6L240 50.4" fill="none" stroke="#5c6f62" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="kt"><h3>Composiet en hete pannen</h3><p>Kwartscomposiet bevat hars en is daardoor weinig poreus. Hitte beschadigt het blijvend, dus gebruik altijd een <b>onderzetter</b>.</p></div></article>
 </div>
-
+<div class="kn"><button type="button" aria-label="Vorige kaart">&larr;</button><div class="stip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span class="tel" aria-live="polite" style="position:absolute;clip-path:inset(50%)"></span><button type="button" aria-label="Volgende kaart">&rarr;</button></div>
+<div class="kd"><button class="go" type="button" id="kToets">Naar de toets</button><button type="button" id="kMeer">Volledige uitleg</button></div>
+</section>
+<div class="uitleg" id="uitleg">
+<h2>Volledige uitleg</h2>
 <article class="blk">
 <span class="n">1 van 5</span>
 <h3>Hoe steen ontstaat</h3>
@@ -321,6 +358,7 @@ body:has(#p2.show) .tabs{margin-top:10px}
 </details>
 
 <div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</div>
 </section>
 <section class="part" id="p2">
 <section id="g1">
@@ -609,6 +647,34 @@ const TIP='Onthoud: kalk etst, kiezel niet. Impregneren remt vlekken maar stopt 
 runGames();
 }
 </script>
+<script>(()=>{
+const S=document.getElementById('kort'),R=S.querySelector('.rail'),K=[...R.children],U=document.getElementById('uitleg'),B=[...S.querySelectorAll('.stip i')],
+ [V,N]=S.querySelectorAll('.kn button');
+/* figuren uit de volledige uitleg overnemen: de les heeft ze op dit punt al getekend */
+S.querySelectorAll('[data-k]').forEach((v,n)=>{
+ let [s,i]=v.dataset.k.split('@'),op=s.endsWith('^'),ruim=s.endsWith('+');if(op||ruim)s=s.slice(0,-1);
+ let e=U.querySelectorAll(s)[(i||1)-1];if(op&&e)e=e.closest('.ab');
+ if(!e){console.error('kaartbeeld ontbreekt',v.dataset.k);return}
+ const c=e.cloneNode(true),ids={};
+ [c,...c.querySelectorAll('[id]')].forEach(x=>{if(x.id){ids[x.id]='kk'+n+x.id;x.id=ids[x.id]}});
+ [c,...c.querySelectorAll('*')].forEach(x=>{for(const a of [...x.attributes])if(a.value.includes('#')){const w=a.value.replace(/#([\w-]+)/g,(m,k)=>ids[k]?'#'+ids[k]:m);if(w!==a.value)x.setAttribute(a.name,w)}if(x.tabIndex>=0)x.setAttribute('tabindex','-1')});
+ c.querySelectorAll('figcaption').forEach(x=>{if(!x.closest('.ab,.duo'))x.remove()});
+ const d=document.createElement('div');d.className='kl';d.setAttribute('inert','');d.append(c);v.append(d);
+ if(ruim)d.querySelectorAll('svg').forEach(x=>{const o=x.viewBox.baseVal,b=x.getBBox(),l=Math.min(o.x,b.x-4),t=Math.min(o.y,b.y-4);
+  x.setAttribute('viewBox',[l,t,Math.max(o.x+o.width,b.x+b.width+4)-l,Math.max(o.y+o.height,b.y+b.height+4)-t].join(' '))});
+});
+const pas=()=>S.querySelectorAll('.kl').forEach(d=>{d.style.transform='';d.style.width='';const h=d.parentNode.clientHeight-20;if(d.offsetHeight>h&&h>0)d.style.transform=`scale(${h/d.offsetHeight})`});
+new ResizeObserver(pas).observe(R);
+let nu=0;
+const stand=()=>{const m=R.scrollLeft+R.clientWidth/2;let b=1e9;K.forEach((k,i)=>{const a=Math.abs(k.offsetLeft-R.offsetLeft+k.offsetWidth/2-m);if(a<b){b=a;nu=i}});
+ B.forEach((x,i)=>x.classList.toggle('nu',i===nu));V.disabled=!nu;N.disabled=nu===K.length-1;S.querySelector('.tel').textContent=`Kaart ${nu+1} van ${K.length}`};
+const naar=i=>{const k=K[Math.max(0,Math.min(K.length-1,i))];R.scrollTo({left:k.offsetLeft-R.offsetLeft-(R.clientWidth-k.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+R.addEventListener('scroll',stand,{passive:true});V.onclick=()=>naar(nu-1);N.onclick=()=>naar(nu+1);
+R.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();naar(nu+1)}if(e.key==='ArrowLeft'){e.preventDefault();naar(nu-1)}};
+document.getElementById('kToets').onclick=()=>document.getElementById('toToets').click();
+document.getElementById('kMeer').onclick=()=>U.scrollIntoView({behavior:'smooth'});
+stand();
+})()</script>
 <script>document.getElementById('skip').onclick=e=>{const les='MA4';e.currentTarget.disabled=true;if(parent===window)location.href='index.html#klaar-'+les;else parent.postMessage({app:'leerapp',les,type:'voltooi'},'*')}</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>

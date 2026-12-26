@@ -1,0 +1,137 @@
+== OT1
+k: #d1a
+# Verbreden en versmallen
+Het Double Diamond-model toont twee ruiten. Je verkent eerst breed en maakt dan keuzes: één keer voor het **probleem** en één keer voor de **oplossing**.
+
+s: vlak; pil 60 35 'initiatief'; pil 105 70 'ontwerp' terra; pil 160 105 'engineering'; pil 215 140 'realisatie'; pil 268 175 'gebruik'; pijl 30 60 30 170 inkt
+# Vaste fasen in Nederland
+De Standaardtaakbeschrijving (STB) beschrijft de fasen van een ontwerp- en bouwopdracht. Zo weten opdrachtgever en ontwerper wat ze kunnen verwachten.
+
+k: #d1b
+# Van grof naar fijn
+Bepaal eerst de indeling en de routes, dan de meubels en dan de materialen. Een deurgreep kies je pas als vaststaat waar de deur komt.
+
+s: vlak; papier 80 140 1.3; pijl 125 70 195 70; pijl 195 110 125 110 mos; huis 245 140 .9; tekst 80 170 15 'probleem'; tekst 245 170 15 'oplossing'
+# Probleem en oplossing groeien samen [Beperkt onderzoek]
+Dorst en Cross volgden negen ervaren ontwerpers. Zij zagen dat een schets het probleem verandert, en dat een nieuw inzicht weer een nieuwe schets geeft.
+
+s: vlak; papier 60 160 1.2; pijl 105 100 135 100; potlood 160 160 1.4; pijl 185 100 215 100; bank 260 150 .7
+# Schrijf eerst je wensen op
+Kijk wat er is en wat er niet werkt voordat je meubels kiest. Reken op bijsturen; dat hoort bij ontwerpen.
+
+== OT2
+s: vlak; papier 160 165 1.7; pil 60 70 'eisen' terra; pil 260 70 'wensen'; tekst 60 105 14 'moeten'; tekst 260 105 14 'liefst'
+# Het programma van eisen
+Dit document maak je **voordat** het ontwerpen begint. Aan een eis moet het ontwerp voldoen, aan een wens zo veel mogelijk.
+
+s: kamer; mens 60; mens 100 170 .7; boeken 160 165 1.3; pan 220; tafellamp 280 170 1.2; pil 80 40 'wie'; pil 190 40 'wat'; pil 280 40 'sfeer'
+# Wat staat erin?
+Schrijf op wie er woont, wat er per ruimte gebeurt, wat er opgeborgen moet worden en welke sfeer je zoekt. Noteer ook budget en planning.
+
+s: vlak; tekst 160 50 17 'veel opbergruimte'; kruis 160 78 9; pijl 160 95 160 115 inkt; tekst 160 145 19 '2 meter hangruimte' terra; vink 160 175 10
+# Maak het concreet
+Schrijf op wat je kunt meten. Dan kun je later controleren of het ontwerp doet wat je vroeg.
+
+s: vlak; boek 160 120 1.8; pil 160 150 'intentie, inspiratie, sfeer' terra
+# Het concept [Ontwerpregel]
+Het concept vat de kern van het ontwerp samen in een paar zinnen, als een soort **missie**. Bij elke keuze kun je vragen of die erbij past.
+
+f: ot2-f1
+# Het moodboard
+Een moodboard toont de sfeer met beelden, stalen en kleuren. Neem echte stalen: textuur voel je niet op een scherm.
+
+== OT3
+k: #d3a+
+# Tekenen zonder perspectief
+Bouwtekeningen zijn loodrecht getekend. Een tafel is daardoor overal even lang, zodat je op de tekening kunt **meten**.
+
+k: #d3b
+# Plattegrond
+Een plattegrond is een **horizontale snede** op ongeveer 1,2 meter hoogte, van boven bekeken. Je ziet de indeling, de deuren en de ramen.
+
+k: #d3c
+# Doorsnede
+Een doorsnede is een **verticale snede**. Je ziet plafondhoogtes, trappen en hoogteverschillen die op een plattegrond ontbreken.
+
+k: #d3d
+# Aanzicht
+Een aanzicht toont een wand of gevel recht van voren. Anders dan bij een doorsnede **snijd je niets door**.
+
+s: plan; rect 30 24 120 34 zand; stip 30 74 150 74 inkt; pil 90 95 'boven je hoofd'; rect 200 100 70 50 hout; lijn 24 186 80 186 wit 9
+# Gestippelde lijnen
+Gestippelde lijnen op een plattegrond betekenen meestal dat iets boven je hoofd zit of verborgen is, zoals bovenkastjes of een balk.
+
+f: ot3-f1
+# Lees ze samen
+Op de plattegrond zie je de routes, op het aanzicht de raamhoogte en op de doorsnede het plafond. Samen geven ze het hele beeld.
+
+== OT4
+k: #d4a
+# Wat betekent 1:50?
+Eén millimeter op papier is 50 millimeter in het echt. Bij 1:100 is dat 100 millimeter, dus wordt de tekening kleiner.
+
+s: vlak; pil 160 32 '3600 mm in het echt'; pijl 160 50 160 82; tekst 205 72 18 ': 100' terra; pil 160 100 '36 mm op papier' terra; pijl 120 118 120 150 mos; tekst 175 142 18 '× 100' mos; pil 160 170 '3600 mm in het echt'
+# Omrekenen
+Van echt naar papier **deel** je door het schaalgetal. Van papier naar echt **vermenigvuldig** je ermee.
+
+k: #d4b^
+# Meer detail bij een grotere schaal
+Op 1:100 zie je alleen hoe dik een wand is. Op 1:20 zie je ook de **lagen** waaruit hij is opgebouwd.
+
+k: #d4d
+# Alles in millimeters
+Op metrische bouwtekeningen staat meestal geen eenheid. Lees je 2400, dan is dat 2400 mm, dus **2,40 meter**.
+
+s: vlak; rect 40 40 90 120 wit; rect 55 60 60 40 groen; pijl 145 100 175 100; rect 195 65 60 80 wit; rect 205 78 40 27 groen; rect 55 135 30 6 inkt; rect 85 135 30 6 grijs; rect 205 128 20 5 inkt; rect 225 128 20 5 grijs
+# Pas op met afdrukken
+Druk je een tekening kleiner af, dan klopt de schaal niet meer. De maatgetallen blijven goed. Een **streepschaal** krimpt mee, dus die kun je ook gebruiken.
+
+s: vlak; rect 40 30 240 140 wit; lijn 80 30 80 170 lucht 1; lijn 120 30 120 170 lucht 1; lijn 160 30 160 170 lucht 1; lijn 200 30 200 170 lucht 1; lijn 240 30 240 170 lucht 1; lijn 40 70 280 70 lucht 1; lijn 40 110 280 110 lucht 1; lijn 40 150 280 150 lucht 1; rect 80 70 160 40 groen; potlood 262 160 1
+# Teken zelf op 1:50
+Dan is 1 cm op ruitjespapier 50 cm in het echt. Zo schuif je makkelijk met meubels. Laat maatwerk uittekenen op 1:10 of 1:5.
+
+== OT5
+k: #d5a
+# Deuren
+Een **draaideur** is een lijn met een kwartcirkel. Een **schuifdeur** bestaat uit twee evenwijdige lijnen en heeft geen boog.
+
+s: plan; pad 'M100 182V112A70 70 0 0 1 170 182' roze terra 3; rect 100 180 70 9 wit; rect 190 24 100 40 zand; kruis 135 150 12
+# De boog houdt vloer vrij
+De boog toont welke vloer de deur nodig heeft als hij opendraait. Binnen die boog kun je **geen kast** zetten.
+
+k: #d5b
+# Ramen
+Een raam zie je als dunne evenwijdige lijnen in de wand. De **hoogte** en het type raam staan er niet op; kijk daarvoor op het aanzicht.
+
+k: #d5c
+# Trappen
+Elke lijn is de voorkant van een trede. De pijl wijst in de richting waarin je **omhoog** loopt.
+
+k: #d5d
+# Wanden
+Bestaande wanden zijn vaak gevuld, nieuwe wanden vaak twee losse lijnen. Of een wand draagt, zie je niet zomaar aan het symbool.
+
+s: vlak; ring 80 95 45 inkt 3; pad 'M80 45L95 100L80 90L65 100Z' terra; tekst 80 38 18 'N'; rect 180 45 110 110 wit; rect 192 60 22 10 inkt; lijn 192 90 214 90 inkt 2; lijn 192 96 214 96 inkt 2; stip 192 122 214 122 inkt 2; lijn 226 65 278 65 grijs 4; lijn 226 93 270 93 grijs 4; lijn 226 122 275 122 grijs 4
+# Noordpijl en legenda
+De noordpijl laat zien waar de zon binnenkomt. Symbolen verschillen per bureau, dus de **legenda** is altijd leidend.
+
+== OT6
+f: ot6-f2
+# Twee manieren om ruimte te tekenen
+Bij een **parallelle projectie** worden dingen verderop niet kleiner. In **perspectief** gebeurt dat wel, net als in het echt.
+
+k: #d6a+
+# Isometrie
+De drie assen staan 120 graden uit elkaar en hebben dezelfde schaal. Je kunt langs die assen dus meten.
+
+k: #d6b+
+# Axonometrie
+Draai de plattegrond 45 graden en trek de wanden recht omhoog. Je ziet de indeling en de wanden in één beeld, als in een poppenhuis.
+
+k: #d6c^
+# Perspectief
+Lijnen die van je af lopen, komen samen in een **verdwijnpunt**. Dat lijkt echt, maar je kunt er niet op meten.
+
+s: vlak; pad 'M40 140Q60 60 120 70T200 60' - inkt 4; pad 'M50 150Q120 130 210 145' - inkt 3; pad 'M70 140L80 100L130 95L140 138' - terra 4; potlood 235 120 1.6
+# De schets
+Een schets legt snel een idee vast en helpt je verder denken. Hij hoeft niet mooi te zijn.
