@@ -408,13 +408,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -531,9 +538,9 @@ function gdone(ok,extra){
 function lock(bs,right,picked){bs.forEach((y,j)=>{y.disabled=true;y.style.opacity=1;if(j==right)y.classList.add('right');else if(y==picked)y.classList.add('wrong')})}
 const GT={
   opts(b,r,cb){
-    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${r.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div>`;
+    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${husel(r.o).map(i=>`<button data-i="${i}">${r.o[i]}</button>`).join('')}</div>`;
     const bs=[...b.querySelectorAll('.opts button')];
-    bs.forEach(x=>x.onclick=()=>{lock(bs,r.a,x);cb(+x.dataset.i==r.a)});
+    bs.forEach(x=>x.onclick=()=>{lock(bs,bs.findIndex(y=>+y.dataset.i==r.a),x);cb(+x.dataset.i==r.a)});
   },
   ab(b,r,cb){
     const sw=Math.random()<.5,A=sw?r.B:r.A,B=sw?r.A:r.B,right=r.ans=='n'?'n':((r.ans=='a')!=sw?'a':'b');
@@ -618,7 +625,7 @@ const ROUNDS=[
 
 const Q=[
  {q:'Wie beschreef de vier afstandszones (intiem, persoonlijk, sociaal, publiek)?',
-  o:['Edward T. Hall','Robert Sommer','Le Corbusier'],a:0,
+  o:['Edward T. Hall','Robert Sommer, in 1959','Le Corbusier'],a:0,
   w:[,'Sommer onderzocht zitopstellingen.','Le Corbusier maakte de Modulor.'],
   e:'Hall noemde dit proxemiek.'},
  {q:'Tot welke afstand loopt de persoonlijke zone ongeveer?',
@@ -626,19 +633,19 @@ const Q=[
   w:[,'Dat valt binnen de intieme zone.','Dat is al publiek.'],
   e:'Persoonlijk: 0,46 tot 1,22 m.'},
  {q:'Welke zitpositie kwam in Sommers kantine minder vaak voor dan bij toeval?',
-  o:['Recht tegenover elkaar','Hoek aan hoek','Geen enkele'],a:0,
+  o:['Recht tegenover elkaar','Hoek aan hoek, aan de tafelrand','Geen enkele'],a:0,
   w:[,'Die kwam juist vaker voor.','Tegenover kwam duidelijk minder voor: 5 tegen 13,9.'],
   e:'Tegenover: 5 gezien, 13,9 verwacht.'},
  {q:'Wat betekent sociopetaal?',
-  o:['Een opstelling die mensen naar elkaar toe trekt','Een opstelling die mensen uit elkaar houdt','Een afstand van meer dan 3,7 m'],a:0,
+  o:['Een opstelling die mensen naar elkaar toe trekt','Een opstelling die mensen juist uit elkaar houdt','Een afstand van meer dan 3,7 m'],a:0,
   w:[,'Dat is sociofugaal.','Dat is de publieke zone.'],
   e:'Sociopetaal: samenkomen. Sociofugaal: uit elkaar.'},
  {q:'Waarom zijn de zones van Hall geen vaste maten?',
-  o:['Ze verschillen per cultuur en situatie','Ze zijn nooit gemeten','Ze gelden alleen voor kinderen'],a:0,
+  o:['Ze verschillen per cultuur en situatie','Ze zijn verzonnen en nooit door iemand gebruikt','Ze gelden alleen voor kinderen'],a:0,
   w:[,'Hall beschreef wel afstanden, maar als grove indeling.','Nee.'],
   e:'Sorokowska e.a. vonden grote verschillen tussen landen.'},
  {q:'Hoe zet je een zithoek op om gesprekken uit te lokken?',
-  o:['Zitplekken in een L of kring, naar elkaar toe','Alle stoelen naar de tv','Stoelen langs de muren'],a:0,
+  o:['Zitplekken in een L of kring, naar elkaar toe','Alle stoelen naar de tv','Stoelen langs de muren, zodat het midden van de kamer vrij blijft'],a:0,
   w:[,'Dat is voor kijken.','Dat is sociofugaal.'],
   e:'Naar elkaar toe en niet te ver uit elkaar.'}
 ];

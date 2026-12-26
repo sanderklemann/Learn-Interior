@@ -194,19 +194,19 @@ function startGame(){chain($('game'),[
   {title:'Bellen',run:(el,d)=>tapRounds(el,T,d)}],(g,t)=>{good1=g;tot1=t;startQ()})}
 
 const Q=[
- {q:'Wat is de juiste volgorde?',o:['Plattegrond, bellen, matrix','Programma, relatiematrix, bellendiagram, blokindeling, plattegrond','Bellen, programma, plattegrond'],a:1,
+ {q:'Wat is de juiste volgorde?',o:['Plattegrond, bellendiagram, blokindeling, relatiematrix, programma','Programma, relatiematrix, bellendiagram, blokindeling, plattegrond','Bellen, programma, plattegrond'],a:1,
   w:['Dan beslis je de relaties pas als de muren er al staan.',,'Zonder programma weet je niet welke bellen er zijn.'],
   e:'Eerst wat er moet komen, dan hoe het samenhangt, dan pas de vorm.'},
- {q:'Wat zegt een bellendiagram níet?',o:['Welke ruimtes bij elkaar horen','Waar de muren komen en hoe de ruimtes eruitzien','Hoe groot ruimtes ongeveer zijn'],a:1,
+ {q:'Wat zegt een bellendiagram níet?',o:['Welke ruimtes bij elkaar horen en hoe sterk die band is','Waar de muren komen en hoe de ruimtes eruitzien','Hoe groot ruimtes ongeveer zijn'],a:1,
   w:['Dat is juist wat het laat zien, met lijnen.',,'De belgrootte geeft de oppervlakte ongeveer weer.'],
   e:'Een bellendiagram zegt niets over vorm of maat: het is een denkstap, geen plattegrond.'},
- {q:'Wat betekent de code “ongewenst” in een relatiematrix?',o:['De ruimtes moeten gescheiden worden, bijvoorbeeld vanwege geluid of geur','De ruimte is niet nodig','De ruimtes zijn even groot'],a:0,
+ {q:'Wat betekent de code “ongewenst” in een relatiematrix?',o:['De ruimtes moeten gescheiden worden, bijvoorbeeld vanwege geluid of geur','De ruimte is voor deze bewoners overbodig en kan uit het programma worden geschrapt','De ruimtes zijn even groot'],a:0,
   w:[,'Het gaat om de relatie tussen twee ruimtes, niet om de ruimte zelf.','Grootte staat in het programma.'],
   e:'Ongewenst: scheiden vanwege geluid, geur, veiligheid of hygiëne.'},
  {q:'Hoe laat een bellendiagram een verplichte relatie zien?',o:['Met een dikke lijn tussen de bellen','Met een grotere bel','Met een rode kleur'],a:0,
   w:[,'Belgrootte gaat over oppervlakte.','Kleur kan, maar de gangbare notatie is de lijndikte.'],
   e:'Dikke lijnen voor verplicht, stippellijnen voor gewenst.'},
- {q:'Je blokindeling lukt niet: twee verplichte paren passen niet tegelijk. Wat doe je?',o:['Terug naar de bellen en opnieuw schuiven','De matrix negeren','Een extra gang toevoegen tot het past'],a:0,
+ {q:'Je blokindeling lukt niet: twee verplichte paren passen niet tegelijk. Wat doe je?',o:['Terug naar de bellen en opnieuw schuiven','De matrix negeren','Een extra gang toevoegen tot alles past'],a:0,
   w:[,'Dan verlies je het overzicht dat de matrix gaf.','Een gang kost ruimte en lost het probleem niet altijd op.'],
   e:'Het proces is een lus: terug naar de bellen, of de matrix bijstellen met de bewoners.'}
 ];

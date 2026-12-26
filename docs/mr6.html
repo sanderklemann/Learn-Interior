@@ -396,13 +396,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -519,9 +526,9 @@ function gdone(ok,extra){
 function lock(bs,right,picked){bs.forEach((y,j)=>{y.disabled=true;y.style.opacity=1;if(j==right)y.classList.add('right');else if(y==picked)y.classList.add('wrong')})}
 const GT={
   opts(b,r,cb){
-    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${r.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div>`;
+    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${husel(r.o).map(i=>`<button data-i="${i}">${r.o[i]}</button>`).join('')}</div>`;
     const bs=[...b.querySelectorAll('.opts button')];
-    bs.forEach(x=>x.onclick=()=>{lock(bs,r.a,x);cb(+x.dataset.i==r.a)});
+    bs.forEach(x=>x.onclick=()=>{lock(bs,bs.findIndex(y=>+y.dataset.i==r.a),x);cb(+x.dataset.i==r.a)});
   },
   ab(b,r,cb){
     const sw=Math.random()<.5,A=sw?r.B:r.A,B=sw?r.A:r.B,right=r.ans=='n'?'n':((r.ans=='a')!=sw?'a':'b');
@@ -610,7 +617,7 @@ const ROUNDS=[
 
 const Q=[
  {q:'Wat is het kathedraaleffect?',
-  o:['Onder een hoger plafond denken mensen abstracter','Een hoog plafond maakt een kamer kouder','Echo in hoge ruimtes'],a:0,
+  o:['Onder een hoger plafond denken mensen abstracter','Onder een hoog plafond galmt een kamer als een kerk','Echo in hoge ruimtes'],a:0,
   w:[,'Daarover gaat het niet.','Daarover gaat het niet.'],
   e:'Meyers-Levy & Zhu (2007): 10 voet abstracter, 8 voet concreter.'},
  {q:'Welke plafondhoogtes vergeleken Meyers-Levy en Zhu?',
@@ -618,7 +625,7 @@ const Q=[
   w:[,'Nee.','Nee.'],
   e:'8 voet tegenover 10 voet.'},
  {q:'Welk label krijgen deze studies naar plafondhoogte en vorm in de app?',
-  o:['Beperkt onderzoek','Onderbouwd','Weerlegd'],a:0,
+  o:['Beperkt onderzoek','Goed onderbouwd, vaak herhaald','Weerlegd'],a:0,
   w:[,'Daarvoor zijn het te weinig en te kleine studies.','Ze zijn niet weerlegd.'],
   e:'Weinig studies, kleine groepen, vooral foto\'s en labsituaties.'},
  {q:'Wat laat een kamer hoger lijken?',
@@ -626,11 +633,11 @@ const Q=[
   w:[,'Dat werkt juist andersom.','Daarover ging dit onderzoek niet.'],
   e:'Oberfeld e.a. (2010): lichter plafond, hogere geschatte hoogte.'},
  {q:'Vertaalt "mooi vinden" zich volgens Vartanian (2013) in "binnen willen gaan"?',
-  o:['Nee, de vorm had geen effect op binnengaan','Ja, altijd','Dat is niet gemeten'],a:0,
+  o:['Nee, de vorm had geen effect op binnengaan','Ja, wie een kamer mooi vindt wil er altijd in','Dat is niet gemeten'],a:0,
   w:[,'Het werd gemeten en er was geen effect.','Het werd juist wel gemeten.'],
   e:'Twee verschillende uitkomsten: mooi wel, binnengaan niet.'},
  {q:'Is hoger altijd beter volgens Baird e.a. (1978)?',
-  o:['Nee, de voorkeur daalde boven ongeveer 3 m','Ja','Ze onderzochten alleen lage plafonds'],a:0,
+  o:['Nee, de voorkeur daalde boven ongeveer 3 m','Ja','Dat weten we niet: ze onderzochten alleen lage plafonds'],a:0,
   w:[,'De voorkeur had een top rond 10 voet.','Ze vergeleken verschillende hoogtes.'],
   e:'Rond 10 voet het meest geliefd; hoger en lager minder.'}
 ];

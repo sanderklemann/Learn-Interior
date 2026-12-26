@@ -445,14 +445,21 @@ function startRound(dom){
   R=dom?shuffle(LL[dom].flatMap(([k])=>H[k].map(x=>x.id))).slice(0,MAXR):shuffle(dueList().slice(0,MAXR).map(([id])=>id));
   ri=0;rok=0;$('revTitle').textContent=dom?'Domeinronde '+domName(dom):'Herhaalronde';show('vRev');nextQ();
 }
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function nextQ(){
   $('revBar').style.width=(100*ri/R.length)+'%';
   if(ri>=R.length)return endRound();
   const x=qById(R[ri]),k=x.les;
-  $('revBody').innerHTML=`<div class="qcard"><span class="from">${k} · ${esc(lesName(k))} · vraag ${ri+1} van ${R.length}</span>${x.vis||''}<p style="font-size:19px;margin:.5em 0 0"><b>${x.q}</b></p><div class="opts">${x.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" id="fb"></div></div>`;
+  $('revBody').innerHTML=`<div class="qcard"><span class="from">${k} · ${esc(lesName(k))} · vraag ${ri+1} van ${R.length}</span>${x.vis||''}<p style="font-size:19px;margin:.5em 0 0"><b>${x.q}</b></p><div class="opts">${husel(x.o).map(i=>`<button data-i="${i}">${x.o[i]}</button>`).join('')}</div><div class="fb" id="fb"></div></div>`;
   const bs=document.querySelectorAll('#revBody .opts button');
   bs.forEach(b=>b.onclick=()=>{
-    const ok=+b.dataset.i===x.a;bs.forEach(y=>{y.disabled=true;y.style.opacity=1});bs[x.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    const ok=+b.dataset.i===x.a;bs.forEach(y=>{y.disabled=true;y.style.opacity=1});document.querySelector(`#revBody [data-i="${x.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     let msg='';const t=today();
     if(!domRound){const it=S.items[x.id];
       it.done=t;if(ok){it.ok=[t];msg='Begrip geleerd. Deze vraag komt niet meer terug in de herhaling.'}

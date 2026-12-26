@@ -398,13 +398,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -519,12 +526,15 @@ function pickGame(R,opt={}){return done=>{
   let i=0,good=0;const R2=opt.shuffle===false?R:R;
   function load(){
     const r=R2[i];stepTxt(i,R2.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    /* tegels A, B, C: de beelden wisselen van plek, en de letters in de uitleg gaan mee */
+    const ABC='ABCD',abc=r.opts.every((o,k)=>o.t===ABC[k]),volg=husel(r.opts.map(o=>abc?'':o.t||''));
+    const letters=t=>abc?t.replace(/\b[A-D]\b/g,l=>ABC[volg.indexOf(ABC.indexOf(l))]||l):t;
     const cols=r.cols||opt.cols||Math.min(r.opts.length,r.opts.some(o=>o.img||o.svg||o.sw)?2:1);
-    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${r.opts.map((o,k)=>`<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${o.t||''}</span></button>`).join('')}</div>`;
+    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${volg.map((k,j)=>{const o=r.opts[k];return `<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${abc?ABC[j]:o.t||''}</span></button>`}).join('')}</div>`;
     $('ga').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
       const k=+b.dataset.a,ok=k==r.a;if(ok)good++;
-      $('ga').querySelectorAll('.tile').forEach((x,j)=>{x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
-      feedback(ok,ok?'Goed':'Niet helemaal',((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
+      $('ga').querySelectorAll('.tile').forEach(x=>{const j=+x.dataset.a;x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
+      feedback(ok,ok?'Goed':'Niet helemaal',letters(((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why)+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
     });
   }
   load();
@@ -652,11 +662,11 @@ const G2=sliderGame([
 const GAMES=[{t:'Loofhout of naaldhout?',run:G1},{t:'Hoeveel werkt de plank?',run:G2}];
 
 const Q=[
- {q:'Waar verwijst de term hardwood (loofhout) naar?',o:['Hout boven een bepaalde Janka-waarde','Hout van bedektzadige bomen (loofbomen)','Tropisch hout'],a:1,w:['Er is geen hardheidsgrens; het is een botanische indeling.',,'Ook eik en beuk zijn hardwood.'],e:'Softwood komt van naaktzadigen, de naaldbomen.'},
- {q:'Wat meet de Janka-test?',o:['De kracht om een stalen kogel half in het hout te drukken','Het vochtgehalte','De buigsterkte van een plank'],a:0,w:[,'Daar gebruik je een vochtmeter voor.','Dat is een andere test.'],e:'Hoe hoger de waarde, hoe beter het hout deuken weerstaat.'},
+ {q:'Waar verwijst de term hardwood (loofhout) naar?',o:['Hout boven een bepaalde waarde in de Janka-test','Hout van bedektzadige bomen (loofbomen)','Tropisch hout'],a:1,w:['Er is geen hardheidsgrens; het is een botanische indeling.',,'Ook eik en beuk zijn hardwood.'],e:'Softwood komt van naaktzadigen, de naaldbomen.'},
+ {q:'Wat meet de Janka-test?',o:['De kracht om een stalen kogel half in het hout te drukken','Het vochtgehalte','De kracht waarbij een plank van een vaste dikte doorbuigt en breekt'],a:0,w:[,'Daar gebruik je een vochtmeter voor.','Dat is een andere test.'],e:'Hoe hoger de waarde, hoe beter het hout deuken weerstaat.'},
  {q:'Wat gebeurt er met een houten vloer als de lucht in huis in de winter droger wordt?',o:['Hij zwelt op','Hij krimpt, vooral in de breedte','Er gebeurt niets als hij gelakt is'],a:1,w:['Droge lucht onttrekt vocht; dan krimpt hout.',,'Lak remt de vochtuitwisseling, maar houdt haar niet tegen.'],e:'Bij 30% luchtvochtigheid zakt hout naar ongeveer 6% vocht, bij 60% stijgt het naar 11%.'},
- {q:'Waarom is kwartiers gezaagd hout duurder dan dosse?',o:['Het is altijd een hardere houtsoort','Het levert smallere planken en meer afval op','Het moet langer drogen'],a:1,w:['De soort is dezelfde; het gaat om de zaagwijze.',,'Daar gaat het niet om.'],e:'Wel werkt het minder in de breedte en blijft het vlakker.'},
- {q:'Wat zijn de spiegels in eikenhout?',o:['Houtstralen die op kwartiers gezaagd hout zichtbaar worden','Glanzende lak','Kwasten van zijtakken'],a:0,w:[,'Ze zitten in het hout zelf.','Kwasten zijn de donkere ronde plekken, zoals in grenen.'],e:'Op de kopse kant zie je dezelfde stralen als lijnen van het hart naar buiten.'},
+ {q:'Waarom is kwartiers gezaagd hout duurder dan dosse?',o:['Het komt altijd van een hardere en zeldzamere houtsoort','Het levert smallere planken en meer afval op','Het moet langer drogen'],a:1,w:['De soort is dezelfde; het gaat om de zaagwijze.',,'Daar gaat het niet om.'],e:'Wel werkt het minder in de breedte en blijft het vlakker.'},
+ {q:'Wat zijn de spiegels in eikenhout?',o:['Houtstralen die op kwartiers gezaagd hout zichtbaar worden','Glanzende lak','Kwasten: plekken waar een zijtak uit de stam groeide'],a:0,w:[,'Ze zitten in het hout zelf.','Kwasten zijn de donkere ronde plekken, zoals in grenen.'],e:'Op de kopse kant zie je dezelfde stralen als lijnen van het hart naar buiten.'},
  {q:'Bij welk vochtgehalte raadt het FPL aan binnenhout te verwerken in verwarmde huizen?',o:['Ongeveer 8%','Ongeveer 15%','Ongeveer 25%'],a:0,w:[,'Dan krimpt het daarna nog flink.','Dat is bijna het vezelverzadigingspunt.'],e:'Hout dat op het vocht van de woning wordt verwerkt, werkt daarna het minst.'}
 ];
 const TIP='Onthoud: hout werkt in de breedte, nauwelijks in de lengte. Kies op hardheid en zaagwijze, niet op de woorden hardwood en softwood.';

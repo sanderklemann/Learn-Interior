@@ -393,13 +393,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -603,16 +610,16 @@ function startGame(){chain($('game'),[
   {title:'Kaarten',run:(el,d)=>cards(el,K,LAB,d)}],(g,t)=>{good1=g;tot1=t;startQ()})}
 
 const Q=[
- {q:'Wat is krachtenafdracht?',o:['De weg die het gewicht van een gebouw naar de fundering volgt','De sterkte van een muur','De windkracht op een gevel'],a:0,
+ {q:'Wat is krachtenafdracht?',o:['De weg die het gewicht van een gebouw naar de fundering volgt','De sterkte van een muur','De kracht waarmee de wind op een gevel duwt'],a:0,
   w:[,'Sterkte is een eigenschap; afdracht is een route.','Wind is een van de krachten, niet de route.'],
   e:'Dak, vloeren, wanden of kolommen, fundering, grond.'},
  {q:'Wat draagt een niet-dragende wand?',o:['Alleen zichzelf','De vloer erboven','Het dak'],a:0,
   w:[,'Dat doet een dragende wand.','Dat doet de dragende constructie.'],
   e:'Hij scheidt ruimtes, maar brengt geen last van boven naar beneden.'},
- {q:'Wat doet een stabiliteitswand (shear wall)?',o:['Hij weerstaat krachten in zijn eigen vlak, zoals wind','Hij isoleert geluid','Hij draagt altijd het dak'],a:0,
+ {q:'Wat doet een stabiliteitswand (shear wall)?',o:['Hij weerstaat krachten in zijn eigen vlak, zoals wind','Hij isoleert geluid','Hij draagt altijd het gewicht van het dak en de verdiepingen'],a:0,
   w:[,'Dat is een andere functie.','Dat kan, maar is niet wat hem stabiliserend maakt.'],
   e:'Zoals de achterwand van een boekenkast voorkomt dat hij scheef zakt.'},
- {q:'Een wand draagt niets van boven. Mag hij dan zeker weg?',o:['Ja, altijd','Niet zeker: hij kan nodig zijn voor de stabiliteit','Nee, nooit'],a:1,
+ {q:'Een wand draagt niets van boven. Mag hij dan zeker weg?',o:['Ja: wat geen gewicht draagt, heeft geen functie in het gebouw','Niet zeker: hij kan nodig zijn voor de stabiliteit','Nee, nooit'],a:1,
   w:['Dragen en stabiliseren zijn aparte vragen.',,'Veel niet-dragende wanden kunnen wel weg.'],
   e:'Laat het beoordelen door een constructeur.'}
 ];

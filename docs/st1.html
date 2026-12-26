@@ -367,13 +367,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -488,12 +495,15 @@ function pickGame(R,opt={}){return done=>{
   let i=0,good=0;const R2=opt.shuffle===false?R:R;
   function load(){
     const r=R2[i];stepTxt(i,R2.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    /* tegels A, B, C: de beelden wisselen van plek, en de letters in de uitleg gaan mee */
+    const ABC='ABCD',abc=r.opts.every((o,k)=>o.t===ABC[k]),volg=husel(r.opts.map(o=>abc?'':o.t||''));
+    const letters=t=>abc?t.replace(/\b[A-D]\b/g,l=>ABC[volg.indexOf(ABC.indexOf(l))]||l):t;
     const cols=r.cols||opt.cols||Math.min(r.opts.length,r.opts.some(o=>o.img||o.svg||o.sw)?2:1);
-    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${r.opts.map((o,k)=>`<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${o.t||''}</span></button>`).join('')}</div>`;
+    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${volg.map((k,j)=>{const o=r.opts[k];return `<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${abc?ABC[j]:o.t||''}</span></button>`}).join('')}</div>`;
     $('ga').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
       const k=+b.dataset.a,ok=k==r.a;if(ok)good++;
-      $('ga').querySelectorAll('.tile').forEach((x,j)=>{x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
-      feedback(ok,ok?'Goed':'Niet helemaal',((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
+      $('ga').querySelectorAll('.tile').forEach(x=>{const j=+x.dataset.a;x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
+      feedback(ok,ok?'Goed':'Niet helemaal',letters(((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why)+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
     });
   }
   load();
@@ -602,12 +612,12 @@ const G3=orderGame([{q:'Zet deze ruimtes in de tijd: <b>oudste eerst</b>.',cols:
 const GAMES=[{t:'Welke periode?',run:G1},{t:'Barok of rococo?',run:G2},{t:'Op volgorde',run:G3}];
 
 const Q=[
- {q:'Waarvoor diende een studiolo?',o:['Om gasten te ontvangen','Om te studeren en na te denken','Om te slapen'],a:1,w:['Daar was hij te klein en te besloten voor.',,'Nee.'],e:'Een kleine, private kamer van de hertog.'},
- {q:'Wat toont de studiolo van Gubbio over zijn tijd?',o:['Interesse in lineair perspectief','Interesse in Japanse kunst','Interesse in machines'],a:0,w:[,'Dat is art nouveau.','Dat is later.'],e:'De traliedeurtjes zijn in perspectief ingelegd.'},
- {q:'Hoe veranderde de stoel in de régence?',o:['De rechthoek werd losser door symmetrische rondingen','Hij kreeg stalen buizen','Hij werd volledig recht'],a:0,w:[,'Dat is de 20e eeuw.','Juist niet.'],e:'Daarna kwam de volle rococo met doorlopende golvende lijnen.'},
- {q:'Wat is rocaille?',o:['Snijwerk met rots- en schelpvormen','Een type stof','Een houtsoort'],a:0,w:[,'Nee.','Nee.'],e:'Een kernmotief van de rococo.'},
- {q:'Waarom noemt het Met de Varengeville-lambrisering vroege rococo?',o:['Er zit geen goud op','De versiering is nog grotendeels symmetrisch','Ze is van steen'],a:1,w:['Er zit juist veel verguldsel op.',,'Ze is van eikenhout.'],e:'De volle rococo is asymmetrisch.'},
- {q:'Welke stoelrug past bij de late barok?',o:['Hoog, recht en rechthoekig','Laag en golvend','Rond van gebogen hout'],a:0,w:[,'Dat is rococo.','Dat is Thonet, 19e eeuw.'],e:'Met rechte of gedraaide poten en regels.'}
+ {q:'Waarvoor diende een studiolo?',o:['Om gasten te ontvangen en muziek te maken','Om te studeren en na te denken','Om te slapen'],a:1,w:['Daar was hij te klein en te besloten voor.',,'Nee.'],e:'Een kleine, private kamer van de hertog.'},
+ {q:'Wat toont de studiolo van Gubbio over zijn tijd?',o:['Interesse in lineair perspectief','Interesse in kunst uit Japan en China','Interesse in machines'],a:0,w:[,'Dat is art nouveau.','Dat is later.'],e:'De traliedeurtjes zijn in perspectief ingelegd.'},
+ {q:'Hoe veranderde de stoel in de régence?',o:['De rechthoek werd losser door symmetrische rondingen','Hij kreeg stalen buizen','Hij werd zwaarder, met een hogere rechte rug en gedraaide poten'],a:0,w:[,'Dat is de 20e eeuw.','Juist niet.'],e:'Daarna kwam de volle rococo met doorlopende golvende lijnen.'},
+ {q:'Wat is rocaille?',o:['Snijwerk met rots- en schelpvormen','Een zware zijden stof voor wandbespanning','Een houtsoort'],a:0,w:[,'Nee.','Nee.'],e:'Een kernmotief van de rococo.'},
+ {q:'Waarom noemt het Met de Varengeville-lambrisering vroege rococo?',o:['Er zit geen goud op','De versiering is nog grotendeels symmetrisch','De lambrisering is helemaal van steen gemaakt'],a:1,w:['Er zit juist veel verguldsel op.',,'Ze is van eikenhout.'],e:'De volle rococo is asymmetrisch.'},
+ {q:'Welke stoelrug past bij de late barok?',o:['Hoog, recht en rechthoekig','Laag en golvend, met gesneden bloemen','Rond van gebogen hout'],a:0,w:[,'Dat is rococo.','Dat is Thonet, 19e eeuw.'],e:'Met rechte of gedraaide poten en regels.'}
 ];
 const TIP='Onthoud: renaissance is perspectief, barok is recht en zwaar, rococo golft en krult.';
 runGames();

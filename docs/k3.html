@@ -403,13 +403,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -575,7 +582,7 @@ const Q=[
   w:['Die gaat over de drie kegeltjes; NCS gaat uit van zes elementaire kleuren.',,'Itten komt in les K5 aan bod; NCS is gebaseerd op Hering.'],
   e:'Hering beschreef de tegenstellingen wit-zwart, geel-blauw en rood-groen. Die zes zijn de elementaire kleuren van NCS.'},
  {q:'Wat is het verschil tussen S 1040-Y10R en S 1040-Y90R?',
-  o:['De zwartheid','De kleurtoon: de ene is bijna geel, de andere bijna rood','De kleurigheid'],a:1,
+  o:['De zwartheid: de ene heeft 10% zwart, de andere 90%','De kleurtoon: de ene is bijna geel, de andere bijna rood','De kleurigheid'],a:1,
   w:['De zwartheid is bij beide 10.',,'De kleurigheid is bij beide 40.'],
   e:'Y10R is geel met 10% rood (geeloranje); Y90R is geel met 90% rood (bijna rood).'},
  {q:'S 2030-Y en S 2030-B hebben dezelfde nuance. Zijn ze even licht?',
@@ -583,15 +590,15 @@ const Q=[
   w:['Zwartheid is niet hetzelfde als helderheid.',,'Geel heeft juist een hoge natuurlijke helderheid.'],
   e:'Blauw heeft van nature een lage helderheid. Daarom is het blauw bij gelijke nuance donkerder.'},
  {q:'Wat zegt het nummer van een RAL Classic-kleur?',
-  o:['De kleurgroep, via het eerste cijfer','Lichtheid en chroma','De plek in de NCS-driehoek'],a:0,
+  o:['De kleurgroep, via het eerste cijfer','Hoe licht de kleur is, via de laatste cijfers','De plek in de NCS-driehoek'],a:0,
   w:[,'Dat doet het RAL Design System, niet RAL Classic.','RAL en NCS zijn aparte systemen.'],
   e:'RAL Classic is een genummerde verzameling. Alleen het eerste cijfer zegt iets: 1 is geel, 5 blauw, 9 wit en zwart.'},
  {q:'Je stuurt een vriend de hexcode #D8C9B2 van een verf die je online zag. Wat is het risico?',
-  o:['Geen, een hexcode is een exacte kleur','De kleur oogt op elk scherm anders en is geen verfrecept','Hexcodes bestaan alleen voor wit'],a:1,
+  o:['Geen: een hexcode legt een kleur exact vast, dus de verf wordt precies gelijk','De kleur oogt op elk scherm anders en is geen verfrecept','Hexcodes bestaan alleen voor wit'],a:1,
   w:['Een hexcode is een recept voor een scherm, en schermen verschillen.',,'Elke schermkleur heeft een hexcode.'],
   e:'RGB en hex zijn apparaatafhankelijk. Gebruik voor verf een NCS-code met merk, en bekijk een echt staal.'},
  {q:'Waarom rekenen kleurmeters met CIELAB?',
-  o:['Omdat afstanden in CIELAB ongeveer overeenkomen met hoe groot we een verschil zien','Omdat het de standaard voor verf is','Omdat schermen in CIELAB werken'],a:0,
+  o:['Omdat afstanden in CIELAB ongeveer overeenkomen met hoe groot we een verschil zien','Omdat alle verffabrikanten verplicht zijn hun recepten in CIELAB op te schrijven','Omdat schermen in CIELAB werken'],a:0,
   w:[,'Verf wordt doorgegeven in NCS, RAL of merkcodes; CIELAB is de meetruimte erachter.','Schermen werken in RGB.'],
   e:'CIELAB is onafhankelijk van apparaten en zo opgezet dat afstanden (ΔE) passen bij waargenomen verschillen.'}
 ];

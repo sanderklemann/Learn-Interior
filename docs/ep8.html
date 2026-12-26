@@ -410,13 +410,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -533,9 +540,9 @@ function gdone(ok,extra){
 function lock(bs,right,picked){bs.forEach((y,j)=>{y.disabled=true;y.style.opacity=1;if(j==right)y.classList.add('right');else if(y==picked)y.classList.add('wrong')})}
 const GT={
   opts(b,r,cb){
-    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${r.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div>`;
+    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${husel(r.o).map(i=>`<button data-i="${i}">${r.o[i]}</button>`).join('')}</div>`;
     const bs=[...b.querySelectorAll('.opts button')];
-    bs.forEach(x=>x.onclick=()=>{lock(bs,r.a,x);cb(+x.dataset.i==r.a)});
+    bs.forEach(x=>x.onclick=()=>{lock(bs,bs.findIndex(y=>+y.dataset.i==r.a),x);cb(+x.dataset.i==r.a)});
   },
   ab(b,r,cb){
     const sw=Math.random()<.5,A=sw?r.B:r.A,B=sw?r.A:r.B,right=r.ans=='n'?'n':((r.ans=='a')!=sw?'a':'b');
@@ -617,7 +624,7 @@ const ROUNDS=[
 
 const Q=[
  {q:'Wanneer is er eenheid in een interieur?',
-  o:['Als alle elementen en principes samen een geheel of thema vormen','Als alle meubels dezelfde kleur hebben','Als er geen blikvanger is'],a:0,
+  o:['Als alle elementen en principes samen een geheel of thema vormen','Als alle meubels en wanden in de kamer precies dezelfde kleur hebben','Als er geen blikvanger is'],a:0,
   w:[,'Dat is één manier, maar eenheid is breder en kan saai worden.','Een blikvanger kan juist bijdragen.'],
   e:'Unity: alles werkt samen tot één stijl of thema.'},
  {q:'Welk Gestaltprincipe noemde Wertheimer als eerste?',
@@ -625,19 +632,19 @@ const Q=[
   w:[,'Geslotenheid is een ander principe.','Symmetrie werkt ook, maar was niet het eerste.'],
   e:'Volgens Wagemans e.a. noemde Wertheimer nabijheid als eerste groeperingsprincipe.'},
  {q:'Wat zegt het principe van gelijkenis?',
-  o:['Elementen die op elkaar lijken in kleur, grootte of richting horen bij elkaar','Elementen die samen bewegen horen bij elkaar','We volgen liever een doorgaande lijn'],a:0,
+  o:['Elementen die op elkaar lijken in kleur, grootte of richting horen bij elkaar','Elementen die tegelijk in dezelfde richting bewegen, horen voor het oog bij elkaar','We volgen liever een doorgaande lijn'],a:0,
   w:[,'Dat is gemeenschappelijk lot.','Dat is goede voortzetting.'],
   e:'Gelijkenis verbindt ook dingen die verder uit elkaar staan.'},
  {q:'Hoe maak je volgens deze les zones in een open woonruimte?',
-  o:['Met nabijheid: meubels die bij elkaar horen dicht bij elkaar','Door alles tegen de wanden te zetten','Door alle meubels dezelfde kleur te geven'],a:0,
+  o:['Met nabijheid: meubels die bij elkaar horen dicht bij elkaar','Met wanden: alle meubels zo ver mogelijk uit elkaar, tegen de kanten','Door alle meubels dezelfde kleur te geven'],a:0,
   w:[,'Dan ontstaan er geen groepen.','Dan verbind je juist alles.'],
   e:'Nabijheid maakt groepen, gelijkenis verbindt ze.'},
  {q:'Wat vonden Street e.a. (2016) bij fractalpatronen?',
-  o:['Gemiddeld won middelmatige complexiteit, maar cultuur en geslacht maakten verschil','Iedereen vond hetzelfde mooi','Hoe simpeler, hoe mooier'],a:0,
+  o:['Gemiddeld won middelmatige complexiteit, maar cultuur en geslacht maakten verschil','Iedereen vond dezelfde patronen mooi, ongeacht leeftijd, cultuur of geslacht','Hoe simpeler, hoe mooier'],a:0,
   w:[,'Er waren juist groeps- en individuele verschillen.','Dat vonden ze niet.'],
   e:'Een gemiddelde voorkeur, met duidelijke verschillen tussen mensen.'},
  {q:'Wat is de beste samenvatting van het onderzoek naar orde en complexiteit?',
-  o:['Diffuus en tegenstrijdig; mensen verschillen','Eenduidig: altijd middelmatig','Eenduidig: altijd zo eenvoudig mogelijk'],a:0,
+  o:['Diffuus en tegenstrijdig; mensen verschillen','Eenduidig: middelmatige complexiteit wint altijd en overal','Eenduidig: altijd zo eenvoudig mogelijk'],a:0,
   w:[,'Sommige studies vinden een lineair verband.','Ook dat wordt niet gevonden.'],
   e:'Van Geert en Wagemans (2020): de literatuur is diffuus en tegenstrijdig.'}
 ];

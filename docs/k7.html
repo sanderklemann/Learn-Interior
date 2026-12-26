@@ -400,13 +400,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -554,23 +561,23 @@ function draw2(done){
 /* ---------- begripsvragen ---------- */
 const Q=[
  {q:'Wat is een ondertoon, in termen van kleurdimensies?',
-  o:['De helderheid van een neutraal','De kleurtoon van een kleur met heel lage chroma','Een tweede verflaag'],a:1,
+  o:['De helderheid van een neutraal','De kleurtoon van een kleur met heel lage chroma','Een tweede verflaag die onder de eerste zit'],a:1,
   w:['Helderheid zegt hoe licht, niet welke kleur erdoorheen schemert.',,'Killam bedoelt het figuurlijk: kleur die door een andere heen schemert.'],
   e:'Een neutraal heeft een klein beetje kleur. De kleurtoon daarvan is de ondertoon, zoals Y in NCS S 0502-Y.'},
  {q:'Welke ondertonen gelden volgens Benjamin Moore als koel?',
-  o:['Rood, oranje en geel','Groen, blauw en violet','Grijs en zwart'],a:1,
+  o:['Ondertonen naar rood, oranje en geel','Groen, blauw en violet','Grijs en zwart'],a:1,
   w:['Dat zijn de warme.',,'Grijs en zwart zijn geen ondertonen.'],
   e:'Warme witten neigen naar rood, oranje of geel; koele naar groen, blauw of violet.'},
  {q:'Waarom zie je een ondertoon slecht als het staal alleen hangt?',
-  o:['Omdat je visuele systeem het lichtste vlak als wit gaat zien','Omdat ondertonen alleen bij daglicht bestaan','Omdat de verf nog nat is'],a:0,
+  o:['Omdat je visuele systeem het lichtste vlak als wit gaat zien','Omdat een ondertoon alleen onder daglicht bestaat en onder een lamp verdwijnt','Omdat de verf nog nat is'],a:0,
   w:[,'Ondertonen zijn er altijd; licht verandert alleen hoe ze ogen.','Dat speelt bij het drogen, niet bij het zien van de ondertoon.'],
   e:'Kleuradaptatie: je brein stelt een wit punt in. Een tweede, witter vlak geeft een nieuw referentiepunt.'},
  {q:'Een wit oogt in de winkel neutraal en thuis gelig. Wat is de meest waarschijnlijke verklaring?',
-  o:['De fabrikant leverde de verkeerde verf','Ander licht en andere buurkleuren laten de ondertoon anders uitkomen','Wit vergeelt in een paar uur'],a:1,
+  o:['De fabrikant leverde de verkeerde verf','Ander licht en andere buurkleuren laten de ondertoon anders uitkomen','Witte verf vergeelt binnen een paar uur zodra ze aan de lucht wordt blootgesteld'],a:1,
   w:['Dat kan, maar eerst ligt licht en omgeving voor de hand.',,'Vergelen gaat niet zo snel.'],
   e:'Ondertonen zijn klein en daardoor gevoelig voor licht (K8) en buurkleuren (K6).'},
  {q:'Wat is de beste manier om een gebroken wit te testen?',
-  o:['Een klein vlakje direct op de oude muur','Twee lagen op een groot karton, door de kamer bewegen, op verschillende momenten','Een foto op je telefoon vergelijken'],a:1,
+  o:['Een klein vlakje direct op de oude muur, en meteen beoordelen zodra de verf droog is','Twee lagen op een groot karton, door de kamer bewegen, op verschillende momenten','Een foto op je telefoon vergelijken'],a:1,
   w:['Klein en direct op de oude kleur geeft een vertekend beeld.',,'Een foto past de witbalans aan en verandert de kleur.'],
   e:'Groot, los van de oude wandkleur, in je eigen licht en naast je vaste elementen.'},
  {q:'Een eikenhouten vloer met een gelige gloed. Welk wit oogt het meest samenhangend op de wand?',

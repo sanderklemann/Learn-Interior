@@ -389,13 +389,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -510,12 +517,15 @@ function pickGame(R,opt={}){return done=>{
   let i=0,good=0;const R2=opt.shuffle===false?R:R;
   function load(){
     const r=R2[i];stepTxt(i,R2.length);$('q1').innerHTML=r.q;$('r1').hidden=true;
+    /* tegels A, B, C: de beelden wisselen van plek, en de letters in de uitleg gaan mee */
+    const ABC='ABCD',abc=r.opts.every((o,k)=>o.t===ABC[k]),volg=husel(r.opts.map(o=>abc?'':o.t||''));
+    const letters=t=>abc?t.replace(/\b[A-D]\b/g,l=>ABC[volg.indexOf(ABC.indexOf(l))]||l):t;
     const cols=r.cols||opt.cols||Math.min(r.opts.length,r.opts.some(o=>o.img||o.svg||o.sw)?2:1);
-    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${r.opts.map((o,k)=>`<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${o.t||''}</span></button>`).join('')}</div>`;
+    $('ga').innerHTML=(r.vis||'')+`<div class="tiles" style="--c:${cols}">${volg.map((k,j)=>{const o=r.opts[k];return `<button class="tile${o.img||o.svg||o.sw?' pic':''}" data-a="${k}">${fig(o)}<span>${abc?ABC[j]:o.t||''}</span></button>`}).join('')}</div>`;
     $('ga').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
       const k=+b.dataset.a,ok=k==r.a;if(ok)good++;
-      $('ga').querySelectorAll('.tile').forEach((x,j)=>{x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
-      feedback(ok,ok?'Goed':'Niet helemaal',((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
+      $('ga').querySelectorAll('.tile').forEach(x=>{const j=+x.dataset.a;x.disabled=true;x.style.opacity=1;if(j==r.a)x.classList.add('right');else if(j==k)x.classList.add('wrong')});
+      feedback(ok,ok?'Goed':'Niet helemaal',letters(((!ok&&r.w&&r.w[k])?r.w[k]+' ':'')+r.why)+(r.credit?`<br><span class="cite">${r.credit}</span>`:''),nextLbl(i,R2.length),()=>{if(i<R2.length-1){i++;load()}else done(good,R2.length)});
     });
   }
   load();
@@ -625,12 +635,12 @@ const G2=pickGame([
 const GAMES=[{t:'Hoeveel toeren?',run:G1},{t:'Welke vezel?',run:G2}];
 
 const Q=[
- {q:'Wat meet de Martindale-test?',o:['Hoeveel toeren schuren een stof kan hebben','Hoe snel een stof verbleekt','Hoe brandbaar een stof is'],a:0,w:[,'Dat is lichtechtheid.','Dat is een andere test.'],e:'De stof wordt geschuurd tot er draden doorslijten.'},
+ {q:'Wat meet de Martindale-test?',o:['Hoeveel toeren schuren een stof kan hebben','Hoe snel de kleur van een stof in de zon verbleekt','Hoe brandbaar een stof is'],a:0,w:[,'Dat is lichtechtheid.','Dat is een andere test.'],e:'De stof wordt geschuurd tot er draden doorslijten.'},
  {q:'Welk bereik geeft Kvadrat voor woonmeubels?',o:['5.000-10.000','15.000-30.000','50.000-100.000'],a:1,w:['Te laag.',,'Dat is ruim meer dan nodig.'],e:'Lichter gebruik 10.000-15.000, zwaar gebruik 30.000 en meer.'},
  {q:'Welke vezel is gevoelig voor motten?',o:['Polyester','Wol','Olefin'],a:1,w:['Nee.',,'Nee.'],e:'Tenzij speciaal behandeld.'},
- {q:'Wat zegt een lichtechtheid van 8?',o:['De kleur verbleekt snel','De kleur houdt zich uitstekend','Je hebt 8 jaar garantie'],a:1,w:['Dat is 1.',,'Nee.'],e:'Kvadrat hanteert minimaal 5.'},
- {q:'Waardoor ontstaat het gevlekte patroon van crushed velvet?',o:['De kleur loopt uit','De pool is in verschillende richtingen gedrukt','Het pilt'],a:1,w:['Nee.',,'Dat is iets anders.'],e:'De richting van de pool bepaalt glans en kleurdiepte.'},
- {q:'Wat telt naast de vezel voor slijtage?',o:['De kleur','De dichtheid van het weefsel','Het gewicht van de rol'],a:1,w:['Nee.',,'Nee.'],e:'Dicht geweven stof slijt langzamer dan losse weefsels of satijn.'}
+ {q:'Wat zegt een lichtechtheid van 8?',o:['De kleur verbleekt snel','De kleur houdt zich uitstekend','De fabrikant geeft 8 jaar garantie'],a:1,w:['Dat is 1.',,'Nee.'],e:'Kvadrat hanteert minimaal 5.'},
+ {q:'Waardoor ontstaat het gevlekte patroon van crushed velvet?',o:['De kleurstof is tijdens het verven uitgelopen','De pool is in verschillende richtingen gedrukt','Het pilt'],a:1,w:['Nee.',,'Dat is iets anders.'],e:'De richting van de pool bepaalt glans en kleurdiepte.'},
+ {q:'Wat telt naast de vezel voor slijtage?',o:['De kleur','De dichtheid van het weefsel','Het gewicht van de hele rol stof'],a:1,w:['Nee.',,'Nee.'],e:'Dicht geweven stof slijt langzamer dan losse weefsels of satijn.'}
 ];
 const TIP='Onthoud: kies op vezel én weefsel, en lees de stofkaart: Martindale voor schuren, pilling 4-5, lichtechtheid 5 of hoger.';
 runGames();

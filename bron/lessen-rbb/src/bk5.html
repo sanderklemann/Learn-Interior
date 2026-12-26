@@ -160,16 +160,16 @@ function startGame(){chain($('game'),[
   {title:'Kaarten',run:(el,d)=>cards(el,K,LAB,d)}],(g,t)=>{good1=g;tot1=t;startQ()})}
 
 const Q=[
- {q:'Waar is een CO₂-meter vooral goed voor?',o:['Zien of er genoeg geventileerd wordt','Schimmel meten','Stikstofdioxide meten'],a:0,
+ {q:'Waar is een CO₂-meter vooral goed voor?',o:['Zien of er genoeg geventileerd wordt','Zien of er schimmel in de kamer groeit','Stikstofdioxide meten'],a:0,
   w:[,'Daarvoor meet je vocht.','Dat is een ander gas.'],
   e:'CO₂ wordt veel gebruikt als indicator van ventilatie.'},
- {q:'Is bewezen dat CO₂ boven 1000 ppm het denken vertraagt?',o:['Nee: er zijn aanwijzingen, maar het bewijs is onzeker','Ja, altijd','Nee, het is weerlegd'],a:0,
+ {q:'Is bewezen dat CO₂ boven 1000 ppm het denken vertraagt?',o:['Nee: er zijn aanwijzingen, maar het bewijs is onzeker','Ja: het is in elk onderzoek aangetoond, bij alle taken','Nee, het is weerlegd'],a:0,
   w:[,'Het bewijs is niet eenduidig.','Het is ook niet weerlegd.'],
   e:'Niet beslecht.'},
- {q:'Wat ontstaat bij koken op gas?',o:['Stikstofdioxide en koolmonoxide','Alleen waterdamp','Ozon'],a:0,
+ {q:'Wat ontstaat bij koken op gas?',o:['Stikstofdioxide en koolmonoxide','Alleen waterdamp en een beetje warmte','Ozon'],a:0,
   w:[,'Er ontstaan ook verbrandingsgassen.','Dat noemt de bron niet bij gas.'],
   e:'Een afzuigkap naar buiten voert ze af.'},
- {q:'Waarom zijn de NASA-proeven met planten geen bewijs voor woningen?',o:['Ze werden slecht herhaald en gebeurden in kleine afgesloten kamers','Ze gebruikten de verkeerde planten','Ze zijn nooit gepubliceerd'],a:0,
+ {q:'Waarom zijn de NASA-proeven met planten geen bewijs voor woningen?',o:['Ze werden slecht herhaald en gebeurden in kleine afgesloten kamers','Ze gebruikten soorten die in huis niet kunnen overleven','Ze zijn nooit gepubliceerd'],a:0,
   w:[,'Het probleem is de opzet, niet de soort.','Ze zijn wel gepubliceerd.'],
   e:'In een echt huis doet gewone ventilatie veel meer.'}
 ];
