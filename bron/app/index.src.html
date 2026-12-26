@@ -31,13 +31,13 @@ button:disabled{opacity:.45;cursor:default}
 .week span{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--mute)}
 .week span.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .week span.now{border-color:var(--ink);color:var(--ink)}
-.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:20px}
-.left{display:flex;flex-direction:column;gap:16px}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:30px;align-items:start}
+.start{display:flex;flex-direction:column;gap:16px;margin-top:20px}
 .due,.nxt{border-radius:22px;padding:20px 24px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}
-.due{background:var(--acc);color:var(--on)}.due h3{color:inherit}
-.feat{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 24px;flex:1}.feat button{min-height:46px;font-size:15px;padding:0 16px}.lab2{font-size:13px;font-weight:600;border-radius:8px;padding:2px 9px;background:var(--line);color:var(--ink)}.lab2.g{background:var(--acc);color:var(--on)}.lab2.w{background:var(--terra);color:#1E1E1C}
+.due{background:var(--acc);color:var(--on)}.due[hidden]{display:none}.due h3{color:inherit}
+.feat{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 24px}.feat button{min-height:46px;font-size:15px;padding:0 16px}.lab2{font-size:13px;font-weight:600;border-radius:8px;padding:2px 9px;background:var(--line);color:var(--ink)}.lab2.g{background:var(--acc);color:var(--on)}.lab2.w{background:var(--terra);color:#1E1E1C}
 .nxt{background:var(--card);border:2px solid var(--line);grid-template-columns:minmax(0,1fr) auto}
-@media(max-width:560px){.due,.nxt{grid-template-columns:minmax(0,1fr)}.due .n{text-align:left}}
+@media(max-width:560px){.due,.nxt{grid-template-columns:minmax(0,1fr)}.due{grid-template-columns:auto minmax(0,1fr);gap:12px 18px}.due button{grid-column:1/-1}.nxt{gap:14px}}
 .due .n{font:500 58px/1 'Cormorant Garamond',Georgia,serif;min-width:1.2em;text-align:center}
 .due p{color:inherit;opacity:.9;margin:2px 0 0;font-size:15px}
 .side{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 22px}
@@ -55,6 +55,7 @@ button:disabled{opacity:.45;cursor:default}
 .segs i{flex:1;height:10px;border-radius:3px;background:var(--line)}
 .segs i.g{background:var(--half)}.segs i.l{background:var(--acc)}.segs i.b{background:var(--ok)}
 .tag{display:inline-block;font-size:13px;font-weight:600;border-radius:8px;padding:2px 9px;background:var(--terra);color:#1E1E1C;align-self:flex-start}
+@media(max-width:560px){.map{gap:10px}.dom{min-height:0;padding:14px 18px}}
 .path{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .les{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:12px 18px;border-radius:18px;font-weight:400;min-height:76px}
 .les .k{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:600;border:3px solid var(--line);font-size:15px}
@@ -153,21 +154,21 @@ td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
 <div class="top">
 <div style="display:flex;gap:16px;align-items:center"><svg width="56" height="56" viewBox="0 0 60 60" aria-hidden="true" style="flex:none"><rect width="60" height="60" rx="14" fill="#5C6F62"/><path d="M16 44V16h28v28H31" fill="none" stroke="#F8F7F4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 44a13 13 0 0 0-13-13" fill="none" stroke="#F8F7F4" stroke-width="2.5" stroke-linecap="round"/><path d="M18 44h0" stroke="#F8F7F4" stroke-width="2.5" stroke-linecap="round"/><circle cx="37" cy="23" r="2.6" fill="#C86D51"/></svg><div><p class="sub" style="margin:0">Interieurontwerp</p><h1>Learn Interior</h1></div></div>
 </div>
-<div class="hero">
-<div class="left">
-<div class="due"><span class="n" id="dueN">0</span><div><h3>Herhalen</h3><p id="dueTxt"></p></div><button id="startRev" class="inv">Herhaal</button></div>
+<div class="start">
 <div class="nxt"><div><p class="sub" style="margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.07em" id="nxtK"></p><h3 id="nxtT"></h3><p class="sub" id="nxtS" style="margin:2px 0 0"></p></div><button class="go" id="nxtB">Open les</button></div>
-<div class="feat" id="feat"></div>
+<div class="due" id="due" hidden><span class="n" id="dueN">0</span><div><h3>Herhalen</h3><p id="dueTxt"></p></div><button id="startRev" class="inv">Herhaal</button></div>
 </div>
+<h2 style="margin-top:26px">Kaart</h2>
+<p class="sub" style="margin-top:-4px">Kies zelf. Een domein gaat open als de voorkennis voltooid is.</p>
+<div class="map" id="map"></div>
+<div class="hero">
+<div class="feat" id="feat"></div>
 <div class="side"><h3>Voortgang</h3><div id="tot"></div><h3 style="margin-top:18px">Mijlpalen</h3><div class="mile" id="mile"></div></div>
 </div>
-<h2 style="margin-top:30px">Kaart</h2>
-<p class="sub" style="margin-top:-4px">Kies zelf. Een domein gaat open als de voorkennis voltooid is. De omrande tegel is de aanbevolen volgende stap.</p>
-<div class="map" id="map"></div>
 
 <div class="lab">
 <h3>Over deze app</h3>
-<p class="note">Je voortgang wordt alleen in deze browser bewaard. Alle lessen hebben bronnen; foto's komen van Wikimedia Commons met bronvermelding.</p>
+<p class="note">Een week na een les komen de drie belangrijkste vragen één keer terug, bovenaan dit scherm. Je voortgang wordt alleen in deze browser bewaard. Alle lessen hebben bronnen; foto's komen van Wikimedia Commons met bronvermelding.</p>
 <div class="row"><button id="dReset">Voortgang wissen</button></div>
 </div>
 </section>
@@ -259,29 +260,14 @@ const open=d=>d.req.every(r=>domLevel(r).learned);
 const recDom=()=>{const r=ROUTE.map(id=>D.find(d=>d.id===id)).find(d=>open(d)&&!domLevel(d.id).learned);return r?r.id:null};
 function dueList(){const t=today();return Object.entries(S.items).filter(([,it])=>!it.done&&it.due<=t).sort((a,b)=>a[1].due-b[1].due)}
 
-const C=[
- ['K1','Kleur zit in de waarnemer','Licht zelf heeft geen kleur. Kleur ontstaat in oog en brein, via drie soorten kegeltjes die licht van ongeveer 400 tot 700 nanometer opvangen.',''],
- ['K1','Optellend en aftrekkend mengen','Licht mengt optellend: rood plus groen licht geeft geel. Verf mengt aftrekkend: meer verf geeft minder licht.',''],
- ['K2','Helderheid','Hoe licht of donker een kleur is. Geel is van nature licht, blauw en violet donker. Het verschil in helderheid bepaalt vooral of een combinatie rustig of uitgesproken oogt.',''],
- ['K3','NCS-code','S 2030-Y90R betekent 20% zwartheid, 30% kleurigheid en een kleurtoon geel met 90% rood. De rest, 50%, is witheid.',''],
- ['K4','Harmonie volgens onderzoek','Mensen vinden verwante kleurtonen met verschil in helderheid het meest harmonieus (Schloss en Palmer, 2011).','Beperkt onderzoek'],
- ['K5','Kwantiteitscontrast','Contrast door vlakverhouding: laat felle kleuren klein blijven tegenover rustige grote vlakken.','Ontwerpregel'],
- ['K6','Simultaancontrast','Een kleur oogt anders door zijn buren: lichter op donker, donkerder op licht, en richting de tegenkleur van de omgeving. Het effect staat vast; hoe het in oog en brein ontstaat, is nog niet beslecht.','Niet beslecht'],
- ['K7','Ondertoon','Bijna geen wit, grijs of beige is zuiver neutraal. Warme neutralen neigen naar rood, oranje of geel, koele naar groen, blauw of violet. Je ziet het pas door te vergelijken.',''],
- ['K8','Metamerie','Twee kleuren kunnen onder het ene licht gelijk zijn en onder het andere verschillen.',''],
- ['K8','LRV','Lichtreflectiewaarde: hoeveel licht een verf terugkaatst, van 0 (zwart) tot bijna 100 (wit).',''],
- ['K9','Een licht plafond maakt de kamer hoger','Lichte oppervlakken laten een ruimte groter lijken; contrast tussen plafond en wand doet dat niet. Het effect is bescheiden: enkele centimeters.','Beperkt onderzoek'],
- ['K9','"Warme kleuren komen naar voren"','In kamerproeven deed kleurtoon weinig voor de ervaren maat; lichtheid wel.','Zwak onderbouwd'],
- ['K10','De regel 60-30-10','Geen aanwijsbare herkomst of onderzoek. Ontwerpers gebruiken hem als startpunt, niet als wet.','Vuistregel'],
- ['K10','"Donkere wanden maken een wit plafond hoger"','Klopt niet: lichte wanden maken de kamer juist hoger.','Weerlegd'],
- ['K11','Kleurassociaties','Mensen over de hele wereld verbinden kleuren op vergelijkbare manieren met emoties, zoals rood met liefde en woede. Een associatie is wel iets anders dan een effect op gedrag.','Onderbouwd'],
- ['K11','Roze cellen','Baker-Miller pink zou agressie dempen. In een gecontroleerde proef met 59 gedetineerden maakte de celkleur geen verschil (Genschow e.a., 2014).','Weerlegd']
-];
-let ci=0;
+/* uitgelicht begrip: BEGRIPPEN komt uit bron/app/begrippen.json. Om de beurt een ander domein, elke dag een ander begin */
+const C=(()=>{const per=ROUTE.map(id=>BEGRIPPEN.filter(([k])=>domOf(k).id===id)),r=[];
+  for(let i=0;per.some(p=>i<p.length);i++)per.forEach(p=>{if(p[i])r.push(p[i])});return r})();
+let ci=today();
 function renderCard(){
-  const done=C.filter(([k])=>level(k)),pool=done.length?done:C.filter(([k])=>k==='K1'),c=pool.at(ci%pool.length),[k,t,x,lab]=c;
+  const [k,t,x,lab]=C[ci%C.length],gezien=level(k);
   const warn=['Weerlegd','Omstreden','Zwak onderbouwd'].includes(lab);
-  $('feat').innerHTML=`<p class="sub" style="margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.07em">Uitgelicht begrip${done.length?'':' · voorproefje'}</p><h3 style="margin:4px 0">${esc(t)}</h3><p style="margin:0 0 10px">${esc(x)}</p><div class="row">${lab?`<span class="lab2 ${warn?'warn':''}">${esc(lab)}</span>`:''}<span class="sub" style="font-size:14px">${k} · ${esc(lesName(k))}</span><span style="flex:1"></span><button id="featN">Volgend begrip</button></div>`;
+  $('feat').innerHTML=`<p class="sub" style="margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.07em">Uitgelicht begrip${gezien?'':' · voorproefje'}</p><h3 style="margin:4px 0">${esc(t)}</h3><p style="margin:0 0 10px">${esc(x)}</p><div class="row">${lab?`<span class="lab2 ${warn?'w':''}">${esc(lab)}</span>`:''}<span class="sub" style="font-size:14px">${esc(domName(domOf(k).id))} · ${k} ${esc(lesName(k))}</span><span style="flex:1"></span><button id="featN">Volgend begrip</button></div>`;
   $('featN').onclick=()=>{ci++;renderCard()};
 }
 
@@ -312,14 +298,14 @@ function mijlpalen(){
 const gehaald=()=>mijlpalen().filter(m=>m[1]).map(m=>m[0]);
 let vorig=null; /* stand bij het vorige bezoek aan de kaart, om het verschil te laten bewegen */
 function renderHome(){
-  const t=today();
   const due=dueList(),k=Math.min(due.length,MAXR);
   $('dueN').textContent=k;
-  const later=Object.values(S.items).filter(it=>!it.done&&it.due>t).map(it=>it.due);
-  $('dueTxt').textContent=due.length?`Vragen uit ${new Set(due.slice(0,MAXR).map(([,it])=>it.les)).size} lessen, door elkaar.${due.length>MAXR?` Daarna nog ${due.length-MAXR}.`:''}`:later.length?'Niets te herhalen. Nieuwe vragen verschijnen hier vanzelf.':'Nog niets. Een week na een les komen de drie belangrijkste vragen hier één keer terug.';
-  $('startRev').disabled=!due.length;renderCard();
+  const nLes=new Set(due.slice(0,MAXR).map(([,it])=>it.les)).size;
+  $('due').hidden=!due.length;
+  $('dueTxt').textContent=(nLes===1?'Vragen uit 1 les.':`Vragen uit ${nLes} lessen, door elkaar.`)+(due.length>MAXR?` Daarna nog ${due.length-MAXR}.`:'');
+  renderCard();
   {const nx=nextLes();
-   if(!nx){$('nxtK').textContent='Alles voltooid';$('nxtT').textContent='Alle open lessen zijn voltooid';$('nxtS').textContent='Herhaal om lessen te beheersen.';$('nxtB').hidden=true}
+   if(!nx){$('nxtK').textContent='Alles voltooid';$('nxtT').textContent='Alle open lessen zijn voltooid';$('nxtS').textContent=due.length?'Herhaal om lessen te beheersen.':'Nieuwe herhaalvragen verschijnen hier vanzelf.';$('nxtB').hidden=true}
    else{const [id,i]=nx,[k,n]=LL[id][i],v=level(k);$('nxtK').textContent=`Verder leren · ${domName(id)} · les ${k}`;$('nxtT').textContent=n;$('nxtS').textContent=v==='g'?'Theorie gezien, de toets staat nog open.':'Theorie en toets, ongeveer 15 minuten.';$('nxtB').hidden=false;$('nxtB').textContent=v==='g'?'Ga verder':'Open les';$('nxtB').onclick=()=>{curDom=id;openLes(k)}}}
   {const lv=ALL.map(([k])=>level(k)),its=Object.values(S.items),n=ALL.length;
    const rows=[['Gezien',lv.filter(v=>v).length,n,'var(--half)'],['Voltooid',lv.filter(isL).length,n,'var(--acc)'],['Beheerst',lv.filter(v=>v==='b').length,n,'var(--ok)'],['Begrippen geleerd',its.filter(it=>it.ok.length).length,its.length,'var(--ok)']];
