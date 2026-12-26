@@ -66,23 +66,39 @@ function cards(el,items,labels,onDone){
   show();
 }
 
-/* ---------- begripsvragen en eindscherm ---------- */
-let iq=0,score=0,order=[],seen=new Set();
-function startQ(){$('g1').hidden=true;$('g2').hidden=false;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();loadQ();scrollTo({top:0})}
+/* ---------- begripsvragen en eindscherm ----------
+   Foute vragen komen aan het eind één keer terug; daarna is de toets altijd klaar. */
+let iq=0,score=0,order=[],seen=new Set(),stand=[];
+function resetQ(){iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();stand=Q.map(()=>'')}
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;resetQ();loadQ();scrollTo({top:0})}
+function qbar(nu){
+  let b=$('qbar');
+  if(!b){$('qa').insertAdjacentHTML('beforebegin','<div class="qbar" id="qbar" aria-hidden="true"></div>');b=$('qbar')}
+  b.hidden=false;b.innerHTML=stand.map((c,i)=>`<i class="${c}${i===nu?' nu':''}"></i>`).join('');
+}
 function loadQ(){
   const qi=order[iq],again=seen.has(qi);seen.add(qi);
-  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
-  quiz($('qa'),Q[qi],(ok,fb)=>{if(ok&&!again)score++;
-    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+  $('s2').textContent=again?`Nog één keer: ${iq-Q.length+1} van ${order.length-Q.length}`:`Vraag ${qi+1} van ${Q.length}`;
+  qbar();
+  quiz($('qa'),Q[qi],(ok,fb)=>{
+    if(ok&&!again)score++;
+    if(!ok&&!again){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt aan het eind nog één keer terug.</p>')}
+    stand[qi]=ok?'ok':again?'gezien':'later';qbar(qi);
     const last=iq>=order.length-1;
-    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Afronden':'Volgende vraag'}</button></div>`);
     $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
   });
 }
+/* de startpagina toont de vink-animatie en gaat terug naar het domein */
+function voltooi(){
+  $('klaar').disabled=true;
+  if(parent===window)location.href='index.html#klaar-'+LES;else tell({type:'voltooi'});
+}
 function end(){
-  $('s2').textContent='Klaar';
+  $('s2').textContent='Klaar';$('qbar').hidden=true;
   tell({type:'learned',firstTry:score,total:Q.length});
-  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je na een herkansing alsnog goed':''}. ${SUMMARY()}</p><p class="tip">${TIP} De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
-  $('again').onclick=()=>{iq=0;score=0;$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
-  $('back').onclick=()=>part(1);
+  $('qa').innerHTML=`<div class="res eind"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je nog een keer gezien':''}. ${SUMMARY()}</p><p class="tip">${TIP}</p><button class="go klaar" id="klaar">Voltooi les</button><div class="row" style="margin-top:12px"><button id="back">Terug naar theorie</button><button id="again">Toets opnieuw</button></div></div>`;
+  $('klaar').onclick=voltooi;
+  $('again').onclick=()=>{$('g2').hidden=true;$('g1').hidden=false;RESET();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);scrollTo({top:0});
 }

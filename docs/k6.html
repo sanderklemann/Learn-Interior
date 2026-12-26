@@ -97,6 +97,20 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 @media(max-width:600px){.vid{grid-template-columns:72px minmax(0,1fr)}.blk,.mq{padding:18px}.trio{gap:6px}}
 @media(prefers-reduced-motion:reduce){.panel,.demo,.demo>div{transition:none}}
 /*japandi*/.sum{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}header .wrap>p.sub:first-child,.top p.sub{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:500}h1{font-weight:400;letter-spacing:-.01em}h2,h3{font-weight:500}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+/* beloning in de toets: voortgang per vraag, zachte puls bij goed, eindknop */
+.qbar{display:flex;gap:5px;margin:2px 0 14px}.qbar[hidden]{display:none}
+.qbar i{flex:1;height:10px;border-radius:5px;background:var(--line)}
+.qbar i.ok{background:var(--acc)}.qbar i.gezien{background:var(--half)}.qbar i.later{background:color-mix(in srgb,var(--terra) 55%,var(--line))}
+button.klaar{display:block;width:100%;min-height:64px;margin-top:16px;font-size:21px}
+@media(prefers-reduced-motion:no-preference){
+.qbar i.nu{animation:vak .45s cubic-bezier(.2,1.5,.4,1)}
+.opts:not(:has(.wrong))>button.right{animation:goed .6s ease-out}
+.eind{animation:op .4s ease-out}
+.eind .klaar{animation:goed 1s ease-out .5s 2}
+}
+@keyframes vak{from{transform:scaleY(.3)}50%{transform:scaleY(1.9)}}
+@keyframes goed{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}to{box-shadow:0 0 0 16px transparent}}
+@keyframes op{from{opacity:0;transform:translateY(12px)}}
 /* terugknop */
 .terug{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}.terug:active{transform:scale(.97)}
 </style>
@@ -406,7 +420,7 @@ $('done1').onclick=()=>{
   $('r1').hidden=false;$('done1').hidden=true;$('next1').hidden=false;
   $('next1').textContent=i1<R1.length-1?'Volgende ronde':'Naar de begripsvragen';
 };
-$('next1').onclick=()=>{if(i1<R1.length-1){i1++;load1()}else{$('g1').hidden=true;$('g2').hidden=false;loadQ();scrollTo({top:0})}};
+$('next1').onclick=()=>{if(i1<R1.length-1){i1++;load1()}else startQ()};
 load1();
 
 /* ---------- begripsvragen ---------- */
@@ -436,25 +450,44 @@ const Q=[
   w:['Het effect zelf is overtuigend aangetoond; dat heb je in het spel net zelf gezien.',,'Dat is goed gedocumenteerd.'],
   e:'Laterale inhibitie in de zenuwcellen verklaart een deel, maar niet alles. Hoe zwaar interpretatie door het brein meeweegt, is nog onderwerp van onderzoek.'}
 ];
-let iq=0,score=0,order=Q.map((_,i)=>i),seen=new Set(),tries=0;
-const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:'K6'},m),'*')}catch(e){}};
+const LES='K6';
+const tell=m=>{try{parent.postMessage(Object.assign({app:'leerapp',les:LES},m),'*')}catch(e){}};
+/* ---------- begripsvragen en eindscherm ----------
+   Foute vragen komen aan het eind één keer terug; daarna is de toets altijd klaar. */
+let iq=0,score=0,order=[],seen=new Set(),stand=[];
+function resetQ(){iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();stand=Q.map(()=>'')}
+function startQ(){$('g1').hidden=true;$('g2').hidden=false;resetQ();loadQ();scrollTo({top:0})}
+function qbar(nu){
+  let b=$('qbar');
+  if(!b){$('qa').insertAdjacentHTML('beforebegin','<div class="qbar" id="qbar" aria-hidden="true"></div>');b=$('qbar')}
+  b.hidden=false;b.innerHTML=stand.map((c,i)=>`<i class="${c}${i===nu?' nu':''}"></i>`).join('');
+}
 function loadQ(){
   const qi=order[iq],again=seen.has(qi);seen.add(qi);
-  $('s2').textContent=again?`Nog een keer: vraag ${qi+1}`:`Vraag ${qi+1} van ${Q.length}`;
-  quiz($('qa'),Q[qi],(ok,fb)=>{tries++;if(ok&&!again)score++;
-    if(!ok){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt verderop in de toets terug.</p>')}
+  $('s2').textContent=again?`Nog één keer: ${iq-Q.length+1} van ${order.length-Q.length}`:`Vraag ${qi+1} van ${Q.length}`;
+  qbar();
+  quiz($('qa'),Q[qi],(ok,fb)=>{
+    if(ok&&!again)score++;
+    if(!ok&&!again){order.push(qi);fb.insertAdjacentHTML('beforeend','<p class="sub">Deze vraag komt aan het eind nog één keer terug.</p>')}
+    stand[qi]=ok?'ok':again?'gezien':'later';qbar(qi);
     const last=iq>=order.length-1;
-    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Bekijk resultaat':'Volgende vraag'}</button></div>`);
+    fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="go" id="nq">${last?'Afronden':'Volgende vraag'}</button></div>`);
     $('nq').onclick=()=>{if(!last){iq++;loadQ()}else end()};
   });
 }
+/* de startpagina toont de vink-animatie en gaat terug naar het domein */
+function voltooi(){
+  $('klaar').disabled=true;
+  if(parent===window)location.href='index.html#klaar-'+LES;else tell({type:'voltooi'});
+}
 function end(){
-  $('s2').textContent='Klaar';
+  $('s2').textContent='Klaar';$('qbar').hidden=true;
   const avg=sum1/R1.length;
   tell({type:'learned',dE:+avg.toFixed(1),firstTry:score,total:Q.length});
-  $('qa').innerHTML=`<div class="res"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed; de andere heb je na een herkansing alsnog goed. In <i>Gelijk of niet?</i> zat je gemiddeld <b>ΔE ${avg.toFixed(1)}</b> naast de echte kleur.</p><p class="tip">Onthoud: een kleur bestaat in een interieur nooit los. Beoordeel hem groot en op zijn plek. De vragen komen later terug in je herhaling.</p><div class="row" style="margin-top:12px"><button class="go" id="again">Toets opnieuw</button><button id="back">Terug naar theorie</button></div></div>`;
-  $('again').onclick=()=>{i1=0;sum1=0;iq=0;score=0;order=Q.map((_,i)=>i);seen=new Set();$('g2').hidden=true;$('g1').hidden=false;load1();scrollTo({top:0})};
-  $('back').onclick=()=>part(1);
+  $('qa').innerHTML=`<div class="res eind"><span class="score">${score} / ${Q.length}</span><p>begripsvragen in één keer goed${score<Q.length?'; de andere heb je nog een keer gezien':''}. In <i>Gelijk of niet?</i> zat je gemiddeld <b>ΔE ${avg.toFixed(1)}</b> naast de echte kleur.</p><p class="tip">Onthoud: een kleur bestaat in een interieur nooit los. Beoordeel hem groot en op zijn plek.</p><button class="go klaar" id="klaar">Voltooi les</button><div class="row" style="margin-top:12px"><button id="back">Terug naar theorie</button><button id="again">Toets opnieuw</button></div></div>`;
+  $('klaar').onclick=voltooi;
+  $('again').onclick=()=>{$('g2').hidden=true;$('g1').hidden=false;i1=0;sum1=0;load1();scrollTo({top:0})};
+  $('back').onclick=()=>part(1);scrollTo({top:0});
 }
 }
 </script>
