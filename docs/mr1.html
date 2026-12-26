@@ -366,13 +366,20 @@ function part(n){[1,2].forEach(i=>{$('p'+i).classList.toggle('show',i==n);$('t'+
 $('t1').onclick=()=>part(1);$('t2').onclick=()=>part(2);$('toToets').onclick=()=>{part(2);tell({type:'seen'})};
 
 /* ---------- vraag-component (zelfde als K6) ---------- */
+/* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
+function husel(o){
+  const n=o.map((_,i)=>i),los=/^(.{1,8} )?[A-D]$/,eind=/^(allebei|beide |evenveel|even (groot|lang)|geen (van|verschil|effect)|er is geen verschil|niets( meer)?$|maakt niet uit|gelijk$)/i;
+  if(o.some(t=>los.test(t)))return n;
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  return n.sort((a,b)=>eind.test(o[a])-eind.test(o[b]));
+}
 function quiz(el,q,onDone){
-  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${q.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  el.innerHTML=(q.lab?`<span class="lab">${q.lab}</span>`:'')+(q.vis||'')+`<p style="font-size:18px;margin:.4em 0 0"><b>${q.q}</b></p><div class="opts">${husel(q.o).map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" hidden></div>`;
   const bs=el.querySelectorAll('.opts button');
   bs.forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i==q.a;
     bs.forEach(x=>{x.disabled=true;x.style.opacity=1});
-    bs[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    el.querySelector(`.opts [data-i="${q.a}"]`).classList.add('right');if(!ok)b.classList.add('wrong');
     const fb=el.querySelector('.fb');
     fb.innerHTML=`<b class="big" style="color:${ok?'var(--acc)':'var(--terra)'}">${ok?'Goed':'Niet helemaal'}</b>${ok?'':`<p>${(q.w&&q.w[i])||''}</p>`}<p>${q.e}</p>`;
     fb.hidden=false;if(onDone)onDone(ok,fb);
@@ -489,9 +496,9 @@ function gdone(ok,extra){
 function lock(bs,right,picked){bs.forEach((y,j)=>{y.disabled=true;y.style.opacity=1;if(j==right)y.classList.add('right');else if(y==picked)y.classList.add('wrong')})}
 const GT={
   opts(b,r,cb){
-    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${r.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div>`;
+    b.innerHTML=(r.vis?`<div class="fig">${r.vis}</div>`:'')+(r.card?`<div class="card">${r.card}</div>`:'')+`<div class="opts${r.o.length<=3&&r.o.every(x=>x.length<22)?' three':''}">${husel(r.o).map(i=>`<button data-i="${i}">${r.o[i]}</button>`).join('')}</div>`;
     const bs=[...b.querySelectorAll('.opts button')];
-    bs.forEach(x=>x.onclick=()=>{lock(bs,r.a,x);cb(+x.dataset.i==r.a)});
+    bs.forEach(x=>x.onclick=()=>{lock(bs,bs.findIndex(y=>+y.dataset.i==r.a),x);cb(+x.dataset.i==r.a)});
   },
   ab(b,r,cb){
     const sw=Math.random()<.5,A=sw?r.B:r.A,B=sw?r.A:r.B,right=r.ans=='n'?'n':((r.ans=='a')!=sw?'a':'b');
@@ -576,7 +583,7 @@ const ROUNDS=[
 
 const Q=[
  {q:'Wat is antropometrie?',
-  o:['Het meten van het menselijk lichaam','De leer van kleuren in een ruimte','Het tekenen van plattegronden'],a:0,
+  o:['Het meten van het menselijk lichaam','De leer van hoe mensen kleuren in een ruimte ervaren','Het tekenen van plattegronden'],a:0,
   w:[,'Dat is kleurleer.','Dat is bouwkundig tekenen.'],
   e:'Lichaamsmaten zoals lengte, ellebooghoogte en armbereik.'},
  {q:'Wat betekent het 95e percentiel lichaamslengte?',
@@ -584,7 +591,7 @@ const Q=[
   w:[,'Dat is het 5e percentiel.','Dat is ongeveer het 50e percentiel.'],
   e:'Slechts 5% is groter dan het 95e percentiel.'},
  {q:'Waarom is ontwerpen voor de "gemiddelde mens" een slecht idee?',
-  o:['Niemand is op alle maten gemiddeld','Gemiddelden zijn altijd te hoog','Gemiddelden zijn geheim'],a:0,
+  o:['Niemand is op alle maten gemiddeld','Gemiddelden vallen altijd te hoog uit','Gemiddelden zijn geheim'],a:0,
   w:[,'Niet te hoog of te laag: ze passen alleen niet op één persoon.','Ze zijn gewoon te vinden, onder meer in DINED.'],
   e:'Lichaamsmaten hangen niet strak samen, dus een ontwerp op gemiddelden past velen net niet.'},
  {q:'Voor welke gebruikers bepaal je de breedte van een doorgang?',
@@ -592,7 +599,7 @@ const Q=[
   w:[,'Die passen er altijd door.','Dan past een deel er niet door.'],
   e:'Doorgangen: grootste uiterste. Reiken: kleinste uiterste.'},
  {q:'Welke Nederlandse database bevat lichaamsmaten van onder andere Nederlandse volwassenen?',
-  o:['DINED (TU Delft)','Modulor','Double Diamond'],a:0,
+  o:['DINED (TU Delft)','De Modulor van Le Corbusier','Double Diamond'],a:0,
   w:[,'De Modulor is het maatsysteem van Le Corbusier.','Dat is een ontwerpprocesmodel.'],
   e:'DINED is de antropometrische database van de TU Delft.'},
  {q:'Hoe zijn de CBS-lengtecijfers van Nederlanders verzameld?',

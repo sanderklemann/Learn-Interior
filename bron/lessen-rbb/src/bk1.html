@@ -151,16 +151,16 @@ function startGame(){chain($('game'),[
   {title:'Schuiven',run:(el,d)=>slideRounds(el,S,d)}],(g,t)=>{good1=g;tot1=t;startQ()})}
 
 const Q=[
- {q:'Wat meet de nagalmtijd RT60?',o:['De tijd tot het geluid 60 dB zachter is','Het volume van de kamer','Hoe hard het geluid begint'],a:0,
+ {q:'Wat meet de nagalmtijd RT60?',o:['De tijd tot het geluid 60 dB zachter is','Het volume van de kamer','Hoe hard het geluid is op het moment dat het begint'],a:0,
   w:[,'Volume is een oorzaak, geen meting van galm.','Het gaat om het uitsterven, niet om het begin.'],
   e:'Gemeten vanaf het moment dat de bron abrupt stopt.'},
- {q:'Wat deed Sabine in de Fogg Lecture Hall?',o:['Hij mat de nagalm met en zonder geleende zitkussens','Hij bouwde nieuwe wanden','Hij gebruikte een computer'],a:0,
+ {q:'Wat deed Sabine in de Fogg Lecture Hall?',o:['Hij mat de nagalm met en zonder geleende zitkussens','Hij verving de houten wanden van de zaal door stenen wanden','Hij gebruikte een computer'],a:0,
   w:[,'Hij veranderde de absorptie, niet de constructie.','In 1895 waren die er niet.'],
   e:'Zo vond hij het verband tussen absorptie en nagalm.'},
  {q:'Wat gebeurt er met de nagalm als het volume groter wordt bij gelijke absorptie?',o:['Hij wordt langer','Hij wordt korter','Hij blijft gelijk'],a:0,
   w:[,'V staat in de teller.','V staat in de formule.'],
   e:'T = 0,161 × V / A.'},
- {q:'Hoe zeker is de waarde van ongeveer 0,5 s voor woonkamers?',o:['Beperkt: weinig en vooral oudere, Britse metingen','Heel zeker: een wereldwijde norm','Onbekend: nooit gemeten'],a:0,
+ {q:'Hoe zeker is de waarde van ongeveer 0,5 s voor woonkamers?',o:['Beperkt: weinig en vooral oudere, Britse metingen','Heel zeker: het is een norm die wereldwijd in woningen is nagemeten','Onbekend: nooit gemeten'],a:0,
   w:[,'Het is geen norm; deze app gaat niet over normen.','Er zijn wel metingen (Perkin, BRE).'],
   e:'Burgess vond eerder waarden ruim onder 0,5 s.'}
 ];

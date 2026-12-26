@@ -220,16 +220,16 @@ function startGame(){chain($('game'),[
   {title:'Knelpunten',run:(el,d)=>tapRounds(el,T,d)}],(g,t)=>{good1=g;tot1=t;startQ()})}
 
 const Q=[
- {q:'Welke drie punten verbindt de werkdriehoek?',o:['Spoelbak, kookplaat, koelkast','Oven, magnetron, vaatwasser','Deur, raam, eettafel'],a:0,
+ {q:'Welke drie punten verbindt de werkdriehoek?',o:['Spoelbak, kookplaat, koelkast','Oven, magnetron en vaatwasser','Deur, raam, eettafel'],a:0,
   w:[,'Dat zijn apparaten, maar niet de drie werkcentra.','Dat is geen keukenregel.'],
   e:'Opslag (koelkast), voorbereiden en afwassen (spoelbak), koken (kookplaat).'},
  {q:'Hoe lang mag één been van de driehoek zijn?',o:['0,5 tot 1,5 m','1,2 tot 2,7 m','3 tot 5 m'],a:1,
   w:['Te kort: geen werkvlak.',,'Te veel lopen.'],
   e:'Minstens 1,2 m, hoogstens 2,7 m; samen hoogstens 7,9 m.'},
- {q:'Welk label past bij de werkdriehoek?',o:['Onderbouwd: herhaald onderzoek','Vuistregel: vakpraktijk, niet onderzocht','Weerlegd'],a:1,
+ {q:'Welk label past bij de werkdriehoek?',o:['Onderbouwd: meermaals getest in keukens','Vuistregel: vakpraktijk, niet onderzocht','Weerlegd'],a:1,
   w:['Er is geen onderzoek dat hem bewijst.',,'Hij is ook niet weerlegd; hij past alleen niet bij elke keuken.'],
   e:'De driehoek komt uit efficiëntiestudies van 1929 en 1946-1949 en wordt via de vakpraktijk doorgegeven.'},
- {q:'Waarom denken ontwerpers nu vaker in zones?',o:['Meer apparaten, vaker samen koken, de keuken als sociaal hart','Omdat driehoeken lelijk zijn','Omdat koelkasten kleiner werden'],a:0,
+ {q:'Waarom denken ontwerpers nu vaker in zones?',o:['Meer apparaten, vaker samen koken, de keuken als sociaal hart','Moderne koelkasten zijn kleiner, waardoor een driehoek niet meer nodig is','Omdat koelkasten kleiner werden'],a:0,
   w:[,'Het gaat om gebruik, niet om vorm.','Koelkasten werden juist groter.'],
   e:'Kitchen &amp; Bath Business (2023): zones voor voorbereiden, koken, afwassen, serveren, eten en ontmoeten.'},
  {q:'Hoe ver mag de vaatwasser van de spoelbak?',o:['Hoogstens 91 cm','Maakt niet uit','Minstens 2 m'],a:0,

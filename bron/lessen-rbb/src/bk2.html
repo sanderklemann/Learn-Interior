@@ -162,16 +162,16 @@ function startGame(){chain($('game'),[
   {title:'Kaarten',run:(el,d)=>cards(el,K,LAB,d)}],(g,t)=>{good1=g;tot1=t;startQ()})}
 
 const Q=[
- {q:'Wat betekent α = 0,60?',o:['60% van het geluid wordt opgenomen','60% wordt teruggekaatst','Het materiaal is 60 cm dik'],a:0,
+ {q:'Wat betekent α = 0,60?',o:['60% van het geluid wordt opgenomen','60% van het geluid wordt teruggekaatst','Het materiaal is 60 cm dik'],a:0,
   w:[,'Dat is 1 − α = 40%.','α is een verhouding, geen dikte.'],
   e:'α is het deel van het geluid dat het oppervlak opneemt.'},
- {q:'Hoe bereken je de totale absorptie A?',o:['Tel per oppervlak m² × α op','Tel alle α op','Neem de grootste α'],a:0,
+ {q:'Hoe bereken je de totale absorptie A?',o:['Tel per oppervlak m² × α op','Tel alle α-waarden op en deel door het aantal','Neem de grootste α'],a:0,
   w:[,'Een groter oppervlak doet meer; vermenigvuldig met m².','Alle oppervlakken tellen mee.'],
   e:'A in m² sabin, de waarde in de formule van Sabine.'},
- {q:'Waarom halen dunne textielmaterialen de lage tonen niet weg?',o:['Hoe lager de toon, hoe groter de absorber moet zijn','Lage tonen zijn zachter','Textiel kaatst lage tonen extra terug'],a:0,
+ {q:'Waarom halen dunne textielmaterialen de lage tonen niet weg?',o:['Hoe lager de toon, hoe groter de absorber moet zijn','Lage tonen zijn zachter','Textiel kaatst juist de lage tonen extra sterk terug de kamer in'],a:0,
   w:[,'Lage tonen zijn niet zachter; ze worden minder opgenomen.','Ze kaatsen gewoon terug, niet extra.'],
   e:'Tapijt: 0,08 bij 125 Hz.'},
- {q:'Welk gewoon materiaal uit de tabel doet het bij 125 Hz het best?',o:['Multiplex op regels','Tapijt','Marmer'],a:0,
+ {q:'Welk gewoon materiaal uit de tabel doet het bij 125 Hz het best?',o:['Multiplex op regels','Tapijt op beton','Marmer'],a:0,
   w:[,'Tapijt: 0,08.','Marmer: 0,01.'],
   e:'Multiplex op regels: 0,30 bij 125 Hz.'}
 ];
