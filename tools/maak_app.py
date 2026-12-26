@@ -85,6 +85,17 @@ hub = (repo / 'bron/app/index.src.html').read_text().replace('/*DATA*/', data)
 (out / 'index.html').write_text(hub)
 (out / '.nojekyll').write_text('')
 
+# kamers beoordelen: per domein een getekende kamer met fouten (bron/kamers)
+kam = repo / 'bron/kamers'
+delen = [(kam / 'teken.js').read_text()]
+for dom, lessen in LL.items():
+    js = (kam / f'{dom.lower()}.js').read_text()
+    if fout := set(re.findall(r"les:'(\w+)'", js)) - {l[0] for l in lessen}:
+        sys.exit(f'kamers/{dom.lower()}.js verwijst naar lessen buiten het domein: {fout}')
+    delen.append(js)
+delen.append(f'const LES={json.dumps(dict(l for v in LL.values() for l in v), ensure_ascii=False)};\n')
+(out / 'kamer.html').write_text((kam / 'kamer.html').read_text().replace('/*KAMERS*/', '\n'.join(delen)))
+
 n = sum(len(v) for v in LL.values())
 print(f'{n} lessen in {len(LL)} domeinen:', {k: len(v) for k, v in LL.items()})
 print('afbeeldingen:', len(list((out / 'img').iterdir())))

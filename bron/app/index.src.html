@@ -306,6 +306,7 @@ function mijlpalen(){
      ...reeks([25,50,75,100],Math.floor(100*nL/nT),p=>p+'% van alle lessen voltooid'),
      ...reeks([10,50,100,200,nQ],nB,s=>s===nQ?'Alle '+nQ+' begrippen geleerd':s+' begrippen geleerd'),
      ['Eerste les beheerst',ALL.some(([k])=>level(k)==='b')],
+     ...reeks([1,D.length],Object.keys(S.kamer||{}).length,s=>s===1?'Eerste kamer beoordeeld':'Alle '+s+' kamers beoordeeld'),
      ['Eerste domein voltooid',D.some(d=>domLevel(d.id).learned)],
      ...D.filter(d=>S.domB[d.id]).map(d=>['Domein '+d.n+' beheerst',true])];
 }
@@ -359,11 +360,15 @@ function renderDom(){
     return `<button class="les ${v} ${unlocked?'':'lockd'} ${isNu?'nu':''} ${vrij?'vrij':''} ${i===volg?'volg':''}" data-k="${k}" ${unlocked?'':'disabled'}><span class="k">${!af||isNu?`<i ${af?'style="opacity:0" aria-hidden="true"':''}>${k}</i>`:''}${af?VINK:''}</span><span><b>${esc(nm)}</b><span class="sub" style="font-size:14px">${af?k+' · ':''}${unlocked?'Theorie en toets':'Gaat open na '+L[i-1][0]}</span></span><span class="lv">${i===volg?(v==='g'?'Ga verder':'Start'):LV[v]}${v==='l'?beh(k):''}</span></button>`;
   }).join('');
   if(EXTRA[id])html+=EXTRA[id].map(([f,t,s])=>`<button class="les" data-f="${f}"><span class="k">≡</span><span><b>${esc(t)}</b><span class="sub" style="font-size:14px">${esc(s)}</span></span><span class="lv"></span></button>`).join('');
+  /* slot van het domein: een getekende kamer beoordelen (bron/kamers) */
+  const km=S.kamer&&S.kamer[id];
+  html+=`<div class="qcard"><h3>Beoordeel de kamer</h3><p class="sub">${km?`Laatste keer: ${km.goed} van ${km.n} onderdelen goed beoordeeld.`:'Pas de theorie van dit domein toe: tik in een getekende kamer aan wat niet klopt.'}${dl.learned?'':` Gaat open als alle ${n} lessen voltooid zijn.`}</p><div class="row"><button class="${km?'':'go'}" id="kamerB" ${dl.learned?'':'disabled'}>${km?'Nog een keer':'Bekijk de kamer'}</button></div></div>`;
   const canRound=dl.rev&&!S.domB[id];
   html+=`<div class="qcard"><h3>Domeinronde ${esc(domName(id))}</h3><p class="sub">Een gemengde ronde met vragen uit alle lessen. Bij 80% of meer goed is het domein beheerst. Gaat open als alle ${n} lessen voltooid en herhaald zijn.</p><div class="row"><button class="go" id="domRound" ${canRound?'':'disabled'}>${S.domB[id]?'Domein beheerst':'Start domeinronde'}</button></div></div>`;
   $('path').innerHTML=html;
   document.querySelectorAll('.les[data-k]').forEach(b=>{if(!b.disabled)b.onclick=()=>openLes(b.dataset.k)});
   document.querySelectorAll('.les[data-f]').forEach(b=>b.onclick=()=>openFile(b.dataset.f,b.querySelector('b').textContent));
+  $('kamerB').onclick=()=>openKamer(id);
   const r=$('domRound');if(r&&canRound)r.onclick=()=>startRound(id);
   if(nu)naLes(nu);
 }
@@ -374,6 +379,7 @@ function openFile(f,info){
   $('frame').src=f;$('lesInfo').textContent=info;show('vLes');
 }
 function openLes(k){if(!curDom)curDom=domOf(k).id;openFile(k.toLowerCase()+'.html',`Les ${k} · na de toets ga je terug met de knop hiernaast`)}
+const openKamer=id=>{curDom=id;openFile('kamer.html#'+id,'Kamer beoordelen')};
 const lesBack=()=>{$('frame').src='about:blank';renderDom();show('vDom')};
 $('lesBack').onclick=lesBack;
 /* links in een les: terugknop naar het overzicht gaat terug naar het domein; links naar andere lessen blijven in het kader */
@@ -388,6 +394,8 @@ $('frame').addEventListener('load',()=>{
 
 addEventListener('message',e=>{
   const m=e.data;if(!m||m.app!=='leerapp'||e.source!==$('frame').contentWindow)return;
+  if(m.type==='kamer'&&LL[m.dom]){const voor=gehaald();(S.kamer=S.kamer||{})[m.dom]={goed:m.goed,n:m.n};save();kamerMp=gehaald().filter(x=>!voor.includes(x))}
+  if(m.type==='kamerklaar'&&LL[m.dom]&&!document.querySelector('.vier'))vier({t:'Kamer beoordeeld',p:domName(m.dom),na(){curDom=m.dom;lesBack();meldMijlpaal(kamerMp);kamerMp=[]}});
   if(!Q[m.les])return;
   if(m.type==='seen'){(S.les[m.les]=S.les[m.les]||{}).seen=true;save()}
   if(m.type==='learned')rondAf(m.les);
@@ -395,6 +403,7 @@ addEventListener('message',e=>{
 });
 
 /* ---------- les afronden en vieren ---------- */
+let kamerMp=[]; /* mijlpalen van de net beoordeelde kamer */
 let net=null; /* net afgeronde les, gevierd zodra de domeinlijst in beeld komt */
 function rondAf(k){
   const l=S.les[k]=S.les[k]||{},nieuw=l.learned==null;
@@ -425,7 +434,7 @@ function naLes({k,nieuw,mp,vrij,dom}){
   const d=domOf(k);
   if(dom)setTimeout(()=>{if(!$('vDom').classList.contains('show')||curDom!==d.id)return meldMijlpaal(mp);
     vier({t:'Domein voltooid',p:d.n+(vrij.length?'. Nu open: '+vrij.map(x=>x.n).join(', ')+'.':''),n:LL[d.id].length,
-      knoppen:[['Naar de kaart',()=>{goHome();meldMijlpaal(mp)}],['Blijf hier',()=>meldMijlpaal(mp)]]})},STIL.matches?600:2000);
+      knoppen:[['Beoordeel de kamer',()=>{openKamer(d.id);meldMijlpaal(mp)}],['Naar de kaart',()=>{goHome();meldMijlpaal(mp)}]]})},STIL.matches?600:2000);
   else setTimeout(()=>meldMijlpaal(mp),STIL.matches?300:1900);
 }
 function meldMijlpaal(mp){

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamer beoordelen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE3,#1C1B19);--card:light-dark(#FAF8F4,#262522);--ink:light-dark(#1E1E1C,#ECEAE4);--mute:light-dark(#6E6D68,#A8A69F);--acc:light-dark(#5C6F62,#9DB3A4);--on:light-dark(#FFFFFF,#1C1D1B);--terra:light-dark(#C86D51,#E39A80);--onterra:light-dark(#FFFFFF,#1C1B19);--line:light-dark(#DDD7CC,#3A3834)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:14px max(3vw,14px) 28px}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,4vw,42px)}h2{font-size:28px}
+p{margin:.45em 0}
+.sub{color:var(--mute)}
+.kop{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
+.terug{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:var(--card)}
+.i{margin:6px 0 12px;max-width:52em}
+.veld{display:grid;gap:14px}
+.teken{align-self:start;border-radius:18px;overflow:hidden;border:2px solid var(--line);background:#EFE8DC}
+.teken svg{display:block;width:100%;max-height:56vh;max-height:56dvh;font-family:Outfit,system-ui,sans-serif;font-weight:500;user-select:none;-webkit-user-select:none}
+@media(min-width:900px) and (orientation:landscape){.veld{grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr)}.teken svg{max-height:calc(100dvh - 160px)}}
+.deel>g{transition:opacity .5s}
+.deel>.g2{opacity:0}.deel.om>.g2{opacity:1}.deel.om>.f{opacity:0}
+.stip{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.stip .r{fill:#FFFDF8;stroke:#1E1E1C;stroke-width:3}.stip .m{fill:#1E1E1C}
+.stip text{font-size:25px;font-weight:700;text-anchor:middle;fill:#fff;display:none}
+.stip.nu .r{fill:#1E1E1C;stroke:#FFFDF8;stroke-width:5}.stip.nu .m{fill:#FFFDF8}
+.stip:focus-visible .r{stroke:#2F6FB0;stroke-width:7}
+.stip.j .r{fill:#5C6F62;stroke:#FFFDF8}.stip.n .r{fill:#B0563A;stroke:#FFFDF8}
+.stip.j .m,.stip.n .m{display:none}.stip.j text,.stip.n text{display:block}
+.pan{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 20px;align-self:start}
+.pan h2{margin-bottom:2px}
+.tel{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button,.knop{font:600 17px Outfit,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.keus button{flex:1 1 130px;border-color:var(--ink)}
+button.go{background:var(--terra);border-color:var(--terra);color:var(--onterra);border-radius:999px;font-size:19px;font-weight:700;padding:0 28px}
+.big{font:500 28px/1.1 'Cormorant Garamond',Georgia,serif;margin:0 0 4px}
+.goed{color:var(--acc)}.mis{color:var(--terra)}
+.na{border-left:4px solid var(--acc);padding-left:12px}
+.les{font-size:15px;color:var(--mute)}
+.lijst{list-style:none;margin:14px 0 0;padding:0}
+.lijst li{border-top:1px solid var(--line);padding:10px 0}
+.lijst b{display:block}
+.score{font:500 52px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc);margin:0}
+@media(max-width:700px){h1{font-size:26px}.i{font-size:16px;margin:4px 0 10px}.pan{padding:14px 16px}.terug{padding:4px 14px;font-size:15px}main{padding-top:10px}}
+@media(prefers-reduced-motion:no-preference){.stip.hint .r{animation:hint .7s ease-in-out 4 alternate}.stip:not(.j):not(.n):not(.nu) .r{transition:fill .2s}}
+.stip.hint .r{stroke:#C86D51;stroke-width:8}
+@keyframes hint{to{r:32px}}
+@media(prefers-reduced-motion:reduce){.deel>g{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="kop"><a class="terug" id="terug" href="index.html">&larr; Overzicht</a><h1 id="titel"></h1></div>
+<p class="i sub" id="intro"></p>
+<div class="veld"><div class="teken" id="teken"></div><section class="pan" id="pan" aria-live="polite"></section></div>
+</main>
+<script>
+{
+/*KAMERS*/
+const $=id=>document.getElementById(id);
+const dom=KAMERS[location.hash.slice(1).toUpperCase()]?location.hash.slice(1).toUpperCase():Object.keys(KAMERS)[0],K=KAMERS[dom];
+/* getal en eenheid op één regel houden */
+for(const d of K.d)for(const v of ['zie','w','na'])if(d[v])d[v]=d[v].replace(/(\d) (cm|mm|m|K|lux|°C)\b/g,'$1\u00a0$2');
+const fouten=K.d.filter(x=>!x.ok).length;
+let st={},nu=null; /* st[id]: true = goed beoordeeld, false = mis */
+$('terug').href='index.html#'+dom;
+$('titel').textContent=K.t;$('intro').textContent=K.i;document.title=K.t;
+const meld=x=>{if(parent!==window)parent.postMessage({app:'leerapp',dom,...x},'*')};
+
+function tekenKamer(){
+  $('teken').innerHTML=`<svg viewBox="0 0 800 640" role="group" aria-label="${K.t}">`+
+    K.lagen.map(l=>typeof l==='string'?l:l.f===undefined?`<g data-d="${l.id}">${l.g}</g>`:`<g class="deel" data-d="${l.id}"><g class="f">${l.f}</g><g class="g2">${l.g}</g></g>`).join('')+
+    K.d.map(d=>`<g class="stip" data-s="${d.id}" role="button" tabindex="0" aria-label="${d.n}" transform="translate(${d.x} ${d.y})"><circle r="52" fill="transparent"/><circle class="r" r="21"/><circle class="m" r="7"/><text y="9"></text></g>`).join('')+'</svg>';
+  document.querySelectorAll('.stip').forEach(e=>{
+    e.onclick=()=>kies(e.dataset.s);
+    e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();kies(e.dataset.s)}}});
+}
+const stip=id=>document.querySelector(`[data-s="${id}"]`);
+const over=()=>K.d.filter(x=>!x.ok&&st[x.id]===undefined);
+const stand=()=>`<p class="tel">${fouten-over().length} van ${fouten} fouten behandeld</p>`;
+const les=d=>`Les ${d.les}: ${LES[d.les]}`;
+
+function start(){
+  $('pan').innerHTML=stand()+`<h2>Wat klopt hier niet?</h2><p>Er zitten ${fouten} fouten in deze tekening. Tik op een stip, bekijk het onderdeel en geef je oordeel.</p>`+hintKnop();
+  hintActie();
+}
+const hintKnop=()=>'<div class="row"><button id="hint">Geef een hint</button></div>';
+function hintActie(){const h=$('hint');if(h)h.onclick=()=>{const d=over()[0];if(!d)return;const e=stip(d.id);e.classList.remove('hint');void e.getBoundingClientRect();e.classList.add('hint');setTimeout(()=>e.classList.remove('hint'),3000)}}
+function kies(id){
+  if($('pan').dataset.klaar)return;
+  nu=K.d.find(x=>x.id===id);
+  document.querySelectorAll('.stip').forEach(e=>{e.classList.toggle('nu',e.dataset.s===id);e.classList.remove('hint')});
+  if(st[id]!==undefined)return uitleg(nu);
+  $('pan').innerHTML=stand()+`<h2>${nu.n}</h2><p>${nu.zie}</p><div class="row keus"><button data-o="1">Dit klopt</button><button data-o="0">Dit klopt niet</button></div>`;
+  $('pan').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>oordeel(+b.dataset.o));
+  inBeeld();
+}
+/* op een telefoon kan het paneel onder de rand vallen */
+const inBeeld=()=>{const r=$('pan').getBoundingClientRect();if(r.bottom>innerHeight)scrollBy({top:Math.min(r.bottom-innerHeight+12,Math.max(0,$('teken').getBoundingClientRect().top-6)),behavior:'smooth'})};
+function oordeel(klopt){
+  const goed=!!klopt===!!nu.ok;st[nu.id]=goed;
+  const e=stip(nu.id);e.classList.add(goed?'j':'n');e.querySelector('text').textContent=goed?'✓':'×';
+  if(!nu.ok){const g=document.querySelector(`.deel[data-d="${nu.id}"]`);if(g)g.classList.add('om')}
+  uitleg(nu);
+}
+function uitleg(d){
+  const g=st[d.id],klaar=!over().length;
+  $('pan').innerHTML=stand()+`<p class="big ${g?'goed':'mis'}">${g?(d.ok?'Goed, dit klopt':'Goed gezien'):(d.ok?'Dit klopt juist wel':'Dit klopt niet')}</p><p>${d.w}</p>${d.na?`<p class="na">${d.na}</p>`:''}<p class="les">${les(d)}</p>`+
+    (klaar?'<div class="row"><button class="go" id="af">Bekijk resultaat</button></div>':'<p class="sub">Tik op de volgende stip.</p>');
+  if(klaar)$('af').onclick=einde;
+  inBeeld();
+}
+function einde(){
+  const b=K.d.filter(x=>st[x.id]!==undefined),goed=b.filter(x=>st[x.id]).length;
+  $('pan').dataset.klaar=1;document.querySelectorAll('.stip').forEach(e=>e.classList.remove('nu'));
+  meld({type:'kamer',goed,n:b.length});
+  $('pan').innerHTML=`<p class="score">${goed} van ${b.length}</p><p>onderdelen goed beoordeeld. Alle fouten in de tekening zijn nu verbeterd.</p><div class="row"><button class="go" id="klaar">Klaar</button><button id="weer">Nog een keer</button></div>`+
+    `<ul class="lijst">${K.d.filter(x=>st[x.id]!==true).map(x=>`<li><b>${x.n}</b>${st[x.id]===undefined?'Niet beoordeeld, maar dit klopte. ':''}${x.w} <span class="les">${les(x)}.</span></li>`).join('')}</ul>`;
+  $('klaar').onclick=()=>{if(parent===window)location.href='index.html#'+dom;else meld({type:'kamerklaar'})};
+  $('weer').onclick=begin;
+}
+function begin(){st={};nu=null;delete $('pan').dataset.klaar;tekenKamer();start();scrollTo({top:0})}
+begin();
+}
+</script>
+</body>
+</html>
