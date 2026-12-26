@@ -74,6 +74,13 @@ data += ("Q.K6.unshift(...[\n"
          "  {q:'Het vlakje is neutraal grijs op een groot geel vlak. Welke zweem krijgt het grijs?',vis:'<div class=\"demo\"><div style=\"background:#f2cf1d\"><i style=\"background:#9b9b9b\"></i></div></div>',o:['Een gelige zweem','Een blauwviolette zweem','Geen zweem, grijs blijft grijs'],a:1,e:'De omgeving duwt het grijs naar de tegenkleur van geel: blauwviolet.'},\n"
          "  {q:'Je houdt een staal lichtgrijs tegen je donkergroene wand. Hoe oogt het staal waarschijnlijk?',o:['Lichter en iets rozig','Donkerder en iets groenig','Precies zoals het op de wand zal worden'],a:0,e:'Donker eromheen maakt het staal lichter, groen eromheen geeft een zweem van de tegenkleur: rozig.'}]);\n")
 
+# de drie belangrijkste vragen per les (volgnummers vanaf 1), die in de herhaling terugkomen
+kies = json.loads((repo / 'bron/app/herhaling.json').read_text())
+codes = {l[0] for v in LL.values() for l in v}
+if set(kies) != codes or any(len(set(v)) != 3 for v in kies.values()):
+    sys.exit(f'herhaling.json: elke les precies 3 vragen; verschil: {set(kies) ^ codes}')
+data += f'const KIES={json.dumps(kies)};\n'
+
 hub = (repo / 'bron/app/index.src.html').read_text().replace('/*DATA*/', data)
 (out / 'index.html').write_text(hub)
 (out / '.nojekyll').write_text('')

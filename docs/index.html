@@ -206,7 +206,7 @@ td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
 <script>
 {
 const $=id=>document.getElementById(id);
-const DAY=864e5,WAIT=7,MAXR=15; /* elke vraag komt één keer terug, WAIT dagen na de les */
+const DAY=864e5,WAIT=7,MAXR=15; /* drie vragen per les komen één keer terug, WAIT dagen na de les */
 const STIL=matchMedia('(prefers-reduced-motion:reduce)');
 const VINK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -1504,12 +1504,16 @@ const Q={"BK1":[
 Q.K6.unshift(...[
   {q:'Het vlakje is neutraal grijs op een groot geel vlak. Welke zweem krijgt het grijs?',vis:'<div class="demo"><div style="background:#f2cf1d"><i style="background:#9b9b9b"></i></div></div>',o:['Een gelige zweem','Een blauwviolette zweem','Geen zweem, grijs blijft grijs'],a:1,e:'De omgeving duwt het grijs naar de tegenkleur van geel: blauwviolet.'},
   {q:'Je houdt een staal lichtgrijs tegen je donkergroene wand. Hoe oogt het staal waarschijnlijk?',o:['Lichter en iets rozig','Donkerder en iets groenig','Precies zoals het op de wand zal worden'],a:0,e:'Donker eromheen maakt het staal lichter, groen eromheen geeft een zweem van de tegenkleur: rozig.'}]);
+const KIES={"BK1": [1, 3, 4], "BK2": [1, 2, 3], "BK3": [1, 2, 4], "BK4": [2, 3, 4], "BK5": [1, 2, 3], "BW1": [1, 3, 4], "BW2": [1, 2, 4], "BW3": [2, 3, 4], "BW4": [1, 4, 5], "BW5": [2, 3, 4], "EP1": [1, 2, 5], "EP2": [1, 3, 4], "EP3": [1, 2, 5], "EP4": [1, 3, 5], "EP5": [1, 2, 4], "EP6": [1, 2, 5], "EP7": [1, 5, 6], "EP8": [1, 3, 4], "K1": [1, 3, 6], "K2": [1, 4, 6], "K3": [2, 3, 6], "K4": [1, 4, 6], "K5": [1, 2, 6], "K6": [3, 4, 6], "K7": [1, 3, 5], "K8": [1, 3, 5], "K9": [1, 4, 5], "K10": [1, 2, 5], "K11": [1, 4, 6], "LI1": [1, 3, 4], "LI2": [1, 3, 4], "LI3": [1, 2, 5], "LI4": [2, 3, 5], "LI5": [1, 2, 6], "LI6": [1, 4, 5], "LI7": [1, 3, 6], "LI8": [2, 5, 6], "MA1": [1, 3, 4], "MA2": [1, 3, 4], "MA3": [1, 3, 5], "MA4": [2, 3, 4], "MA5": [1, 5, 6], "MA6": [1, 4, 6], "MA7": [1, 3, 5], "MA8": [1, 2, 6], "MR1": [2, 3, 4], "MR2": [1, 2, 4], "MR3": [4, 5, 6], "MR4": [2, 3, 4], "MR5": [1, 3, 4], "MR6": [1, 3, 4], "OT1": [1, 4, 5], "OT2": [1, 2, 5], "OT3": [1, 2, 3], "OT4": [1, 4, 5], "OT5": [1, 3, 4], "OT6": [1, 3, 5], "RP1": [2, 3, 5], "RP2": [1, 2, 3], "RP3": [1, 2, 3], "RP4": [1, 3, 4], "RP5": [1, 2, 5], "RP6": [1, 3, 4], "RP7": [1, 2, 3], "ST1": [2, 4, 6], "ST2": [1, 2, 6], "ST3": [1, 2, 4], "ST4": [1, 5, 6], "ST5": [1, 2, 4], "ST6": [1, 3, 5], "ST7": [2, 4, 6], "ST8": [1, 3, 5], "ST9": [1, 4, 6]};
 
 const ALL=D.flatMap(d=>LL[d.id]);
 const domOf=k=>D.find(d=>LL[d.id].some(l=>l[0]===k));
 const lesName=k=>(ALL.find(l=>l[0]===k)||[k,k])[1];
 const domName=id=>D.find(d=>d.id===id).n;
 Object.entries(Q).forEach(([k,a])=>a.forEach((x,i)=>{x.id=k+'-'+(i+1);x.les=k}));
+/* herhaling en domeinronde: alleen de drie belangrijkste vragen per les */
+const H=Object.fromEntries(Object.entries(KIES).map(([k,v])=>[k,v.map(n=>Q[k][n-1])]));
+const inH=new Set(Object.values(H).flat().map(x=>x.id));
 
 /* ---------- toestand ---------- */
 const KEY='leerapp-v1';
@@ -1518,21 +1522,25 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY)+S.off;
 
-function addItems(k,day){(Q[k]||[]).forEach(x=>{if(!S.items[x.id])S.items[x.id]={les:k,due:day+WAIT,ok:[],learned:day}})}
+/* eerder klaargezette vragen buiten de drie vervallen; al herhaalde vragen blijven meetellen */
+for(const id in S.items)if(!inH.has(id)&&!S.items[id].done)delete S.items[id];
+
+function addItems(k,day){H[k].forEach(x=>{if(!S.items[x.id])S.items[x.id]={les:k,due:day+WAIT,ok:[],learned:day}})}
+const items=k=>Q[k].map(x=>S.items[x.id]).filter(Boolean);
 function level(k){
   const l=S.les[k]||{};
   if(l.learned==null)return l.seen?'g':'';
-  const its=(Q[k]||[]).map(x=>S.items[x.id]).filter(Boolean);
+  const its=items(k);
   if(l.forceB)return 'b';
-  /* beheerst: alle vragen van de les herhaald en minstens 80% goed */
-  if(its.length&&its.every(it=>it.done)&&its.filter(it=>it.ok.length).length>=0.8*its.length)return 'b';
+  /* beheerst: alle vragen van de les herhaald en minstens twee derde goed (2 van de 3) */
+  if(its.length&&its.every(it=>it.done)&&its.filter(it=>it.ok.length).length*3>=its.length*2)return 'b';
   return 'l';
 }
 const LV={'':'Niet begonnen',g:'Gezien',l:'Voltooid',b:'Beheerst'};
 const isL=v=>v==='l'||v==='b';
 function domLevel(id){
   const lv=LL[id].map(([k])=>level(k));
-  const rev=LL[id].every(([k])=>isL(level(k))&&(Q[k]||[]).every(x=>S.items[x.id]&&S.items[x.id].done));
+  const rev=LL[id].every(([k])=>isL(level(k))&&H[k].every(x=>S.items[x.id]&&S.items[x.id].done));
   return {learned:lv.every(isL),rev,lv};
 }
 const open=d=>d.req.every(r=>domLevel(r).learned);
@@ -1578,7 +1586,7 @@ function nextLes(){
 }
 /* mijlpalen: per reeks de gehaalde plus de eerstvolgende; geen tijd of reeksen van dagen */
 function mijlpalen(){
-  const nL=ALL.filter(([k])=>isL(level(k))).length,nT=ALL.length,nQ=Object.values(Q).flat().length,
+  const nL=ALL.filter(([k])=>isL(level(k))).length,nT=ALL.length,nQ=inH.size,
      nB=Object.values(S.items).filter(it=>it.ok.length).length;
    const reeks=(stappen,v,txt)=>{const r=[];for(const s of stappen){r.push([txt(s),v>=s]);if(v<s)break}return r};
    return [
@@ -1596,7 +1604,7 @@ function renderHome(){
   const due=dueList(),k=Math.min(due.length,MAXR);
   $('dueN').textContent=k;
   const later=Object.values(S.items).filter(it=>!it.done&&it.due>t).map(it=>it.due);
-  $('dueTxt').textContent=due.length?`Vragen uit ${new Set(due.slice(0,MAXR).map(([,it])=>it.les)).size} lessen, door elkaar.${due.length>MAXR?` Daarna nog ${due.length-MAXR}.`:''}`:later.length?'Niets te herhalen. Nieuwe vragen verschijnen hier vanzelf.':'Nog niets. Na een les komen de vragen hier terug, een week later, elke vraag één keer.';
+  $('dueTxt').textContent=due.length?`Vragen uit ${new Set(due.slice(0,MAXR).map(([,it])=>it.les)).size} lessen, door elkaar.${due.length>MAXR?` Daarna nog ${due.length-MAXR}.`:''}`:later.length?'Niets te herhalen. Nieuwe vragen verschijnen hier vanzelf.':'Nog niets. Een week na een les komen de drie belangrijkste vragen hier één keer terug.';
   $('startRev').disabled=!due.length;renderCard();
   {const nx=nextLes();
    if(!nx){$('nxtK').textContent='Alles voltooid';$('nxtT').textContent='Alle open lessen zijn voltooid';$('nxtS').textContent='Herhaal om lessen te beheersen.';$('nxtB').hidden=true}
@@ -1647,7 +1655,7 @@ function renderDom(){
   const r=$('domRound');if(r&&canRound)r.onclick=()=>startRound(id);
   if(nu)naLes(nu);
 }
-function beh(k){const its=(Q[k]||[]).map(x=>S.items[x.id]).filter(Boolean);const done=its.filter(it=>it.done).length;if(!done)return '';const ok=its.filter(it=>it.ok.length).length;return `<br><span style="font-weight:400">${done<its.length?`herhaling: ${done} van ${its.length} vragen`:`herhaald, ${ok} van ${its.length} goed`}</span>`}
+function beh(k){const its=items(k);const done=its.filter(it=>it.done).length;if(!done)return '';const ok=its.filter(it=>it.ok.length).length;return `<br><span style="font-weight:400">${done<its.length?`herhaling: ${done} van ${its.length} vragen`:`herhaald, ${ok} van ${its.length} goed`}</span>`}
 
 function openFile(f,info){
   $('lesBack').textContent='← '+domName(curDom);
@@ -1719,7 +1727,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 const qById=id=>{const k=id.slice(0,id.lastIndexOf('-'));return Q[k].find(x=>x.id===id)};
 function startRound(dom){
   domRound=dom||null;voorR={b:ALL.filter(([k])=>level(k)==='b').map(([k])=>k),mp:gehaald()};
-  R=dom?shuffle(LL[dom].flatMap(([k])=>(Q[k]||[]).map(x=>x.id))).slice(0,MAXR):shuffle(dueList().slice(0,MAXR).map(([id])=>id));
+  R=dom?shuffle(LL[dom].flatMap(([k])=>H[k].map(x=>x.id))).slice(0,MAXR):shuffle(dueList().slice(0,MAXR).map(([id])=>id));
   ri=0;rok=0;$('revTitle').textContent=dom?'Domeinronde '+domName(dom):'Herhaalronde';show('vRev');nextQ();
 }
 function nextQ(){
