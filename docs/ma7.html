@@ -189,6 +189,18 @@ body:has(#p2.show) .tabs{margin-top:10px}
  main.band h2{margin-bottom:6px}
 }
 @media (max-width:440px){.terug .dn{display:none}}
+/* toets overslaan: rustige knop naast de tabbladen; weg zodra "Voltooi les" in beeld is */
+.tabs #skip{background:transparent;border-style:dashed;color:var(--mute);white-space:nowrap}
+#skip[hidden],body:has(#klaar) #skip{display:none}
+@media (max-width:440px){
+ .tabs .tn,body:has(#p2.show) #skip .sl{display:none}
+ .tabs #skip{padding:0 11px}
+ body:has(#p2.show) #skip{text-transform:capitalize}
+ body:has(#p2.show) .terug{font-size:0;padding:0 14px}
+ body:has(#p2.show) .terug::before{content:"\2190";font-size:20px}
+ body:has(#p2.show) header .wrap{flex-wrap:nowrap;gap:6px}
+ body:has(#p2.show) .tabs{flex-wrap:nowrap;gap:6px}
+}
 </style>
 </head>
 <body>
@@ -198,8 +210,9 @@ body:has(#p2.show) .tabs{margin-top:10px}
 <h1>Verf en glansgraad</h1>
 <p class="sub">Mat, zijdeglans of hoogglans: wat glans doet met oneffenheden, schoonmaken en licht. En watergedragen of terpentine.</p>
 <div class="tabs" role="tablist">
-<button id="t1" class="on" role="tab" aria-selected="true">1 · Theorie</button>
-<button id="t2" role="tab" aria-selected="false">2 · Toets</button>
+<button id="t1" class="on" role="tab" aria-selected="true"><span class="tn">1 · </span>Theorie</button>
+<button id="t2" role="tab" aria-selected="false"><span class="tn">2 · </span>Toets</button>
+<button id="skip" type="button" aria-label="Toets overslaan en les voltooien"><span class="sl">Toets </span>overslaan</button>
 </div>
 </div></header>
 
@@ -565,6 +578,7 @@ const TIP='Onthoud: mat verbergt, glans beschermt. Kies per vlak wat zwaarder we
 runGames();
 }
 </script>
+<script>document.getElementById('skip').onclick=e=>{const les='MA7';e.currentTarget.disabled=true;if(parent===window)location.href='index.html#klaar-'+les;else parent.postMessage({app:'leerapp',les,type:'voltooi'},'*')}</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>

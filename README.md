@@ -19,7 +19,7 @@ Leerapp (Nederlands) over de vakkennis van interieurontwerp: theorie en best pra
 | BK | Binnenklimaat | 5 |
 | BW | Bouwkunde | 5 |
 
-De startpagina (`docs/index.html`) toont een kaart met de domeinen. Een domein gaat open als de voorkennis voltooid is, lessen gaan op volgorde open. Een week na een les komen de drie belangrijkste vragen (`bron/app/herhaling.json`) één keer terug in een herhaalronde. In de toets komt een foute vraag aan het eind één keer terug; daarna is de les klaar, ongeacht de score. Met "Voltooi les" ga je via een vink-animatie terug naar het domein. Een begrip is geleerd als de vraag in de herhaling goed is; een les is beheerst als daarvan minstens 2 van de 3 goed zijn. Voortgang staat alleen in de browser (localStorage).
+De startpagina (`docs/index.html`) toont een kaart met de domeinen. Een domein gaat open als de voorkennis voltooid is, lessen gaan op volgorde open. Een week na een les komen de drie belangrijkste vragen (`bron/app/herhaling.json`) één keer terug in een herhaalronde. In de toets komt een foute vraag aan het eind één keer terug; daarna is de les klaar, ongeacht de score. Met "Voltooi les" ga je via een vink-animatie terug naar het domein. Met "Toets overslaan" naast de tabbladen voltooi je de les zonder toets; de drie herhaalvragen komen dan ook. Een begrip is geleerd als de vraag in de herhaling goed is; een les is beheerst als daarvan minstens 2 van de 3 goed zijn. Voortgang staat alleen in de browser (localStorage).
 
 ## Openen
 

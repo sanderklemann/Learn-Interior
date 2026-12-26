@@ -217,6 +217,18 @@ body:has(#p2.show) .tabs{margin-top:10px}
  main.band h2{margin-bottom:6px}
 }
 @media (max-width:440px){.terug .dn{display:none}}
+/* toets overslaan: rustige knop naast de tabbladen; weg zodra "Voltooi les" in beeld is */
+.tabs #skip{background:transparent;border-style:dashed;color:var(--mute);white-space:nowrap}
+#skip[hidden],body:has(#klaar) #skip{display:none}
+@media (max-width:440px){
+ .tabs .tn,body:has(#p2.show) #skip .sl{display:none}
+ .tabs #skip{padding:0 11px}
+ body:has(#p2.show) #skip{text-transform:capitalize}
+ body:has(#p2.show) .terug{font-size:0;padding:0 14px}
+ body:has(#p2.show) .terug::before{content:"\2190";font-size:20px}
+ body:has(#p2.show) header .wrap{flex-wrap:nowrap;gap:6px}
+ body:has(#p2.show) .tabs{flex-wrap:nowrap;gap:6px}
+}
 </style>
 </head><body><header class="band"><div class="wrap">
 <a class="terug" href="index.html#RP">&larr; Overzicht<span class="dn"> Ruimtelijke planning</span></a>
