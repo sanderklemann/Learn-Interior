@@ -1,0 +1,195 @@
+== EP1
+s: kamer; raam 80 120 1; lijst 170 90 .8; lijst 230 90 .8; bank 200; lijn 0 170 320 170 terra 4; lijn 0 24 320 24 terra 4; lijn 138 46 262 46 terra 3
+# Een kamer bestaat uit lijnen
+Lijnen zijn randen en overgangen: een plint, een kozijn, een tafelblad. Ze geven richting aan je blik.
+
+s: kamer; hanglamp 70 70; hanglamp 130 70; hanglamp 190 70; hanglamp 250 70; stip 40 84 280 84; tafel 160 170 1.5
+# Lijnen die er niet zijn
+Een rij lampen of lijsten vormt een **impliciete lijn**. Er is niets getekend, maar je oog verbindt de losse punten.
+
+k: #d1a
+# Vier richtingen [Ontwerpregel]
+Verticaal hoort bij hoogte en statigheid, horizontaal bij **rust en breedte**, diagonaal bij beweging en gebogen bij zachtheid. Dat is vakpraktijk, geen meetresultaat.
+
+k: #d1b
+# Verticaal lijkt langer [Onderbouwd]
+Deze twee lijnen zijn even lang. Toch lijkt de verticale lijn langer, ook als je het weet.
+
+k: #d1c^
+# Strepen werken anders dan je denkt [Niet beslecht]
+In metingen lijkt een vlak met horizontale strepen juist **hoger**. Dat is getest met figuren en kleding, niet met behang in een kamer.
+
+s: kamer; raam 90 110 1; rect 20 112 280 6 hout; dressoir 80 170 1; dressoir 188 170 1; stip 20 135 300 135 terra 4; plant 285 170 .75
+# Kies één hoofdrichting [Ontwerpregel]
+Laat één richting overheersen en gebruik de andere als tegenwicht. Kijk naar de **langste, doorlopende** lijnen om te zien welke richting dat is.
+
+== EP2
+k: #d2a
+# Vlak en volume
+Een **vlak** is plat, zoals een vloerkleed. Een **volume** heeft ook diepte, zoals een bank of de kamer zelf.
+
+k: #d2b
+# Geometrisch en organisch
+Geometrische vormen zijn regelmatig; een cirkel hoort daar ook bij. Organische vormen zijn onregelmatig, zoals in de natuur.
+
+k: #d2c^
+# De lege ruimte telt mee
+Wat gevuld is, heet positieve ruimte. De lege ruimte tussen en rond de meubels heet **negatieve ruimte**. Die geeft lucht en maakt bewegen mogelijk.
+
+k: #d2e
+# Figuur en achtergrond [Onderbouwd]
+Je oog kiest steeds wat het ding is en wat de achtergrond. Vlakken die **klein, omsloten, bol of symmetrisch** zijn, zie je eerder als figuur.
+
+s: kamer; fauteuil 160 170 1.2; lijst 160 90 .8 groen
+# Geef een mooie stoel ruimte
+Een stoel met een lege wand en vloer eromheen valt meer op dan een stoel tussen andere meubels. Je oog ziet hem dan als figuur.
+
+s: kamer; bank 100; boekenkast 270; pijl 185 120 225 120; stip 238 58 302 58; stip 238 58 238 170; stip 302 58 302 170; kleed 100 186
+# Oogt de kamer te vol?
+Kijk hoeveel lege vloer en wand er over zijn. Een meubel **weghalen** helpt vaak meer dan een meubel vervangen.
+
+== EP3
+k: #d3a^
+# Voelen of zien
+Textuur is de kwaliteit van een oppervlak. **Tastbare** textuur voel je echt. **Visuele** textuur is een afbeelding ervan, zoals een tegel met marmerprint.
+
+k: #d3c^
+# Mat en glanzend [Onderbouwd]
+Een mat oppervlak verstrooit het licht naar alle kanten. Een glanzend oppervlak laat ook spiegelbeelden van lampen en ramen zien.
+
+s: kamer; fauteuil 80 170 1.1 hout; rond 66 130 3 licht; rond 78 126 3 licht; rond 92 131 3 licht; rond 72 148 3 licht; rond 88 146 3 licht; bank 220 170 1 wit; tekst 80 192 14 'grof'; tekst 220 192 14 'glad'
+# Grof oogt zwaarder [Beperkt onderzoek]
+Ontwerpers gaan ervan uit dat een grove textuur een meubel groter en zwaarder laat lijken. Onderzoek noemt dat alleen een mogelijk effect.
+
+k: #d3e
+# Een patroon heeft een schaal
+Een patroon is een motief dat zich herhaalt. Klein en met weinig contrast lijkt het van een afstand bijna effen. Veel contrast trekt de aandacht.
+
+s: kamer; gordijn 50 170 1 terra; rond 50 60 9 wit; rond 50 95 9 wit; rond 50 130 9 wit; bank 180; rect 140 134 26 22 terra 4; lijn 146 136 146 154 wit 2; lijn 153 136 153 154 wit 2; lijn 160 136 160 154 wit 2; rect 195 134 26 22 wit 4; rond 202 142 2 terra; rond 212 142 2 terra; rond 207 149 2 terra
+# Patronen combineren [Vuistregel]
+Neem één groot patroon, voeg een kleiner patroon en een streep toe en laat één **kleur** terugkomen. Laat ook effen vlakken over.
+
+v: #d8cdb9=linnen|#b9a88f=wol|#8a7259=hout|#a9a59b=keramiek
+# Vlakke kamer? Voeg textuur toe
+Linnen, wol, hout met nerf en ruw keramiek maken een effen kamer rijker. De kamer blijft rustig, omdat er geen kleur bij komt.
+
+== EP4
+k: #d4a^
+# Schaal of proportie?
+**Schaal** vergelijkt een meubel met iets anders, zoals de kamer of je lichaam. **Proportie** gaat over de verhouding tussen de delen van één voorwerp.
+
+k: #d4c
+# Het lichaam als maat
+Le Corbusier bouwde zijn maatsysteem, de Modulor, op rond een man van 1,83 m. Het is een ontwerpgereedschap, geen schoonheidsformule.
+
+k: #d4d
+# De gulden snede [Zwak onderbouwd]
+Dat mensen de verhouding 1 : 1,618 het mooist vinden, is niet aangetoond. Latere proeven gaven geen duidelijke uitkomst.
+
+k: #d4e
+# De tweederderegel [Vuistregel]
+Kunst boven een bank is ongeveer **twee derde** van de breedte van de bank. Gebruik de regel als startpunt; het is geen wet.
+
+s: kamer; bank 110 170 1.1; mens 215; rect 262 150 26 20 hout; tekst 275 192 13 'te klein?'; maat 32 110 188 110; maat 238 72 238 170
+# Zo lees je schaal
+Vergelijk een meubel met de **kamer**, met de **meubels ernaast** en met je **lichaam**. Of je er goed bij kunt, is de hardste maatstaf.
+
+s: kamer; maat 20 40 300 40; tekst 160 30 15 'wand 4,5 m'; bank 160 170 1.35; maat 68 100 252 100 mos; tekst 160 92 15 'bank ongeveer 3 m'
+# Meet eerst de wand
+Meet de wand en de kamer voordat je een bank kiest. Twee derde van de lengte van de wand is een redelijk begin.
+
+== EP5
+s: vlak; weegschaal 160 160 1.7
+# Balans is evenwicht
+Je weegt met je ogen, niet in kilo's. **Visueel gewicht** is hoe sterk iets de aandacht trekt en hoe zwaar het oogt.
+
+k: #d5a^
+# Symmetrisch of asymmetrisch
+Bij symmetrie zijn beide kanten gelijk; dat oogt formeel. Bij **asymmetrische** balans verschillen de kanten, maar ogen ze even zwaar.
+
+k: #d5c
+# Rond een middelpunt
+Bij radiale balans liggen de elementen rond één punt, zoals stoelen om een ronde tafel. Dat midden trekt vanzelf de aandacht.
+
+k: #d5d^
+# Wat weegt zwaar? [Beperkt onderzoek]
+Grootte, contrast, kleur en mogelijk textuur tellen mee. Een klein, donker meubel kan een groot, licht meubel in evenwicht houden.
+
+s: split; ring 80 80 34 terra 5; lijn 80 40 80 120 grijs 2; vink 80 150; den 215 140 .8; boom 270 140 .5; pad 'M160 140Q220 110 320 140V170H160Z' groen; kruis 240 45 9; tekst 80 185 14 'vormen'; tekst 240 185 14 'landschappen'
+# Symmetrie is niet altijd mooier [Onderbouwd]
+Bij abstracte vormen kozen mensen voor symmetrie. Bij landschappen vonden ze juist de **asymmetrische** versie mooier. Het hangt af van wat je bekijkt.
+
+s: kamer; kast 60 170 1.1 inkt; bank 220 170 1 zand; lijst 215 95; plant 295 170 .8
+# Zwaar aan één kant?
+Kijk dan naar contrast en niet alleen naar maat. Een donkere kast tegen een lichte wand weegt zwaarder dan je denkt.
+
+== EP6
+s: kamer; hanglamp 60 60; hanglamp 130 60; hanglamp 200 60; pijl 40 90 250 90; tafel 130 170 1.6; raam 285 130 .7
+# Ritme leidt je blik
+Ritme is een patroon in de ruimte. Het leidt je oog van het ene element naar het volgende.
+
+k: #d6a
+# Herhaling
+Drie gelijke lampen vormen een reeks. Een kleur die in een kussen, een vaas en een schilderij terugkomt, verbindt de delen van een kamer.
+
+k: #d6b
+# Gradatie
+Bij gradatie wordt iets **stap voor stap** groter, kleiner of lichter. Je oog loopt mee van het begin naar het eind.
+
+k: .ab
+# Radiaal, oppositie en overgang
+Radiaal begint in een middelpunt. Bij oppositie kruisen lijnen elkaar haaks. Een overgang voert je oog met een zachte bocht verder.
+
+s: vlak; rond 50 80 13 inkt; rond 80 80 13 inkt; rond 110 80 13 inkt; rond 200 80 13 terra; rond 235 80 13 terra; rond 270 80 13 groen; tekst 80 130 15 'nabijheid'; tekst 235 130 15 'gelijkenis'
+# Waarom je een reeks ziet
+Wat dicht bij elkaar staat of op elkaar lijkt, zie je als één groep. Dat zijn de Gestaltwetten **nabijheid** en **gelijkenis**.
+
+s: kamer; bank 92; rect 62 134 24 20 terra 4; vaas 235 137 1 terra; dressoir 235; lijst 92 95 1 terra
+# Herhaal met variatie [Ontwerpregel]
+Laat een accentkleur een paar keer terugkomen in verschillende vormen. Precies dezelfde herhaling overal maakt een kamer eentonig.
+
+== EP7
+s: kamer; haard 160 170 1.1; lijst 160 86 1 blauw; fauteuil 50 170 .9 zand; fauteuil 270 170 .9 zand
+# De blikvanger
+Nadruk maakt één deel van de kamer opvallender dan de rest. Kies je zelf niets, dan is de televisie vaak de blikvanger.
+
+k: #d7a^
+# Contrast trekt de blik [Onderbouwd]
+Iets valt op door het **verschil met de omgeving**. Een rood voorwerp springt eruit tussen groene, maar niet tussen andere rode.
+
+s: kamer; kast 50 170 .9 inkt; lijst 135 100 1 terra; fauteuil 215 170 1 zand; hanglamp 280 60 1 geel; licht 280 60 245 315 170; pil 50 40 'contrast'; pil 135 40 'ruimte'
+# Hoe je nadruk maakt
+Gebruik contrast in kleur of licht, grootte, een afwijkende vorm of lege ruimte eromheen. Een uitgelicht schilderij is contrast in lichtheid.
+
+k: #d7c
+# Eén hoofdrol [Ontwerpregel]
+Werk met één hoofdblikvanger, een paar kleinere accenten en een rustige achtergrond. Dat noemen ontwerpers een rangorde.
+
+s: kamer; haard 80 170 1; tv 230 120 1.3 terra; dressoir 230; kruis 157 50 14
+# Twee blikvangers vechten
+Een opvallende schouw naast een groot scherm concurreert om aandacht. Als veel dingen contrasteren, valt **niets** meer op.
+
+s: kamer; mens 50; oog 60 40 .7; stip 90 60 160 120; stoel 180; tafel 240 170 .9
+# Je ziet wat je zoekt
+Wie een stoel zoekt, ziet stoelen. Dat heet **top-down aandacht**. Een goede blikvanger past daarom bij de functie van de kamer.
+
+== EP8
+v: #7f9283=wand|#a7b3a5=kussen|#c9b08c=eiken|#8a7259=noten|#efe9df=linnen
+# Eenheid
+Er is eenheid als alles samen één stijl of thema vormt. Een beperkt palet, terugkerende materialen en herhaling helpen daarbij.
+
+k: #uitleg .ab
+# De Gestaltwetten [Onderbouwd]
+Je oog maakt vanzelf groepen. Wat dicht bij elkaar staat, op elkaar lijkt, doorloopt of een gesloten vorm maakt, **hoort bij elkaar**.
+
+k: #d8b
+# Zones maak je met nabijheid
+Zet meubels die bij elkaar horen dicht bij elkaar. Een kleur of houtsoort die terugkomt, verbindt de zones weer met elkaar.
+
+s: vlak; rond 55 95 14 terra; rond 105 95 22 terra; rond 175 95 32 terra; tekst 160 170 14 'zelfde vorm en kleur, andere maat'; plant 270 130 1
+# Variatie houdt het levend
+Houd één ding gelijk en varieer iets anders. Kies bijvoorbeeld dezelfde kleur in linnen, wol en hout.
+
+k: #d8c
+# Hoeveel is te veel? [Niet beslecht]
+Het onderzoek naar complexiteit spreekt zichzelf tegen en mensen verschillen sterk. Wat de één rijk vindt, vindt de ander druk. Vraag er dus naar.

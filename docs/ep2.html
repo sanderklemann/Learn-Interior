@@ -169,6 +169,39 @@ svg text{font-family:Outfit,system-ui,sans-serif}
 .tapfig g.isok>rect:first-child{stroke:#2f7d4a!important;stroke-width:5!important;fill:#2f7d4a26!important;rx:8}
 .tapfig g.isno>rect:first-child{stroke:#c0392b!important;stroke-width:5!important;fill:#c0392b1f!important;rx:8}
 </style>
+<style id="kaartstijl">
+.kort{margin:0 0 30px}
+.kort .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*max(4vw,16px));padding:2px max(4vw,16px) 6px;scroll-padding:0 max(4vw,16px);overscroll-behavior-x:contain}
+.kort .rail::-webkit-scrollbar{display:none}
+.kort .rail:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.kk{flex:0 0 94%;scroll-snap-align:center;scroll-snap-stop:always;background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;container-type:inline-size}
+.kk .kv{aspect-ratio:8/5;max-height:44vh;width:100%;background:#efe9df;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;position:relative;flex:none}
+.kk .kv.kloon{background:var(--bg);padding:0 14px}
+.kk .kv>svg{width:100%;height:100%;display:block}
+.kk .kv>img{width:100%;height:100%;object-fit:cover;display:block}
+.kk .kv.heel>img{object-fit:contain}
+.kk .kv .kl{width:100%;transform-origin:center}
+.kk .kv .kl>*{margin:0!important}
+.kk .kl svg{max-width:100%}.kk .kl .sub{display:none}.kk .kl .strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.kk .kl .ab figcaption{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.kk .kv.duo2{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;place-items:stretch}
+.kk .duo2 div{position:relative;overflow:hidden}.kk .duo2 img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.kk .duo2 span,.kk .vlakken span{position:absolute;left:6px;right:6px;bottom:8px;text-align:center;font-weight:600;font-size:14px;line-height:1.25}
+.kk .duo2 span i,.kk .vlakken span i{font-style:normal;background:#fbf9f5;color:#1e1e1c;border-radius:10px;padding:2px 8px;display:inline-block;max-width:100%}
+.kk .kv.vlakken{display:flex;place-items:stretch}.kk .vlakken div{flex:1;position:relative;min-width:0}.kk .vlakken.veel span{font-size:clamp(11px,3cqi,14px);left:1px;right:1px}.kk .vlakken.veel span i{padding:2px 4px}
+.kk .kt{padding:14px 18px 16px;display:flex;flex-direction:column;flex:1}
+.kk h3{font-size:26px;line-height:1.12;margin:0 0 6px}
+.kk .flag{margin:0 0 8px;align-self:flex-start}
+.kk p{margin:0;font-size:17px;line-height:1.5}
+.kk .bron{font-size:12px;line-height:1.35;color:var(--mute);margin-top:auto;padding-top:10px}.kk .bron a{color:inherit}
+.kort .kn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px}
+.kort .kn button{min-width:52px;padding:0;font-size:22px;border-radius:999px}
+.kort .stip{display:flex;gap:8px;align-items:center}.kort .stip i{width:9px;height:9px;border-radius:9px;background:var(--line);transition:width .2s,background-color .2s}
+.kort .stip i.nu{width:26px;background:var(--acc)}
+.kort .kd{display:flex;gap:10px;flex-wrap:wrap}.kort .kd button{flex:1 1 0;white-space:nowrap;padding:0 12px}
+.uitleg>h2{border-top:2px solid var(--line);padding-top:24px;scroll-margin-top:0}
+@media (min-width:701px){.kk{flex-basis:min(100%,640px)}.kk .kt{padding:18px 24px 20px}.kk h3{font-size:30px}.kk p{font-size:18px}.kk .bron{font-size:13px}}
+@media (max-width:360px){.kort .kd button{padding:0 8px;font-size:15px}}
+</style>
 <style id="mobiel">
 body:has(#p2.show) header .wrap>p.sub{display:none}
 body:has(#p2.show) header h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:2px 0 0}
@@ -219,15 +252,20 @@ body:has(#p2.show) .tabs{margin-top:10px}
 <main class="band" style="padding-top:0"><div class="wrap">
 <section class="part show" id="p1">
 
-<div class="sum">
-<h2>In het kort</h2>
-<ol>
-<li>Een vlak (shape) is plat, een volume (form) heeft lengte, breedte en diepte. In een kamer werk je met beide: een kleed is een vlak, een fauteuil een volume.</li>
-<li>Positieve ruimte is wat gevuld is, negatieve ruimte is wat leeg blijft. De lege vloer en de lucht tussen meubels zijn ook ontwerp.</li>
-<li>Wat het oog als "ding" ziet en wat als achtergrond, volgt vaste regels uit de waarnemingspsychologie: kleine, omsloten, bolle en symmetrische vlakken worden figuur.</li>
-</ol>
+<section class="kort" id="kort" aria-label="Korte versie">
+<div class="rail" tabindex="0">
+<article class="kk" aria-label="Kaart 1 van 6"><div class="kv kloon" data-k="#d2a"></div><div class="kt"><h3>Vlak en volume</h3><p>Een <b>vlak</b> is plat, zoals een vloerkleed. Een <b>volume</b> heeft ook diepte, zoals een bank of de kamer zelf.</p></div></article>
+<article class="kk" aria-label="Kaart 2 van 6"><div class="kv kloon" data-k="#d2b"></div><div class="kt"><h3>Geometrisch en organisch</h3><p>Geometrische vormen zijn regelmatig; een cirkel hoort daar ook bij. Organische vormen zijn onregelmatig, zoals in de natuur.</p></div></article>
+<article class="kk" aria-label="Kaart 3 van 6"><div class="kv kloon" data-k="#d2c^"></div><div class="kt"><h3>De lege ruimte telt mee</h3><p>Wat gevuld is, heet positieve ruimte. De lege ruimte tussen en rond de meubels heet <b>negatieve ruimte</b>. Die geeft lucht en maakt bewegen mogelijk.</p></div></article>
+<article class="kk" aria-label="Kaart 4 van 6"><div class="kv kloon" data-k="#d2e"></div><div class="kt"><h3>Figuur en achtergrond</h3><span class="flag">Onderbouwd</span><p>Je oog kiest steeds wat het ding is en wat de achtergrond. Vlakken die <b>klein, omsloten, bol of symmetrisch</b> zijn, zie je eerder als figuur.</p></div></article>
+<article class="kk" aria-label="Kaart 5 van 6"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="0" y="0" width="320" height="170" fill="#efe9df"/><rect x="0" y="170" width="320" height="30" fill="#d9cfbf"/><g transform="translate(160 170) scale(1.2)"><rect x="-24" y="-48" width="48" height="38" fill="#c86d51" rx="10"/><rect x="-31" y="-32" width="13" height="25" fill="#c86d51" rx="6"/><rect x="18" y="-32" width="13" height="25" fill="#c86d51" rx="6"/><rect x="-19" y="-24" width="38" height="15" fill="#fbf9f5" rx="4" opacity=".22"/><rect x="-24" y="-7" width="4" height="7" fill="#3b3a36"/><rect x="20" y="-7" width="4" height="7" fill="#3b3a36"/></g><g transform="translate(160 90) scale(0.8)"><rect x="-32" y="-44" width="64" height="44" fill="#3b3a36"/><rect x="-28" y="-40" width="56" height="36" fill="#7f9283"/></g></svg></div><div class="kt"><h3>Geef een mooie stoel ruimte</h3><p>Een stoel met een lege wand en vloer eromheen valt meer op dan een stoel tussen andere meubels. Je oog ziet hem dan als figuur.</p></div></article>
+<article class="kk" aria-label="Kaart 6 van 6"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="0" y="0" width="320" height="170" fill="#efe9df"/><rect x="0" y="170" width="320" height="30" fill="#d9cfbf"/><g transform="translate(100 170) scale(1)"><rect x="-62" y="-44" width="124" height="34" fill="#7f9283" rx="9"/><rect x="-70" y="-34" width="18" height="28" fill="#7f9283" rx="7"/><rect x="52" y="-34" width="18" height="28" fill="#7f9283" rx="7"/><rect x="-54" y="-26" width="108" height="18" fill="#fbf9f5" rx="5" opacity=".22"/><rect x="-58" y="-7" width="5" height="7" fill="#3b3a36"/><rect x="53" y="-7" width="5" height="7" fill="#3b3a36"/></g><g transform="translate(270 170) scale(1)"><rect x="-32" y="-112" width="64" height="112" fill="#8a7259" rx="2"/><rect x="-27" y="-107" width="54" height="22" fill="#efe9df"/><rect x="-25" y="-103" width="6" height="18" fill="#c86d51"/><rect x="-16" y="-103" width="6" height="18" fill="#7f9283"/><rect x="-7" y="-103" width="6" height="18" fill="#5a6b8a"/><rect x="2" y="-103" width="6" height="18" fill="#f2c55c"/><rect x="11" y="-103" width="6" height="18" fill="#3b3a36"/><rect x="-27" y="-80" width="54" height="22" fill="#efe9df"/><rect x="-25" y="-76" width="6" height="18" fill="#7f9283"/><rect x="-16" y="-74" width="6" height="16" fill="#5a6b8a"/><rect x="-7" y="-72" width="6" height="14" fill="#f2c55c"/><rect x="2" y="-76" width="6" height="18" fill="#3b3a36"/><rect x="-27" y="-53" width="54" height="22" fill="#efe9df"/><rect x="-25" y="-49" width="6" height="18" fill="#5a6b8a"/><rect x="-16" y="-45" width="6" height="14" fill="#f2c55c"/><rect x="-7" y="-47" width="6" height="16" fill="#3b3a36"/><rect x="2" y="-49" width="6" height="18" fill="#c86d51"/><rect x="11" y="-45" width="6" height="14" fill="#7f9283"/><rect x="-27" y="-26" width="54" height="22" fill="#efe9df"/><rect x="-25" y="-22" width="6" height="18" fill="#f2c55c"/><rect x="-16" y="-22" width="6" height="18" fill="#3b3a36"/><rect x="-7" y="-22" width="6" height="18" fill="#c86d51"/><rect x="2" y="-22" width="6" height="18" fill="#7f9283"/></g><path d="M185 120L225 120" stroke="#c86d51" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M216.2 115.2L225 120L216.2 124.8" fill="none" stroke="#c86d51" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M238 58L302 58" stroke="#c86d51" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="7 7"/><path d="M238 58L238 170" stroke="#c86d51" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="7 7"/><path d="M302 58L302 170" stroke="#c86d51" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="7 7"/><g transform="translate(100 186) scale(1)"><path d="M-80 0L-62 -12H62L80 0Z" fill="#e3b7ac"/></g></svg></div><div class="kt"><h3>Oogt de kamer te vol?</h3><p>Kijk hoeveel lege vloer en wand er over zijn. Een meubel <b>weghalen</b> helpt vaak meer dan een meubel vervangen.</p></div></article>
 </div>
-
+<div class="kn"><button type="button" aria-label="Vorige kaart">&larr;</button><div class="stip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="tel" aria-live="polite" style="position:absolute;clip-path:inset(50%)"></span><button type="button" aria-label="Volgende kaart">&rarr;</button></div>
+<div class="kd"><button class="go" type="button" id="kToets">Naar de toets</button><button type="button" id="kMeer">Volledige uitleg</button></div>
+</section>
+<div class="uitleg" id="uitleg">
+<h2>Volledige uitleg</h2>
 <article class="blk">
 <span class="n">1 van 6</span>
 <h3>Vlak en volume</h3>
@@ -347,6 +385,7 @@ body:has(#p2.show) .tabs{margin-top:10px}
 </details>
 
 <div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</div>
 </section>
 <!-- ================= DEEL 2 TOETS ================= -->
 <section class="part" id="p2">
@@ -613,6 +652,34 @@ const RESET=()=>game(ROUNDS);
 game(ROUNDS);
 }
 </script>
+<script>(()=>{
+const S=document.getElementById('kort'),R=S.querySelector('.rail'),K=[...R.children],U=document.getElementById('uitleg'),B=[...S.querySelectorAll('.stip i')],
+ [V,N]=S.querySelectorAll('.kn button');
+/* figuren uit de volledige uitleg overnemen: de les heeft ze op dit punt al getekend */
+S.querySelectorAll('[data-k]').forEach((v,n)=>{
+ let [s,i]=v.dataset.k.split('@'),op=s.endsWith('^'),ruim=s.endsWith('+');if(op||ruim)s=s.slice(0,-1);
+ let e=U.querySelectorAll(s)[(i||1)-1];if(op&&e)e=e.closest('.ab');
+ if(!e){console.error('kaartbeeld ontbreekt',v.dataset.k);return}
+ const c=e.cloneNode(true),ids={};
+ [c,...c.querySelectorAll('[id]')].forEach(x=>{if(x.id){ids[x.id]='kk'+n+x.id;x.id=ids[x.id]}});
+ [c,...c.querySelectorAll('*')].forEach(x=>{for(const a of [...x.attributes])if(a.value.includes('#')){const w=a.value.replace(/#([\w-]+)/g,(m,k)=>ids[k]?'#'+ids[k]:m);if(w!==a.value)x.setAttribute(a.name,w)}if(x.tabIndex>=0)x.setAttribute('tabindex','-1')});
+ c.querySelectorAll('figcaption').forEach(x=>{if(!x.closest('.ab,.duo'))x.remove()});
+ const d=document.createElement('div');d.className='kl';d.setAttribute('inert','');d.append(c);v.append(d);
+ if(ruim)d.querySelectorAll('svg').forEach(x=>{const o=x.viewBox.baseVal,b=x.getBBox(),l=Math.min(o.x,b.x-4),t=Math.min(o.y,b.y-4);
+  x.setAttribute('viewBox',[l,t,Math.max(o.x+o.width,b.x+b.width+4)-l,Math.max(o.y+o.height,b.y+b.height+4)-t].join(' '))});
+});
+const pas=()=>S.querySelectorAll('.kl').forEach(d=>{d.style.transform='';d.style.width='';const h=d.parentNode.clientHeight-20;if(d.offsetHeight>h&&h>0)d.style.transform=`scale(${h/d.offsetHeight})`});
+new ResizeObserver(pas).observe(R);
+let nu=0;
+const stand=()=>{const m=R.scrollLeft+R.clientWidth/2;let b=1e9;K.forEach((k,i)=>{const a=Math.abs(k.offsetLeft-R.offsetLeft+k.offsetWidth/2-m);if(a<b){b=a;nu=i}});
+ B.forEach((x,i)=>x.classList.toggle('nu',i===nu));V.disabled=!nu;N.disabled=nu===K.length-1;S.querySelector('.tel').textContent=`Kaart ${nu+1} van ${K.length}`};
+const naar=i=>{const k=K[Math.max(0,Math.min(K.length-1,i))];R.scrollTo({left:k.offsetLeft-R.offsetLeft-(R.clientWidth-k.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+R.addEventListener('scroll',stand,{passive:true});V.onclick=()=>naar(nu-1);N.onclick=()=>naar(nu+1);
+R.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();naar(nu+1)}if(e.key==='ArrowLeft'){e.preventDefault();naar(nu-1)}};
+document.getElementById('kToets').onclick=()=>document.getElementById('toToets').click();
+document.getElementById('kMeer').onclick=()=>U.scrollIntoView({behavior:'smooth'});
+stand();
+})()</script>
 <script>document.getElementById('skip').onclick=e=>{const les='EP2';e.currentTarget.disabled=true;if(parent===window)location.href='index.html#klaar-'+les;else parent.postMessage({app:'leerapp',les,type:'voltooi'},'*')}</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>

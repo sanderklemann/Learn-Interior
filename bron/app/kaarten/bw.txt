@@ -1,0 +1,104 @@
+== BW1
+k: #lp
+# De weg naar beneden
+Al het gewicht van een huis gaat via vloeren en wanden naar de fundering. Die weg heet de **krachtenafdracht**.
+
+s: kamer; rect 0 60 150 16 beton; rect 66 76 22 94 inkt; pijl 77 22 77 54; tekst 77 191 14 'dragend'; rect 170 60 150 16 beton; rect 240 82 10 88 licht; tekst 245 191 14 'niet-dragend'
+# Dragend of niet
+Een dragende wand draagt wat erboven ligt. Een niet-dragende wand draagt alleen zichzelf. Aan de buitenkant zie je het verschil vaak niet.
+
+s: vlak; pijl 20 70 90 70 blauw; pijl 20 100 90 100 blauw; pijl 20 130 90 130 blauw; kader 110 40 150 120 inkt 8; lijn 114 156 256 44 terra 6; tekst 50 45 15 'wind'
+# Overeind bij wind
+Een **stabiliteitswand** houdt het huis overeind tegen krachten van opzij, zoals wind. Hij werkt als de achterwand van een boekenkast.
+
+s: kamer; rect 0 40 320 14 beton; rect 150 58 14 112 licht; kruis 157 115 18; pil 245 90 'stabiliteit?' terra
+# Draagt niets, mag hij dan weg?
+Dat is niet zeker. Een wand die geen vloer draagt, kan toch nodig zijn voor de **stabiliteit**. Dat zijn twee aparte vragen.
+
+s: kamer; papier 90 150 1.4; liniaal 90 182 .8; mens 225 170 1.2; pil 225 188 'constructeur'
+# Laat het beoordelen
+Gaat een dragende of stabiliserende wand weg, dan moet de last via een andere route, bijvoorbeeld een balk op kolommen. Een constructeur bepaalt of dat kan.
+
+== BW2
+k: #span+
+# Vloeren dragen in één richting
+Houten balken en de meeste prefab betonvloeren lopen van steun naar steun. De wanden waar ze op liggen, dragen de vloer.
+
+s: vlak; rect 40 40 240 12 hout; rect 40 70 240 12 hout; rect 40 100 240 12 hout; rect 40 130 240 12 hout; rect 34 25 12 135 inkt; rect 274 25 12 135 inkt; tekst 160 185 14 'zwart: wanden haaks op de balken'
+# Haaks op de balken
+Staat een wand **haaks** op de vloerbalken, dan is hij waarschijnlijk dragend. Een wand evenwijdig aan de balken is meestal een scheidingswand.
+
+s: vlak; rect 40 30 76 130 beton; rect 122 30 76 130 beton; rect 204 30 76 130 beton; pijl 78 145 78 50; pijl 160 145 160 50; pijl 242 145 242 50; rect 30 20 260 9 inkt; rect 30 161 260 9 inkt
+# Pijlen op het legplan
+Bij een kanaalplaatvloer tonen pijlen op het legplan de **draagrichting**. De wanden aan het begin en het eind van een pijl dragen.
+
+s: kamer; rect 60 0 200 12 beton; rect 60 80 200 12 beton; rect 152 12 16 68 inkt; rect 152 92 16 78 inkt; pijl 200 22 200 160
+# Meer aanwijzingen
+Gevels zijn meestal dragend. Staat er een wand recht boven of een balk recht onder, dan is dat ook een aanwijzing dat de wand draagt.
+
+s: vlak; loep 75 145 1.5; tekst 230 95 70 '?' terra; tekst 230 140 15 'verborgen balk'
+# Een aanwijzing is geen bewijs
+Een wand kan stabiliseren, er kan een verborgen balk zijn en lasten kunnen verlegd zijn. Alleen tekeningen of een constructeur geven zekerheid.
+
+== BW3
+s: vlak; lijn 30 122 290 122 inkt 4; huis 65 116 .75; huis 160 116 .75 roze; huis 255 116 .75 lucht; tekst 65 146 14 'tot 1945'; tekst 160 146 14 '1946-1974'; tekst 255 146 14 '1975-2005'
+# Het bouwjaar is een eerste gok
+Bouwers in dezelfde periode werkten vaak op dezelfde manier. Het bouwjaar geeft daarom een verwachting voor gevel, wanden en vloer.
+
+f: bw3-f1
+# Tot de oorlog: baksteen en hout
+Tot ongeveer 1930 hadden woningen geen spouwmuur. Rijwoningen tot en met 1945 hebben een begane grondvloer van **hout**.
+
+s: kamer; fabriek 75; pijl 135 130 175 130; rect 195 60 100 14 beton; rect 195 74 12 96 beton; rect 283 74 12 96 beton; rect 195 118 100 10 beton
+# 1946-1974: bouwen in serie
+**Systeembouw** gebruikt vaste onderdelen, vaak uit de fabriek, of steeds dezelfde mallen. Betonvloeren worden gewoner en houten vloeren zeldzamer.
+
+s: kamer; rect 60 50 200 22 beton; rect 60 50 22 120 beton; rect 238 50 22 120 beton; pijl 160 15 160 46 grijs 5; kader 86 76 148 94 terra 5; tekst 160 130 16 'mal'
+# 1975-2005: gietbouw
+Bij **gietbouw** wordt beton op de bouwplaats in een mal gestort. Bij tunnelgietbouw komen wanden en vloer er in één keer uit.
+
+s: kamer; loep 75 165 1.5; mens 165 170 1; rect 210 30 90 140 beton; tekst 255 115 44 '?' terra
+# Controleer altijd in huis
+Binnen elke periode zijn er uitzonderingen, en verbouwingen veranderen veel. Zoek tekeningen op, klop op wanden en kijk in de kruipruimte.
+
+== BW4
+s: vlak; rect 50 25 60 130 beton; lijn 50 68 110 68 grijs 2; lijn 50 111 110 111 grijs 2; tekst 80 180 15 'zwaar'; rect 200 25 8 130 licht; rect 208 25 44 130 geel; rect 252 25 8 130 licht; tekst 230 180 15 'licht'
+# Zware en lichte wanden
+Zware wanden zijn van steen of beton en kunnen dragen. Lichte scheidingswanden zijn stijlen met platen en dragen niets van boven.
+
+f: bw4-f1
+# De spouwmuur
+Een spouwmuur bestaat uit twee bladen met een holle ruimte ertussen. De spouw was oorspronkelijk bedoeld om **vocht buiten** te houden.
+
+k: #ms
+# De metal-stud-wand
+Dunne stalen profielen dragen gipsplaten aan beide kanten. Vul de spouw voor ongeveer 75% met minerale wol voor de beste geluidsisolatie.
+
+b: Eén rij, enkele plaat;46;34-46 dB|Eén rij, dubbele plaat;52;42-52 dB|Twee losse rijen;63;52-63 dB;terra
+# Losse stijlen isoleren het best [Onderbouwd]
+Een lichte wand werkt als massa, veer en massa. Bij twee losse rijen stijlen trillen beide kanten minder met elkaar mee.
+
+s: vlak; rect 40 40 114 130 licht; rect 162 40 114 130 licht; lijn 158 40 158 170 terra 6; geluid 172 105 1.6; pil 158 22 'tot 20 dB minder' terra
+# Een kier kost veel
+Bij een dubbel beplate wand kan een naad die niet is afgedicht tot **20 dB** isolatie kosten. Dicht daarom alle naden.
+
+== BW5
+k: #bal
+# De houten balklaag
+Balken overspannen de ruimte tussen twee dragende wanden. Liggen ze verder uit elkaar, dan moeten ze **hoger** zijn om doorbuiging te beperken.
+
+k: #kp
+# De kanaalplaat
+Deze prefab betonplaat is hol van binnen en dus lichter. De gespannen staaldraden zitten in de **dammen** tussen de kanalen.
+
+s: vlak; rect 30 50 260 70 beton; rond 80 85 24 muur; rond 160 85 24 muur; rond 240 85 24 muur; rond 120 108 4 rood; rond 200 108 4 rood; pijl 160 160 160 114 mos 4; pijl 200 160 200 122 rood 4; vink 160 178 9; kruis 200 178 8
+# Boren doe je in het kanaal [Ontwerpregel]
+Gaten tot **25 mm** boor je in het hart van een kanaal. Boor nooit in een dam, want daar zit de wapening.
+
+k: #bp
+# De breedplaat
+Dit is een dunne prefab plaat waar op de bouw een laag beton overheen gaat: de **druklaag**. Leidingen liggen vaak al vast in dat beton.
+
+s: vlak; rect 20 120 280 40 beton; rect 48 108 252 12 geel; rect 48 92 252 16 hout; rect 20 20 16 100 beton; pijl 90 62 46 88; pil 160 50 'kier langs de wand'
+# De zwevende vloer
+De vloer ligt los op een dunne laag en raakt de wand niet. Zo geeft hij minder trillingen door en kan hij uitzetten.

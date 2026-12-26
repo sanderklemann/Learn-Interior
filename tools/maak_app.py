@@ -91,5 +91,6 @@ print('afbeeldingen:', len(list((out / 'img').iterdir())))
 
 # installeerbaar maken (manifest, iconen, service worker)
 import subprocess
+subprocess.run([sys.executable, str(repo / 'tools/kaarten.py')], check=True)
 subprocess.run([sys.executable, str(repo / 'tools/mobiel.py')], check=True)
 subprocess.run([sys.executable, str(repo / 'tools/pwa.py')], check=True)

@@ -169,6 +169,39 @@ button.klaar{display:block;width:100%;min-height:64px;margin-top:16px;font-size:
 @keyframes goed{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}to{box-shadow:0 0 0 16px transparent}}
 @keyframes op{from{opacity:0;transform:translateY(12px)}}
 </style>
+<style id="kaartstijl">
+.kort{margin:0 0 30px}
+.kort .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*max(4vw,16px));padding:2px max(4vw,16px) 6px;scroll-padding:0 max(4vw,16px);overscroll-behavior-x:contain}
+.kort .rail::-webkit-scrollbar{display:none}
+.kort .rail:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.kk{flex:0 0 94%;scroll-snap-align:center;scroll-snap-stop:always;background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;container-type:inline-size}
+.kk .kv{aspect-ratio:8/5;max-height:44vh;width:100%;background:#efe9df;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;position:relative;flex:none}
+.kk .kv.kloon{background:var(--bg);padding:0 14px}
+.kk .kv>svg{width:100%;height:100%;display:block}
+.kk .kv>img{width:100%;height:100%;object-fit:cover;display:block}
+.kk .kv.heel>img{object-fit:contain}
+.kk .kv .kl{width:100%;transform-origin:center}
+.kk .kv .kl>*{margin:0!important}
+.kk .kl svg{max-width:100%}.kk .kl .sub{display:none}.kk .kl .strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.kk .kl .ab figcaption{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.kk .kv.duo2{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;place-items:stretch}
+.kk .duo2 div{position:relative;overflow:hidden}.kk .duo2 img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.kk .duo2 span,.kk .vlakken span{position:absolute;left:6px;right:6px;bottom:8px;text-align:center;font-weight:600;font-size:14px;line-height:1.25}
+.kk .duo2 span i,.kk .vlakken span i{font-style:normal;background:#fbf9f5;color:#1e1e1c;border-radius:10px;padding:2px 8px;display:inline-block;max-width:100%}
+.kk .kv.vlakken{display:flex;place-items:stretch}.kk .vlakken div{flex:1;position:relative;min-width:0}.kk .vlakken.veel span{font-size:clamp(11px,3cqi,14px);left:1px;right:1px}.kk .vlakken.veel span i{padding:2px 4px}
+.kk .kt{padding:14px 18px 16px;display:flex;flex-direction:column;flex:1}
+.kk h3{font-size:26px;line-height:1.12;margin:0 0 6px}
+.kk .flag{margin:0 0 8px;align-self:flex-start}
+.kk p{margin:0;font-size:17px;line-height:1.5}
+.kk .bron{font-size:12px;line-height:1.35;color:var(--mute);margin-top:auto;padding-top:10px}.kk .bron a{color:inherit}
+.kort .kn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px}
+.kort .kn button{min-width:52px;padding:0;font-size:22px;border-radius:999px}
+.kort .stip{display:flex;gap:8px;align-items:center}.kort .stip i{width:9px;height:9px;border-radius:9px;background:var(--line);transition:width .2s,background-color .2s}
+.kort .stip i.nu{width:26px;background:var(--acc)}
+.kort .kd{display:flex;gap:10px;flex-wrap:wrap}.kort .kd button{flex:1 1 0;white-space:nowrap;padding:0 12px}
+.uitleg>h2{border-top:2px solid var(--line);padding-top:24px;scroll-margin-top:0}
+@media (min-width:701px){.kk{flex-basis:min(100%,640px)}.kk .kt{padding:18px 24px 20px}.kk h3{font-size:30px}.kk p{font-size:18px}.kk .bron{font-size:13px}}
+@media (max-width:360px){.kort .kd button{padding:0 8px;font-size:15px}}
+</style>
 <style id="mobiel">
 body:has(#p2.show) header .wrap>p.sub{display:none}
 body:has(#p2.show) header h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:2px 0 0}
@@ -219,15 +252,19 @@ body:has(#p2.show) .tabs{margin-top:10px}
 <main class="band" style="padding-top:0"><div class="wrap">
 <section class="part show" id="p1">
 
-<div class="sum">
-<h2>In het kort</h2>
-<ol>
-<li><b>Lumen</b> is de totale hoeveelheid licht die een lamp uitstraalt. <b>Candela</b> is hoeveel daarvan in één richting gaat.</li>
-<li><b>Lux</b> is hoeveel licht er op een vlak valt (lumen per vierkante meter). <b>Luminantie</b> is hoe helder een oppervlak eruitziet, en hangt ook af van de kleur van dat oppervlak.</li>
-<li>In huis: koop lampen op lumen, plan op lux op het vlak waar je iets doet, en onthoud dat twee keer zo ver weg een kwart van het licht betekent.</li>
-</ol>
+<section class="kort" id="kort" aria-label="Korte versie">
+<div class="rail" tabindex="0">
+<article class="kk" aria-label="Kaart 1 van 5"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="0" y="0" width="320" height="170" fill="#efe9df"/><rect x="0" y="170" width="320" height="30" fill="#d9cfbf"/><path d="M130 0L130 40.2" stroke="#3b3a36" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M122.3 38H137.7L156.4 60H103.6Z" fill="#c86d51"/><path d="M130 60L70 170H190Z" fill="#f2c55c" opacity="0.45"/><rect x="32" y="28" width="56" height="24" fill="#f2c55c" rx="12"/><text x="60" y="45" font-size="14" font-weight="600" fill="#3b3a36" text-anchor="middle">lumen</text><rect x="94.4" y="98" width="71.2" height="24" fill="#f2c55c" rx="12"/><text x="130" y="115" font-size="14" font-weight="600" fill="#3b3a36" text-anchor="middle">candela</text><rect x="109.6" y="173" width="40.8" height="24" fill="#f2c55c" rx="12"/><text x="130" y="190" font-size="14" font-weight="600" fill="#3b3a36" text-anchor="middle">lux</text><g transform="translate(270 70) scale(0.9)"><path d="M-34 0Q0 -32 34 0Q0 32 -34 0Z" fill="#fbf9f5" stroke="#3b3a36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="0" r="12" fill="#5c6f62"/><circle cx="0" cy="0" r="5.5" fill="#3b3a36"/></g><path d="M180 165L250 85" stroke="#c86d51" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M240.6 88.4L250 85L247.8 94.8" fill="none" stroke="#c86d51" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="270" y="115" font-size="13" font-weight="600" fill="#3b3a36" text-anchor="middle">luminantie</text></svg></div><div class="kt"><h3>Vier woorden voor licht</h3><p><b>Lumen</b> is al het licht uit een lamp. <b>Candela</b> is de lichtsterkte in één richting. <b>Lux</b> is wat op een vlak valt. <b>Luminantie</b> is hoe helder een vlak oogt.</p></div></article>
+<article class="kk" aria-label="Kaart 2 van 5"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><text x="14" y="69.28" font-size="14" font-weight="500" fill="#3b3a36" text-anchor="start">Oude gloeilamp</text><rect x="14" y="74.08" width="220" height="14.4" fill="#d9cfbf" rx="4"/><rect x="14" y="74.08" width="220" height="14.4" fill="#c86d51" rx="4"/><text x="242" y="87.52" font-size="15" font-weight="600" fill="#3b3a36" text-anchor="start">60 watt</text><text x="14" y="117.28" font-size="14" font-weight="500" fill="#3b3a36" text-anchor="start">Ledlamp</text><rect x="14" y="122.08" width="220" height="14.4" fill="#d9cfbf" rx="4"/><rect x="14" y="122.08" width="27.5" height="14.4" fill="#7f9283" rx="4"/><text x="242" y="135.52" font-size="15" font-weight="600" fill="#3b3a36" text-anchor="start">7,5 watt</text></svg></div><div class="kt"><h3>Koop op lumen, niet op watt</h3><p>Watt is alleen het verbruik. Zoek je het licht van een oude lamp van 60 watt, kies dan ongeveer <b>800 lumen</b>.</p></div></article>
+<article class="kk" aria-label="Kaart 3 van 5"><div class="kv"><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="0" y="0" width="320" height="200" fill="#efe9df"/><rect x="60" y="60" width="80" height="80" fill="#f2c55c"/><text x="100" y="107" font-size="20" font-weight="600" fill="#3b3a36" text-anchor="middle">1 lux</text><path d="M152 100L180 100" stroke="#c86d51" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M171.2 95.2L180 100L171.2 104.8" fill="none" stroke="#c86d51" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="235" cy="100" r="38" fill="#f2c55c"/><text x="235" y="96" font-size="15" font-weight="600" fill="#3b3a36" text-anchor="middle">1 lumen</text><text x="235" y="116" font-size="15" font-weight="600" fill="#3b3a36" text-anchor="middle">per m²</text></svg></div><div class="kt"><h3>Wat is één lux?</h3><p>Eén lux is <b>één lumen per vierkante meter</b>. Direct zonlicht geeft ongeveer 100.000 lux, een kantoorplek wordt ontworpen op 500 lux.</p></div></article>
+<article class="kk" aria-label="Kaart 4 van 5"><div class="kv kloon" data-k="#d1"></div><div class="kt"><h3>Twee keer zo ver, een kwart van het licht</h3><p>Op 2 meter krijgt een vlak <b>een kwart</b> van het licht op 1 meter, op 3 meter een negende. Een lamp lager hangen helpt dus veel.</p></div></article>
+<article class="kk" aria-label="Kaart 5 van 5"><div class="kv kloon" data-k="#d2"></div><div class="kt"><h3>Donker vraagt meer licht</h3><p>Je oog ziet geen lux, maar het licht dat <b>terugkaatst</b>. Een witte wand kaatst tot 85% terug, rode baksteen tot 25%.</p></div></article>
 </div>
-
+<div class="kn"><button type="button" aria-label="Vorige kaart">&larr;</button><div class="stip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span class="tel" aria-live="polite" style="position:absolute;clip-path:inset(50%)"></span><button type="button" aria-label="Volgende kaart">&rarr;</button></div>
+<div class="kd"><button class="go" type="button" id="kToets">Naar de toets</button><button type="button" id="kMeer">Volledige uitleg</button></div>
+</section>
+<div class="uitleg" id="uitleg">
+<h2>Volledige uitleg</h2>
 <article class="blk">
 <span class="n">1 van 5</span>
 <h3>Vier grootheden voor één lamp</h3>
@@ -346,6 +383,7 @@ body:has(#p2.show) .tabs{margin-top:10px}
 </details>
 
 <div class="next"><button class="go" id="toToets">Naar de toets</button></div>
+</div>
 </section>
 
 <section class="part" id="p2">
@@ -631,6 +669,34 @@ const TIP='Onthoud: lumen koop je, lux plan je, luminantie zie je. En afstand te
 runGames();
 }
 </script>
+<script>(()=>{
+const S=document.getElementById('kort'),R=S.querySelector('.rail'),K=[...R.children],U=document.getElementById('uitleg'),B=[...S.querySelectorAll('.stip i')],
+ [V,N]=S.querySelectorAll('.kn button');
+/* figuren uit de volledige uitleg overnemen: de les heeft ze op dit punt al getekend */
+S.querySelectorAll('[data-k]').forEach((v,n)=>{
+ let [s,i]=v.dataset.k.split('@'),op=s.endsWith('^'),ruim=s.endsWith('+');if(op||ruim)s=s.slice(0,-1);
+ let e=U.querySelectorAll(s)[(i||1)-1];if(op&&e)e=e.closest('.ab');
+ if(!e){console.error('kaartbeeld ontbreekt',v.dataset.k);return}
+ const c=e.cloneNode(true),ids={};
+ [c,...c.querySelectorAll('[id]')].forEach(x=>{if(x.id){ids[x.id]='kk'+n+x.id;x.id=ids[x.id]}});
+ [c,...c.querySelectorAll('*')].forEach(x=>{for(const a of [...x.attributes])if(a.value.includes('#')){const w=a.value.replace(/#([\w-]+)/g,(m,k)=>ids[k]?'#'+ids[k]:m);if(w!==a.value)x.setAttribute(a.name,w)}if(x.tabIndex>=0)x.setAttribute('tabindex','-1')});
+ c.querySelectorAll('figcaption').forEach(x=>{if(!x.closest('.ab,.duo'))x.remove()});
+ const d=document.createElement('div');d.className='kl';d.setAttribute('inert','');d.append(c);v.append(d);
+ if(ruim)d.querySelectorAll('svg').forEach(x=>{const o=x.viewBox.baseVal,b=x.getBBox(),l=Math.min(o.x,b.x-4),t=Math.min(o.y,b.y-4);
+  x.setAttribute('viewBox',[l,t,Math.max(o.x+o.width,b.x+b.width+4)-l,Math.max(o.y+o.height,b.y+b.height+4)-t].join(' '))});
+});
+const pas=()=>S.querySelectorAll('.kl').forEach(d=>{d.style.transform='';d.style.width='';const h=d.parentNode.clientHeight-20;if(d.offsetHeight>h&&h>0)d.style.transform=`scale(${h/d.offsetHeight})`});
+new ResizeObserver(pas).observe(R);
+let nu=0;
+const stand=()=>{const m=R.scrollLeft+R.clientWidth/2;let b=1e9;K.forEach((k,i)=>{const a=Math.abs(k.offsetLeft-R.offsetLeft+k.offsetWidth/2-m);if(a<b){b=a;nu=i}});
+ B.forEach((x,i)=>x.classList.toggle('nu',i===nu));V.disabled=!nu;N.disabled=nu===K.length-1;S.querySelector('.tel').textContent=`Kaart ${nu+1} van ${K.length}`};
+const naar=i=>{const k=K[Math.max(0,Math.min(K.length-1,i))];R.scrollTo({left:k.offsetLeft-R.offsetLeft-(R.clientWidth-k.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+R.addEventListener('scroll',stand,{passive:true});V.onclick=()=>naar(nu-1);N.onclick=()=>naar(nu+1);
+R.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();naar(nu+1)}if(e.key==='ArrowLeft'){e.preventDefault();naar(nu-1)}};
+document.getElementById('kToets').onclick=()=>document.getElementById('toToets').click();
+document.getElementById('kMeer').onclick=()=>U.scrollIntoView({behavior:'smooth'});
+stand();
+})()</script>
 <script>document.getElementById('skip').onclick=e=>{const les='LI1';e.currentTarget.disabled=true;if(parent===window)location.href='index.html#klaar-'+les;else parent.postMessage({app:'leerapp',les,type:'voltooi'},'*')}</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
