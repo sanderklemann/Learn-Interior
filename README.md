@@ -29,6 +29,10 @@ Als alle lessen van een domein voltooid zijn, gaat onderaan het domein "Beoordee
 
 De app is statische HTML zonder buildstap in de browser. Open `docs/index.html`, of zet GitHub Pages aan met bron `main` / map `/docs`.
 
+## Terugtoets
+
+De terugtoets van Android gaat één stap omhoog: les, kamer of naslag naar het domein, domein naar de kaart, kaart sluit de app. De herhaalronde gaat naar de kaart, de domeinronde naar het domein. Wissel in `bron/app/index.src.html` daarom alleen van scherm via `ga()`. Klikproef: `node bron/app/test-terug.js`.
+
 ## Mappen
 
 - `docs/`: de app zoals hij draait (startpagina, lessen, `img/`).

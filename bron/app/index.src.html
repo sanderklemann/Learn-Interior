@@ -201,7 +201,6 @@ td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
 
 <section class="view" id="vLes">
 <div class="row" style="margin-bottom:10px"><button class="back" id="lesBack">← Kleur</button><span class="sub" id="lesInfo"></span></div>
-<iframe class="frame" id="frame" title="Les"></iframe>
 </section>
 
 <section class="view" id="vRev">
@@ -296,7 +295,37 @@ function renderCard(){
 /* ---------- views ---------- */
 let curDom=null;
 function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('show',x.id===v));scrollTo({top:0})}
-function goHome(){renderHome();show('vHome');if(location.hash)history.replaceState(null,'',location.pathname)}
+/* Terugtoets: elk scherm staat één stap dieper in de browsergeschiedenis (kaart 0, domein 1, les 2; herhaalronde 1, domeinronde 2).
+   Alle knoppen lopen via ga(), dus terugtoets en terugknoppen doen hetzelfde. Het kader van een les wordt per keer nieuw gemaakt:
+   een bestaand kader van adres laten wisselen zou zelf stappen aan de geschiedenis toevoegen. */
+const HOME={v:'vHome',n:0};
+let plek=HOME;
+const stap=(f,...a)=>{try{history[f](...a)}catch(e){}}; /* in een afgeschermd kader mag dit niet altijd */
+function ga(p){
+  const d=p.n-plek.n;
+  if(d<0)stap('go',d);
+  else if(!d)stap('replaceState',p,'');
+  else{if(d>1)stap('pushState',{v:'vDom',n:1,dom:p.dom},'');stap('pushState',p,'')}
+  plek=p;teken();
+}
+function teken(){
+  const {v,dom,f,info}=plek;
+  if(v!=='vLes'&&$('frame'))$('frame').remove();
+  if(v==='vHome')renderHome();
+  if(v==='vDom'){curDom=dom;renderDom()}
+  if(v==='vLes'){curDom=dom;toonLes(f,info)}
+  show(v);
+}
+addEventListener('popstate',e=>{
+  const p=e.state;
+  if(!p||!p.v)return; /* adres met #: zie fromHash */
+  if(p.n===plek.n){if(p.dom!==plek.dom)stap('replaceState',plek,'');return} /* eigen knop, scherm staat er al */
+  /* een ronde die na herladen weg is, kan niet verder */
+  if(p.v==='vRev'&&!R.length){plek=p;return ga(p.n>1?{v:'vDom',n:1,dom:p.dom}:HOME)}
+  plek=p;teken();
+  if(vierTerug)vierTerug();
+});
+const goHome=()=>ga(HOME);
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=goHome);
 
 function nextLes(){
@@ -329,7 +358,7 @@ function renderHome(){
   renderCard();
   {const nx=nextLes();
    if(!nx){$('nxtI').innerHTML='';$('nxtK').textContent='Alles voltooid';$('nxtT').textContent='Alle open lessen zijn voltooid';$('nxtS').textContent=due.length?'Herhaal om lessen te beheersen.':'Nieuwe herhaalvragen verschijnen hier vanzelf.';$('nxtB').hidden=true}
-   else{const [id,i]=nx,[k,n]=LL[id][i],v=level(k);$('nxtK').textContent=`Verder leren · ${domName(id)} · les ${k}`;$('nxtT').textContent=n;$('nxtI').innerHTML=icoon(id);$('nxtS').textContent=v==='g'?'Theorie gezien, de toets staat nog open.':'Theorie en toets, ongeveer 15 minuten.';$('nxtB').hidden=false;$('nxtB').textContent=v==='g'?'Ga verder':'Open les';$('nxtB').onclick=()=>{curDom=id;openLes(k)}}}
+   else{const [id,i]=nx,[k,n]=LL[id][i],v=level(k);$('nxtK').textContent=`Verder leren · ${domName(id)} · les ${k}`;$('nxtT').textContent=n;$('nxtI').innerHTML=icoon(id);$('nxtS').textContent=v==='g'?'Theorie gezien, de toets staat nog open.':'Theorie en toets, ongeveer 15 minuten.';$('nxtB').hidden=false;$('nxtB').textContent=v==='g'?'Ga verder':'Open les';$('nxtB').onclick=()=>openLes(k)}}
   {const lv=ALL.map(([k])=>level(k)),its=Object.values(S.items),n=ALL.length;
    const rows=[['Gezien',lv.filter(v=>v).length,n,'var(--half)'],['Voltooid',lv.filter(isL).length,n,'var(--acc)'],['Beheerst',lv.filter(v=>v==='b').length,n,'var(--ok)'],['Begrippen geleerd',its.filter(it=>it.ok.length).length,its.length,'var(--ok)']];
    const dp=D.map(d=>{const l=domLevel(d.id).lv,m=l.length;return {g:l.filter(isL).length/m,b:l.filter(v=>v==='b').length/m}});
@@ -352,7 +381,7 @@ function renderHome(){
     if(vorig&&!STIL.matches&&vorig.w[e.dataset.b]!==e.style.width)e.animate([{width:vorig.w[e.dataset.b]},{width:e.style.width}],{duration:900,delay:250,fill:'backwards',easing:'ease-out'})});
   vorig={w,lv:Object.fromEntries(ALL.map(([k])=>[k,level(k)])),open:Object.fromEntries(D.map(d=>[d.id,open(d)]))};
 }
-function openDom(id){curDom=id;renderDom();show('vDom')}
+const openDom=id=>ga({v:'vDom',n:1,dom:id});
 
 function renderDom(){
   const id=curDom,L=LL[id],dl=domLevel(id),n=L.length;
@@ -382,28 +411,32 @@ function renderDom(){
 }
 function beh(k){const its=items(k);const done=its.filter(it=>it.done).length;if(!done)return '';const ok=its.filter(it=>it.ok.length).length;return `<br><span style="font-weight:400">${done<its.length?`herhaling: ${done} van ${its.length} vragen`:`herhaald, ${ok} van ${its.length} goed`}</span>`}
 
-function openFile(f,info){
-  $('lesBack').textContent='← '+domName(curDom);
-  $('frame').src=f;$('lesInfo').textContent=info;show('vLes');
-}
-function openLes(k){if(!curDom)curDom=domOf(k).id;openFile(k.toLowerCase()+'.html',`Les ${k} · na de toets ga je terug met de knop hiernaast`)}
-const openKamer=id=>{curDom=id;openFile('kamer.html#'+id,'Kamer beoordelen')};
-const lesBack=()=>{$('frame').src='about:blank';renderDom();show('vDom')};
+const openFile=(f,info,dom=curDom)=>ga({v:'vLes',n:2,dom,f,info});
+const openLes=k=>openFile(k.toLowerCase()+'.html',`Les ${k} · na de toets ga je terug met de knop hiernaast`,domOf(k).id);
+const openKamer=id=>openFile('kamer.html#'+id,'Kamer beoordelen',id);
+const lesBack=()=>openDom(curDom);
 $('lesBack').onclick=lesBack;
-/* links in een les: terugknop naar het overzicht gaat terug naar het domein; links naar andere lessen blijven in het kader */
-$('frame').addEventListener('load',()=>{
-  let doc;try{doc=$('frame').contentDocument}catch(e){return}
-  if(!doc)return;
-  /* al voltooid: overslaan heeft geen zin meer */
-  const sk=doc.getElementById('skip'),kl=$('frame').contentWindow.location.pathname.split('/').pop().replace('.html','').toUpperCase();
-  if(sk&&Q[kl]&&isL(level(kl)))sk.hidden=true;
-  doc.querySelectorAll('a[href^="index.html"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lesBack()}));
-});
+function toonLes(f,info){
+  $('lesBack').textContent='← '+domName(curDom);$('lesInfo').textContent=info;
+  if($('frame'))$('frame').remove();
+  const fr=document.createElement('iframe');
+  fr.className='frame';fr.id='frame';fr.title='Les';fr.src=f;
+  /* de terugknop in een les gaat terug naar het domein */
+  fr.addEventListener('load',()=>{
+    let doc;try{doc=fr.contentDocument}catch(e){return}
+    if(!doc)return;
+    /* al voltooid: overslaan heeft geen zin meer */
+    const sk=doc.getElementById('skip'),kl=fr.contentWindow.location.pathname.split('/').pop().replace('.html','').toUpperCase();
+    if(sk&&Q[kl]&&isL(level(kl)))sk.hidden=true;
+    doc.querySelectorAll('a[href^="index.html"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lesBack()}));
+  });
+  $('vLes').append(fr);
+}
 
 addEventListener('message',e=>{
-  const m=e.data;if(!m||m.app!=='leerapp'||e.source!==$('frame').contentWindow)return;
+  const m=e.data;if(!m||m.app!=='leerapp'||!$('frame')||e.source!==$('frame').contentWindow)return;
   if(m.type==='kamer'&&LL[m.dom]){const voor=gehaald();(S.kamer=S.kamer||{})[m.dom]={goed:m.goed,n:m.n};save();kamerMp=gehaald().filter(x=>!voor.includes(x))}
-  if(m.type==='kamerklaar'&&LL[m.dom]&&!document.querySelector('.vier'))vier({t:'Kamer beoordeeld',p:domName(m.dom),na(){curDom=m.dom;lesBack();meldMijlpaal(kamerMp);kamerMp=[]}});
+  if(m.type==='kamerklaar'&&LL[m.dom]&&!document.querySelector('.vier'))vier({t:'Kamer beoordeeld',p:domName(m.dom),na(){openDom(m.dom);meldMijlpaal(kamerMp);kamerMp=[]}});
   if(!Q[m.les])return;
   if(m.type==='seen'){(S.les[m.les]=S.les[m.les]||{}).seen=true;save()}
   if(m.type==='learned')rondAf(m.les);
@@ -423,16 +456,18 @@ function rondAf(k){
 function voltooi(k){
   if(document.querySelector('.vier'))return;
   if(!net||net.k!==k)rondAf(k);
-  vier({t:'Les voltooid',p:lesName(k),na(){curDom=domOf(k).id;lesBack()}});
+  vier({t:'Les voltooid',p:lesName(k),na(){openDom(domOf(k).id)}});
 }
 /* scherm met getekende vink; zonder knoppen gaat het vanzelf (of met een tik) verder */
-function vier({t,p,n=0,ic,knoppen,na}){
+let vierTerug=null; /* terugtoets terwijl het scherm openstaat: sluiten, met na() of terug() */
+function vier({t,p,n=0,ic,knoppen,na,terug}){
   const kl=['#C86D51','#EEEAE3','#D9B36C','#3E4C42','#CBD5CD'],o=document.createElement('div');
   o.className='vier';
   o.innerHTML=`<div class="rond" aria-hidden="true">${Array.from({length:16},(_,i)=>{const a=i/16*6.283,r=105+i%3*32;return `<i class="st" style="background:${kl[i%5]};--x:${Math.round(Math.cos(a)*r)}px;--y:${Math.round(Math.sin(a)*r)}px;--r:${90+i*25}deg"></i>`}).join('')}<svg class="v" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" pathLength="1" transform="rotate(-90 30 30)"/><path d="M18 31l8.5 8.5L43 22" pathLength="1"/></svg></div>${ic?icoon(ic):''}<div role="status"><h2>${esc(t)}</h2><p>${esc(p)}</p></div>${n?`<div class="segs" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div>`:''}${knoppen?`<div class="row">${knoppen.map(([x],i)=>`<button class="${i?'stil':'go'}">${esc(x)}</button>`).join('')}</div>`:''}`;
   document.body.append(o);
   let klaar=false;
-  const sluit=f=>{if(klaar)return;klaar=true;if(f)f();o.classList.add('weg');setTimeout(()=>o.remove(),320)};
+  const sluit=f=>{if(klaar)return;klaar=true;vierTerug=null;if(f)f();o.classList.add('weg');setTimeout(()=>o.remove(),320)};
+  vierTerug=()=>sluit(knoppen?terug:na);
   if(knoppen){o.style.cursor='default';o.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>sluit(knoppen[i][1]));o.querySelector('button').focus({preventScroll:true})}
   else{o.onclick=()=>sluit(na);setTimeout(()=>sluit(na),1900)}
 }
@@ -441,7 +476,7 @@ function naLes({k,nieuw,mp,vrij,dom}){
   if(!nieuw)return;
   const d=domOf(k);
   if(dom)setTimeout(()=>{if(!$('vDom').classList.contains('show')||curDom!==d.id)return meldMijlpaal(mp);
-    vier({t:'Domein voltooid',ic:d.id,p:d.n+(vrij.length?'. Nu open: '+vrij.map(x=>x.n).join(', ')+'.':''),n:LL[d.id].length,
+    vier({t:'Domein voltooid',ic:d.id,p:d.n+(vrij.length?'. Nu open: '+vrij.map(x=>x.n).join(', ')+'.':''),n:LL[d.id].length,terug:()=>meldMijlpaal(mp),
       knoppen:[['Beoordeel de kamer',()=>{openKamer(d.id);meldMijlpaal(mp)}],['Naar de kaart',()=>{goHome();meldMijlpaal(mp)}]]})},STIL.matches?600:2000);
   else setTimeout(()=>meldMijlpaal(mp),STIL.matches?300:1900);
 }
@@ -460,7 +495,7 @@ const qById=id=>{const k=id.slice(0,id.lastIndexOf('-'));return Q[k].find(x=>x.i
 function startRound(dom){
   domRound=dom||null;voorR={b:ALL.filter(([k])=>level(k)==='b').map(([k])=>k),mp:gehaald()};
   R=dom?shuffle(LL[dom].flatMap(([k])=>H[k].map(x=>x.id))).slice(0,MAXR):shuffle(dueList().slice(0,MAXR).map(([id])=>id));
-  ri=0;rok=0;$('revTitle').textContent=dom?'Domeinronde '+domName(dom):'Herhaalronde';show('vRev');nextQ();
+  ri=0;rok=0;$('revTitle').textContent=dom?'Domeinronde '+domName(dom):'Herhaalronde';ga({v:'vRev',n:dom?2:1,dom:dom||null});nextQ();
 }
 /* volgorde van de antwoorden husselen; letters (A, B, C) blijven staan en "Allebei" of "Even groot" blijft onderaan */
 function husel(o){
@@ -503,8 +538,17 @@ $('startRev').onclick=()=>startRound(null);
 $('dReset').onclick=()=>{if($('dReset').dataset.sure){S=fresh();save();delete $('dReset').dataset.sure;$('dReset').textContent='Voortgang wissen';renderHome()}else{$('dReset').dataset.sure=1;$('dReset').textContent='Tik nog een keer om alles te wissen'}};
 
 /* index.html#LI opent direct het domein (terugknop van een los geopende les) */
-renderHome();
-const fromHash=()=>{const h=location.hash.slice(1).toUpperCase();if(LL[h])openDom(h);else if(h.startsWith('KLAAR-')&&Q[h.slice(6)]){const k=h.slice(6);history.replaceState(null,'','#'+domOf(k).id);voltooi(k)}};
+const fromHash=()=>{
+  const h=location.hash.slice(1).toUpperCase(),k=h.startsWith('KLAAR-')&&h.slice(6);
+  if(!LL[h]&&!Q[k])return;
+  plek=HOME;stap('replaceState',HOME,'',location.pathname);teken();
+  if(LL[h])openDom(h);else voltooi(k);
+};
+/* na herladen (ook als Android de app had afgesloten) terug op hetzelfde scherm */
+const oud=history.state;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(oud&&oud.v&&!location.hash){plek=oud;if(oud.v==='vRev')ga(oud.n>1?{v:'vDom',n:1,dom:oud.dom}:HOME);else teken()}
+else{stap('replaceState',HOME,'');teken()}
 fromHash();addEventListener('hashchange',fromHash);
 }
 </script>
